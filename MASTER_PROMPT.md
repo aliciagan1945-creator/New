@@ -21,7 +21,7 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 - **Palette:** saturated but creamy. Use sunset lavender `#8d7fc7` → peach `#f4b98a` → gold `#ffd89a`. Use teal sea `#2fa7b5` with white hand-drawn swirl lines. Use night ocean navy `#1c2f6b`. Use olive/mustard and purple camo for the military. Use a golden-crust sandwich as the hero prop.
 
 ## 2. The hero: match this exactly (measured from the reference close-ups and full-body frames)
-**Proportions: about 4 heads tall** (measured on the full-body frames). Head (chin to skull top) = 1, torso (chin to hoodie hem) ≈ 1.5, legs (hem to sole) ≈ 1.5. With hair the head is about 1/3.4 of total height. The head is an egg shape, slightly taller than wide (rx 0.48, ry 0.555, rz 0.47), with full cheeks and jaw. The ears are big.
+**Proportions: about 4 heads tall** (measured on the full-body frames). Head (chin to skull top) = 1, torso (chin to shirt hem) ≈ 1.5, legs (hem to sole) ≈ 1.5. With hair the head is about 1/3.4 of total height. The head is an egg shape, slightly taller than wide (rx 0.48, ry 0.555, rz 0.47), with full cheeks and jaw. The ears are big.
 
 **Neck: always visible.** It's a slim skin cylinder (about 0.2 of head width, about 0.25 head-heights long) between the chin and the black tee's round **crew neckline**. Never sit the head straight on the body.
 
