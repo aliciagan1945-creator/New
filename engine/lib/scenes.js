@@ -42,9 +42,9 @@ export const SCENES = {
   test: { build() {
     const { scene, camera } = base(22);
     scene.add(skyDome(0xc9c3d8, 0xe9dfe8, 0xd8cfe0));
-    const h = makeHero(); scene.add(h); setFace(h, { lid: 0.5, gx: 0.25, gy: 0 });
-    pose(h, { armR: [[-0.6, 0, 0.25], [-1.25, 0.4, 0]], armL: [[0.1, 0, 0.15], [-0.2, 0, 0]] });
-    camera.position.set(0.25, 1.4, 5.2); camera.lookAt(0, 1.25, 0);
+    const h = makeHero(); scene.add(h); setFace(h, { lid: 0.5, gx: 0.5 });
+    pose(h, { armR: [[-0.55, 0, 0.3], [-1.2, 0.4, 0]], armL: [[0.05, 0, -0.1], [-0.25, 0, 0]] });
+    camera.position.set(0.3, 1.3, 7.4); camera.lookAt(0, 1.2, 0);
     return { scene, camera, caption: '', bgBlur: 0 };
   } },
 
@@ -60,20 +60,20 @@ export const SCENES = {
     }
     const h = makeHero(); scene.add(h);
     h.rotation.set(0.15, -0.35, 0.12);
-    setFace(h, { lid: 0.52, gx: -0.3, gy: -0.1 });
+    setFace(h, { lid: 0.5, gx: -0.6 });
     pose(h, { head: [0.05, 0.15, -0.06], armR: [[-0.7, 0.2, 0.3], [-1.2, 0.4, 0]], armL: [[-0.2, 0, 0.9], [-0.6, 0, 0.3]],
       legL: [[-1.2, 0, 0.1], [1.3, 0, 0]], legR: [[-0.9, 0, -0.15], [0.9, 0, 0]] });
-    camera.position.set(0.0, 1.5, 2.9); camera.lookAt(-0.1, 1.35, 0);
-    return { scene, camera, caption: 'THE', bgBlur: 5, grade: 'rgba(255,175,110,0.4)' };
+    camera.position.set(0.0, 1.85, 2.75); camera.lookAt(-0.05, 1.68, 0);
+    return { scene, camera, h, ex, ex2, caption: 'THE', bgBlur: 5, grade: 'rgba(255,175,110,0.4)' };
   } },
 
   // ECU crash-zoom on the eyes — pupils slide to the side under heavy lids
   eyes: { build() {
     const { scene, camera } = base(18);
     scene.add(skyDome(0xd9b7a0, 0xe9c9a7, 0xd9b7a0));
-    const h = makeHero(); scene.add(h); setFace(h, { lid: 0.55, gx: 0.38, gy: -0.12, browTilt: 0.05 });
+    const h = makeHero(); scene.add(h); setFace(h, { lid: 0.5, gx: 0.7, browTilt: 0.04 });
     pose(h, { armR: [[-0.2, 0, 0.2], [-0.4, 0, 0]] });
-    camera.position.set(0.0, 1.66, 2.6); camera.lookAt(0, 1.64, 0);
+    camera.position.set(0.0, 2.0, 1.5); camera.lookAt(0, 2.0, 0);
     return { scene, camera, caption: 'NAPKIN', capColor: '#ffe14a', bgBlur: 0, glow: 0.25 };
   } },
 
@@ -118,7 +118,7 @@ export const SCENES = {
     const top = puff(5, 0.26, 0xf8f5ec, INK, 1.2, 0.02); top.position.y = 0.32; hat.add(top);
     hat.position.set(0, 0.42, -0.02); hat.rotation.x = -0.12; h.userData.head.add(hat);
     h.userData.hair.children.forEach((c, i) => { if (c.position && c.position.y > 0.25 && c.position.z < 0.2) c.visible = false; });
-    setFace(h, { lid: 0.5, gx: 0.3, gy: -0.05 });
+    setFace(h, { lid: 0.5, gx: 0.55 });
     pose(h, { head: [0, 0.2, 0.04], armR: [[-0.6, 0.15, 0.25], [-1.25, 0.4, 0]], armL: [[0.05, 0, 0.18], [-0.25, 0, 0]] });
     camera.position.set(0.3, 1.45, 5.4); camera.lookAt(0.2, 1.15, 0);
     return { scene, camera, caption: 'COOK', bgBlur: 3, grade: 'rgba(255,200,130,0.3)' };
@@ -152,10 +152,64 @@ export const SCENES = {
     pot.position.y = 0.15; pot.rotation.z = 0.06;
     const ring = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.25, 48), flat(0xe9fbff, { transparent: true, opacity: 0.7 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; scene.add(ring);
     const h = makeHero(); pot.add(h); h.position.set(0, -0.55, 0); h.rotation.y = 0.35;
-    setFace(h, { lid: 0.55, gx: -0.2, gy: 0.05 });
+    setFace(h, { lid: 0.52, gx: -0.45 });
     pose(h, { head: [-0.12, -0.1, 0.05], legL: [[-1.5, 0, 0.15], [1.4, 0, 0]], legR: [[-1.5, 0, -0.15], [1.4, 0, 0]],
       armR: [[-1.0, 0.2, 0.3], [-1.4, 0.35, 0]], armL: [[0.3, 0, 1.1], [-0.2, 0, 0]] });
     camera.position.set(2.2, 3.6, 4.6); camera.lookAt(0, 0.9, 0);
     return { scene, camera, caption: 'DRIFTS', capColor: '#ffffff', bgBlur: 2, grade: 'rgba(255,170,150,0.28)' };
+  } },
+
+  // TEST CLIP (6 s): pupil glance -> slow blink -> glance back -> content bite -> smirk at camera
+  clip: { build() {
+    const B = SCENES.hook.build();
+    const { scene, camera, h, ex, ex2 } = B;
+    const clouds = scene.children.filter(c => c.type === 'Group' && c !== h && c !== ex && c !== ex2);
+    const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const lerpV = (A, Bv, k) => A.map((v, i) => lerp(v, Bv[i], k));
+    const armRest = [[-0.55, 0.15, 0.3], [-1.2, 0.4, 0], [0, 0, 0]];
+    const armBite = [[-1.9, -1.0, 0.1], [-1.1, -0.4, 0], [0.25, 0, 0]];
+    const caps = [[0, 'WHAT IF'], [0.5, 'THE'], [0.85, 'LUCKIEST', '#7bea5a'], [1.5, 'MAN'], [1.9, 'ALIVE'], [2.5, 'WAS IN'],
+                  [3.1, 'WORLD'], [3.6, 'WAR TWO?', '#ffe14a'], [4.4, "HE'S"], [4.9, 'UNBOTHERED', '#7bea5a']];
+    const cam0 = camera.position.clone();
+    return { ...B, duration: 6, update(t) {
+      // gaze
+      let gx = 0.55;
+      gx = lerp(gx, -0.6, sm(0.9, 1.3, t));
+      gx = lerp(gx, 0.2, sm(2.9, 3.3, t));
+      gx = lerp(gx, 0.0, sm(4.9, 5.3, t));
+      // slow blink at 2.3 s: 3 frames down, 2 hold, 4 up
+      let lid = 0.5, low = 0, mouth = 'smirk';
+      const b0 = 2.3; if (t >= b0 && t < b0 + 0.3) {
+        if (t < b0 + 0.1) lid = lerp(0.5, 1, (t - b0) / 0.1);
+        else if (t < b0 + 0.167) lid = 1;
+        else lid = lerp(1, 0.5, (t - b0 - 0.167) / 0.133);
+      }
+      // bite: raise sandwich, eyes close content, chew, lower
+      const up = sm(3.5, 4.05, t) * (1 - sm(4.85, 5.35, t));
+      const content = sm(3.85, 4.05, t) * (1 - sm(4.9, 5.1, t));
+      lid = Math.max(lid, lerp(0.5, 0.97, content)); low = 0.35 * content;
+      if (t > 4.12 && t < 5.0) mouth = 'chew';
+      const chew = (t > 4.12 && t < 4.95) ? Math.sin((t - 4.12) * 22) * 0.03 : 0;
+      setFace(h, { lid, low, gx, mouth, brow: content * -0.15 });
+      const arm = [0, 1, 2].map(i => lerpV(armRest[i], armBite[i], up));
+      // gentle falling float + sway
+      const bob = Math.sin(t * 1.6) * 0.03;
+      h.position.y = bob; h.rotation.z = 0.12 + Math.sin(t * 1.1) * 0.03;
+      pose(h, { head: [0.05 + chew + up * 0.12, 0.15 - up * 0.1, -0.06], armR: arm, armL: [[-0.2, 0, 0.9], [-0.6, 0, 0.3]],
+        legL: [[-1.2, 0, 0.1], [1.3 + Math.sin(t * 2) * 0.05, 0, 0]], legR: [[-0.9, 0, -0.15], [0.9, 0, 0]] });
+      // world rushes upward (he's falling); explosions billow
+      clouds.forEach((c, i) => { c.userData.y0 ??= c.position.y; c.position.y = c.userData.y0 + t * (0.35 + i * 0.12); });
+      ex.scale.setScalar(1 + t * 0.05 + Math.sin(t * 3) * 0.02); ex2.scale.setScalar(1 + Math.sin(t * 2.4 + 1) * 0.03);
+      // slow push-in (~3 %/s)
+      h.updateMatrixWorld(true);
+      const hp = new THREE.Vector3(); h.userData.head.getWorldPosition(hp);
+      camera.position.set(hp.x + 0.15, hp.y - 0.05, hp.z + 3.0 - t * 0.08);
+      camera.lookAt(hp.x + 0.05, hp.y - 0.32, hp.z);
+      // caption chunk + pop-in 70% -> 100% over 3 frames
+      let ci = 0; for (let i = 0; i < caps.length; i++) if (t >= caps[i][0]) ci = i;
+      const c = caps[ci]; const k = Math.min(1, (t - c[0]) / 0.1);
+      return { caption: c[1], capColor: c[2] || '#ffffff', capScale: 0.7 + 0.3 * k };
+    } };
   } },
 };

@@ -18,36 +18,50 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
   5. **Film grain.** Use ±7 levels of grain.
   
   The overall feel is hazy, glowing and storybook-soft.
-- **Palette:** saturated but creamy. Use sunset lavender `#8d7fc7` → peach `#f4b98a` → gold `#ffd89a`. Use teal sea `#2fa7b5` with white hand-drawn swirl lines. Use night ocean navy `#1c2f6b`. Use olive/mustard and purple camo for the military. Use cream mugs.
+- **Palette:** saturated but creamy. Use sunset lavender `#8d7fc7` → peach `#f4b98a` → gold `#ffd89a`. Use teal sea `#2fa7b5` with white hand-drawn swirl lines. Use night ocean navy `#1c2f6b`. Use olive/mustard and purple camo for the military. Use a golden-crust sandwich as the hero prop.
 
-## 2. The hero: match this exactly (study the close-ups)
-**Proportions:** about 3 heads tall. The head is huge, an egg/rounded ellipsoid (rx 0.50, ry 0.53, rz 0.47) with a fuller jaw. The ears are big. The neck is short. The body is a soft bean torso with capsule limbs.
+## 2. The hero: match this exactly (measured from the reference close-ups and full-body frames)
+**Proportions: about 4 heads tall** (measured on the full-body frames). Head (chin to skull top) = 1, torso (chin to hoodie hem) ≈ 1.5, legs (hem to sole) ≈ 1.5. With hair the head is about 1/3.4 of total height. The head is an egg shape, slightly taller than wide (rx 0.48, ry 0.555, rz 0.47), with full cheeks and jaw. The ears are big.
 
-**Eyes (the most important part):**
-- There are **two big separate eyeball spheres**, almost touching at the nose bridge. They **bulge out of the face**: in 3/4 view the eye outline breaks the head silhouette. Each eye is about 37 % of head width, slightly taller than wide, and flattened about 0.78 in depth.
-- Each eye has a **thick closed ink circle**. The outline stays continuous over the lid.
-- **The heavy upper lid** is a skin cap only slightly darker than the face (`#f1bf98`). At rest it covers the **top ~40–45 %** of the eye. The lid edge is a **thick, almost straight horizontal ink line**, with a **faint pink line** just under it.
-- **Pupils are small** black ovals, about 22 % of eye width, with one tiny white catch-light at the upper right. **They always sit tucked right under the lid line**, never centred, which gives the bored, smug, unbothered look.
-- **How the eyes move:**
-  - **Side glances.** The lids stay put while the pupils slide slowly left or right under the lid line. The two pupils move together, about 0.25–0.4 rad, with ease-in-out over 8–14 frames, and hold for 1–2 s.
-  - **Slow blink.** The lid drops to fully closed over 3 frames, holds 2, and rises over 4.
-  - **"Content sip".** While drinking, the eyes close into **downward curved lid lines**, the lid fully down with the lower lid slightly up, and the brows relax.
-  - **Unimpressed look-up.** The pupils roll up so they almost touch the lid line, and the lids lift a little (0.4).
-  - The hero **never opens his eyes wide.** Wide eyes with tiny pupils belong to the shocked side characters (general, captain, rich man).
-- **Brows:** thin tapered ink arcs (thick in the middle, thin at the ends), set **high** above the eyes with a big gap. They are slightly arched and move up or down by tiny amounts.
-- **Nose:** a tiny curved tick, warm brown, not black.
-- **Mouth:** a **small lopsided smirk** curve with a short corner tick on one side. For "no sugar" / "problem" beats use a flat line or a tiny "o".
-- **Blush:** pink ovals under the outer eye corners, at 55 % opacity.
+**Neck: always visible.** It's a slim skin cylinder (about 0.2 of head width, about 0.25 head-heights long) between the chin and a round **crew neckline** on the tee. Never sit the head straight on the body.
 
-**Hair:** voluminous **black-navy** (`#23212f`) spiky hair, swept up and back. A crown fan of 9+ cones leans back, back spikes point down and back, and **4–5 fringe strands point down** over a visible forehead. It has short sideburns and two navy sheen streaks (`#3a3f63`). The hairline is high, so the forehead shows between the fringe and the brows.
+**Eyes (the most important part).** Build each eye as a **bulging 3D dome** (sphere flattened to 0.5 depth, sitting forward of the face). Paint the eye graphic on it every frame (canvas texture, planar UV from the front), so the flat cartoon read is exact and it still has volume:
+- **Size and shape:** big tall ovals, about 35 % of head width each, height 1.17× width. They nearly touch at the nose bridge and sit at mid-face.
+- **Outline:** a thick, uniform, **closed ink circle** (about 8.5 % of eye radius).
+- **Sclera:** mint-white `#eef7f1`, shading slightly to `#d9ebe4` at the bottom.
+- **Lid at rest:** the heavy upper lid covers **about 55 %**. The lid line sits **just below the centre**, so only the lower ~40 % shows white.
+- **Lid colour:** skin `#f3d1a6` with a **warm pink-orange band `#eba585` directly above the lid line** (bottom ~25 % of the lid).
+- **Lid line:** a **thick, almost straight ink line** (about 10 % of eye radius) running edge to edge, with the outer corner a touch lower.
+- **Pupils:** black ovals about 25 % of eye width, with **a white catch-light dot**. The **top of the pupil is always clipped by the lid line** (pupil tucked under the lid). This is the signature bored, smug look.
+- **Motion:**
+  - **Side glance:** the lids stay fixed and both pupils slide together (ease-in-out over 8–14 frames, hold 1–2 s).
+  - **Slow blink:** 3 frames down, 2 held, 4 up.
+  - **Closed eye:** the outline circle stays, the lid skin fills it, and a **curved lash line sags low in the eye like a "u"**. This is also the content-bite face, with the lower lid slightly up and the brows relaxed.
+  - The hero never opens his eyes wide. Wide eyes with centred pupils are only for the shocked side characters.
+- **Brows:** **short, thick, nearly straight bars with rounded ends** (about 60 % of eye width), set high above the eyes, just under the fringe tips.
+- **Nose and mouth:** the nose is a tiny warm-brown tick. The mouth is a small lopsided smirk with a corner tick. Variants: flat, chew (cheek puffs), open "o".
+- **Blush:** pink ovals under the outer eye corners at 50 % opacity.
+- **No hard cast shadows on the face**, only the soft toon bands.
 
-**Outfit (locked for the hero):**
-- Open **grey hoodie** (`#8d8a96`) with darker zip edges and cuffs, and the hood bunched behind the neck.
-- **White tee** with a **green four-leaf clover** at mid-chest.
-- **Blue jeans** (`#4f6ea8`) and white rounded sneakers.
-- He always holds a **cream mug** of coffee (`#efe3c8`, coffee `#4a2a1a`) with 3 thin white steam curls.
+**Hair:** a big **blue-black mass** (`#1d1c2b`) with soft lighter **strand streaks** (`#33354f`, `#4d5078`) flowing down from the crown:
+- **Top and back:** wide flame-like clumps (flattened cones, base about 0.2 head width) radiate up, back and out, swept slightly to one side. The mass rises about 0.5 head-heights above the skull.
+- **Front:** risers lean back from the hairline. A **zigzag fringe of 6 big sharp triangles** points down onto the forehead, with tips just above the brows.
+- **Sides:** temple clumps frame the face down to eye-top level.
+- Everything is inked. It must read as clumps, never as a smooth bowl.
 
-**Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and holds the mug at his chest with his other hand loose. The weight is lazy and he never panics. The sip is his reaction to every disaster.
+**Outfit (locked for the hero; look closely, it is oversized and puffy):**
+- **Hoodie:**
+  - Cool blue-grey (`#7f8595`), **puffy and oversized**, about 1.8× head width at the shoulders. Shoulders are **sloped and rounded**.
+  - It's **open at the front** with soft rolled zip edges and a darker zipper line. The lining is `#646a7a`.
+  - It hangs to the hips. The **hood is a fat rolled collar** sitting on the shoulders around the back and sides of the neck, with the hood mass behind the upper back.
+  - Sleeves are **bulky**, with darker cuffs. Relaxed arms angle out slightly and the hands reach the upper thigh.
+- **Tee:** light `#ebeae4` crewneck with a **large green four-leaf clover** (heart-shaped leaves, dark-green outline, curved stem), about 40 % of the visible tee width, at mid-chest.
+- **Jeans:** medium blue (`#4f6ea8`), loose straight legs with a darker hem.
+- **Sneakers:** **chunky white**, with a light-grey sole.
+- **Hands:** cartoon hands with a palm, 4 curled fingers and a thumb, in skin colour, inked.
+- **Prop: a triangle-cut sandwich** (this replaces the reference's coffee mug). Crust `#e2ac63` with an inner-bread face `#f6e2b2`, plus ham, frilly lettuce, tomato slices and a corner of cheese sticking out.
+
+**Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and holds the sandwich at chest height with his other hand loose. The weight is lazy and he never panics. **His reaction to every disaster is a calm bite**: he raises the sandwich to his mouth, closes his eyes in the content "u" lids, chews (head bob, puffed cheek), lowers it, then smirks.
 
 **Side characters, same build rules:**
 - A **mustached general**: purple cap, mustard uniform, medals, big pink nose, eyes **wide open**.
@@ -79,7 +93,7 @@ Each new video gets **new sets**, built from these same primitives.
 
 ## 4. Camera and editing grammar
 - **Average shot is 1.0–1.4 s.** The WW2 reference runs 67.8 s with about 70 shots (about 0.97 s each). The Titanic reference runs 75 s with about 53 shots (about 1.4 s each). Something always moves: a slow push-in (2–4 % per second) on nearly every hold.
-- **Shot mix:** MCU hero with mug (about 35 %), extreme close-up of the eyes or face (crash-zoom on the punchline word), wide establishing shot of the absurd setup, top-down / bird's-eye (maps, crosshair over tanks, crater field, pot in water), low-angle hero shots, and POV through the coffee cup (planes seen reflected in the coffee).
+- **Shot mix:** MCU hero with sandwich (about 35 %), extreme close-up of the eyes or face (crash-zoom on the punchline word), wide establishing shot of the absurd setup, top-down / bird's-eye (maps, crosshair over tanks, crater field, pot in water), low-angle hero shots, and a POV close-up of the object he is holding (the reference does this with planes reflected in the coffee; do the same with something reflected or framed in his prop).
 - **Transitions:**
   - Hard cuts on words.
   - **Whip-pan blur.**
@@ -97,27 +111,39 @@ Each new video gets **new sets**, built from these same primitives.
 - **CTA:** "SUBSCRIBE" painted as a decal on the boat or ship hull. The final shot has a **search-bar comment box** typing "drop him in …", which asks viewers to choose the next setting.
 
 ## 6. Script formula (both references follow it)
-1. **Hook (0–3 s):** "What if the **luckiest** man alive was in/on **[famous disaster]**?" Show the hero sipping coffee while chaos explodes behind him.
+1. **Hook (0–3 s):** "What if the **luckiest** man alive was in/on **[famous disaster]**?" Show the hero calmly biting his sandwich while chaos explodes behind him.
 2. **Ridiculous setup (3–12 s):** he is in the worst place (falling with no parachute, on the Titanic) and treats it like a café.
 3. **His only "problem" (about 10 s):** something tiny, like *no sugar* or *never been wet*. It runs as a gag through the whole video.
 4. **Chain of lucky coincidences (12–55 s):** each action of the world accidentally saves him and also accidentally wrecks the enemy or gets him further. Each beat is one sentence. He is passive and the world does the work. Escalate: a bomb becomes his table, someone else's parachute, a polite enemy sign, the cook job, a pepper-bomb sneeze, a secret map he uses as a napkin, a decoy tank army, planes bombing the decoys, riding a tank across the sea, a ship full of sugar.
 5. **Payoff (55–65 s):** he finally gets the tiny thing (one spoon of sugar / still dry). The status pill gets a ✓. He receives a medal without noticing.
 6. **Loop and CTA (last 3–5 s):** "Should we drop him … next?" Show the search bar typing "drop him in", then cloud-wipe back to **the exact first frame** so the video loops seamlessly.
 
-**Narration voice:** a fast, dry, deadpan male narrator, about 3.2 words per second, with no pauses between beats. Short declarative sentences in the present tense ("He lands. On a bomb. Which is now his table."). Make the voiceover script ElevenLabs-ready: plain text with no labels.
+**Narration voice:** a fast, dry, deadpan male narrator, about 3.2 words per second, with no pauses between beats. Short declarative sentences in the present tense ("He lands. On a bomb. Which is now his table."). Make the voiceover script ElevenLabs-ready: plain text with no labels. Write the beats around eating ("He takes a bite.") where the reference has sipping.
 
 ## 7. Engine contract (as implemented in `engine/`)
-- `lib/toon.js`: toon ramp, shader outline, `inked()`, tapered `stroke()` for brows, `tube()` for facial lines, `blob()` and `capsule()`.
-- `lib/hero.js`: `makeHero()`, `setFace(h,{lid,low,gx,gy,brow,browTilt})` and `pose(h,{head,body,armL/R,legL/R})`. With `lid` above 0.15, pupils automatically ride under the lid.
-- `lib/scenes.js`: one `build(t)` per shot. It returns `{scene,camera,caption,capColor,pill,bgBlur,glow,grade}`. Anything on layer 1 is background and gets DOF blur.
-- `index.html`: two-pass render (blurred background, sharp subject), then glow, grade, vignette, grain, pill and caption, on a 2D canvas.
-- `render.mjs`: `node render.mjs <outDir> shot1 shot2?t=1.5 ...` writes PNGs. For video, step `t` per frame (0 → duration at 1/30), write frames, then `ffmpeg -framerate 30 -i f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 16`. Mux the voiceover, plus SFX (whoosh, boom, sip, splash) at about 50 % of the voice level.
+- `lib/toon.js`: toon ramp, shader outline, `inked()`, `stroke()`, `tube()`, `blob()` and `capsule()`.
+- `lib/hero.js`:
+  - `makeHero({scale})`. The default scale is 0.55, which makes him about 2.35 world units tall and matches the sets.
+  - `setFace(h,{lid,low,gx,gy,brow,browTilt,mouth})`. `lid` runs 0 (wide) → 0.5 (signature) → 1 (shut). `gx` runs from −1 to 1 for pupils sideways. `mouth` is `smirk`, `flat`, `chew` or `open`. This call repaints the eye domes.
+  - `pose(h,{head,body,armL/R:[shoulder,elbow,wrist],legL/R})`.
+  - `makeSandwich()`.
+- `lib/scenes.js`: each shot's `build()` returns `{scene,camera,update?(t),duration?,caption,capColor,pill,bgBlur,glow,grade}`. `update(t)` animates the shot and returns per-frame overrides (caption, `capScale` for the 70 → 100 % pop). Layer 1 is the background and gets the DOF blur. The `clip` shot is the reference animation: glance, slow blink, glance back, bite, smirk.
+- `index.html`: builds the shot once. `window.renderFrame(t, frame)` does the two-pass render (blurred background, sharp subject), then glow, grade, vignette, per-frame grain, pill and caption.
+- `render.mjs`:
+  - Stills: `node render.mjs <outDir> shot "shot?t=4.4" "shot?t=5.8&cap=0"`.
+  - Video: `node render.mjs --clip <shot> out.mp4 30` streams JPEG frames into ffmpeg (libx264, CRF 16).
+  - Afterwards, mux the voiceover plus SFX (whoosh, boom, bite/crunch, splash) at about 50 % of the voice level.
+- `probe.mjs`: solves an arm pose numerically, for example the hand-to-mouth pose for a bite. Use it whenever a hand has to reach a body point.
 
 ## 8. Quality bar (check every still against the reference sheets)
-- [ ] Eyes bulge, have a closed outline and a heavy flat lid line, with pupils tucked under it.
-- [ ] Brows are high and thin, and the smirk is small and lopsided.
-- [ ] Hair is a voluminous black-navy spike mass with the forehead visible.
-- [ ] The toon bands are visible, with purple shadows and an ink outline on everything.
+- [ ] He is about 4 heads tall, with a **visible neck** and a crew neckline.
+- [ ] The eyes are big tall domes with a closed outline, the lid line just below centre, the pink-orange band above it, and pupils clipped by the lid.
+- [ ] Closed eyes show a low "u" lash arc inside the circle. The blink runs 3 frames down, 2 held, 4 up.
+- [ ] Brows are short thick bars set high. The smirk is small and lopsided.
+- [ ] The hair is a blue-black clump mass with a triangle fringe and temple clumps, not a bowl.
+- [ ] The hoodie is puffy and oversized with sloped shoulders, a fat hood collar and bulky sleeves. There's a big clover on the tee and chunky white sneakers.
+- [ ] He holds a sandwich and takes a calm bite at every disaster.
+- [ ] The toon bands are visible, with purple shadows and an ink outline on everything. There are no hard shadows on the face.
 - [ ] The background is blurred, there is a warm glow, and there is grain plus vignette.
-- [ ] The caption is a single word in Anton at 71.5 % height.
-- [ ] Shots are no longer than 2 s, every shot has motion, and every disaster gets a sip.
+- [ ] The caption is 1–2 words in Anton at 71.5 % height, popping in from 70 %.
+- [ ] Shots average about 1–1.4 s and every shot has motion.
