@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body style="margin:0;background:#556"><canvas id="c" width="1400" height="700"></canvas>
+<script type="module">
+import { drawOgre, drawRig, cycle, PZ } from './paint.js';
+const c = document.getElementById('c').getContext('2d');
+c.fillStyle='#3d4a5a'; c.fillRect(0,0,1400,700);
+drawOgre(c,{x:180,y:620,s:1.6,arm:0.2,expr:'angry',rim:'#cfe0ff',light:[-0.5,-0.85],inkW:5});
+drawOgre(c,{x:520,y:620,s:1.6,arm:1.5,expr:'roar',head:{rot:-0.15},inkW:5});
+drawOgre(c,{x:860,y:620,s:1.2,arm:-0.4,expr:'happy',inkW:4});
+for(let i=0;i<8;i++) drawRig(c,{x:1000+ (i%4)*100, ground: i<4?300:620, H:30, pose: i<4?cycle('run',i/8*Math.PI*2*2):cycle('walk',(i-4)/4*Math.PI*2)});
+drawRig(c,{x:1150,ground:420,H:30,pose:PZ.cheer});
+window.done=true;
+</script></body></html>

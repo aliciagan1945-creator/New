@@ -238,3 +238,170 @@ export function drawStick(ctx, o) {
   ctx.restore();
   return J;
 }
+
+// ---------------------------------------------------------------- ONE-EYED OGRE (original design)
+// Lavender-grey skin, one huge red-orange eye, tusks, a single horn nub, fur loincloth, spiked wooden club.
+export const OGRE = {
+  skin: '#8A7F9E', skinLight: '#ADA2C0', skinShadow: '#5A4F70', belly: '#B9AABB', ink: '#0a0608',
+  iris: '#E0502A', irisDark: '#8a2410', sclera: '#FFF8EE', tusk: '#FFF3DC', tuskShade: '#d8c29a',
+  fur: '#6B4A2E', furDark: '#3e2a18', wood: '#7A5434', woodDark: '#4a301c', hair: '#2a2030', mouth: '#3a0d14', tongue: '#b4505c',
+};
+// o: {x,y (feet centre on ground), s (px per unit, ogre ~ 300 units tall), head:{dx,dy,rot}, arm (club angle rad, 0 = club straight up,
+//     +1.6 = smashed forward-down), expr: 'angry'|'roar'|'happy'|'sleep'|'blink', rim, light, inkW, flip}
+export function drawOgre(ctx, o) {
+  const C = OGRE, s = o.s, iw = (o.inkW || 3) / s, rimW = (o.rimW || (o.inkW || 3) * 1.3) / s;
+  const L = o.light || [0.5, -0.85], rim = o.rim || null;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s * (o.flip ? -1 : 1), s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const skinG = (y0, y1) => linear(ctx, 0, y0, 0, y1, [[0, C.skinLight], [0.5, C.skin], [1, C.skinShadow]]);
+  const sh = { rim, light: L, rimW, ink: C.ink, inkW: iw, innerW: iw * 0.5 };
+  // back arm (no club)
+  inkShape(ctx, P([['M', -60, -210], ['C', -110, -190, -125, -130, -118, -80], ['C', -115, -60, -95, -55, -88, -75], ['C', -90, -120, -70, -170, -40, -185], ['Z']]), { fill: C.skinShadow, ink: C.ink, inkW: iw });
+  // legs
+  for (const [lx, d] of [[-38, 1], [38, 0]]) {
+    inkShape(ctx, P([['M', lx - 26, -70], ['C', lx - 30, -40, lx - 30, -15, lx - 34, 0], ['L', lx + 30, 0], ['C', lx + 26, -20, lx + 26, -45, lx + 22, -70], ['Z']]), { ...sh, fill: d ? C.skinShadow : skinG(-70, 0) });
+    ctx.fillStyle = C.tusk; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(lx + 16 + k * -12, -3, 5, 4, 0, 0, 7); ctx.fill(); ctx.lineWidth = iw * .6; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  }
+  // torso / belly (pear)
+  const torso = P([['M', -70, -60], ['C', -95, -110, -90, -200, -55, -235], ['C', -20, -262, 30, -262, 62, -232], ['C', 95, -200, 100, -110, 72, -60], ['C', 40, -40, -40, -40, -70, -60], ['Z']]);
+  inkShape(ctx, torso, { ...sh, fill: skinG(-260, -40), detail: (c) => {
+    c.fillStyle = radial(c, 10, -110, 70, [[0, C.belly], [1, 'rgba(185,170,187,0)']]); c.fillRect(-100, -200, 200, 180);
+    c.strokeStyle = 'rgba(40,20,50,.55)'; c.lineWidth = iw * .7; c.beginPath(); c.arc(8, -92, 4, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(-40, -150); c.quadraticCurveTo(-20, -140, -5, -150); c.moveTo(20, -150); c.quadraticCurveTo(38, -140, 55, -150); c.stroke();
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(-70, -140, 30, 90, 0, 0, 7); c.fill();
+  } });
+  // fur loincloth
+  const cloth = P([['M', -74, -78], ['C', -30, -62, 30, -62, 76, -78], ['L', 70, -30], ['L', 52, -42], ['L', 36, -22], ['L', 16, -40], ['L', 0, -18], ['L', -18, -40], ['L', -36, -22], ['L', -52, -42], ['L', -70, -28], ['Z']]);
+  inkShape(ctx, cloth, { fill: linear(ctx, 0, -80, 0, -20, [[0, C.fur], [1, C.furDark]]), ink: C.ink, inkW: iw, detail: (c) => { c.fillStyle = '#2a1a0c'; for (const [x, y] of [[-40, -60], [10, -55], [45, -62], [-10, -38]]) { c.beginPath(); c.ellipse(x, y, 7, 4, 0.3, 0, 7); c.fill(); } } });
+  // head (pivot at neck 0,-232)
+  const hd = o.head || { dx: 0, dy: 0, rot: 0 };
+  ctx.save(); ctx.translate(hd.dx || 0, -228 + (hd.dy || 0)); ctx.rotate(hd.rot || 0);
+  const head = P([['M', -48, -10], ['C', -62, -50, -55, -100, -20, -112], ['C', 10, -122, 45, -110, 56, -80], ['C', 66, -50, 62, -15, 50, 0], ['C', 20, 14, -25, 14, -48, -10], ['Z']]);
+  // horn
+  inkShape(ctx, P([['M', -8, -112], ['C', -6, -135, 4, -145, 12, -148], ['C', 12, -135, 14, -122, 16, -114], ['Z']]), { fill: linear(ctx, 0, -148, 0, -112, [[0, C.tusk], [1, C.tuskShade]]), ink: C.ink, inkW: iw });
+  // ears
+  inkShape(ctx, P([['M', -54, -60], ['C', -80, -75, -82, -40, -56, -36], ['Z']]), { ...sh, fill: C.skin });
+  inkShape(ctx, P([['M', 58, -62], ['C', 84, -78, 88, -40, 60, -36], ['Z']]), { ...sh, fill: C.skin });
+  const ex = o.expr || 'angry', open = ex === 'roar';
+  inkShape(ctx, head, { ...sh, fill: skinG(-120, 10), detail: (c) => {
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(-40, -30, 25, 50, 0, 0, 7); c.fill();
+    c.strokeStyle = C.hair; c.lineWidth = iw * 2; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-30 + i * 10, -108); c.lineTo(-34 + i * 11, -122); c.stroke(); }
+  } });
+  // mouth
+  if (open) {
+    inkShape(ctx, P([['M', -30, -22], ['C', -20, 2, 25, 2, 36, -22], ['C', 20, -12, -15, -12, -30, -22], ['Z']]), { fill: C.mouth, ink: C.ink, inkW: iw });
+    ctx.fillStyle = C.tongue; ctx.beginPath(); ctx.ellipse(3, -6, 16, 5, 0, 0, 7); ctx.fill();
+  } else if (ex === 'happy') {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = iw * 1.4; ctx.beginPath(); ctx.moveTo(-26, -24); ctx.quadraticCurveTo(4, -2, 34, -24); ctx.stroke();
+  } else {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = iw * 1.4; ctx.beginPath(); ctx.moveTo(-28, -16); ctx.quadraticCurveTo(4, -26, 36, -16); ctx.stroke();
+  }
+  // tusks
+  for (const tx of [-20, 26]) inkShape(ctx, P([['M', tx - 6, -20 + (open ? 2 : 0)], ['C', tx - 6, -34, tx, -42, tx + 4, -44], ['C', tx + 6, -34, tx + 7, -26, tx + 6, -18], ['Z']]), { fill: linear(ctx, 0, -44, 0, -18, [[0, C.tusk], [1, C.tuskShade]]), ink: C.ink, inkW: iw * .8 });
+  // the one eye
+  ctx.save(); ctx.translate(4, -68);
+  if (ex === 'sleep' || ex === 'blink' || ex === 'happy') {
+    ctx.fillStyle = C.skinShadow; ctx.beginPath(); ctx.ellipse(0, 0, 26, 20, 0, 0, 7); ctx.fill(); ctx.lineWidth = iw * 1.2; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.lineWidth = iw * 1.6; ctx.beginPath(); if (ex === 'happy') ctx.arc(0, 6, 16, Math.PI * 1.1, Math.PI * 1.9); else ctx.arc(0, -6, 18, 0.25, Math.PI - 0.25); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.ellipse(0, 0, 27, 21, 0, 0, 7); ctx.fillStyle = radial(ctx, -6, -6, 30, [[0, '#fff'], [0.8, C.sclera], [1, '#e2d2c6']]); ctx.fill(); ctx.lineWidth = iw * 1.2; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.save(); ctx.clip(); // veins
+    ctx.strokeStyle = 'rgba(200,40,40,.45)'; ctx.lineWidth = iw * .4; for (const a of [0.3, 2.7, 3.6, 5.8]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 26, Math.sin(a) * 20); ctx.lineTo(Math.cos(a) * 16, Math.sin(a) * 12); ctx.stroke(); }
+    const lk = o.look || [6, 2]; ctx.fillStyle = radial(ctx, lk[0] - 3, lk[1] - 3, 15, [[0, '#ff8a4a'], [0.6, C.iris], [1, C.irisDark]]);
+    ctx.beginPath(); ctx.arc(lk[0], lk[1], 12, 0, 7); ctx.fill(); ctx.lineWidth = iw * .8; ctx.stroke();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(lk[0], lk[1], 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(lk[0] - 4, lk[1] - 4, 2.6, 0, 7); ctx.fill();
+    ctx.restore();
+    // heavy angry brow
+    if (ex !== 'happy') { ctx.fillStyle = C.skinShadow; ctx.beginPath(); ctx.moveTo(-34, -22); ctx.quadraticCurveTo(0, -12, 34, -28); ctx.lineTo(34, -20); ctx.quadraticCurveTo(0, -4, -34, -14); ctx.closePath(); ctx.fill(); ctx.lineWidth = iw * 1.3; ctx.stroke(); }
+  }
+  ctx.restore(); ctx.restore(); // eye, head
+  // club arm (pivot at shoulder 52,-205)
+  ctx.save(); ctx.translate(52, -205); ctx.rotate(o.arm || 0);
+  inkShape(ctx, P([['M', -18, -6], ['C', -10, -60, 0, -95, 10, -110], ['C', 22, -112, 32, -104, 30, -92], ['C', 26, -70, 20, -40, 18, 4], ['Z']]), { ...sh, fill: skinG(-110, 0) });
+  // hand + club
+  ctx.save(); ctx.translate(18, -112);
+  if (!o.noClub) {
+  const club = P([['M', -8, 10], ['C', -10, -40, -20, -90, -26, -120], ['C', -24, -150, 30, -150, 30, -120], ['C', 22, -90, 12, -40, 10, 10], ['Z']]);
+  inkShape(ctx, club, { fill: linear(ctx, -26, 0, 30, 0, [[0, C.woodDark], [0.6, C.wood], [1, C.woodDark]]), rim, light: L, rimW, ink: C.ink, inkW: iw, innerW: iw * .5, detail: (c) => {
+    c.strokeStyle = 'rgba(30,15,5,.6)'; c.lineWidth = iw * .6; c.beginPath(); c.ellipse(2, -100, 6, 9, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-4, -60); c.quadraticCurveTo(0, -40, -2, -20); c.stroke();
+  } });
+  ctx.fillStyle = '#cfcfd4'; for (const [x, y, a] of [[-24, -118, -2.4], [28, -116, -0.7], [-18, -138, -2.0], [22, -138, -1.1], [2, -146, -1.57]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(13, 0); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill(); ctx.lineWidth = iw * .6; ctx.stroke(); ctx.restore(); }
+  }
+  inkShape(ctx, P([['M', -16, 0], ['C', -20, -16, 20, -18, 18, 0], ['C', 16, 12, -14, 12, -16, 0], ['Z']]), { fill: C.skin, ink: C.ink, inkW: iw });
+  ctx.restore(); ctx.restore();
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- ANGLE RIG STICKMAN (animatable)
+// Angles: 0 = pointing straight down, + = rotate toward +x (forward). Lengths in head units.
+const SEG = { torso: 2.0, thigh: 1.0, shin: 1.1, uarm: 0.85, farm: 0.9 };
+const dir = (a) => [Math.sin(a), Math.cos(a)];
+export function rigJoints(p, H) {
+  const up = [Math.sin(p.lean), -Math.cos(p.lean)];
+  const hip = [0, 0], neck = [up[0] * SEG.torso, up[1] * SEG.torso], head = [neck[0] + up[0] * 0.55, neck[1] + up[1] * 0.55];
+  const add = (a, d, l) => [a[0] + d[0] * l, a[1] + d[1] * l];
+  const eF = add(neck, dir(p.aF), SEG.uarm), hF = add(eF, dir(p.bF), SEG.farm), eB = add(neck, dir(p.aB), SEG.uarm), hB = add(eB, dir(p.bB), SEG.farm);
+  const kF = add(hip, dir(p.tF), SEG.thigh), fF = add(kF, dir(p.sF), SEG.shin), kB = add(hip, dir(p.tB), SEG.thigh), fB = add(kB, dir(p.sB), SEG.shin);
+  const J = { hip, neck, head, eF, hF, eB, hB, kF, fF, kB, fB };
+  for (const k in J) J[k] = [J[k][0] * H, J[k][1] * H];
+  return J;
+}
+// o: {x, ground, H, pose (angles), rot, seated:bool (hip at o.hipY), hipY, tint, injured, headMark, face, glow, flip, scaleX}
+export function drawRig(ctx, o) {
+  const H = o.H, J = rigJoints(o.pose, H), w = H * 0.28, ol = H * 0.075;
+  let hipY = o.hipY;
+  if (hipY == null) { const low = Math.max(J.fF[1], J.fB[1]); hipY = o.ground - low - w / 2; }
+  ctx.save(); ctx.translate(o.x, hipY + (o.dy || 0)); if (o.flip) ctx.scale(-1, 1); ctx.rotate(o.rot || 0);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const segs = [['neck', 'eB', 'hB'], ['hip', 'kB', 'fB'], ['hip', 'neck'], ['hip', 'kF', 'fF'], ['neck', 'eF', 'hF']];
+  const line = (s) => { ctx.beginPath(); ctx.moveTo(...J[s[0]]); for (let i = 1; i < s.length; i++) ctx.lineTo(...J[s[i]]); ctx.stroke(); };
+  if (o.glow) { ctx.save(); ctx.shadowColor = o.glow; ctx.shadowBlur = H * 0.9; }
+  ctx.strokeStyle = '#111'; ctx.lineWidth = w + ol * 2; segs.forEach(line);
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(J.head[0], J.head[1], H / 2 + ol, 0, 7); ctx.fill();
+  if (o.glow) ctx.restore();
+  const inj = o.injured || [];
+  for (const s of segs) { const bad = s.some((k) => inj.includes(k)); ctx.strokeStyle = bad ? '#8B1E24' : (o.tint || '#fff'); ctx.lineWidth = w; line(s); if (bad) { ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = w * .18; line(s); } }
+  const hc = J.head; ctx.fillStyle = o.tint || '#fff'; ctx.beginPath(); ctx.arc(hc[0], hc[1], H / 2, 0, 7); ctx.fill();
+  if (o.headMark) { ctx.save(); ctx.beginPath(); ctx.arc(hc[0], hc[1], H / 2, 0, 7); ctx.clip(); ctx.fillStyle = '#8B1E24'; ctx.beginPath(); ctx.ellipse(hc[0] + H * .18, hc[1] - H * .1, H * .22, H * .17, .4, 0, 7); ctx.fill(); ctx.fillStyle = '#D3202E'; ctx.beginPath(); ctx.arc(hc[0] + H * .2, hc[1] - H * .08, H * .08, 0, 7); ctx.fill(); ctx.restore(); }
+  if (o.face === 'crazy') { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(hc[0] + H * .08, hc[1] - H * .08, H * .07, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(hc[0] + H * .3, hc[1] - H * .1, H * .1, 0, 7); ctx.fill(); ctx.lineWidth = H * .06; ctx.strokeStyle = '#111'; ctx.beginPath(); ctx.arc(hc[0] + H * .18, hc[1] + H * .05, H * .18, .2, Math.PI - .2); ctx.stroke(); }
+  if (o.face === 'sleep') { ctx.strokeStyle = '#111'; ctx.lineWidth = H * .05; ctx.beginPath(); ctx.arc(hc[0] + H * .2, hc[1] - H * .05, H * .09, 0.2, Math.PI - .2); ctx.stroke(); }
+  if (o.bandage) { ctx.fillStyle = '#efe6d6'; ctx.save(); ctx.translate(hc[0], hc[1] - H * .15); ctx.rotate(-.3); ctx.fillRect(-H * .45, -H * .08, H * .9, H * .16); ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.strokeRect(-H * .45, -H * .08, H * .9, H * .16); ctx.restore(); }
+  const out = {}; for (const k in J) { const p = J[k], c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0), fx = o.flip ? -1 : 1; out[k] = [o.x + fx * (p[0] * c - p[1] * s), hipY + (o.dy || 0) + p[0] * s + p[1] * c]; }
+  ctx.restore();
+  return out;
+}
+
+// Pose library (angles) and cycles
+const R = (a) => a;
+export const PZ = {
+  stand: { lean: 0, aF: .15, bF: .1, aB: -.15, bB: -.1, tF: .08, sF: .05, tB: -.08, sB: -.05 },
+  cheer: { lean: -.05, aF: 2.5, bF: 2.9, aB: -2.5, bB: -2.9, tF: .15, sF: .05, tB: -.15, sB: -.05 },
+  sit: { lean: -.1, aF: .5, bF: 1.4, aB: -.3, bB: .2, tF: 1.5, sF: .2, tB: 1.4, sB: .15 },
+  sitPhone: { lean: 0, aF: .5, bF: 2.9, aB: -.3, bB: .3, tF: 1.5, sF: .15, tB: 1.4, sB: .1 },
+  lie: { lean: 0, aF: 2.9, bF: 2.9, aB: 2.7, bB: 2.8, tF: .05, sF: .0, tB: -.05, sB: 0 },
+  duck: { lean: .9, aF: .9, bF: 2.2, aB: .6, bB: 2.0, tF: 1.4, sF: -.3, tB: .6, sB: -.6 },
+  point: { lean: 0, aF: 1.5, bF: 1.6, aB: -.2, bB: -.1, tF: .08, sF: .05, tB: -.08, sB: -.05 },
+  give: { lean: .1, aF: 1.2, bF: 1.5, aB: -.2, bB: -.1, tF: .1, sF: .05, tB: -.1, sB: -.05 },
+  shrug: { lean: 0, aF: .9, bF: 2.6, aB: -.9, bB: -2.6, tF: .08, sF: .05, tB: -.08, sB: -.05 },
+  dangle: { lean: 0, aF: 2.8, bF: 2.9, aB: -2.8, bB: -2.9, tF: .3, sF: .2, tB: -.6, sB: -1.2 },
+  inPot: { lean: 0, aF: 2.0, bF: 2.8, aB: -2.0, bB: -2.8, tF: 0, sF: 0, tB: 0, sB: 0 },
+  frozen: { lean: .2, aF: 1.3, bF: 1.9, aB: -.6, bB: -.2, tF: .6, sF: .1, tB: -.5, sB: -.9 },
+};
+export function cycle(kind, ph, amt = 1) {
+  const s = Math.sin(ph), c = Math.cos(ph);
+  if (kind === 'run') {
+    const leg = (p) => { const t = .2 + .75 * Math.sin(p); const bend = 1.4 * Math.max(0, -Math.cos(p - .4)); return [t, t - bend]; };
+    const [tF, sF] = leg(ph), [tB, sB] = leg(ph + Math.PI);
+    return { lean: .28, aF: -.9 * s + .2, bF: -.9 * s + 1.8, aB: .9 * s + .2, bB: .9 * s + 1.8, tF, sF, tB, sB };
+  }
+  if (kind === 'walk') {
+    const leg = (p) => { const t = .35 * Math.sin(p); const bend = .5 * Math.max(0, -Math.cos(p)); return [t, t - bend]; };
+    const [tF, sF] = leg(ph), [tB, sB] = leg(ph + Math.PI);
+    return { lean: .05, aF: -.35 * s, bF: -.35 * s + .25, aB: .35 * s, bB: .35 * s + .25, tF, sF, tB, sB };
+  }
+  if (kind === 'flail') return { lean: .2, aF: 2.2 + .6 * s, bF: 2.6 + .6 * c, aB: -2.2 - .6 * c, bB: -2.6 + .6 * s, tF: .6 + .5 * s, sF: .3 + .4 * c, tB: -.4 - .5 * s, sB: -.2 + .4 * s };
+  if (kind === 'dance') return { lean: .15 * s, aF: 2.3 + .4 * s, bF: 2.8, aB: -1.0 + .5 * c, bB: -2.4, tF: .25 + .2 * s, sF: .05, tB: -.25 + .2 * s, sB: -.05 };
+  if (kind === 'flex') return { lean: .25, aF: 1.6 + .3 * s, bF: 3.0, aB: -1.6, bB: -3.0, tF: .5, sF: -.2, tB: -.4, sB: -.2 };
+  return PZ.stand;
+}
+export function mixPose(a, b, t) { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o; }
