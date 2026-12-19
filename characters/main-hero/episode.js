@@ -5,7 +5,7 @@ window.EPISODE = {
   size: [1080, 1920], fps: 30, style: "classic", accent: "#2f5fb3",
   voice: null, duration: 14,
   cast: {
-    hero: { wear: ["shirt", "tuft", "glasses"], color: "#ffc93c", pants: "#2f5fb3", accent: true },
+    hero: { wear: ["shirt", "tuft", "glasses"], color: "#ffc93c", pants: "#2f5fb3", shorts: true, accent: true },
   },
   shots: [
     // 1. Portrait: calm, looks into the camera, blinks and breathes by itself.
