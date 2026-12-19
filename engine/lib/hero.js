@@ -6,7 +6,7 @@ import { toon, flat, inked, tube, stroke, blob, capsule, INK, outlineMat } from 
 
 export const PAL = {
   skin: 0xf6d6ac, blush: 0xf2988c, hair: 0x1d1c2b, hairHi: '#4d5078', hairMid: '#33354f',
-  hoodie: 0x7f8595, hoodieDk: 0x646a7a, tee: 0xebeae4, clover: 0x3e9e45, jeans: 0x4f6ea8,
+  shirt: 0x222329, shirtRib: 0x30313a, clover: 0x47b552, jeans: 0x4f6ea8,
   shoe: 0xf2f2f2,
   // eye graphic (sampled from reference close-ups)
   sclera: '#eef7f1', scleraLow: '#d9ebe4', lidTop: '#f3d1a6', lidBand: '#eba585', ink: '#1a1420',
@@ -110,21 +110,33 @@ function hairTexture(P) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
 
-// ---------------- HAND (palm + 4 curled fingers + thumb) ----------------
-function makeHand(P, side, curl = 1) {
+// ---------------- HAND (smooth soft hand, like the reference: one palm shape, 4 long touching fingers, separate thumb) ----------------
+// built in head units; curl 0 = relaxed, 1 = gripping
+function fingerGeo(len, r, curl) {
+  const pts = []; const n = 6, bend = (0.35 + 1.9 * curl);
+  let x = 0, y = 0, a = 0;
+  for (let i = 0; i <= n; i++) { pts.push(new THREE.Vector3(0, y, x)); a += bend / n; y -= Math.cos(a) * len / n; x += Math.sin(a) * len / n; }
+  const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, r, 10, false);
+  // taper toward the tip
+  const pos = g.attributes.position; const curve = new THREE.CatmullRomCurve3(pts);
+  for (let i = 0; i <= 14; i++) { const t = i / 14, c = curve.getPoint(t), k = 1 - 0.18 * t;
+    for (let j = 0; j <= 10; j++) { const id = i * 11 + j; const v = new THREE.Vector3().fromBufferAttribute(pos, id).sub(c).multiplyScalar(k).add(c); pos.setXYZ(id, v.x, v.y, v.z); } }
+  g.computeVertexNormals(); g.userData.tip = curve.getPoint(1); return g;
+}
+function makeHand(P, side, curl = 0.3) {
   const hand = new THREE.Group();
-  const palm = blob(0.062, P.skin, 1.05, 1.15, 0.7, 0.014); palm.position.y = -0.02; hand.add(palm);
-  const fingers = new THREE.Group(); fingers.position.set(0, -0.075, 0.0); hand.add(fingers);
-  for (let i = 0; i < 4; i++) {
-    const f = new THREE.Group(); f.position.set((i - 1.5) * 0.03, 0, 0.0); fingers.add(f);
-    const k1 = capsule(0.017, 0.035 - Math.abs(i - 1.5) * 0.004, P.skin, 0.011); k1.position.y = -0.025; f.add(k1);
-    const j = new THREE.Group(); j.position.y = -0.05; f.add(j);
-    const k2 = capsule(0.016, 0.022, P.skin, 0.011); k2.position.y = -0.02; j.add(k2);
-    f.rotation.x = 0.9 * curl; j.rotation.x = 1.2 * curl;
-  }
-  const th = new THREE.Group(); th.position.set(side * 0.05, -0.03, 0.03); hand.add(th);
-  const t1 = capsule(0.019, 0.04, P.skin, 0.011); t1.position.y = -0.03; th.add(t1);
-  th.rotation.set(0.5 * curl, 0, side * 0.9);
+  const mat = toon(P.skin);
+  const palm = inked(new THREE.SphereGeometry(1, 28, 20), mat, 0.012); palm.scale.set(0.1, 0.11, 0.05); palm.position.y = -0.09; hand.add(palm);
+  const wristJ = inked(new THREE.CapsuleGeometry(0.062, 0.06, 6, 16), mat, 0.012); wristJ.position.y = -0.02; hand.add(wristJ);
+  const lens = [0.12, 0.14, 0.135, 0.11];
+  lens.forEach((L, i) => {
+    const fg = fingerGeo(L, 0.026, curl);
+    const f = inked(fg, mat, 0.009); f.position.set((i - 1.5) * 0.05, -0.17, 0.005); hand.add(f);
+    const tip = inked(new THREE.SphereGeometry(0.0205, 12, 10), mat, 0.009); tip.position.copy(fg.userData.tip).add(f.position); hand.add(tip);
+  });
+  const tg = fingerGeo(0.1, 0.03, curl * 0.8);
+  const th = new THREE.Group(); th.position.set(side * 0.085, -0.1, 0.025); th.rotation.set(0, side * 0.6, side * 0.75); hand.add(th);
+  th.add(inked(tg, mat, 0.009)); const tt = inked(new THREE.SphereGeometry(0.025, 12, 10), mat, 0.009); tt.position.copy(tg.userData.tip); th.add(tt);
   return hand;
 }
 
@@ -211,123 +223,89 @@ export function makeHero(opts = {}) {
     const x = s * 0.31, y = -0.17; bl.position.set(x, y, surfZ(x, y) + 0.03); bl.rotation.y = s * 0.6; bl.scale.set(1.25, 0.7, 1); head.add(bl);
   }
 
-  // ---------- HAIR: big charcoal-purple mass, jagged spikes, triangle fringe ----------
+  // ---------- HAIR: original short & simple crop (soft cap, short swept fringe, small crown tuft) ----------
   const hair = new THREE.Group(); head.add(hair);
   const hairMat = toon(0xffffff, { map: hairTexture(P) });
-  // shell 1 (front/top): unrotated cap whose rim hugs the skull at the hairline (y≈0.40)
-  const shell = (theta, rotX, sc) => {
+  const shell = (theta, rotX, sc, sy = sc) => {
     const g = new THREE.SphereGeometry(1, 48, 28, 0, Math.PI * 2, 0, theta);
-    const m = new THREE.Mesh(g, hairMat); m.scale.set(HR.x * sc, HR.y * sc, HR.z * sc); m.rotation.x = rotX;
-    const o = new THREE.Mesh(g, outlineMat(0.02)); o.scale.copy(m.scale); o.rotation.copy(m.rotation);
+    const m = new THREE.Mesh(g, hairMat); m.scale.set(HR.x * sc, HR.y * sy, HR.z * sc); m.rotation.x = rotX;
+    const o = new THREE.Mesh(g, outlineMat(0.018)); o.scale.copy(m.scale); o.rotation.copy(m.rotation);
     hair.add(m, o); return m;
   };
-  shell(Math.PI * 0.23, 0, 1.06);
-  // shell 2 (back): cap tipped backwards, covers crown + back of head down to the nape
-  shell(Math.PI * 0.47, -1.15, 1.07);
-  // crown volume, kept low so the silhouette is spikes, not a beanie
-  const vol = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), hairMat); vol.scale.set(0.47, 0.3, 0.44); vol.position.set(0.02, 0.5, -0.08);
-  const volO = new THREE.Mesh(vol.geometry, outlineMat(0.02)); volO.scale.copy(vol.scale); volO.position.copy(vol.position);
-  hair.add(vol, volO);
-  // blade = flattened cone (triangular hair clump)
-  const blade = (len, r, flatZ, pos, rot) => {
-    const geo = new THREE.ConeGeometry(r, len, 16, 1); geo.translate(0, len / 2, 0); geo.scale(1, 1, flatZ);
-    const s = inked(geo, hairMat, 0.016); s.position.set(...pos); s.rotation.set(...rot, 'YXZ'); hair.add(s); return s;
+  shell(Math.PI * 0.25, 0.0, 1.05, 1.08);        // front/top: hairline sits at ≈ y 0.42
+  shell(Math.PI * 0.42, -1.05, 1.05, 1.06);      // back: crown to nape
+  // short fringe: soft rounded clumps swept to one side (rounded tips, not spikes)
+  const clump = (len, r, pos, rot, flatZ = 0.45) => {
+    const geo = new THREE.CapsuleGeometry(r, len, 6, 14); geo.translate(0, -len / 2, 0); geo.scale(1, 1, flatZ);
+    const m = inked(geo, hairMat, 0.014); m.position.set(...pos); m.rotation.set(...rot, 'YXZ'); hair.add(m); return m;
   };
-  // top clumps: big wide flame-like clumps radiating up/back, swept slightly to one side
-  [[-0.4, 0.26, 0.42, 1.05], [-0.3, 0.4, 0.55, 0.7], [-0.16, 0.5, 0.62, 0.38], [0.0, 0.54, 0.66, 0.08],
-   [0.15, 0.52, 0.62, -0.22], [0.29, 0.44, 0.56, -0.55], [0.4, 0.3, 0.46, -0.9], [0.47, 0.12, 0.34, -1.3], [-0.47, 0.12, 0.32, 1.35],
-   [-0.08, 0.44, 0.5, 0.2], [0.22, 0.4, 0.5, -0.38]]
-    .forEach(([x, y, L, rz], i) => blade(L, 0.22, 0.7, [x, y - 0.02, -0.05 - (i % 2) * 0.07], [-0.4 - (i % 3) * 0.12, 0, rz - 0.1]));
-  // front risers: clumps rising from the hairline, leaning back (gives the tall front mass)
-  [[-0.27, 0.42, 0.44, 0.5], [-0.1, 0.46, 0.5, 0.18], [0.07, 0.47, 0.52, -0.1], [0.23, 0.44, 0.46, -0.38], [0.36, 0.36, 0.38, -0.7]]
-    .forEach(([x, y, L, rz]) => blade(L, 0.2, 0.55, [x, y, surfZ(x, y) * 1.06 + 0.01], [-0.42, 0, rz]));
-  // temple clumps framing the face down to eye-top level
-  for (const sgn of [-1, 1]) blade(0.26, 0.11, 0.5, [sgn * 0.43, 0.3, 0.12], [Math.PI - 0.1, 0, sgn * 0.12]);
-  // back clumps pointing down/back
-  [[-0.28, 0.12], [0, 0.18], [0.28, 0.12], [-0.18, -0.08], [0.18, -0.08], [0, -0.02]].forEach(([x, y], i) =>
-    blade(0.3, 0.14, 0.55, [x, y, -0.3], [-2.0 - (i % 2) * 0.25, 0, x * 1.4]));
-  // FRINGE: big sharp triangles pointing straight down onto the forehead (zigzag hairline)
-  [[-0.32, 0.43, 0.13, 0.4], [-0.18, 0.46, 0.15, 0.1], [-0.04, 0.47, 0.12, -0.08], [0.1, 0.47, 0.16, -0.15], [0.24, 0.44, 0.12, -0.35], [0.35, 0.39, 0.11, -0.6]]
-    .forEach(([x, y, L, rz]) => {
-      const z0 = surfZ(x, y) + 0.05, z1 = surfZ(x, y - L) + 0.014;
-      const tilt = Math.atan2(z1 - z0, L);                       // lean so the tip hugs the forehead
-      blade(L, 0.1, 0.3, [x, y, z0], [Math.PI - tilt, 0, rz]);
-    });
-  // side tufts over the ears
-  for (const s of [-1, 1]) {
-    blade(0.22, 0.08, 0.45, [s * 0.47, 0.22, 0.02], [Math.PI - 0.15, 0, s * 0.3]);
-    blade(0.18, 0.07, 0.45, [s * 0.46, 0.1, -0.12], [Math.PI - 0.1, 0, s * 0.15]);
-  }
+  [[-0.27, 0.45, 0.05, 0.55], [-0.14, 0.48, 0.07, 0.75], [0.0, 0.49, 0.075, 0.85], [0.14, 0.48, 0.065, 0.95], [0.27, 0.44, 0.05, 1.05]]
+    .forEach(([x, y, L, rz]) => clump(L, 0.06, [x, y, surfZ(x, y - 0.03) + 0.035], [Math.PI - 0.5, 0, rz]));
+  // gentle top volume + one small crown tuft (the only "spike")
+  const vol = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), hairMat); vol.scale.set(0.44, 0.17, 0.42); vol.position.set(0.0, 0.47, -0.04);
+  const volO = new THREE.Mesh(vol.geometry, outlineMat(0.018)); volO.scale.copy(vol.scale); volO.position.copy(vol.position); hair.add(vol, volO);
+  const tuftGeo = new THREE.ConeGeometry(0.07, 0.16, 12); tuftGeo.translate(0, 0.08, 0); tuftGeo.scale(1, 1, 0.5);
+  const tuft = inked(tuftGeo, hairMat, 0.014); tuft.position.set(0.06, 0.58, -0.12); tuft.rotation.set(-0.6, 0, -0.35); hair.add(tuft);
+  // short sides over the ears
+  for (const sg of [-1, 1]) clump(0.08, 0.06, [sg * 0.455, 0.25, 0.05], [Math.PI - 0.05, 0, sg * 0.08], 0.6);
 
-  // ---------- BODY (≈4 heads tall: head 1 · torso 1.5 · legs 1.5, measured from reference full-body frames) ----------
-  // all body numbers are in head units (skull height ≈ 1.06); root is scaled at the end
+  // ---------- BODY: soft bean torso, narrow sloped shoulders, fuller belly/hips (reference body type), black tee ----------
+  // head units (skull height ≈ 1.06); ≈4 heads tall; root scaled at the end
   const body = new THREE.Group(); root.add(body);
-  // neck: slim, clearly visible between chin and tee collar
   const neck = inked(new THREE.CylinderGeometry(0.1, 0.115, 0.42, 24), toon(P.skin), 0.014); neck.position.y = 3.08; body.add(neck);
-  // tee: core torso + crew neckline
-  const tee = inked(new THREE.CapsuleGeometry(0.4, 0.68, 10, 28), toon(P.tee), 0.016);
-  tee.scale.set(1, 1, 0.72); tee.position.y = 2.3; body.add(tee);
-  const collar = inked(new THREE.TorusGeometry(0.135, 0.025, 10, 32), toon(0xe4e0d6), 0.01);
-  collar.rotation.x = Math.PI / 2 - 0.18; collar.position.set(0, 2.9, 0.03); body.add(collar);
+  // black tee: lathe bean (shoulder → chest → belly → hem), flattened front-to-back
+  const prof = [[0.01, 1.5], [0.48, 1.5], [0.52, 1.58], [0.535, 1.75], [0.515, 1.98], [0.475, 2.25], [0.44, 2.48], [0.39, 2.66], [0.3, 2.8], [0.19, 2.89], [0.12, 2.92], [0.01, 2.92]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const shirtGeo = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(40), 56);
+  const shirt = inked(shirtGeo, toon(P.shirt), 0.02); shirt.scale.set(1, 1, 0.72); body.add(shirt);
+  // hem band + crew neck rib
+  const hem = inked(new THREE.TorusGeometry(0.485, 0.025, 8, 48), toon(P.shirtRib), 0.01); hem.rotation.x = Math.PI / 2; hem.scale.set(1, 0.72, 1); hem.position.y = 1.53; body.add(hem);
+  const collar = inked(new THREE.TorusGeometry(0.14, 0.028, 10, 32), toon(P.shirtRib), 0.01);
+  collar.rotation.x = Math.PI / 2 - 0.2; collar.position.set(0, 2.9, 0.02); body.add(collar);
+  // clover print on the chest: green heart leaves with a white print outline
   const ccv = document.createElement('canvas'); ccv.width = ccv.height = 256; const cg = ccv.getContext('2d');
-  cg.lineJoin = 'round'; cg.lineWidth = 9; cg.strokeStyle = '#1f5e2a'; cg.fillStyle = '#3f9f47';
   const heart = (ang) => { cg.save(); cg.translate(128, 118); cg.rotate(ang); cg.beginPath();
     cg.moveTo(0, 0); cg.bezierCurveTo(-58, -20, -50, -86, -8, -70); cg.quadraticCurveTo(0, -66, 0, -58);
     cg.quadraticCurveTo(0, -66, 8, -70); cg.bezierCurveTo(50, -86, 58, -20, 0, 0); cg.closePath(); cg.fill(); cg.stroke(); cg.restore(); };
-  cg.beginPath(); cg.moveTo(128, 120); cg.quadraticCurveTo(140, 190, 160, 228); cg.lineWidth = 14; cg.stroke(); cg.lineWidth = 7; cg.strokeStyle = '#3f9f47'; cg.stroke();
-  cg.lineWidth = 9; cg.strokeStyle = '#1f5e2a'; [0, 1, 2, 3].forEach(i => heart(i * Math.PI / 2 + Math.PI / 4));
+  cg.lineJoin = 'round'; cg.lineCap = 'round';
+  cg.strokeStyle = '#f4f4ee'; cg.lineWidth = 20; cg.beginPath(); cg.moveTo(128, 120); cg.quadraticCurveTo(140, 190, 160, 228); cg.stroke();
+  cg.strokeStyle = '#47b552'; cg.lineWidth = 8; cg.stroke();
+  cg.strokeStyle = '#f4f4ee'; cg.lineWidth = 10; cg.fillStyle = '#47b552';
+  [0, 1, 2, 3].forEach(i => heart(i * Math.PI / 2 + Math.PI / 4));
+  cg.fillStyle = '#2f8a3a'; [0, 1, 2, 3].forEach(i => { cg.save(); cg.translate(128, 118); cg.rotate(i * Math.PI / 2 + Math.PI / 4); cg.fillRect(-2, -52, 4, 40); cg.restore(); });
   const ctex = new THREE.CanvasTexture(ccv); ctex.colorSpace = THREE.SRGBColorSpace;
-  const clover = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), toon(0xffffff, { map: ctex, transparent: true, alphaTest: 0.05 }));
-  clover.position.set(0, 2.42, 0.292); body.add(clover);
-  // hoodie: puffy open shell (lathe with a gap at the front), darker lining inside
-  const prof = [[0.01, 1.45], [0.5, 1.45], [0.56, 1.54], [0.55, 1.8], [0.58, 2.2], [0.6, 2.45], [0.55, 2.66], [0.44, 2.82], [0.3, 2.9], [0.2, 2.92]]
-    .map(([x, y]) => new THREE.Vector2(x, y));
-  const gap = 0.95;
-  const shellGeo = new THREE.LatheGeometry(prof, 48, gap / 2, Math.PI * 2 - gap);
-  const shellM = new THREE.Mesh(shellGeo, toon(P.hoodie)); shellM.castShadow = true;
-  const lining = new THREE.Mesh(shellGeo, toon(P.hoodieDk, { side: THREE.BackSide }));
-  const shellO = new THREE.Mesh(shellGeo, outlineMat(0.024));
-  const hoodie = new THREE.Group(); hoodie.add(shellM, lining, shellO); hoodie.scale.set(1, 1, 0.74); body.add(hoodie);
-  // open zip fronts: soft rolled edge + darker zipper line
-  for (const sgn of [-1, 1]) {
-    const x = Math.sin(gap / 2) * 0.57 * sgn, z = Math.cos(gap / 2) * 0.57 * 0.74;
-    const band = inked(new THREE.CapsuleGeometry(0.045, 1.1, 8, 16), toon(P.hoodie), 0.012);
-    band.scale.set(1.3, 1, 0.6); band.position.set(x * 0.98, 2.1, z - 0.02); band.rotation.z = -sgn * 0.03; body.add(band);
-    const zip = tube([[x * 0.93, 1.5, z + 0.005], [x * 0.93, 2.62, z - 0.03]], 0.008, 0x4d5260); body.add(zip);
-  }
-  // big hood collar around the back of the neck and over the shoulders
-  const hood = inked(new THREE.TorusGeometry(0.3, 0.165, 18, 44, Math.PI * 1.5), toon(P.hoodie), 0.022);
-  hood.rotation.set(Math.PI / 2 + 0.12, 0, Math.PI * 0.25 + Math.PI / 2); hood.position.set(0, 2.9, -0.04); hood.scale.set(1.05, 0.8, 1); body.add(hood);
-  const hoodBack = blob(0.34, P.hoodie, 1.15, 0.85, 0.5, 0.022); hoodBack.position.set(0, 2.8, -0.4); body.add(hoodBack);
+  const clover = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), toon(0xffffff, { map: ctex, transparent: true, alphaTest: 0.05 }));
+  clover.position.set(0, 2.36, 0.352); clover.rotation.x = -0.13; body.add(clover);
   // jeans
-  const hips = inked(new THREE.CapsuleGeometry(0.4, 0.12, 8, 24), toon(P.jeans), 0.02); hips.scale.set(1.05, 1, 0.72); hips.position.y = 1.6; body.add(hips);
+  const hips = inked(new THREE.CapsuleGeometry(0.4, 0.1, 8, 24), toon(P.jeans), 0.02); hips.scale.set(1.08, 1, 0.72); hips.position.y = 1.52; body.add(hips);
   const legs = [-1, 1].map(sg => {
-    const hip = new THREE.Group(); hip.position.set(sg * 0.21, 1.52, 0); body.add(hip);
-    const thigh = inked(new THREE.CapsuleGeometry(0.2, 0.46, 8, 20), toon(P.jeans), 0.02); thigh.position.y = -0.36; hip.add(thigh);
+    const hip = new THREE.Group(); hip.position.set(sg * 0.21, 1.5, 0); body.add(hip);
+    const thigh = inked(new THREE.CapsuleGeometry(0.195, 0.46, 8, 20), toon(P.jeans), 0.02); thigh.position.y = -0.36; hip.add(thigh);
     const knee = new THREE.Group(); knee.position.y = -0.72; hip.add(knee);
-    const shin = inked(new THREE.CapsuleGeometry(0.185, 0.5, 8, 20), toon(P.jeans), 0.02); shin.position.y = -0.34; knee.add(shin);
-    const hem = inked(new THREE.CylinderGeometry(0.19, 0.195, 0.06, 20), toon(0x46629a), 0.012); hem.position.y = -0.62; knee.add(hem);
-    // chunky white sneaker: upper + grey sole
+    const shin = inked(new THREE.CapsuleGeometry(0.18, 0.5, 8, 20), toon(P.jeans), 0.02); shin.position.y = -0.34; knee.add(shin);
+    const cuffJ = inked(new THREE.CylinderGeometry(0.19, 0.195, 0.06, 20), toon(0x46629a), 0.012); cuffJ.position.y = -0.62; knee.add(cuffJ);
     const shoe = new THREE.Group(); shoe.position.set(0, -0.72, 0.06); knee.add(shoe);
     const upper = blob(1, P.shoe, 0.18, 0.12, 0.27, 0.016); upper.position.y = 0.02; shoe.add(upper);
     const sole = inked(new THREE.CylinderGeometry(1, 1, 1, 24), toon(0xc9c9cf), 0.014); sole.scale.set(0.185, 0.05, 0.28); sole.position.y = -0.06; shoe.add(sole);
     return { hip, knee };
   });
-  // arms: bulky sleeves, long enough that relaxed hands reach the upper thigh
+  // arms: short tee sleeve, then slim smooth skin arms (no visible joints), soft hands
   const arms = [-1, 1].map(sg => {
-    const sh = new THREE.Group(); sh.position.set(sg * 0.56, 2.6, 0); body.add(sh);
-    const puff = blob(0.22, P.hoodie, 1, 1, 0.9, 0.02); sh.add(puff);
-    const up = inked(new THREE.CapsuleGeometry(0.175, 0.34, 8, 18), toon(P.hoodie), 0.02); up.position.y = -0.24; sh.add(up);
+    const sh = new THREE.Group(); sh.position.set(sg * 0.39, 2.6, 0); body.add(sh);
+    const cap = blob(0.155, P.shirt, 1, 1, 0.92, 0.018); sh.add(cap);
+    const sleeve = inked(new THREE.CylinderGeometry(0.15, 0.18, 0.28, 24, 1, true), toon(P.shirt, { side: THREE.DoubleSide }), 0.018);
+    sleeve.position.y = -0.17; sh.add(sleeve);
+    const up = inked(new THREE.CapsuleGeometry(0.098, 0.42, 8, 18), toon(P.skin), 0.014); up.position.y = -0.27; sh.add(up);
     const el = new THREE.Group(); el.position.y = -0.5; sh.add(el);
-    const fo = inked(new THREE.CapsuleGeometry(0.16, 0.3, 8, 18), toon(P.hoodie), 0.02); fo.position.y = -0.2; el.add(fo);
-    const cuff = inked(new THREE.CylinderGeometry(0.13, 0.14, 0.08, 18), toon(P.hoodieDk), 0.014); cuff.position.y = -0.43; el.add(cuff);
+    const elb = new THREE.Mesh(new THREE.SphereGeometry(0.096, 16, 12), toon(P.skin)); el.add(elb);
+    const fo = inked(new THREE.CapsuleGeometry(0.092, 0.36, 8, 18), toon(P.skin), 0.014); fo.position.y = -0.22; el.add(fo);
     const wrist = new THREE.Group(); wrist.position.y = -0.46; el.add(wrist);
-    const hand = makeHand(P, sg, sg > 0 ? 1.15 : 0.55); hand.scale.setScalar(1.55); wrist.add(hand);
+    const hand = makeHand(P, sg, sg > 0 ? 0.85 : 0.25); hand.scale.setScalar(1.05); wrist.add(hand);
     return { sh, el, wrist, hand };
   });
-  // sandwich in the right hand (replaces the reference's coffee mug)
+  // sandwich gripped in the right hand (replaces the reference's coffee mug)
   const sandwich = makeSandwich(); sandwich.scale.setScalar(1.45);
-  sandwich.position.set(0.0, -0.17, 0.16); sandwich.rotation.set(1.25, 0, 0.15);
+  sandwich.position.set(0.0, -0.22, 0.17); sandwich.rotation.set(1.25, 0, 0.15);
   arms[1].wrist.add(sandwich);
   head.position.y = 3.6;   // chin sits on the neck
   // no hard cast shadows on the face (reference faces are clean, only soft toon bands)

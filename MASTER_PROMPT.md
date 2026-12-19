@@ -23,7 +23,7 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 ## 2. The hero: match this exactly (measured from the reference close-ups and full-body frames)
 **Proportions: about 4 heads tall** (measured on the full-body frames). Head (chin to skull top) = 1, torso (chin to hoodie hem) ≈ 1.5, legs (hem to sole) ≈ 1.5. With hair the head is about 1/3.4 of total height. The head is an egg shape, slightly taller than wide (rx 0.48, ry 0.555, rz 0.47), with full cheeks and jaw. The ears are big.
 
-**Neck: always visible.** It's a slim skin cylinder (about 0.2 of head width, about 0.25 head-heights long) between the chin and a round **crew neckline** on the tee. Never sit the head straight on the body.
+**Neck: always visible.** It's a slim skin cylinder (about 0.2 of head width, about 0.25 head-heights long) between the chin and the black tee's round **crew neckline**. Never sit the head straight on the body.
 
 **Eyes (the most important part).** Build each eye as a **bulging 3D dome** (sphere flattened to 0.5 depth, sitting forward of the face). Paint the eye graphic on it every frame (canvas texture, planar UV from the front), so the flat cartoon read is exact and it still has volume:
 - **Size and shape:** big tall ovals, about 35 % of head width each, height 1.17× width. They nearly touch at the nose bridge and sit at mid-face.
@@ -43,22 +43,21 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 - **Blush:** pink ovals under the outer eye corners at 50 % opacity.
 - **No hard cast shadows on the face**, only the soft toon bands.
 
-**Hair:** a big **blue-black mass** (`#1d1c2b`) with soft lighter **strand streaks** (`#33354f`, `#4d5078`) flowing down from the crown:
-- **Top and back:** wide flame-like clumps (flattened cones, base about 0.2 head width) radiate up, back and out, swept slightly to one side. The mass rises about 0.5 head-heights above the skull.
-- **Front:** risers lean back from the hairline. A **zigzag fringe of 6 big sharp triangles** points down onto the forehead, with tips just above the brows.
-- **Sides:** temple clumps frame the face down to eye-top level.
-- Everything is inked. It must read as clumps, never as a smooth bowl.
+**Hair (our original design, short and simple; not the reference's spikes):** a neat **short blue-black crop** (`#1d1c2b`, soft strand streaks `#33354f` / `#4d5078`):
+- A soft cap hugging the skull, with the hairline at about y 0.42 so the forehead and brows stay visible.
+- A **short fringe of 5 rounded clumps swept to one side**.
+- A gentle top volume and **one small crown tuft**.
+- Short sides over the ears. Everything is inked, with no tall spikes.
 
-**Outfit (locked for the hero; look closely, it is oversized and puffy):**
-- **Hoodie:**
-  - Cool blue-grey (`#7f8595`), **puffy and oversized**, about 1.8× head width at the shoulders. Shoulders are **sloped and rounded**.
-  - It's **open at the front** with soft rolled zip edges and a darker zipper line. The lining is `#646a7a`.
-  - It hangs to the hips. The **hood is a fat rolled collar** sitting on the shoulders around the back and sides of the neck, with the hood mass behind the upper back.
-  - Sleeves are **bulky**, with darker cuffs. Relaxed arms angle out slightly and the hands reach the upper thigh.
-- **Tee:** light `#ebeae4` crewneck with a **large green four-leaf clover** (heart-shaped leaves, dark-green outline, curved stem), about 40 % of the visible tee width, at mid-chest.
+**Body type (as the reference builds it):** a **soft bean torso** with **narrow, sloped, rounded shoulders**, widening gently to a fuller belly and hips. It sits on straight, fairly thick legs. There are no hard corners and no visible muscle. The arms are **slim smooth tubes with no visible joints**. Relaxed hands reach the upper thigh.
+
+**Hands (as the reference draws them):** simple, smooth and soft. A palm shape and **4 long, slightly tapered fingers that touch** read almost as one shape. The thumb is separate and the outline is thin. Relaxed hands curl slightly. Gripping hands wrap the fingers around the object. Never jointed sausage fingers or nail lines.
+
+**Outfit (locked for the hero):**
+- **Black crewneck t-shirt** (`#222329`, rib `#30313a`): short, slightly flared sleeves, loose fit, hanging just over the jeans waist with a hem band.
+- **Clover print** on the chest: green four-leaf clover (heart-shaped leaves `#47b552` with darker veins and a curved stem) with a **white print outline**, so it pops on the black shirt. It's about 40 % of chest width.
 - **Jeans:** medium blue (`#4f6ea8`), loose straight legs with a darker hem.
 - **Sneakers:** **chunky white**, with a light-grey sole.
-- **Hands:** cartoon hands with a palm, 4 curled fingers and a thumb, in skin colour, inked.
 - **Prop: a triangle-cut sandwich** (this replaces the reference's coffee mug). Crust `#e2ac63` with an inner-bread face `#f6e2b2`, plus ham, frilly lettuce, tomato slices and a corner of cheese sticking out.
 
 **Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and holds the sandwich at chest height with his other hand loose. The weight is lazy and he never panics. **His reaction to every disaster is a calm bite**: he raises the sandwich to his mouth, closes his eyes in the content "u" lids, chews (head bob, puffed cheek), lowers it, then smirks.
@@ -140,8 +139,9 @@ Each new video gets **new sets**, built from these same primitives.
 - [ ] The eyes are big tall domes with a closed outline, the lid line just below centre, the pink-orange band above it, and pupils clipped by the lid.
 - [ ] Closed eyes show a low "u" lash arc inside the circle. The blink runs 3 frames down, 2 held, 4 up.
 - [ ] Brows are short thick bars set high. The smirk is small and lopsided.
-- [ ] The hair is a blue-black clump mass with a triangle fringe and temple clumps, not a bowl.
-- [ ] The hoodie is puffy and oversized with sloped shoulders, a fat hood collar and bulky sleeves. There's a big clover on the tee and chunky white sneakers.
+- [ ] The hair is the original short crop: soft cap, short swept fringe and one crown tuft.
+- [ ] The body is a soft bean torso with sloped shoulders. He wears a black crewneck tee with a white-outlined green clover print, jeans and chunky white sneakers.
+- [ ] The hands are smooth: touching tapered fingers, a separate thumb, no nail lines.
 - [ ] He holds a sandwich and takes a calm bite at every disaster.
 - [ ] The toon bands are visible, with purple shadows and an ink outline on everything. There are no hard shadows on the face.
 - [ ] The background is blurred, there is a warm glow, and there is grain plus vignette.

@@ -37,6 +37,17 @@ function explosion(r) {
   return g;
 }
 
+function handShot(i) {
+  const { scene, camera } = base(26);
+  scene.add(skyDome(0xc9c3d8, 0xe9dfe8, 0xd8cfe0));
+  const h = makeHero(); scene.add(h); setFace(h, { lid: 0.5, gx: 0.5 });
+  pose(h, { armR: [[-0.55, 0, 0.3], [-1.2, 0.4, 0]], armL: [[0.05, 0, -0.1], [-0.25, 0, 0]] });
+  h.updateMatrixWorld(true);
+  const w = new THREE.Vector3(); h.userData.arms[i].wrist.getWorldPosition(w); w.y -= 0.07;
+  camera.position.set(w.x + (i ? 0.15 : -0.15), w.y + 0.08, w.z + 0.75); camera.lookAt(w);
+  return { scene, camera, caption: '', bgBlur: 0 };
+}
+
 export const SCENES = {
   // face check: neutral grey bg
   test: { build() {
@@ -47,6 +58,19 @@ export const SCENES = {
     camera.position.set(0.3, 1.3, 7.4); camera.lookAt(0, 1.2, 0);
     return { scene, camera, caption: '', bgBlur: 0 };
   } },
+
+  // 3/4 full body (body type check)
+  side: { build() {
+    const { scene, camera } = base(22);
+    scene.add(skyDome(0xc9c3d8, 0xe9dfe8, 0xd8cfe0));
+    const h = makeHero(); scene.add(h); h.rotation.y = -0.6; setFace(h, { lid: 0.5, gx: 0.6 });
+    pose(h, { head: [0, 0.35, 0], armR: [[-0.55, 0, 0.3], [-1.2, 0.4, 0]], armL: [[0.05, 0, -0.1], [-0.25, 0, 0]] });
+    camera.position.set(0.3, 1.3, 7.4); camera.lookAt(0, 1.2, 0);
+    return { scene, camera, caption: '', bgBlur: 0 };
+  } },
+  // hand close-ups (hand construction check): handR = gripping the sandwich, handL = relaxed
+  handR: { build() { return handShot(1); } },
+  handL: { build() { return handShot(0); } },
 
   // HOOK — MCU, falling through a sunset sky, explosion behind, sipping calmly
   hook: { build() {
