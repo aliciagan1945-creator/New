@@ -145,6 +145,38 @@ function asphaltTex() {
     g.fillStyle = '#f4f4ee'; for (let x = 40; x < W - 40; x += 52) g.fillRect(x, H - 110, 30, 90);   // crosswalk
   });
 }
+// extra props for the 60 s cut
+
+function robotVac() {
+  const g = new THREE.Group();
+  g.add(inked(new THREE.CylinderGeometry(0.3, 0.3, 0.1, 32), toon(0x34363f), 0.014));
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.012, 32), toon(0x4a4d5a)); top.position.y = 0.056; g.add(top);
+  const btn = blob(0.04, 0x58c8ff, 1, 0.4, 1, 0.006); btn.position.set(0, 0.07, 0.08); g.add(btn);
+  const bump = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.05, 32, 1, true, -0.9, 1.8), toon(0xb0b4c0)); g.add(bump);
+  return g;
+}
+function sodaMachine() {
+  const g = new THREE.Group();
+  g.add(rbox(1.0, 2.0, 0.8, 0xd8262c, 0.06, 0.025));
+  const pane = sign('SODA', 0.7, 0.36, { bg: '#ffffff', fg: '#d8262c', border: null }); pane.position.set(-0.05, 0.7, 0.402); g.add(pane);
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8), toon(0x9fd6ee)); win.position.set(-0.08, 0.0, 0.402); g.add(win);
+  const cols = [0xffd23a, 0x5dc06a, 0x3b7bff, 0xff8a2a];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const can = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 12), toon(cols[(r + c) % 4])); can.rotation.x = Math.PI / 2; can.position.set(-0.3 + c * 0.15, 0.25 - r * 0.25, 0.42); g.add(can); }
+  const slot = rbox(0.6, 0.18, 0.06, 0x1a1420, 0.02, 0.01); slot.position.set(-0.05, -0.75, 0.4); g.add(slot);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CircleGeometry(0.035, 12), flat(0xeeeeee)); b.position.set(0.38, 0.3 - i * 0.12, 0.403); g.add(b); }
+  return g;
+}
+function cart() {
+  const g = new THREE.Group();
+  g.add(rbox(1.3, 0.1, 0.75, 0xff8a2a, 0.03, 0.016));
+  const handle = tube([[-0.62, 0.05, -0.3], [-0.68, 0.95, -0.3], [-0.68, 0.95, 0.3], [-0.62, 0.05, 0.3]], 0.035, 0x3a3f4c); g.add(handle);
+  for (const [x, z] of [[-0.5, 0.3], [0.5, 0.3], [-0.5, -0.3], [0.5, -0.3]]) {
+    const w = inked(new THREE.CylinderGeometry(0.1, 0.1, 0.07, 16), toon(0x2b2b33), 0.012); w.rotation.x = Math.PI / 2; w.position.set(x, -0.14, z); g.add(w);
+  }
+  const bx = rbox(0.5, 0.4, 0.45, 0xc89c62, 0.03, 0.014); bx.position.set(0.25, 0.26, 0); bx.rotation.y = 0.2; g.add(bx);
+  const bx2 = rbox(0.35, 0.3, 0.35, 0xb98a52, 0.03, 0.014); bx2.position.set(0.2, 0.62, 0.05); bx2.rotation.y = -0.3; g.add(bx2);
+  return g;
+}
 const hero = (outfitOpts = {}) => { const h = makeHero(outfitOpts); return h; };
 
 // =====================================================================
@@ -289,8 +321,8 @@ export const SETS = {
     const plate = sign('4B', 0.34, 0.22, { bg: '#e8c25a', fg: '#1a1420' }); plate.position.set(0.62, 2.25, 0.065); hinge.add(plate);
     const knob = blob(0.06, 0xe8c25a, 1, 1, 1, 0.01); knob.position.set(1.1, 1.2, 0.08); hinge.add(knob);
     // doormat + the outer box sleeve sliding onto it
-    const mat = rbox(1.3, 0.04, 0.7, 0x8a6a3a, 0.02, 0.012); mat.position.set(-0.4, 0.02, -0.9); scene.add(mat);
-    const welcome = sign('WELCOME', 1.1, 0.4, { bg: '#8a6a3a', fg: '#f3ead6', border: null }); welcome.rotation.x = -Math.PI / 2; welcome.position.set(-0.4, 0.045, -0.9); scene.add(welcome);
+    const mat = rbox(1.3, 0.04, 0.7, 0x8a6a3a, 0.02, 0.012); mat.position.set(-0.4, 0.02, -0.8); mat.rotation.y = 0.12; scene.add(mat);
+    const welcome = sign('WELCOME', 1.1, 0.4, { bg: '#8a6a3a', fg: '#f3ead6', border: null }); welcome.rotation.x = -Math.PI / 2; welcome.position.set(-0.4, 0.045, -0.8); welcome.rotation.z = 0.12; scene.add(welcome);
     // pigeon on the clipboard, pen in beak
     const clip = rbox(0.5, 0.03, 0.65, 0x9a6a3a, 0.02, 0.01); clip.position.set(-0.75, 0.02, 0.35); clip.rotation.y = 0.3; scene.add(clip);
     const paper = sign('RECEIVED', 0.42, 0.55, { bg: '#ffffff', fg: '#d8262c', border: '#d8262c', size: 0.25 }); paper.rotation.set(-Math.PI / 2, 0, 0.3); paper.position.set(-0.75, 0.04, 0.35); scene.add(paper);
@@ -302,6 +334,8 @@ export const SETS = {
       const dr = blob(0.035, 0x9fd8f2, 0.8, 1.6, 0.8, 0.006); dr.position.set(-0.6 + Math.cos(a) * r, 3.6 - R() * 1.6, 0.2 + Math.sin(a) * r * 0.6); scene.add(dr); }
     // draft lines through the door
     const dw = wind(4, 0.9); dw.position.set(-0.9, 1.0, -1.2); scene.add(dw);
+    const vac = robotVac(); vac.position.set(0.15, 0.07, -0.25); vac.rotation.y = 0.6; scene.add(vac);
+    const vw = wind(3, 0.25, 0xffffff); vw.scale.setScalar(0.6); vw.position.set(0.55, 0.15, -0.05); scene.add(vw);
     const h = hero(); scene.add(h); h.position.set(0.55, 0, 0.4); h.rotation.y = -0.45;
     setFace(h, { lid: 0.5, gx: -0.75, gy: -0.35 });
     pose(h, { head: [0.2, -0.3, 0] });
@@ -341,5 +375,63 @@ export const SETS = {
     labelBox(h, 'RETURN', { stamp: 'RETURN TO SENDER', barcode: true });
     camera.position.set(0.5, 1.75, 5.6); camera.lookAt(0.1, 1.75, -0.4);
     return { scene, camera, h, caption: 'ONE MORE', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
+  } },
+  // SET 2b — floor 3: he rides the soap sheet up a plank ramp; a tipped soda machine wedges the fire door open
+  floor3: { build() {
+    seed = 61;
+    const { scene, camera } = base(40, 0xfff0d6, [-3, 6, 5], 0xf2f4ff, 0x8a86b8);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), toon(0xcfd3dc)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 8), toon(0xc8dbe8)); wall.position.set(0, 4, -2); scene.add(wall);
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(20, 0.25), toon(0x2f4f7a)); stripe.position.set(0, 1.1, -1.99); scene.add(stripe);
+    const fl3 = sign('3', 0.7, 0.8, { bg: '#2f4f7a', fg: '#ffffff' }); fl3.position.set(-1.6, 2.4, -1.98); scene.add(fl3);
+    // fire door (hinged right), opened wide
+    const fr = rbox(1.5, 2.6, 0.14, 0x8a8f9a, 0.03, 0.015); fr.position.set(0.9, 1.3, -1.95); scene.add(fr);
+    const dk = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.4), flat(0x2d3a4e)); dk.position.set(0.9, 1.22, -1.87); scene.add(dk);
+    const ex = sign('FIRE EXIT', 1.0, 0.3, { bg: '#2fa84f', fg: '#ffffff', border: null }); ex.position.set(0.9, 2.85, -1.96); scene.add(ex);
+    const hg = new THREE.Group(); hg.position.set(1.52, 0, -1.85); hg.rotation.y = -0.85; scene.add(hg);
+    const door = rbox(1.22, 2.4, 0.08, 0xd8262c, 0.03, 0.016); door.position.set(-0.61, 1.2, 0); hg.add(door);
+    const bar = rbox(0.9, 0.08, 0.08, 0xd9dce2, 0.03, 0.01); bar.position.set(-0.6, 1.1, 0.07); hg.add(bar);
+    // soda machine tipped over, wedged against the door
+    const sm = sodaMachine(); sm.position.set(1.25, 0.42, -0.95); sm.rotation.set(0, -0.15, Math.PI / 2 - 0.1); scene.add(sm);
+    for (let i = 0; i < 6; i++) { const can = inked(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 12), toon([0xffd23a, 0x5dc06a, 0x3b7bff][i % 3]), 0.01); can.position.set(0.9 + R() * 1.2, 0.05, -0.1 + R() * 0.9); can.rotation.set(Math.PI / 2, R() * 3, 0); scene.add(can); }
+    const dust = puff(5, 0.35, 0xe8e2d6, 0x9a8f86, 1.2); dust.position.set(1.4, 0.5, -0.6); scene.add(dust);
+    // plank ramp up from the stair rail (left) to the landing
+    const ramp = rbox(2.4, 0.08, 0.7, 0xc98f5e, 0.02, 0.016); ramp.position.set(-1.45, 0.38, 0.4); ramp.rotation.z = 0.32; scene.add(ramp);
+    const railEnd = tube([[-3.2, -0.2, 0.4], [-2.5, 0.1, 0.4]], 0.06, 0x7a4a2a); scene.add(railEnd);
+    // Arthur airborne off the ramp top on his soap sheet, gliding to the door
+    const h = hero(); h.position.set(-0.2, 0.75, 0.4); h.rotation.set(0, 0.6, 0.06); scene.add(h);
+    const board = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshToonMaterial({ color: 0xdff4fb, transparent: true, opacity: 0.9 }));
+    board.rotation.x = -Math.PI / 2; board.scale.set(1.4, 0.7, 1); board.position.set(-0.2, 0.73, 0.4); scene.add(board);
+    setFace(h, { lid: 0.5, gx: 0.6, gy: 0 });
+    pose(h, { head: [0, 0.3, 0], legL: [[-0.3, 0, 0.1], [0.35, 0, 0]], legR: [[0.25, 0, -0.1], [0.2, 0, 0]] });
+    labelBox(h, 'PARCEL');
+    for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.04 + R() * 0.07, 12, 8), new THREE.MeshToonMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.8 })); b.position.set(-1.8 + R() * 1.4, 0.3 + R() * 1.5, 0.1 + R() * 0.6); scene.add(b); }
+    const tr = wind(4, 0.6, 0xe8fbff); tr.position.set(-1.9, 0.9, 0.3); tr.rotation.z = 0.3; scene.add(tr);
+    camera.position.set(0.0, 1.9, 8.2); camera.lookAt(0.0, 1.35, -0.6);
+    return { scene, camera, h, caption: 'VIP', capColor: '#ffe14a', bgBlur: 0, grade: 'rgba(255,200,150,0.22)' };
+  } },
+
+  // SET 4b — a stray delivery cart takes out his legs and launches him backward toward the pileup
+  launch: { build() {
+    seed = 71;
+    const { scene, camera } = base(40, 0xffb98a, [-5, 4, 3], 0xffd9c4, 0x6a5a9a);
+    scene.add(sky(0x3e4fa0, 0xd98aa8, 0xffb98a));
+    const tex = asphaltTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 6);
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), toon(0xffffff, { map: tex })); road.rotation.x = -Math.PI / 2; road.position.z = -6; road.receiveShadow = true; scene.add(road);
+    const walk = rbox(30, 0.28, 6, 0xcfc3ae, 0.05, 0.02); walk.position.set(0, 0.14, 1.5); scene.add(walk);
+    [[6, -14, 5, 9, 0x8f9ad0], [-7, -14, 5, 10, 0xe3b47a], [0, -18, 6, 13, 0x7fbfb0]].forEach(([x, z, w, hh, c]) => { const b = BG(building(w, hh, c)); b.position.set(x, hh / 2, z); scene.add(b); });
+    const cop = BG(car(0xf4f4f4, { siren: true, stripe: 0x2f5fd6 })); cop.position.set(2.5, 0, -6); cop.rotation.y = -0.6; scene.add(cop);
+    // the cart, rolling in from the right
+    const c = cart(); c.position.set(1.25, 0.42, 1.1); c.rotation.set(0, -0.25, 0.08); scene.add(c);
+    const cw = wind(4, 0.5); cw.position.set(1.8, 0.5, 1.1); scene.add(cw);
+    // Arthur launched backward, feet up, still deadpan, RETURN box glued on
+    const h = hero(); h.position.set(0.55, 0.85, 0.6); h.rotation.set(-0.1, 0.3, 0.72); scene.add(h);
+    setFace(h, { lid: 0.52, gx: 0.3, gy: 0.4 });
+    pose(h, { head: [-0.1, 0, 0], legL: [[-0.9, 0, 0.1], [0.5, 0, 0]], legR: [[-0.6, 0, -0.1], [0.3, 0, 0]] });
+    labelBox(h, 'RETURN', { stamp: 'RETURN TO SENDER', barcode: true });
+    const ml = wind(6, 1.2); ml.position.set(0.4, 2.0, 0.5); scene.add(ml);
+    const pf = puff(5, 0.25, 0xe8dccf, 0x9a8b7a, 1.2); pf.position.set(0.8, 0.4, 0.9); scene.add(pf);
+    camera.position.set(0.1, 1.7, 8.6); camera.lookAt(0.05, 1.6, -0.3);
+    return { scene, camera, h, caption: 'SAME TIME', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
   } },
 };
