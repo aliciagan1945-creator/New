@@ -53,14 +53,16 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 
 **Hands (as the reference draws them):** simple, smooth and soft. A palm shape and **4 long, slightly tapered fingers that touch** read almost as one shape. The thumb is separate and the outline is thin. Relaxed hands curl slightly. Gripping hands wrap the fingers around the object. Never jointed sausage fingers or nail lines.
 
-**Outfit (locked for the hero):**
-- **Black crewneck t-shirt** (`#222329`, rib `#30313a`): short, slightly flared sleeves, loose fit, hanging just over the jeans waist with a hem band.
-- **Clover print** on the chest: green four-leaf clover (heart-shaped leaves `#47b552` with darker veins and a curved stem) with a **white print outline**, so it pops on the black shirt. It's about 40 % of chest width.
+**Outfit (current, locked for the hero): delivery uniform** (`makeHero({ outfit: 'delivery' })`, the default):
+- **Blue baseball cap** (`#1f5fd6`): a 6-panel crown with darker seams and a top button, hugging the head. The **curved brim angles down** and sits just above the brows, which show under it. Only the short hair at the back shows under the cap.
+- **Blue polo shirt** (`#1f5fd6`, bands `#174bb0`): a fold-down collar (stand plus two wings), a short button placket with 2 white buttons, and short sleeves with **darker ribbed cuff bands**. It has the same soft bean fit, hanging just over the jeans.
 - **Jeans:** medium blue (`#4f6ea8`), loose straight legs with a darker hem.
 - **Sneakers:** **chunky white**, with a light-grey sole.
-- **Prop: a triangle-cut sandwich** (this replaces the reference's coffee mug). Crust `#e2ac63` with an inner-bread face `#f6e2b2`, plus ham, frilly lettuce, tomato slices and a corner of cheese sticking out.
+- **Prop: a cardboard delivery box** (kraft `#c89c62`, edges `#a97c45`, tape `#dcc08f`), 1.0 × 0.5 × 0.5 head units, carried in front of the belly. The **left hand is palm-up under the bottom-left** and the **right hand grips the right side**. `holdBox()` places both hands automatically after every `pose()`.
 
-**Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and holds the sandwich at chest height with his other hand loose. The weight is lazy and he never panics. **His reaction to every disaster is a calm bite**: he raises the sandwich to his mouth, closes his eyes in the content "u" lids, chews (head bob, puffed cheek), lowers it, then smirks.
+**Alternate outfit** (`outfit: 'tee'`): a black crewneck tee with a white-outlined green clover print, the same jeans and sneakers, and a triangle sandwich as the prop.
+
+**Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and carries his delivery box at belly height. The weight is lazy and he never panics. **His reaction to every disaster is calm**: a slow blink, a side glance, a tiny shrug of the box, then a smirk. With the tee outfit, the reaction is a calm bite of the sandwich instead.
 
 **Side characters, same build rules:**
 - A **mustached general**: purple cap, mustard uniform, medals, big pink nose, eyes **wide open**.
@@ -140,9 +142,9 @@ Each new video gets **new sets**, built from these same primitives.
 - [ ] Closed eyes show a low "u" lash arc inside the circle. The blink runs 3 frames down, 2 held, 4 up.
 - [ ] Brows are short thick bars set high. The smirk is small and lopsided.
 - [ ] The hair is the original short crop: soft cap, short swept fringe and one crown tuft.
-- [ ] The body is a soft bean torso with sloped shoulders. He wears a black crewneck tee with a white-outlined green clover print, jeans and chunky white sneakers.
+- [ ] The body is a soft bean torso with sloped shoulders. He wears the blue cap (brim above the brows) and blue polo (collar, placket, cuff bands), jeans and chunky white sneakers.
+- [ ] Both hands sit correctly on the delivery box: left palm-up under it, right gripping the side.
 - [ ] The hands are smooth: touching tapered fingers, a separate thumb, no nail lines.
-- [ ] He holds a sandwich and takes a calm bite at every disaster.
 - [ ] The toon bands are visible, with purple shadows and an ink outline on everything. There are no hard shadows on the face.
 - [ ] The background is blurred, there is a warm glow, and there is grain plus vignette.
 - [ ] The caption is 1–2 words in Anton at 71.5 % height, popping in from 70 %.

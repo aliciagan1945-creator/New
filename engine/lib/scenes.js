@@ -72,6 +72,16 @@ export const SCENES = {
   handR: { build() { return handShot(1); } },
   handL: { build() { return handShot(0); } },
 
+  // head profile check (cap)
+  profile: { build() {
+    const { scene, camera } = base(24);
+    scene.add(skyDome(0xc9c3d8, 0xe9dfe8, 0xd8cfe0));
+    const h = makeHero(); scene.add(h); h.rotation.y = -1.2; setFace(h, { lid: 0.5, gx: 0.3 });
+    pose(h, {});
+    camera.position.set(0, 2.1, 2.4); camera.lookAt(0, 1.95, 0);
+    return { scene, camera, caption: '', bgBlur: 0 };
+  } },
+
   // HOOK — MCU, falling through a sunset sky, explosion behind, sipping calmly
   hook: { build() {
     const { scene, camera, key } = base(30);

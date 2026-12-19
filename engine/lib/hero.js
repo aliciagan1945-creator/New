@@ -3,10 +3,12 @@
 // so the flat cartoon read of the reference is exact while the eye still has real volume.
 import * as THREE from 'three';
 import { toon, flat, inked, tube, stroke, blob, capsule, INK, outlineMat } from './toon.js';
+import { RoundedBoxGeometry } from '../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const PAL = {
   skin: 0xf6d6ac, blush: 0xf2988c, hair: 0x1d1c2b, hairHi: '#4d5078', hairMid: '#33354f',
   shirt: 0x222329, shirtRib: 0x30313a, clover: 0x47b552, jeans: 0x4f6ea8,
+  polo: 0x1f5fd6, poloDk: 0x174bb0, kraft: 0xc89c62, kraftDk: 0xa97c45, tape: 0xdcc08f,
   shoe: 0xf2f2f2,
   // eye graphic (sampled from reference close-ups)
   sclera: '#eef7f1', scleraLow: '#d9ebe4', lidTop: '#f3d1a6', lidBand: '#eba585', ink: '#1a1420',
@@ -174,9 +176,92 @@ export function makeSandwich() {
   return sw;
 }
 
+// ---------------- DELIVERY BOX ----------------
+export function makeBox(P = PAL, w = 1.0, h = 0.5, d = 0.5) {
+  const box = new THREE.Group();
+  box.add(inked(new RoundedBoxGeometry(w, h, d, 3, 0.025), toon(P.kraft), 0.016));
+  // top flap seam + packing tape running over the top and down the front
+  const seam = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, 0.004, 0.008), flat(0x7a5530)); seam.position.y = h / 2 + 0.002; box.add(seam);
+  const tapeTop = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.006, d * 1.0), toon(P.tape)); tapeTop.position.set(w * 0.34, h / 2 + 0.003, 0); box.add(tapeTop);
+  const tapeFront = new THREE.Mesh(new THREE.BoxGeometry(0.16, h * 0.32, 0.006), toon(P.tape)); tapeFront.position.set(w * 0.34, h / 2 - h * 0.16, d / 2 + 0.003); box.add(tapeFront);
+  // soft darker edge bands (cardboard edges)
+  for (const sy of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, 0.012, 0.006), flat(P.kraftDk)); e.position.set(0, sy * (h / 2 - 0.03), d / 2 + 0.002); box.add(e); }
+  return box;
+}
+
+// ---------------- BASEBALL CAP ----------------
+function makeCap(P) {
+  const cap = new THREE.Group();
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const g = cv.getContext('2d');
+  g.fillStyle = '#' + P.polo.toString(16).padStart(6, '0'); g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = '#' + P.poloDk.toString(16).padStart(6, '0'); g.lineWidth = 5;
+  for (let i = 0; i < 6; i++) { const x = (i / 6) * 512 + 42; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }   // 6 panel seams
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const crownG = new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5);
+  const crown = new THREE.Mesh(crownG, toon(0xffffff, { map: tex })); crown.scale.set(0.4, 0.33, 0.43);
+  const crownO = new THREE.Mesh(crownG, outlineMat(0.018)); crownO.scale.copy(crown.scale);
+  const crownIn = new THREE.Mesh(crownG, toon(P.poloDk, { side: THREE.BackSide })); crownIn.scale.copy(crown.scale);
+  const tilt = new THREE.Group(); tilt.position.set(0, 0.36, -0.04); tilt.rotation.x = -0.12; tilt.add(crown, crownO, crownIn); cap.add(tilt);
+  const btn = blob(0.028, P.polo, 1, 0.6, 1, 0.01); btn.position.set(0, 0.33, 0); tilt.add(btn);
+  // brim: half-ellipse, arched, angled slightly down
+  const sh = new THREE.Shape(); const bw = 0.38, bd = 0.37;
+  sh.moveTo(-bw, 0); for (let k = 1; k <= 32; k++) { const an = Math.PI - (k / 32) * Math.PI; sh.lineTo(Math.cos(an) * bw, Math.sin(an) * bd); } sh.lineTo(-bw, 0);
+  const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2, curveSegments: 32 });
+  bg.rotateX(Math.PI / 2);
+  const pos = bg.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setY(i, pos.getY(i) - 0.9 * x * x); }
+  bg.computeVertexNormals();
+  const brim = inked(bg, toon(P.polo), 0.014); brim.position.set(0, 0.465, 0.31); brim.rotation.x = 0.42; cap.add(brim);
+  return cap;
+}
+
+// ---------------- ARM SOLVER (puts a wrist on a world-space target; used for holding props) ----------------
+const _v = new THREE.Vector3();
+export function reachArm(h, i, target) {
+  const arm = h.userData.arms[i];
+  const P = [arm.sh.rotation.x, arm.sh.rotation.y, arm.sh.rotation.z, arm.el.rotation.x, arm.el.rotation.y];
+  const lim = [[-2.8, 0.8], [-1.2, 1.2], [-1.4, 1.4], [-2.6, 0], [-0.8, 0.8]];
+  const apply = () => { arm.sh.rotation.set(P[0], P[1], P[2]); arm.el.rotation.set(P[3], P[4], 0); };
+  const cost = () => { apply(); arm.sh.updateMatrixWorld(true); arm.wrist.getWorldPosition(_v); return _v.distanceToSquared(target) + 0.0004 * (P[1] * P[1] + P[4] * P[4]); };
+  let best = cost();
+  for (let step = 0.5; step > 0.004; step *= 0.5) {
+    let improved = true;
+    while (improved) { improved = false;
+      for (let k = 0; k < 5; k++) for (const d of [step, -step]) {
+        const old = P[k]; P[k] = Math.min(lim[k][1], Math.max(lim[k][0], old + d));
+        const c = cost(); if (c < best - 1e-9) { best = c; improved = true; } else P[k] = old;
+      }
+    }
+  }
+  apply(); return Math.sqrt(best);
+}
+// orient a hand in body space: fingers / palm directions given as body-local vectors
+export function setHand(h, i, fingersDir, palmDir) {
+  const arm = h.userData.arms[i], body = h.userData.body;
+  const yl = fingersDir.clone().normalize().negate(), zl = palmDir.clone().normalize();
+  const xl = new THREE.Vector3().crossVectors(yl, zl).normalize(); zl.crossVectors(xl, yl).normalize();
+  const qBody = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl, yl, zl));
+  body.updateMatrixWorld(true);
+  const bq = new THREE.Quaternion(); body.getWorldQuaternion(bq);
+  const eq = new THREE.Quaternion(); arm.el.getWorldQuaternion(eq);
+  arm.wrist.quaternion.copy(eq.invert().multiply(bq.multiply(qBody)));
+}
+// both hands on the box: left palm-up under the bottom-left, right hand gripping the right side
+export function holdBox(h) {
+  const { body, box } = h.userData; if (!box) return;
+  body.updateMatrixWorld(true);
+  const bw = box.userData.size;
+  const tL = body.localToWorld(new THREE.Vector3(box.position.x - bw[0] * 0.3, box.position.y - bw[1] / 2 - 0.085, box.position.z - 0.06));
+  const tR = body.localToWorld(new THREE.Vector3(box.position.x + bw[0] / 2 + 0.07, box.position.y + 0.05, box.position.z + 0.08));
+  reachArm(h, 0, tL); setHand(h, 0, new THREE.Vector3(0.15, 0.1, 1), new THREE.Vector3(0, 1, 0));
+  reachArm(h, 1, tR); setHand(h, 1, new THREE.Vector3(0, -1, 0.35), new THREE.Vector3(-1, 0, 0));
+}
+
 export function makeHero(opts = {}) {
   const root = new THREE.Group();
   const P = { ...PAL, ...(opts.palette || {}) };
+  const outfit = opts.outfit || 'delivery';          // 'delivery' (blue cap + polo + box) | 'tee' (black clover tee + sandwich)
+  const prop = opts.prop ?? (outfit === 'delivery' ? 'box' : 'sandwich');
+  if (outfit === 'delivery') { P.shirt = P.polo; P.shirtRib = P.poloDk; }
 
   // ---------- HEAD ----------
   const head = new THREE.Group(); root.add(head);
@@ -260,6 +345,7 @@ export function makeHero(opts = {}) {
   const shirt = inked(shirtGeo, toon(P.shirt), 0.02); shirt.scale.set(1, 1, 0.72); body.add(shirt);
   // hem band + crew neck rib
   const hem = inked(new THREE.TorusGeometry(0.485, 0.025, 8, 48), toon(P.shirtRib), 0.01); hem.rotation.x = Math.PI / 2; hem.scale.set(1, 0.72, 1); hem.position.y = 1.53; body.add(hem);
+  if (outfit === 'tee') {
   const collar = inked(new THREE.TorusGeometry(0.14, 0.028, 10, 32), toon(P.shirtRib), 0.01);
   collar.rotation.x = Math.PI / 2 - 0.2; collar.position.set(0, 2.9, 0.02); body.add(collar);
   // clover print on the chest: green heart leaves with a white print outline
@@ -276,6 +362,18 @@ export function makeHero(opts = {}) {
   const ctex = new THREE.CanvasTexture(ccv); ctex.colorSpace = THREE.SRGBColorSpace;
   const clover = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), toon(0xffffff, { map: ctex, transparent: true, alphaTest: 0.05 }));
   clover.position.set(0, 2.36, 0.352); clover.rotation.x = -0.13; body.add(clover);
+  } else {
+    // POLO: collar stand, two collar wings, button placket, banded sleeves (added with the arms)
+    const stand = inked(new THREE.TorusGeometry(0.15, 0.04, 10, 32), toon(P.polo), 0.012);
+    stand.rotation.x = Math.PI / 2 - 0.25; stand.position.set(0, 2.93, 0.0); stand.scale.set(1, 1, 1.4); body.add(stand);
+    for (const sg of [-1, 1]) {
+      const wing = new THREE.Shape(); wing.moveTo(0, 0); wing.lineTo(sg * 0.2, -0.02); wing.quadraticCurveTo(sg * 0.17, -0.13, sg * 0.05, -0.2); wing.lineTo(0, 0);
+      const wg = new THREE.ExtrudeGeometry(wing, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 });
+      const w = inked(wg, toon(P.polo), 0.012); w.position.set(sg * 0.03, 2.93, 0.2); w.rotation.set(-0.62, sg * 0.32, 0); body.add(w);
+    }
+    const plk = inked(new THREE.BoxGeometry(0.075, 0.32, 0.016), toon(P.polo), 0.01); plk.position.set(0, 2.66, 0.285); plk.rotation.x = -0.32; body.add(plk);
+    for (const y of [2.74, 2.6]) { const bt = inked(new THREE.CylinderGeometry(0.014, 0.014, 0.01, 12), toon(0xe8eef8), 0.004); bt.rotation.x = Math.PI / 2 - 0.32; bt.position.set(0, y, 0.302 + (2.74 - y) * 0.3); body.add(bt); }
+  }
   // jeans
   const hips = inked(new THREE.CapsuleGeometry(0.4, 0.1, 8, 24), toon(P.jeans), 0.02); hips.scale.set(1.08, 1, 0.72); hips.position.y = 1.52; body.add(hips);
   const legs = [-1, 1].map(sg => {
@@ -295,23 +393,35 @@ export function makeHero(opts = {}) {
     const cap = blob(0.155, P.shirt, 1, 1, 0.92, 0.018); sh.add(cap);
     const sleeve = inked(new THREE.CylinderGeometry(0.15, 0.18, 0.28, 24, 1, true), toon(P.shirt, { side: THREE.DoubleSide }), 0.018);
     sleeve.position.y = -0.17; sh.add(sleeve);
+    if (outfit === 'delivery') { const cuffB = inked(new THREE.TorusGeometry(0.178, 0.022, 8, 28), toon(P.poloDk), 0.008); cuffB.rotation.x = Math.PI / 2; cuffB.position.y = -0.305; sh.add(cuffB); }
     const up = inked(new THREE.CapsuleGeometry(0.098, 0.42, 8, 18), toon(P.skin), 0.014); up.position.y = -0.27; sh.add(up);
     const el = new THREE.Group(); el.position.y = -0.5; sh.add(el);
     const elb = new THREE.Mesh(new THREE.SphereGeometry(0.096, 16, 12), toon(P.skin)); el.add(elb);
     const fo = inked(new THREE.CapsuleGeometry(0.092, 0.36, 8, 18), toon(P.skin), 0.014); fo.position.y = -0.22; el.add(fo);
     const wrist = new THREE.Group(); wrist.position.y = -0.46; el.add(wrist);
-    const hand = makeHand(P, sg, sg > 0 ? 0.85 : 0.25); hand.scale.setScalar(1.05); wrist.add(hand);
+    const hand = makeHand(P, sg, prop === 'box' ? 0.42 : (sg > 0 ? 0.85 : 0.25)); hand.scale.setScalar(1.05); wrist.add(hand);
     return { sh, el, wrist, hand };
   });
-  // sandwich gripped in the right hand (replaces the reference's coffee mug)
-  const sandwich = makeSandwich(); sandwich.scale.setScalar(1.45);
-  sandwich.position.set(0.0, -0.22, 0.17); sandwich.rotation.set(1.25, 0, 0.15);
-  arms[1].wrist.add(sandwich);
+  // props
+  let sandwich = null, box = null;
+  if (prop === 'sandwich') {
+    sandwich = makeSandwich(); sandwich.scale.setScalar(1.45);
+    sandwich.position.set(0.0, -0.22, 0.17); sandwich.rotation.set(1.25, 0, 0.15);
+    arms[1].wrist.add(sandwich);
+  } else if (prop === 'box') {
+    box = makeBox(P); box.userData.size = [1.0, 0.5, 0.5]; box.position.set(0.04, 2.12, 0.68); box.rotation.y = -0.04; body.add(box);
+  }
+  // cap over the short hair (only the sides/back of the hair show under it)
+  if (outfit === 'delivery') {
+    head.add(makeCap(P));
+    hair.children.forEach(c => { const { x, y } = c.position; if (y > 0.4 || Math.abs(x) > 0.4) c.visible = false; });
+  }
   head.position.y = 3.6;   // chin sits on the neck
   // no hard cast shadows on the face (reference faces are clean, only soft toon bands)
   head.traverse(m => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } });
   root.scale.setScalar(opts.scale ?? 0.55);   // ≈2.35 world units tall: fits the sets
-  root.userData = { head, eyes, brows, mouths, body, arms, legs, sandwich, hair };
+  root.userData = { head, eyes, brows, mouths, body, arms, legs, sandwich, box, hair, browBase: outfit === 'delivery' ? -0.04 : 0 };
+  brows.forEach(b => b.position.y = root.userData.browBase);
   return root;
 }
 
@@ -321,7 +431,7 @@ export function makeHero(opts = {}) {
 export function setFace(h, { lid = 0.5, low = 0, gx = 0, gy = 0, brow = 0, browTilt = 0, mouth = 'smirk' } = {}) {
   const { eyes, brows, mouths } = h.userData;
   eyes.forEach(e => { Object.assign(e.userData.st, { lid, low, gx, gy }); e.userData.repaint(); });
-  brows.forEach((b, i) => { b.position.y = brow * 0.05; b.rotation.z = (i ? -1 : 1) * browTilt; });
+  brows.forEach((b, i) => { b.position.y = (h.userData.browBase || 0) + brow * 0.05; b.rotation.z = (i ? -1 : 1) * browTilt; });
   Object.entries(mouths).forEach(([k, m]) => m.visible = k === mouth);
 }
 export function pose(h, p) {
@@ -332,4 +442,5 @@ export function pose(h, p) {
     const A = p['arm' + n]; if (A) { arms[i].sh.rotation.set(...A[0]); arms[i].el.rotation.set(...A[1]); if (A[2]) arms[i].wrist.rotation.set(...A[2]); }
     const Lg = p['leg' + n]; if (Lg) { legs[i].hip.rotation.set(...Lg[0]); legs[i].knee.rotation.set(...Lg[1]); }
   });
+  if (h.userData.box && !p.free) holdBox(h);
 }
