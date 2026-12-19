@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { toon, flat, inked, blob, capsule, tube, rnd, INK } from './toon.js';
 import { makeHero, setFace, pose } from './hero.js';
+import { SETS } from './sets.js';
 
 const toBG = (o) => { o.traverse(c => c.layers.set(1)); return o; };
 function base(fov = 32) {
@@ -49,6 +50,7 @@ function handShot(i) {
 }
 
 export const SCENES = {
+  ...SETS,
   // face check: neutral grey bg
   test: { build() {
     const { scene, camera } = base(22);
