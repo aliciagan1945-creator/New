@@ -236,7 +236,7 @@ export function reachArm(h, i, target) {
 }
 // orient a hand in body space: fingers / palm directions given as body-local vectors
 export function setHand(h, i, fingersDir, palmDir) {
-  const arm = h.userData.arms[i], body = h.userData.body;
+  const arm = h.userData.arms[i], body = h.userData.torso || h.userData.body;
   const yl = fingersDir.clone().normalize().negate(), zl = palmDir.clone().normalize();
   const xl = new THREE.Vector3().crossVectors(yl, zl).normalize(); zl.crossVectors(xl, yl).normalize();
   const qBody = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl, yl, zl));
@@ -247,8 +247,8 @@ export function setHand(h, i, fingersDir, palmDir) {
 }
 // both hands on the box: left palm-up under the bottom-left, right hand gripping the right side
 export function holdBox(h) {
-  const { body, box } = h.userData; if (!box) return;
-  body.updateMatrixWorld(true);
+  const { box } = h.userData; if (!box) return;
+  const body = box.parent; body.updateMatrixWorld(true);
   const bw = box.userData.size;
   const tL = body.localToWorld(new THREE.Vector3(box.position.x - bw[0] * 0.3, box.position.y - bw[1] / 2 - 0.085, box.position.z - 0.06));
   const tR = body.localToWorld(new THREE.Vector3(box.position.x + bw[0] / 2 + 0.07, box.position.y + 0.05, box.position.z + 0.08));
@@ -417,10 +417,16 @@ export function makeHero(opts = {}) {
     hair.children.forEach(c => { const { x, y } = c.position; if (y > 0.4 || Math.abs(x) > 0.4) c.visible = false; });
   }
   head.position.y = 3.6;   // chin sits on the neck
+  // spine: torso pivots at the belt (y 1.5), neck pivots at the collar (y 3.08)
+  const torso = new THREE.Group(); torso.position.y = 1.5; body.add(torso);
+  const keepLow = new Set([hips, ...legs.map(l => l.hip)]);
+  [...body.children].forEach(c => { if (c === torso || keepLow.has(c)) return; body.remove(c); c.position.y -= 1.5; torso.add(c); });
+  const neckPiv = new THREE.Group(); neckPiv.position.y = 3.08 - 1.5; torso.add(neckPiv);
+  root.remove(head); head.position.y = 3.6 - 3.08; neckPiv.add(head);
   // no hard cast shadows on the face (reference faces are clean, only soft toon bands)
   head.traverse(m => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } });
   root.scale.setScalar(opts.scale ?? 0.55);   // ≈2.35 world units tall: fits the sets
-  root.userData = { head, eyes, brows, mouths, body, arms, legs, sandwich, box, hair, browBase: outfit === 'delivery' ? -0.04 : 0 };
+  root.userData = { torso, neck: neckPiv, head, eyes, brows, mouths, body, arms, legs, sandwich, box, hair, browBase: outfit === 'delivery' ? -0.04 : 0 };
   brows.forEach(b => b.position.y = root.userData.browBase);
   return root;
 }
@@ -438,9 +444,14 @@ export function pose(h, p) {
   const { arms, legs, body, head } = h.userData;
   if (p.head) head.rotation.set(...p.head);
   if (p.body) body.rotation.set(...p.body);
+  if (p.torso) h.userData.torso.rotation.set(...p.torso); else if (p.body) h.userData.torso.rotation.set(0, 0, 0);
+  if (p.neck) h.userData.neck.rotation.set(...p.neck); else if (p.body) h.userData.neck.rotation.set(0, 0, 0);
+  if (p.pelvis) body.position.set(...p.pelvis); else if (p.body) body.position.set(0, 0, 0);
   ['L', 'R'].forEach((n, i) => {
     const A = p['arm' + n]; if (A) { arms[i].sh.rotation.set(...A[0]); arms[i].el.rotation.set(...A[1]); if (A[2]) arms[i].wrist.rotation.set(...A[2]); }
     const Lg = p['leg' + n]; if (Lg) { legs[i].hip.rotation.set(...Lg[0]); legs[i].knee.rotation.set(...Lg[1]); }
   });
+  if (p.box && h.userData.box) { const b = h.userData.box; b.position.set(0.04 + (p.box[3] || 0), p.box[0], p.box[1]); b.rotation.set(p.box[2] || 0, -0.04, p.box[4] || 0); }
+  else if (p.body && h.userData.box) { const b = h.userData.box; b.position.set(0.04, 0.62, 0.68); b.rotation.set(0, -0.04, 0); }
   if (h.userData.box && !p.free) holdBox(h);
 }

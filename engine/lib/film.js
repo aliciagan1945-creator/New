@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { SETS, labelBox, sign, wind, rbox } from './sets.js';
 import { setFace, pose, makeBox, PAL } from './hero.js';
 import { toon, inked } from './toon.js';
+import { idle, walk as mvWalk, headLife, POSES } from './moves.js';
 
 export const DURATION = 50.52;
 
@@ -24,21 +25,66 @@ function blink(t, times) {                // reference blink: 3 frames down, 2 h
   }
   return 0;
 }
+// ---- reactions: deadpan-scale, cued to each gag (global time) ----
+let NOW = 0;
+const REACT = [   // [start, duration, type]
+  [0.95, 0.8, 'unimpressed'], [3.75, 0.8, 'hm'], [6.25, 0.5, 'slowBlink'], [6.75, 0.6, 'nod'], [7.5, 0.9, 'sigh'],
+  [9.85, 0.5, 'surprise'], [10.35, 0.5, 'unimpressed'], [12.85, 0.7, 'nod'], [16.2, 0.75, 'unimpressed'], [18.0, 0.45, 'doubleTake'],
+  [20.55, 0.75, 'nod'], [23.05, 0.5, 'slowBlink'], [24.75, 1.0, 'smirkCam'], [26.8, 0.85, 'hm'], [28.55, 0.9, 'sigh'],
+  [30.6, 0.5, 'hm'], [32.0, 0.7, 'hm'], [35.05, 0.45, 'surprise'], [38.3, 0.6, 'nod'], [39.0, 1.0, 'smirkCam'],
+  [41.3, 0.5, 'slowBlink'], [42.1, 0.5, 'doubleTake'], [44.1, 0.85, 'sigh'], [47.1, 0.5, 'slowBlink'], [48.2, 0.7, 'nod'],
+];
+const RX = {   // face overrides + extra neck [nod, turn, tilt]
+  unimpressed: { lid: 0.66, mouth: 'flat', n: [-0.03, 0.06, 0.05] },
+  hm: { lid: 0.47, brow: 0.3, mouth: 'flat', n: [0.02, 0.04, 0.14] },
+  slowBlink: { blink: true, n: [0.04, 0, 0.03] },
+  nod: { lid: 0.88, low: 0.3, mouth: 'smirk', nod: true, n: [0, 0.05, 0.06] },
+  sigh: { lid: 0.72, brow: -0.1, mouth: 'flat', n: [0.14, 0, -0.06] },
+  surprise: { lid: 0.22, brow: 0.32, mouth: 'open', n: [-0.12, 0, 0] },
+  doubleTake: { lid: 0.3, brow: 0.28, snap: true, n: [-0.05, 0.38, -0.05] },
+  smirkCam: { lid: 0.55, brow: 0.08, mouth: 'smirk', n: [0.04, 0.12, 0.12] },
+};
+function reaction(t) {
+  for (const [a, d, k] of REACT) if (t >= a && t < a + d) {
+    const R = RX[k], u = (t - a) / d;
+    let e = sm(0, 0.18, u) * (1 - sm(0.75, 1, u));
+    if (R.snap) e = Math.sin(Math.min(1, u / 0.35) * Math.PI) * (u < 0.35 ? 1 : 0);    // look away... snap back
+    if (R.nod) e = Math.sin(u * Math.PI);
+    return { R, e, u };
+  }
+  return null;
+}
 function face(h, t, o = {}) {
   const b = blink(t, o.blinks || []);
-  setFace(h, { lid: lerp(o.lid ?? 0.5, 1, b), gx: o.gx ?? 0, gy: o.gy ?? 0, mouth: o.mouth || 'smirk', brow: o.brow || 0, low: o.low || 0 });
+  const f = { lid: lerp(o.lid ?? 0.5, 1, b), gx: o.gx ?? 0, gy: o.gy ?? 0, mouth: o.mouth || 'smirk', brow: o.brow || 0, low: o.low || 0 };
+  const r = reaction(NOW);
+  if (r) {
+    const { R, e, u } = r;
+    if (R.lid !== undefined) f.lid = Math.max(lerp(f.lid, R.lid, e), lerp(0.5, 1, b));
+    if (R.blink) f.lid = lerp(f.lid, 1, sm(0, 0.35, u) * (1 - sm(0.6, 1, u)));
+    if (R.brow !== undefined) f.brow = lerp(f.brow, R.brow, e);
+    if (R.low !== undefined) f.low = lerp(f.low, R.low, e);
+    if (R.mouth && e > 0.4) f.mouth = R.mouth;
+    const n = h.userData.neck.rotation; n.x += R.n[0] * e + (R.nod ? 0.16 * e : 0); n.y += R.n[1] * e; n.z += R.n[2] * e;
+  }
+  setFace(h, f);
 }
-function stand(h, t, o = {}) {           // idle: breathing head sway, legs planted
-  const br = Math.sin(t * 2.1) * 0.012;
-  pose(h, { head: [(o.hx ?? 0) + br, (o.hy ?? 0) + Math.sin(t * 0.9) * 0.02, o.hz ?? 0], body: [0, 0, 0],
-    legL: o.legL || [[0, 0, 0.02], [0, 0, 0]], legR: o.legR || [[0, 0, -0.02], [0, 0, 0]] });
+const addV = (a, b) => a.map((v, i) => v + (b?.[i] || 0));
+function mixP(A, B, k) {   // blend two pose-param objects
+  const o = {}; for (const key of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const a = A[key], b = B[key]; if (!a || !b) { o[key] = k < 0.5 ? (a || b) : (b || a); continue; }
+    o[key] = Array.isArray(a[0]) ? a.map((r, i) => r.map((v, j) => lerp(v, b[i][j], k))) : a.map((v, i) => lerp(v, b[i], k));
+  }
+  return o;
 }
-function walk(h, t, phase, amp = 1, o = {}) {
-  const s = Math.sin(phase), c = Math.cos(phase);
-  pose(h, { head: [(o.hx ?? 0) + Math.abs(s) * 0.03 * amp, o.hy ?? 0, 0], body: [0.04 * amp, 0, 0],
-    legL: [[-0.45 * s * amp, 0, 0.02], [0.08 + 0.6 * amp * Math.max(0, c), 0, 0]],
-    legR: [[0.45 * s * amp, 0, -0.02], [0.08 + 0.6 * amp * Math.max(0, -c), 0, 0]] });
-  return 0.035 * amp * (1 - Math.abs(s));   // bob
+function stand(h, t, o = {}) {           // contrapposto idle + breathing + head life every 2.5 s
+  const I = idle(t, o.w ?? 0.8, o);
+  pose(h, { ...I, head: [o.hx ?? 0, o.hy ?? 0, o.hz ?? 0], neck: addV(I.neck, headLife(t, 2.5, o.hl ?? 0).neck) });
+}
+function walk(h, t, phase, amp = 1, o = {}) {   // full walk: pelvis bob, counter-twist, box sway
+  const W = mvWalk(phase, amp);
+  pose(h, { ...W, head: [o.hx ?? 0, o.hy ?? 0, 0], neck: addV(W.neck, headLife(t).neck.map(v => v * 0.5)) });
+  return 0;
 }
 function place(h, p, ry = 0, rz = 0, squash = 0) {
   h.rotation.order = 'ZYX'; h.position.copy(p); h.rotation.set(0, ry, rz);
@@ -95,7 +141,7 @@ export function buildFilm() {
       face(h, tl, { gx, gy, blinks: [2.35, -0.45] });
       // tug at the stuck box (3.15 – 3.75)
       const tug = sm(3.15, 3.25, tl) * (1 - sm(3.65, 3.8, tl));
-      h.userData.box.position.y = 2.12 + Math.sin(tl * 38) * 0.035 * tug;
+      h.userData.box.position.y = 0.62 + Math.sin(tl * 38) * 0.035 * tug;
       pose(h, {});   // re-solve hands on the box
     };
   }
@@ -184,8 +230,8 @@ export function buildFilm() {
       place(h, p, ry, rz);
       board.visible = t > 18.45;
       const surf = t > 18.45;
-      pose(h, { head: [0, surf ? -0.75 : 0, 0], body: [0, 0, 0],
-        legL: surf ? [[-0.3, 0, 0.12], [0.35, 0, 0]] : [[0, 0, 0.02], [0, 0, 0]], legR: surf ? [[0.25, 0, -0.1], [0.2, 0, 0]] : [[0, 0, -0.02], [0, 0, 0]] });
+      const base = mixP(idle(t, 0.8), POSES.surf().p, sm(18.45, 18.75, t));
+      pose(h, { ...base, head: [0, surf ? -0.4 : 0, 0], neck: addV(base.neck, headLife(t).neck) });
       trail.visible = t > 18.6; trail.position.copy(p).add(V(-1.3, 0.6, 0.2)); trail.rotation.set(0, 0, rz + 0.2);
       let gx = 0.0, gy = 0.05;
       if (t < 17.0) { gx = -0.2; gy = 0.1; } else if (t < 18.4) { gx = lerp(-0.2, 0.15, sm(17.0, 17.4, t)); gy = 0; }
@@ -211,8 +257,8 @@ export function buildFilm() {
         p = V(lerp(0.35, 0.95, a), 0, lerp(0.4, -1.1, a) - b * 1.9); ry = lerp(Math.PI / 2, 0.25, sm(23.2, 24.4, t));
       }
       place(h, p, ry, rz, sq);
-      pose(h, { head: [0, t < 23.2 ? -0.6 : lerp(-0.6, 0.1, sm(23.2, 24.4, t)), 0], body: [0, 0, 0],
-        legL: [[-0.3, 0, 0.12], [0.35, 0, 0]], legR: [[0.25, 0, -0.1], [0.2, 0, 0]] });
+      const SP = POSES.surf().p;
+      pose(h, { ...SP, head: [0, t < 23.2 ? -0.3 : lerp(-0.3, 0.1, sm(23.2, 24.4, t)), 0], neck: addV(lerp(1, 0.2, sm(23.2, 24.4, t)) === 1 ? SP.neck : SP.neck.map(v => v * lerp(1, 0.2, sm(23.2, 24.4, t))), headLife(t).neck) });
       // soda machine tips over and wedges the fire door open (impact 22.9)
       const f = easeIn((t - 22.4) / 0.5);
       soda.position.copy(vl(sodaUp, sodaDown, f)); soda.position.y += Math.abs(settle(t, 22.9, 9, 22)) * 0.05;
@@ -344,8 +390,8 @@ export function buildFilm() {
       if (u > 0) { p = V(0.1 - 3.0 * u, 0.28 + 4.6 * u - 1.05 * u * u, 0.6 - 2.2 * u); rz = 1.05 * easeOut(u * 2) + 0.12 * u; ry = 0.15 + 0.35 * u; }
       place(h, p, ry, rz);
       const fl = sm(46.4, 46.7, t);
-      pose(h, { head: [lerp(0, -0.1, fl) + Math.sin(t * 2) * 0.01, 0, 0], body: [0, 0, 0],
-        legL: [[lerp(0, -0.9, fl), 0, 0.1], [lerp(0, 0.5, fl), 0, 0]], legR: [[lerp(0, -0.6, fl), 0, -0.1], [lerp(0, 0.3, fl), 0, 0]] });
+      const LP = mixP(idle(t, 0.6), POSES.fly().p, fl);
+      pose(h, { ...LP, head: [Math.sin(t * 2) * 0.02, 0, 0], neck: addV(LP.neck, headLife(t).neck) });
       ml.visible = u > 0.05; ml.position.copy(p).add(V(1.0, 1.3, 0));
       const red = Math.sin(t * 13) > 0; glows.forEach((m, i) => { m.material.opacity = (i % 2 === 0) === red ? 0.6 : 0.05; });
       let gx = 0.6, gy = -0.2;
@@ -436,9 +482,20 @@ export function buildFilm() {
     scene: S.pileup.scene, camera: S.pileup.camera,
     update(t) {
       const sh = shotAt(t), set = S[sh.s];
-      set.anim(t);
+      NOW = t; set.anim(t);
       const k = (t - sh.t) / (sh.t1 - sh.t);
       const c = sh.cam(lerp(k, ease(k), 0.5));
+      // camera life: every shot drifts — alternating arc around the subject, extra push, soft boom, handheld float
+      {
+        const idx = SH.indexOf(sh), dir = idx % 2 ? 1 : -1, ke = ease(k);
+        const off = c.pos.clone().sub(c.look), dist = off.length();
+        off.applyAxisAngle(V(0, 1, 0), dir * 0.085 * (ke - 0.5));            // ±2.5° arc
+        off.multiplyScalar(1 - 0.07 * ke);                                     // extra 7 % push
+        c.pos.copy(c.look).add(off); c.pos.y += dir * 0.025 * dist * (ke - 0.5);
+        const hh = 0.006 * dist;                                               // handheld float
+        c.pos.add(V(Math.sin(t * 1.1) * hh + Math.sin(t * 2.7) * hh * 0.4, Math.sin(t * 1.4 + 1) * hh * 0.8, 0));
+        c.look.add(V(Math.sin(t * 0.9 + 2) * hh * 0.6, Math.sin(t * 1.2) * hh * 0.5, 0));
+      }
       // impact shake
       for (const [ti, amp] of (sh.shake || [])) if (t >= ti) {
         const e = Math.exp(-(t - ti) * 7) * amp;
