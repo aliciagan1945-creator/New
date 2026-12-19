@@ -211,7 +211,7 @@ export const SETS = {
     // motion lines under the cone
     const ml = wind(3, 0.4); ml.rotation.z = Math.PI / 2; ml.position.set(0.1, 2.9, 0.1); ml.scale.setScalar(0.5); scene.add(ml);
     camera.position.set(0.6, 0.9, 5.6); camera.lookAt(0.15, 2.0, 0);
-    return { scene, camera, h, caption: 'LUCKIEST', capColor: '#7bea5a', bgBlur: 4, grade: 'rgba(255,185,120,0.32)' };
+    return { P: { fly, c1, c2, c3, k, ml, sm1, sm2, ex }, scene, camera, h, caption: 'LUCKIEST', capColor: '#7bea5a', bgBlur: 4, grade: 'rgba(255,185,120,0.32)' };
   } },
 
   // SET 1 — security gate: van rams the gate off its hinges, wind slaps his label onto the scanner (green light)
@@ -253,7 +253,7 @@ export const SETS = {
     pose(h, { head: [0, -0.3, 0] });
     labelBox(h, 'PARCEL');
     camera.position.set(0.3, 1.75, 7.4); camera.lookAt(0.15, 1.75, -1.2);
-    return { scene, camera, h, caption: 'NO HANDS', bgBlur: 3, grade: 'rgba(255,205,150,0.25)' };
+    return { P: { gate, van, crash, d, sp, ok, okg, lab, wl, scr, post }, scene, camera, h, caption: 'NO HANDS', bgBlur: 3, grade: 'rgba(255,205,150,0.25)' };
   } },
 
   // SET 2 — lobby: broken elevator, tipped mop bucket, he surfs a sheet of soap up the stair rail to floor 3
@@ -285,8 +285,9 @@ export const SETS = {
     const head = puff(5, 0.16, 0xf4f1ea, INK, 1, 0.012); head.position.set(-1.95, 0.1, 0.95); scene.add(head);
     const soap = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), new THREE.MeshToonMaterial({ color: 0xbfe8f5, transparent: true, opacity: 0.85 }));
     soap.rotation.x = -Math.PI / 2; soap.scale.set(1.6, 0.8, 1); soap.position.set(-0.2, 0.012, 0.6); scene.add(soap);
+    const BUB = [];
     for (let i = 0; i < 26; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.05 + R() * 0.09, 12, 8), new THREE.MeshToonMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.8 }));
-      b.position.set(-1.2 + R() * 3.6, 0.1 + R() * 2.4, 0.2 + R() * 1.0); scene.add(b); }
+      b.position.set(-1.2 + R() * 3.6, 0.1 + R() * 2.4, 0.2 + R() * 1.0); scene.add(b); BUB.push(b); }
     const wet = sign('CAUTION\nWET FLOOR', 0.6, 0.8, { bg: '#ffe14a', fg: '#1a1420' }); wet.position.set(-0.4, 0.45, 1.6); wet.rotation.set(0, 0.4, 0.9); scene.add(wet);
     // hero surfing a soap sheet up the rail, one foot forward
     const board = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshToonMaterial({ color: 0xdff4fb, transparent: true, opacity: 0.9 }));
@@ -298,7 +299,7 @@ export const SETS = {
     labelBox(h, 'PARCEL');
     const trail = wind(5, 0.7, 0xe8fbff); trail.position.set(0.6, 1.0, -0.8); trail.rotation.z = 0.55; scene.add(trail);
     camera.position.set(0.6, 2.2, 6.6); camera.lookAt(1.4, 1.9, -1);
-    return { scene, camera, h, caption: 'EXPRESS', capColor: '#ffe14a', bgBlur: 2, grade: 'rgba(255,200,140,0.28)' };
+    return { P: { bucket, mop, head, soap, board, trail, wet, BUB, el }, scene, camera, h, caption: 'EXPRESS', capColor: '#ffe14a', bgBlur: 2, grade: 'rgba(255,200,140,0.28)' };
   } },
 
   // SET 3 — hallway 4B: nobody home; pigeon signs the clipboard, sprinkler stamps RECEIVED, the door swings open
@@ -330,8 +331,9 @@ export const SETS = {
     const pen = inked(new THREE.CylinderGeometry(0.018, 0.018, 0.3, 8), toon(0x2f5fd6), 0.006); pen.rotation.set(0.4, 0, 1.2); pen.position.set(-0.55, 0.52, 0.32); scene.add(pen);
     // ceiling sprinkler popping, water spray
     const spr = inked(new THREE.CylinderGeometry(0.06, 0.1, 0.12, 12), toon(0xc9ccd4), 0.01); spr.position.set(-0.6, 3.84, 0.2); scene.add(spr);
+    const DROPS = [];
     for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, r = 0.2 + R() * 0.6;
-      const dr = blob(0.035, 0x9fd8f2, 0.8, 1.6, 0.8, 0.006); dr.position.set(-0.6 + Math.cos(a) * r, 3.6 - R() * 1.6, 0.2 + Math.sin(a) * r * 0.6); scene.add(dr); }
+      const dr = blob(0.035, 0x9fd8f2, 0.8, 1.6, 0.8, 0.006); dr.position.set(-0.6 + Math.cos(a) * r, 3.6 - R() * 1.6, 0.2 + Math.sin(a) * r * 0.6); scene.add(dr); DROPS.push(dr); }
     // draft lines through the door
     const dw = wind(4, 0.9); dw.position.set(-0.9, 1.0, -1.2); scene.add(dw);
     const vac = robotVac(); vac.position.set(0.15, 0.07, -0.25); vac.rotation.y = 0.6; scene.add(vac);
@@ -341,7 +343,7 @@ export const SETS = {
     pose(h, { head: [0.2, -0.3, 0] });
     labelBox(h, 'APT 4B');
     camera.position.set(0.0, 1.9, 7.0); camera.lookAt(-0.1, 1.55, -0.4);
-    return { scene, camera, h, caption: 'SIGNED', capColor: '#ffe14a', bgBlur: 0, grade: 'rgba(255,205,150,0.25)' };
+    return { P: { hinge, pg, pen, paper, spr, DROPS, vac, vw, mat, welcome, dw, clip }, scene, camera, h, caption: 'SIGNED', capColor: '#ffe14a', bgBlur: 0, grade: 'rgba(255,205,150,0.25)' };
   } },
 
   // SET 4 — curb at dusk: sleeve blows off, a RETURN TO SENDER box is stuck to his palms, sirens, five stars
@@ -368,13 +370,14 @@ export const SETS = {
     // five gold stars (rating) floating above
     const starShape = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.07 : 0.17, a = Math.PI / 2 + i * Math.PI / 5; i ? starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
     const sg = new THREE.ExtrudeGeometry(starShape, { depth: 0.04, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 1 });
-    for (let i = 0; i < 5; i++) { const st = inked(sg, toon(0xffd23a), 0.012); st.position.set(-0.85 + i * 0.42, 3.15 + Math.sin(i) * 0.04, 0.4); st.rotation.z = (i - 2) * 0.08; scene.add(st); }
+    const STARS = [];
+    for (let i = 0; i < 5; i++) { const st = inked(sg, toon(0xffd23a), 0.012); st.position.set(-0.85 + i * 0.42, 3.15 + Math.sin(i) * 0.04, 0.4); st.rotation.z = (i - 2) * 0.08; scene.add(st); STARS.push(st); }
     const h = hero(); scene.add(h); h.position.set(0, 0.28, 0.6); h.rotation.y = 0.15;
     setFace(h, { lid: 0.5, gx: -0.2, gy: -0.6 });
     pose(h, { head: [0.28, 0, 0] });
     labelBox(h, 'RETURN', { stamp: 'RETURN TO SENDER', barcode: true });
     camera.position.set(0.5, 1.75, 5.6); camera.lookAt(0.1, 1.75, -0.4);
-    return { scene, camera, h, caption: 'ONE MORE', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
+    return { P: { sleeve, wd, STARS, cop, cop2 }, scene, camera, h, caption: 'ONE MORE', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
   } },
   // SET 2b — floor 3: he rides the soap sheet up a plank ramp; a tipped soda machine wedges the fire door open
   floor3: { build() {
@@ -393,7 +396,8 @@ export const SETS = {
     const bar = rbox(0.9, 0.08, 0.08, 0xd9dce2, 0.03, 0.01); bar.position.set(-0.6, 1.1, 0.07); hg.add(bar);
     // soda machine tipped over, wedged against the door
     const sm = sodaMachine(); sm.position.set(1.25, 0.42, -0.95); sm.rotation.set(0, -0.15, Math.PI / 2 - 0.1); scene.add(sm);
-    for (let i = 0; i < 6; i++) { const can = inked(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 12), toon([0xffd23a, 0x5dc06a, 0x3b7bff][i % 3]), 0.01); can.position.set(0.9 + R() * 1.2, 0.05, -0.1 + R() * 0.9); can.rotation.set(Math.PI / 2, R() * 3, 0); scene.add(can); }
+    const CANS = [];
+    for (let i = 0; i < 6; i++) { const can = inked(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 12), toon([0xffd23a, 0x5dc06a, 0x3b7bff][i % 3]), 0.01); can.position.set(0.9 + R() * 1.2, 0.05, -0.1 + R() * 0.9); can.rotation.set(Math.PI / 2, R() * 3, 0); scene.add(can); CANS.push(can); }
     const dust = puff(5, 0.35, 0xe8e2d6, 0x9a8f86, 1.2); dust.position.set(1.4, 0.5, -0.6); scene.add(dust);
     // plank ramp up from the stair rail (left) to the landing
     const ramp = rbox(2.4, 0.08, 0.7, 0xc98f5e, 0.02, 0.016); ramp.position.set(-1.45, 0.38, 0.4); ramp.rotation.z = 0.32; scene.add(ramp);
@@ -405,10 +409,11 @@ export const SETS = {
     setFace(h, { lid: 0.5, gx: 0.6, gy: 0 });
     pose(h, { head: [0, 0.3, 0], legL: [[-0.3, 0, 0.1], [0.35, 0, 0]], legR: [[0.25, 0, -0.1], [0.2, 0, 0]] });
     labelBox(h, 'PARCEL');
-    for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.04 + R() * 0.07, 12, 8), new THREE.MeshToonMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.8 })); b.position.set(-1.8 + R() * 1.4, 0.3 + R() * 1.5, 0.1 + R() * 0.6); scene.add(b); }
+    const BUB = [];
+    for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.04 + R() * 0.07, 12, 8), new THREE.MeshToonMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.8 })); b.position.set(-1.8 + R() * 1.4, 0.3 + R() * 1.5, 0.1 + R() * 0.6); scene.add(b); BUB.push(b); }
     const tr = wind(4, 0.6, 0xe8fbff); tr.position.set(-1.9, 0.9, 0.3); tr.rotation.z = 0.3; scene.add(tr);
     camera.position.set(0.0, 1.9, 8.2); camera.lookAt(0.0, 1.35, -0.6);
-    return { scene, camera, h, caption: 'VIP', capColor: '#ffe14a', bgBlur: 0, grade: 'rgba(255,200,150,0.22)' };
+    return { P: { hg, sm, dust, CANS, board, tr, BUB, ramp }, scene, camera, h, caption: 'VIP', capColor: '#ffe14a', bgBlur: 0, grade: 'rgba(255,200,150,0.22)' };
   } },
 
   // SET 4b — a stray delivery cart takes out his legs and launches him backward toward the pileup
@@ -432,6 +437,7 @@ export const SETS = {
     const ml = wind(6, 1.2); ml.position.set(0.4, 2.0, 0.5); scene.add(ml);
     const pf = puff(5, 0.25, 0xe8dccf, 0x9a8b7a, 1.2); pf.position.set(0.8, 0.4, 0.9); scene.add(pf);
     camera.position.set(0.1, 1.7, 8.6); camera.lookAt(0.05, 1.6, -0.3);
-    return { scene, camera, h, caption: 'SAME TIME', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
+    return { P: { c, cw, ml, pf, cop }, scene, camera, h, caption: 'SAME TIME', bgBlur: 4, grade: 'rgba(255,160,140,0.32)' };
   } },
 };
+export { labelBox, sign, wind, puff, glow, canvasTex, rbox };

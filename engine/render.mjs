@@ -15,7 +15,33 @@ page.on('pageerror', e => console.log('[err]', e.message));
 page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
 const args = process.argv.slice(2);
 
-if (args[0] === '--clip') {
+if (args[0] === '--filmstills') {
+  let [, outDir, ...ts] = args; fs.mkdirSync(outDir, { recursive: true });
+  const extra = ts[0]?.startsWith('&') ? ts.shift() : '';
+  await page.goto(`http://localhost:${port}/index.html?film=1${extra}`);
+  await page.waitForFunction(() => window.__done === true, null, { timeout: 300000 });
+  for (const t of ts) {
+    const url = await page.evaluate((t) => { window.renderFrame(t, 1); return window.grab(); }, +t);
+    fs.writeFileSync(path.join(outDir, `t${(+t).toFixed(2).padStart(5, '0')}.jpg`), Buffer.from(url.split(',')[1], 'base64'));
+  }
+  console.log('ok', ts.length);
+} else if (args[0] === '--film') {
+  // node render.mjs --film out.mp4 30 <fromFrame> <toFrame>   (renders frames [from, to) of the film)
+  const [, outFile, fpsArg, fromArg, toArg] = args; const fps = +(fpsArg || 30);
+  await page.goto(`http://localhost:${port}/index.html?film=1`);
+  await page.waitForFunction(() => window.__done === true, null, { timeout: 300000 });
+  const n = Math.round((await page.evaluate(() => window.duration)) * fps);
+  const f0 = +(fromArg || 0), f1 = Math.min(n, +(toArg || n));
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'medium', outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = f0; f < f1; f++) {
+    const url = await page.evaluate(([t, f]) => { window.renderFrame(t, f); return window.grab(); }, [f / fps, f]);
+    ff.stdin.write(Buffer.from(url.split(',')[1], 'base64'));
+    if (f % 30 === 0) console.log(`${outFile} frame ${f}/${f1}`);
+  }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  console.log('ok', outFile);
+} else if (args[0] === '--clip') {
   const [, shot, outFile, fpsArg] = args; const fps = +(fpsArg || 30);
   await page.goto(`http://localhost:${port}/index.html?shot=${shot}`);
   await page.waitForFunction(() => window.__done === true, null, { timeout: 120000 });
