@@ -1,3 +1,4 @@
 out/ogre_frames/
 out/*.wav
 out/*.mp4
+antlion/node_modules
