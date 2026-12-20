@@ -2,3 +2,5 @@ out/ogre_frames/
 out/*.wav
 out/*.mp4
 antlion/node_modules
+gorilla/node_modules
+out/gorilla_frames/

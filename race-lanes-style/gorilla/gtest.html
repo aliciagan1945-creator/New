@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id="c" width="1400" height="500"></canvas>
+<script type="module">
+import { drawGorilla } from './gorilla.js';
+const c=document.getElementById('c').getContext('2d'); c.fillStyle='#4a7a5a'; c.fillRect(0,0,1400,500); c.fillStyle='#5a4a32'; c.fillRect(0,420,1400,80);
+[['angry',3.0],['roar',0.2],['happy',1.0],['sleep',2.6]].forEach(([e,a],i)=>drawGorilla(c,{x:160+i*330,y:420,s:1.2,expr:e,arm:a,rim:'#cfe8c0',light:[0.5,-0.85],inkW:4}));
+window.ok=true;
+</script></body></html>
