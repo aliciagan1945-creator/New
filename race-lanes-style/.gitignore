@@ -4,3 +4,5 @@ out/*.mp4
 antlion/node_modules
 gorilla/node_modules
 out/gorilla_frames/
+out/*.log
+out/*.json
