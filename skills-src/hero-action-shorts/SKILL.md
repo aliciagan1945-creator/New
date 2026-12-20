@@ -40,6 +40,7 @@ Without a graphics card (cloud containers) a 1080x1920 frame takes about 6 s: 1 
 
 ## Files
 
+- `references/hero-face-reference.jpg`: the face the user picked for the hero (circled); `references/demo-fight.jpg`: what the demo looks like
 - `references/action.md`: fight poses, combos, hit timing, slow motion, fast forward, bird's eye, known traps
 - `references/scene-cookbook.md`: the whole language of `episode.js` (sets, props, cameras, crowds, light)
 - `references/styles.md`: seven looks with one word
