@@ -6,3 +6,4 @@ gorilla/node_modules
 out/gorilla_frames/
 out/*.log
 out/*.json
+shipwreck/node_modules
