@@ -128,40 +128,42 @@ function mouth(c, fx, fy, k) {
 
 // ---------- robe body
 function body(c, k) {
-  const robe = P([['M', -9, -201], ['C', -16, -199, -22, -195, -24, -186], ['C', -27, -160, -26, -140, -27, -118], ['C', -30, -80, -33, -45, -35, -20],
-    ['Q', -2, -12, 32, -20], ['C', 31, -45, 28, -80, 25, -118], ['C', 23, -140, 22, -165, 21, -185], ['C', 19, -195, 14, -200, 8, -201], ['Q', 0, -195, -9, -201], ['Z']]);
+  const robe = P([['M', -9, -206], ['C', -19, -205, -26, -200, -27, -189], ['C', -28, -162, -26, -140, -27, -118], ['C', -30, -80, -33, -45, -35, -20],
+    ['Q', -2, -12, 32, -20], ['C', 31, -45, 28, -80, 25, -118], ['C', 23, -140, 23, -165, 23, -189], ['C', 22, -200, 16, -205, 8, -206], ['Q', 0, -200, -9, -206], ['Z']]);
   ink(c, robe, {
     fill: k.robe, shade: k.robeShade,
     shadeFn: (x) => { x.beginPath(); x.moveTo(-30, -205); x.bezierCurveTo(-14, -160, -18, -90, -20, -10); x.lineTo(-45, -10); x.lineTo(-45, -205); x.fill(); },
     detail: (x) => {
       lines(x, [[[-12, -110], [-14, -60, -15, -18]], [[4, -112], [5, -60, 6, -16]], [[16, -100], [18, -60, 20, -18]]], k.fold, 1.3);
       lines(x, [[[25, -112], [28, -60, 30, -24]]], k.rim || 'rgba(255,255,255,.3)', 1.5);
-      lines(x, [[[-9, -201], [0, -195, 8, -201]]], k.fold, 1.2);
+      lines(x, [[[-9, -206], [0, -200, 8, -206]]], k.fold, 1.2);
       if (k.hemDetail) k.hemDetail(x);
     },
   });
-  ink(c, P([['M', -6, -206], ['L', 6, -206], ['L', 7, -199], ['Q', 0, -195, -7, -199], ['Z']]), { fill: k.skinShade, line: 2 }); // neck
+  ink(c, P([['M', -6, -211], ['L', 6, -211], ['L', 7, -204], ['Q', 0, -200, -7, -204], ['Z']]), { fill: k.skinShade, line: 2 }); // neck
   if (k.paintBody) k.paintBody(c, k);
 }
 
 // ---------- full character
 export function drawChar(c, k, s) {
   const st = { x: 0, y: 0, flip: false, scale: 1, lean: 0, tilt: 0, shF: 0.05, elF: 0.1, shB: -0.05, elB: 0.1, ...s };
-  c.save(); c.translate(st.x, st.y); c.scale(st.flip ? -st.scale : st.scale, st.scale);
-  foot(c, -14, k, true);
+  const fx = st.face !== undefined ? (Math.abs(st.face) < 0.03 ? 0.03 * Math.sign(st.face || 1) : st.face) : (st.flip ? -1 : 1);
+  c.save(); c.translate(st.x, st.y); c.scale(fx * st.scale, st.scale);
+  const wp = st.walk, w1 = wp === undefined ? 0 : Math.sin(wp) * 8, w2 = -w1, l1 = wp === undefined ? 0 : Math.max(0, Math.cos(wp)) * 5, l2 = wp === undefined ? 0 : Math.max(0, -Math.cos(wp)) * 5;
+  c.save(); c.translate(w1, -l1); foot(c, -14, k, true); c.restore();
   c.save(); c.rotate(st.lean);
   if (k.headBack) { c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); k.headBack(c, HEAD_F, k); c.restore(); }
-  const shB = [-17, -188], shF = [10, -186];
+  const shB = [-18, -196], shF = [12, -195];
   arm(c, shB, st.shB, st.elB, k, true);
   c.restore();
-  foot(c, 3, k, false);
+  c.save(); c.translate(w2, -l2); foot(c, 3, k, false); c.restore();
   c.save(); c.rotate(st.lean);
   body(c, k);
   c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); head(c, HEAD_F, k, st.t);
   if (k.halo) jesusHalo(c, HEAD_F[0] + 3 - 11.5, HEAD_F[1] + 1 - 58); // measured: halo centre = eye line - (11.5, 58)
   c.restore();
   const A = arm(c, shF, st.shF, st.elF, k, false);
-  if (k.prop) k.prop(c, A, st);
+  if (k.prop && st.prop !== false) k.prop(c, A, st);
   c.restore();
   c.restore();
 }
@@ -242,7 +244,7 @@ export const CAST = {
     hairC: '#7b5131', hairD: '#5a3820', hairL: '#a3734a', beardC: '#6a4429', browC: '#5a3820',
     headBack: (c, F) => jesusHeadBack(c, F), headFront: (c, F) => jesusHeadFront(c, F),
     paintBody(c) { // red mantle over the back shoulder + wide red waist wrap + rope belt
-      ink(c, P([['M', 6, -200], ['L', 18, -194], ['L', -18, -140], ['L', -28, -146], ['Z']]), { fill: '#b1332a', shade: '#8a2a22', shadeFn: (x) => x.fillRect(-32, -160, 12, 30), detail: (x) => lines(x, [[[12, -194], [-20, -146]]], '#d54b38', 1.4) });
+      ink(c, P([['M', 6, -205], ['L', 20, -199], ['L', -18, -140], ['L', -28, -146], ['Z']]), { fill: '#b1332a', shade: '#8a2a22', shadeFn: (x) => x.fillRect(-32, -160, 12, 30), detail: (x) => lines(x, [[[13, -199], [-20, -146]]], '#d54b38', 1.4) });
       ink(c, P([['M', -27, -146], ['Q', -2, -141, 23, -147], ['L', 24, -126], ['Q', -2, -120, -28, -124], ['Z']]), { fill: '#bf3e38', shade: '#8f2c25', shadeFn: (x) => x.fillRect(-32, -131, 60, 8), detail: (x) => lines(x, [[[-24, -137], [-2, -133, 20, -139]]], '#d9584a', 1.3) });
       ink(c, P([['M', -28, -126], ['L', -19, -124], ['C', -19, -108, -20, -96, -21, -86], ['L', -30, -87], ['C', -30, -100, -30, -114, -28, -126], ['Z']]), { fill: '#a93529', shade: '#7d3523', shadeFn: (x) => x.fillRect(-24, -130, 8, 50) });
       ink(c, P([['M', -28, -124], ['Q', -2, -120, 24, -126], ['L', 24.5, -120], ['Q', -2, -114, -28.5, -118], ['Z']]), { fill: '#c39e70', line: 2, detail: (x) => { for (let i = -26; i < 24; i += 5) lines(x, [[i, -124], [i + 3, -117]], '#8a6a44', 0.9); } });
