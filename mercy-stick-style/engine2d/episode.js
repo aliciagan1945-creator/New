@@ -60,7 +60,7 @@ const SKY_N = offscreen((x) => paintSky(x, PAL.night)), SKY_G = offscreen((x) =>
 const RED = ['#ff4b3e', ['#3a0000', '#7a0d0a', '#b0201a']], GOLD = ['#ffd367', ['#a0640f', '#e8961c', '#ffc23a']], YEL = ['#f3d36b', ['#a0640f', '#e8961c', '#ffc23a']];
 const CARDS = [
   { t: 0.0, l1: 'WHO WILL', l2: [['SINK?']] },
-  { t: 3.2, l1: 'PRIDE SAYS', l2: [['I CAN DO IT MYSELF.']] },
+  { t: 3.2, l1: 'PROUD SAYS', l2: [['I CAN DO IT MYSELF.']] },
   { t: 6.8, l1: 'FEAR SAYS', l2: [['WHAT IF I SINK?']] },
   { t: 10.4, l1: 'BOTH OF THEM', l2: [['STARTED TO '], ['SINK.', ...RED]] },
   { t: 13.4, l1: 'NOBODY CAN DO IT', l2: [['ON THEIR OWN.']] },
