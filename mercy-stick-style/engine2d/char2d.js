@@ -81,46 +81,50 @@ function foot(c, x, k, back) {
   lines(c, [[[x - 5, -14], [x + 5, -18]], [[x - 5, -20], [x + 5, -24]]], 'rgba(255,236,200,.45)', 0.8);
 }
 
-// ---------- head (3/4 right). centre ≈ (4,-238) in rest pose; drawn relative to hc
-function head(c, hc, k, t) {
-  const [hx, hy] = hc;
-  if (k.hairBack) k.hairBack(c, hx, hy, k);
-  // head silhouette: round cranium, jaw tapering to a rounded chin at front-low
-  const skull = P([['M', hx - 27, hy - 4], ['C', hx - 30, hy - 30, hx - 12, hy - 38, hx + 4, hy - 38], ['C', hx + 24, hy - 38, hx + 33, hy - 22, hx + 32, hy - 4],
-    ['C', hx + 31, hy + 10, hx + 27, hy + 24, hx + 16, hy + 33], ['C', hx + 10, hy + 37, hx + 2, hy + 36, hx - 6, hy + 30], ['C', hx - 18, hy + 22, hx - 26, hy + 12, hx - 27, hy - 4], ['Z']]);
-  ink(c, skull, { fill: k.skin, shade: k.skinShade, shadeFn: (x) => { x.beginPath(); x.ellipse(hx - 26, hy + 8, 16, 30, 0, 0, Math.PI * 2); x.fill(); } });
-  // ear (back side), pale like the reference
-  ink(c, P([['M', hx - 10, hy - 2], ['C', hx - 20, hy - 6, hx - 22, hy + 12, hx - 10, hy + 13], ['Z']]), { fill: k.ear || '#f7e6d6', line: 2.2, detail: (x) => lines(x, [[hx - 13, hy + 1], [hx - 17, hy + 5, hx - 13, hy + 9]], k.skinDeep, 1.2) });
-  face(c, hx, hy, k, t);
-  if (k.beard) k.beard(c, hx, hy, k);
-  if (k.hair) k.hair(c, hx, hy, k);
+// ---------- head, built in LAYERS like the reference (3/4 right). F = face centre.
+// 1 hair silhouette (big, frames everything) → 2 face window (small skin shape, top edge = fringe line)
+// → 3 ear → 4 eyes / brows / blush / nose → 5 beard + mouth + moustache → 6 front locks / fringe curls
+function head(c, F, k, t) {
+  const [fx, fy] = F;
+  if (k.hairDraw) k.hairDraw(c, fx, fy, k); else ink(c, k.hairShape(fx, fy), { fill: k.hairC, shade: k.hairD, shadeFn: (x) => k.hairShadeFn && k.hairShadeFn(x, fx, fy), detail: (x) => k.hairStrands && k.hairStrands(x, fx, fy, k) });
+  const faceP = (k.faceShape || defaultFace)(fx, fy);                  // layer 2
+  ink(c, faceP, { fill: k.skin, shade: k.skinShade, shadeFn: (x) => { x.beginPath(); x.ellipse(fx - 20, fy + 8, 7, 22, 0, 0, Math.PI * 2); x.fill(); } });
+  // layer 3: pale C-shaped ear on the face's back edge
+  ink(c, P([['M', fx - 16, fy - 5], ['C', fx - 27, fy - 8, fx - 29, fy + 11, fx - 16, fy + 11], ['Z']]), { fill: k.ear || '#f9ebde', line: 2.2, detail: (x) => lines(x, [[fx - 19.5, fy - 1], [fx - 24, fy + 3, fx - 19.5, fy + 7.5]], k.skinShade, 1.2) });
+  face(c, fx, fy, k);                                                  // layer 4
+  if (k.beard) k.beard(c, fx, fy, k);                                  // layer 5
+  else mouth(c, fx, fy, k);
+  if (k.hairFront) k.hairFront(c, fx, fy, k);                          // layer 6
 }
-function face(c, hx, hy, k) {
-  const e = k.expr || 'smile', dark = '#24110a', E1 = [hx + 6, hy + 1], E2 = [hx + 22, hy + 0];
-  c.save(); c.globalAlpha = 0.38; c.fillStyle = '#ef8d86'; c.fill(ell(hx + 2, hy + 14, 6, 3.4)); c.fill(ell(hx + 27, hy + 13, 4.5, 3)); c.restore();
-  const brow = (p, tilt, dy = -10, w = 5) => lines(c, [[p[0] - w, p[1] + dy - tilt], [p[0], p[1] + dy - 1.2 - tilt * 0.2, p[0] + w, p[1] + dy + tilt]], k.browC || '#4a2a16', 2);
-  const whiteEye = (p, s = 1, look = 1.2) => { // sclera + pupil (Jesus / soft characters)
-    ink(c, ell(p[0], p[1], 4.6 * s, 6.2 * s), { fill: '#ffffff', line: 1.5, stroke: dark });
-    c.fillStyle = dark; c.fill(ell(p[0] + look, p[1] + 0.6, 2.9 * s, 4.3 * s));
-    c.fillStyle = '#ffffff'; c.fill(ell(p[0] + look + 0.9, p[1] - 1.4, 0.9, 1.1));
+function defaultFace(fx, fy) { // forehead under a soft hairline, cheek, jaw tapering to a rounded chin front-low
+  return P([['M', fx - 18, fy + 4], ['C', fx - 19, fy - 6, fx - 15, fy - 17, fx - 6, fy - 21], ['C', fx + 2, fy - 24, fx + 12, fy - 23, fx + 18, fy - 18],
+    ['C', fx + 21, fy - 10, fx + 21, fy + 2, fx + 20, fy + 9], ['C', fx + 19, fy + 19, fx + 13, fy + 27, fx + 4, fy + 28], ['C', fx - 6, fy + 28, fx - 15, fy + 19, fx - 18, fy + 4], ['Z']]);
+}
+function face(c, fx, fy, k) {
+  const e = k.expr || 'smile', dark = '#24110a', E1 = [fx - 3, fy - 2], E2 = [fx + 12, fy - 2.5];
+  c.save(); c.globalAlpha = 0.36; c.fillStyle = '#ef8d86'; c.fill(ell(fx - 9, fy + 7, 4.6, 2.8)); c.fill(ell(fx + 17, fy + 6, 3.4, 2.5)); c.restore();
+  const brow = (p, tilt, dy = -9.5, w = 4.2) => lines(c, [[p[0] - w, p[1] + dy - tilt], [p[0], p[1] + dy - 1.3 - tilt * 0.2, p[0] + w, p[1] + dy + tilt]], k.browC || '#4a2a16', 1.9);
+  const eye = (p, s = 1) => { // big dark oval with a thin white rim + glint (reference eyes)
+    ink(c, ell(p[0], p[1], 4.4 * s, 5.9 * s), { fill: '#ffffff', line: 1.3, stroke: dark });
+    c.fillStyle = dark; c.fill(ell(p[0] + 0.6, p[1] + 0.5, 3.4 * s, 4.9 * s));
+    c.fillStyle = '#ffffff'; c.fill(ell(p[0] + 1.3, p[1] - 1.3, 0.8, 1.0));
   };
-  const dotEye = (p, s = 1) => { c.fillStyle = dark; c.fill(ell(p[0], p[1], 3 * s, 4.8 * s)); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill(ell(p[0] + 0.9, p[1] - 1.8, 0.85, 1.05)); };
-  if (k.eyes === 'white') { whiteEye(E1, 1); whiteEye(E2, 0.9); } else if (e !== 'smug') { dotEye(E1, e === 'worried' ? 1.15 : 1); dotEye(E2, e === 'worried' ? 1.05 : 0.92); }
   if (e === 'smug') {
-    for (const [p, s] of [[E1, 1], [E2, 0.9]]) { c.fillStyle = dark; c.fill(P([['M', p[0] - 4.2 * s, p[1] - 0.5], ['L', p[0] + 4.2 * s, p[1] - 1.5], ['C', p[0] + 4 * s, p[1] + 4 * s, p[0] - 4 * s, p[1] + 4.2 * s, p[0] - 4.2 * s, p[1] - 0.5], ['Z']])); }
-    lines(c, [[[E1[0] - 5, E1[1] - 1], [E1[0] + 5, E1[1] - 2.4]], [[E2[0] - 4.5, E2[1] - 1.8], [E2[0] + 4.5, E2[1] - 3]]], dark, 2.2);
-    brow(E1, -1.5, -9); brow(E2, -2.5, -9.5, 4.5);
-    lines(c, [[hx + 9, hy + 20], [hx + 17, hy + 22.5, hx + 25, hy + 16]], dark, 2);
-  } else if (e === 'worried') {
-    brow(E1, -2.6, -11); brow(E2, 2.6, -11, 4.5);
-    ink(c, P([['M', hx + 10, hy + 22], ['Q', hx + 13, hy + 17, hx + 17, hy + 19], ['Q', hx + 21, hy + 17, hx + 23, hy + 22], ['Q', hx + 16.5, hy + 25.5, hx + 10, hy + 22], ['Z']]), { fill: '#fdfdfd', line: 1.8, detail: (x) => lines(x, [[[hx + 10, hy + 21.5], [hx + 23, hy + 21.5]], [[hx + 14, hy + 18], [hx + 14, hy + 25]], [[hx + 18.5, hy + 18], [hx + 18.5, hy + 25]]], '#6d5a52', 0.9) });
-  } else if (e === 'calm') {
-    brow(E1, 0, -11); brow(E2, 0, -11.5, 4.5);
+    for (const [p, sc] of [[E1, 1], [E2, 0.92]]) { c.fillStyle = dark; c.fill(P([['M', p[0] - 3.8 * sc, p[1] - 0.2], ['L', p[0] + 3.8 * sc, p[1] - 1.2], ['C', p[0] + 3.6 * sc, p[1] + 3.8 * sc, p[0] - 3.6 * sc, p[1] + 4 * sc, p[0] - 3.8 * sc, p[1] - 0.2], ['Z']])); }
+    lines(c, [[[E1[0] - 4.5, E1[1] - 0.6], [E1[0] + 4.5, E1[1] - 2]], [[E2[0] - 4, E2[1] - 1.4], [E2[0] + 4, E2[1] - 2.6]]], dark, 2);
+    brow(E1, -1.4, -8.5); brow(E2, -2.2, -9);
   } else {
-    brow(E1, 0); brow(E2, 0, -10, 4.5);
-    if (!k.beard) lines(c, [[hx + 10, hy + 19], [hx + 17, hy + 24, hx + 24, hy + 18.5]], dark, 2);
+    eye(E1, e === 'worried' ? 1.08 : 1); eye(E2, e === 'worried' ? 1.0 : 0.92);
+    if (e === 'worried') { brow(E1, -2.4, -10.5); brow(E2, 2.4, -10.5, 3.8); } else { brow(E1, 0); brow(E2, 0, -9.5, 3.8); }
   }
-  lines(c, [[hx + 29, hy + 5], [hx + 32.5, hy + 10.5, hx + 28.5, hy + 12]], k.skinDeep, 1.5); // nose
+  if (!k.beard) lines(c, [[fx + 16, fy + 3], [fx + 18.5, fy + 7.5, fx + 15, fy + 8.5]], k.skinDeep, 1.4); // small nose tick
+}
+function mouth(c, fx, fy, k) {
+  const e = k.expr || 'smile', dark = '#24110a';
+  if (e === 'smug') lines(c, [[fx + 1, fy + 16], [fx + 8, fy + 18.5, fx + 15, fy + 13]], dark, 1.9);
+  else if (e === 'worried') ink(c, P([['M', fx + 1, fy + 17.5], ['Q', fx + 4, fy + 13.5, fx + 7.5, fy + 15.5], ['Q', fx + 11, fy + 13.5, fx + 14, fy + 17.5], ['Q', fx + 7.5, fy + 21, fx + 1, fy + 17.5], ['Z']]),
+    { fill: '#fdfdfd', line: 1.7, detail: (x) => lines(x, [[[fx + 1, fy + 17.2], [fx + 14, fy + 17.2]], [[fx + 5, fy + 14], [fx + 5, fy + 21]], [[fx + 9.5, fy + 14], [fx + 9.5, fy + 21]]], '#6d5a52', 0.9) });
+  else lines(c, [[fx + 1, fy + 15.5], [fx + 7.5, fy + 20, fx + 14, fy + 14.5]], dark, 1.9);
 }
 
 // ---------- robe body
@@ -149,13 +153,12 @@ export function drawChar(c, k, s) {
   c.save(); c.rotate(st.lean);
   const shB = [-17, -188], shF = [10, -186];
   arm(c, shB, st.shB, st.elB, k, true);
-  if (k.hairBackLayer) k.hairBackLayer(c, 4, -238, k);
   c.restore();
   foot(c, 3, k, false);
   c.save(); c.rotate(st.lean);
   body(c, k);
   c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); head(c, [4, -238], k, st.t);
-  if (k.halo) halo(c, 6, -290);
+  if (k.halo) halo(c, -4, -291);
   c.restore();
   const A = arm(c, shF, st.shF, st.elF, k, false);
   if (k.prop) k.prop(c, A, st);
@@ -171,45 +174,62 @@ function halo(c, x, y) {
   c.lineWidth = 1.4; c.strokeStyle = '#fff3a8'; c.beginPath(); c.ellipse(x, y - 0.6, 24, 5.6, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); c.restore();
 }
 
-// ---------- hair & beards
+// ---------- hair silhouettes, faces & beards (all relative to the face centre F)
 const strand = (c, segs, col, w = 1.3) => lines(c, segs, col, w);
 export const HAIR = {
-  jesusBack(c, hx, hy, k) { // long wavy hair behind head + shoulders
-    const p = P([['M', hx - 26, hy - 26], ['C', hx - 40, hy + 4, hx - 38, hy + 36, hx - 42, hy + 58], ['Q', hx - 36, hy + 56, hx - 34, hy + 64], ['Q', hx - 28, hy + 58, hx - 24, hy + 66], ['Q', hx - 18, hy + 58, hx - 12, hy + 62],
-      ['L', hx - 4, hy + 34], ['L', hx + 24, hy + 36], ['C', hx + 30, hy + 44, hx + 34, hy + 52, hx + 33, hy + 58], ['Q', hx + 38, hy + 50, hx + 40, hy + 54], ['C', hx + 44, hy + 30, hx + 40, hy + 4, hx + 32, hy - 18], ['Z']]);
-    ink(c, p, { fill: k.hairD, detail: (x) => strand(x, [[[hx - 30, hy], [hx - 36, hy + 30, hx - 32, hy + 56]], [[hx - 22, hy + 10], [hx - 26, hy + 40, hx - 20, hy + 58]], [[hx + 36, hy + 6], [hx + 38, hy + 30, hx + 35, hy + 50]]], k.hairC, 1.4) });
+  jesus: {
+    hairShape: (fx, fy) => P([ // big flowing mass: full dome, centre part, waves over the back shoulder, lock down beside the beard
+      ['M', fx + 3, fy - 33], ['C', fx + 16, fy - 36, fx + 27, fy - 28, fx + 28, fy - 14], ['C', fx + 30, fy - 2, fx + 28, fy + 10, fx + 26, fy + 18],
+      ['C', fx + 30, fy + 26, fx + 32, fy + 34, fx + 29, fy + 43], ['Q', fx + 25, fy + 48, fx + 20, fy + 44], ['Q', fx + 22, fy + 36, fx + 16, fy + 30],
+      ['L', fx - 18, fy + 26], ['C', fx - 22, fy + 32, fx - 28, fy + 34, fx - 34, fy + 38], ['C', fx - 40, fy + 42, fx - 44, fy + 40, fx - 48, fy + 44],
+      ['Q', fx - 54, fy + 50, fx - 62, fy + 47], ['Q', fx - 55, fy + 44, fx - 57, fy + 38], ['C', fx - 50, fy + 34, fx - 56, fy + 26, fx - 51, fy + 20],
+      ['C', fx - 47, fy + 14, fx - 54, fy + 6, fx - 50, fy - 2], ['C', fx - 52, fy - 18, fx - 42, fy - 34, fx - 26, fy - 40],
+      ['C', fx - 14, fy - 45, fx - 3, fy - 42, fx + 3, fy - 33], ['Z']]),
+    hairShadeFn: (x, fx, fy) => { x.beginPath(); x.moveTo(fx - 62, fy + 50); x.bezierCurveTo(fx - 40, fy + 20, fx - 38, fy - 10, fx - 46, fy - 40); x.lineTo(fx - 70, fy - 40); x.lineTo(fx - 70, fy + 50); x.fill(); },
+    hairStrands: (x, fx, fy, k) => {
+      strand(x, [[[fx - 4, fy - 36], [fx - 26, fy - 32, fx - 36, fy - 12]], [[fx - 12, fy - 30], [fx - 32, fy - 18, fx - 38, fy + 10]], [[fx - 24, fy - 18], [fx - 40, fy + 4, fx - 40, fy + 30]],
+        [[fx - 34, fy + 18], [fx - 42, fy + 32, fx - 54, fy + 40]], [[fx + 9, fy - 30], [fx + 19, fy - 26, fx + 21, fy - 12]], [[fx + 22, fy + 18], [fx + 25, fy + 28, fx + 24, fy + 38]]], k.hairL, 1.5);
+      lines(x, [[fx + 3, fy - 31], [fx + 2.5, fy - 22]], k.hairD, 1.4); // centre part
+    },
+    faceShape: (fx, fy) => P([ // small window; top edge sweeps up to the centre part
+      ['M', fx - 18, fy + 4], ['C', fx - 19, fy - 6, fx - 14, fy - 16, fx - 6, fy - 20], ['C', fx - 2, fy - 22, fx + 1, fy - 23, fx + 3, fy - 22],
+      ['C', fx + 8, fy - 23, fx + 14, fy - 21, fx + 17, fy - 17], ['C', fx + 20, fy - 12, fx + 20, fy - 2, fx + 19, fy + 8], ['C', fx + 18, fy + 20, fx + 12, fy + 28, fx + 2, fy + 28],
+      ['C', fx - 10, fy + 28, fx - 17, fy + 16, fx - 18, fy + 4], ['Z']]),
+    beard(c, fx, fy, k) {
+      const b = P([['M', fx - 19, fy + 6], ['C', fx - 15, fy + 11, fx - 9, fy + 12, fx - 4, fy + 10.5], ['C', fx + 1, fy + 9, fx + 4, fy + 11.5, fx + 8, fy + 10.5], ['C', fx + 13, fy + 9.5, fx + 18, fy + 9, fx + 21, fy + 3],
+        ['C', fx + 23, fy + 15, fx + 21, fy + 24, fx + 15, fy + 30], ['C', fx + 10, fy + 35, fx + 2, fy + 35.5, fx - 3, fy + 31], ['C', fx - 12, fy + 27, fx - 19, fy + 18, fx - 19, fy + 6], ['Z']]);
+      ink(c, b, { fill: k.beardC, shade: k.hairD, shadeFn: (x) => { x.beginPath(); x.ellipse(fx - 14, fy + 24, 9, 12, 0, 0, Math.PI * 2); x.fill(); }, detail: (x) => strand(x, [[[fx - 10, fy + 20], [fx - 8, fy + 27]], [[fx + 1, fy + 26], [fx + 2, fy + 32]], [[fx + 13, fy + 23], [fx + 12, fy + 29]]], k.hairL, 1.2) });
+      ink(c, P([['M', fx + 1, fy + 18.5], ['Q', fx + 8, fy + 24.5, fx + 15, fy + 17.5], ['Q', fx + 8, fy + 20.5, fx + 1, fy + 18.5], ['Z']]), { fill: '#f7d9c4', line: 1.6, stroke: '#3a1a0c' }); // smile
+      lines(c, [[[fx - 2, fy + 16.5], [fx + 3, fy + 13.5, fx + 8, fy + 15.5]], [[fx + 8, fy + 15.5], [fx + 13, fy + 13, fx + 18, fy + 16]]], k.hairD, 1.6); // moustache line
+    },
   },
-  jesusFront(c, hx, hy, k) { // centre-parted cap framing the face, flowing down behind the ear
-    const p = P([['M', hx - 30, hy + 30], ['C', hx - 36, hy + 10, hx - 34, hy - 18, hx - 24, hy - 32], ['C', hx - 14, hy - 44, hx + 14, hy - 46, hx + 26, hy - 34], ['C', hx + 34, hy - 26, hx + 37, hy - 10, hx + 34, hy + 6],
-      ['C', hx + 31, hy - 8, hx + 26, hy - 20, hx + 14, hy - 26], ['C', hx + 10, hy - 22, hx + 9, hy - 18, hx + 8, hy - 14], ['C', hx + 4, hy - 22, hx - 6, hy - 26, hx - 12, hy - 20],
-      ['C', hx - 16, hy - 12, hx - 16, hy - 4, hx - 14, hy + 2], ['C', hx - 20, hy + 6, hx - 22, hy + 18, hx - 18, hy + 30], ['Q', hx - 24, hy + 28, hx - 30, hy + 30], ['Z']]);
-    ink(c, p, { fill: k.hairC, shade: k.hairD, shadeFn: (x) => { x.beginPath(); x.ellipse(hx - 32, hy + 10, 12, 30, 0, 0, Math.PI * 2); x.fill(); },
-      detail: (x) => { strand(x, [[[hx - 22, hy - 30], [hx - 6, hy - 42, hx + 6, hy - 34]], [[hx + 12, hy - 38], [hx + 26, hy - 34, hx + 32, hy - 16]], [[hx - 28, hy - 12], [hx - 26, hy - 26, hx - 16, hy - 34]], [[hx - 26, hy + 2], [hx - 28, hy + 16, hx - 22, hy + 26]]], k.hairL, 1.5); } });
+  quiff: { // slick dark side-part with a tall proud quiff
+    hairShape: (fx, fy) => P([['M', fx - 19, fy + 14], ['C', fx - 30, fy + 12, fx - 33, fy - 4, fx - 31, fy - 16], ['C', fx - 29, fy - 31, fx - 17, fy - 39, fx - 5, fy - 39], ['C', fx + 3, fy - 53, fx + 25, fy - 57, fx + 32, fy - 43],
+      ['C', fx + 26, fy - 45, fx + 21, fy - 41, fx + 22, fy - 33], ['C', fx + 24, fy - 27, fx + 23, fy - 20, fx + 20, fy - 14], ['L', fx - 12, fy + 6], ['Z']]),
+    hairShadeFn: (x, fx, fy) => { x.beginPath(); x.ellipse(fx - 30, fy, 9, 26, 0, 0, Math.PI * 2); x.fill(); },
+    hairStrands: (x, fx, fy, k) => strand(x, [[[fx - 24, fy - 20], [fx - 10, fy - 34, fx + 12, fy - 44]], [[fx - 28, fy - 6], [fx - 18, fy - 24, fx + 2, fy - 32]], [[fx + 6, fy - 50], [fx + 22, fy - 54, fx + 30, fy - 46]]], k.hairL, 1.6),
+    faceShape: (fx, fy) => P([['M', fx - 18, fy + 4], ['C', fx - 19, fy - 6, fx - 16, fy - 16, fx - 10, fy - 20], ['C', fx - 2, fy - 25, fx + 12, fy - 24, fx + 18, fy - 19], ['C', fx + 21, fy - 10, fx + 21, fy + 2, fx + 20, fy + 9],
+      ['C', fx + 19, fy + 19, fx + 13, fy + 27, fx + 4, fy + 28], ['C', fx - 6, fy + 28, fx - 15, fy + 19, fx - 18, fy + 4], ['Z']]),
+    hairFront(c, fx, fy, k) { // side-swept lock over the forehead
+      ink(c, P([['M', fx - 12, fy - 20], ['C', fx - 2, fy - 28, fx + 14, fy - 28, fx + 20, fy - 19], ['C', fx + 12, fy - 22, fx + 2, fy - 20, fx - 4, fy - 14], ['C', fx - 6, fy - 17, fx - 9, fy - 19, fx - 12, fy - 20], ['Z']]), { fill: k.hairC, line: 2.2, detail: (x) => strand(x, [[fx - 6, fy - 20], [fx + 4, fy - 25, fx + 14, fy - 22]], k.hairL, 1.3) });
+    },
   },
-  jesusBeard(c, hx, hy, k) {
-    const p = P([['M', hx - 8, hy + 6], ['C', hx - 8, hy + 20, hx - 4, hy + 34, hx + 6, hy + 40], ['C', hx + 14, hy + 44, hx + 24, hy + 40, hx + 29, hy + 30], ['C', hx + 32, hy + 22, hx + 32, hy + 12, hx + 31, hy + 6],
-      ['C', hx + 28, hy + 12, hx + 24, hy + 14, hx + 18, hy + 14], ['C', hx + 12, hy + 13, hx + 8, hy + 15, hx + 2, hy + 14], ['C', hx - 2, hy + 12, hx - 5, hy + 9, hx - 8, hy + 6], ['Z']]);
-    ink(c, p, { fill: k.beardC, shade: k.hairD, shadeFn: (x) => x.fillRect(hx - 10, hy + 32, 50, 14), detail: (x) => strand(x, [[[hx + 2, hy + 28], [hx + 4, hy + 35]], [[hx + 13, hy + 31], [hx + 13, hy + 38]], [[hx + 23, hy + 28], [hx + 22, hy + 34]]], k.hairL, 1.2) });
-    // mouth inside the beard: smile with teeth
-    ink(c, P([['M', hx + 9, hy + 21], ['Q', hx + 17, hy + 29, hx + 25, hy + 20], ['Q', hx + 17, hy + 24, hx + 9, hy + 21], ['Z']]), { fill: '#fff8f0', line: 1.6, stroke: '#3a1a0c' });
-    // moustache
-    ink(c, P([['M', hx + 3, hy + 19], ['C', hx + 8, hy + 13, hx + 14, hy + 14, hx + 17, hy + 17], ['C', hx + 21, hy + 14, hx + 27, hy + 13, hx + 30, hy + 18], ['C', hx + 24, hy + 18, hx + 20, hy + 19, hx + 17, hy + 21], ['C', hx + 13, hy + 19, hx + 8, hy + 19, hx + 3, hy + 19], ['Z']]), { fill: k.beardC, line: 1.8 });
-  },
-  quiff(c, hx, hy, k) { // slick black side part with a tall proud quiff
-    const p = P([['M', hx - 28, hy + 16], ['C', hx - 34, hy - 10, hx - 26, hy - 34, hx - 6, hy - 40], ['C', hx + 4, hy - 56, hx + 32, hy - 58, hx + 40, hy - 42], ['C', hx + 32, hy - 44, hx + 26, hy - 40, hx + 28, hy - 28],
-      ['C', hx + 18, hy - 32, hx + 2, hy - 28, hx - 6, hy - 20], ['C', hx - 12, hy - 12, hx - 14, hy - 4, hx - 13, hy + 2], ['C', hx - 18, hy + 4, hx - 20, hy + 12, hx - 18, hy + 18], ['Q', hx - 24, hy + 14, hx - 28, hy + 16], ['Z']]);
-    ink(c, p, { fill: k.hairC, shade: k.hairD, shadeFn: (x) => x.fillRect(hx - 40, hy - 10, 22, 34), detail: (x) => strand(x, [[[hx - 22, hy - 22], [hx - 6, hy - 36, hx + 18, hy - 44]], [[hx - 26, hy - 6], [hx - 14, hy - 24, hx + 8, hy - 32]], [[hx + 10, hy - 50], [hx + 26, hy - 54, hx + 34, hy - 46]]], k.hairL, 1.6) });
-  },
-  ginger(c, hx, hy, k) { // messy ginger curls
-    const R = rng(7), p = new Path2D(); let first = true;
-    for (let a = 0.86 * Math.PI; a <= 2.14 * Math.PI; a += 0.2) {
-      const r = 33 + R() * 6, px = hx + 2 + Math.cos(a) * r, py = hy - 6 + Math.sin(a) * (r - 1);
-      if (first) { p.moveTo(px, py); first = false; } else p.quadraticCurveTo(hx + 2 + Math.cos(a - 0.1) * (r + 8), hy - 6 + Math.sin(a - 0.1) * (r + 7), px, py);
-    }
-    p.quadraticCurveTo(hx + 30, hy - 18, hx + 22, hy - 20); p.quadraticCurveTo(hx + 14, hy - 12, hx + 6, hy - 22); p.quadraticCurveTo(hx - 2, hy - 12, hx - 10, hy - 16);
-    p.quadraticCurveTo(hx - 14, hy - 4, hx - 13, hy + 2); p.quadraticCurveTo(hx - 20, hy + 6, hx - 18, hy + 16); p.quadraticCurveTo(hx - 26, hy + 14, hx - 30, hy + 14); p.closePath();
-    ink(c, p, { fill: k.hairC, shade: k.hairD, shadeFn: (x) => x.fillRect(hx - 42, hy - 12, 24, 34), detail: (x) => { const r2 = rng(3); for (let i = 0; i < 10; i++) { const ax = hx - 24 + r2() * 46, ay = hy - 36 + r2() * 20; strand(x, [[ax, ay], [ax + 4, ay - 4, ax + 7, ay + 1]], k.hairL, 1.4); } } });
-    c.save(); c.fillStyle = 'rgba(176,90,50,.65)'; for (const [fx, fy] of [[0, 10], [4, 12], [24, 10], [27, 12], [2, 14]]) c.fill(ell(hx + fx, hy + fy, 0.95, 0.95)); c.restore();
+  ginger: { // big messy curl cloud + curls over the forehead
+    hairDraw(c, fx, fy, k) { // union of round curl bumps, one shared outline (stroke pass, then fill pass)
+      const cx = fx - 6, cy = fy - 12, R = rng(7), bumps = [[cx, cy, 27]];
+      for (let a = 0.6 * Math.PI; a <= 2.4 * Math.PI; a += 0.26) { const r = 25 + R() * 3; bumps.push([cx + Math.cos(a) * r, cy + Math.sin(a) * (r - 2), 8 + R() * 2.5]); }
+      c.save(); c.fillStyle = INK; for (const [x, y, r] of bumps) c.fill(ell(x, y, r + 2.4, r + 2.4));
+      c.fillStyle = k.hairC; for (const [x, y, r] of bumps) c.fill(ell(x, y, r, r));
+      c.fillStyle = k.hairD; for (const [x, y, r] of bumps) if (x < cx - 14) c.fill(ell(x + 1.5, y + 1, r * 0.8, r * 0.8));
+      const r2 = rng(3); for (let i = 0; i < 14; i++) { const ax = cx - 26 + r2() * 46, ay = cy - 26 + r2() * 30; strand(c, [[ax, ay], [ax + 3.5, ay - 4, ax + 7, ay]], k.hairL, 1.4); }
+      c.restore();
+    },
+    hairShadeFn: (x, fx, fy) => { x.beginPath(); x.ellipse(fx - 32, fy - 6, 10, 26, 0, 0, Math.PI * 2); x.fill(); },
+    hairStrands: (x, fx, fy, k) => { const r2 = rng(3); for (let i = 0; i < 12; i++) { const ax = fx - 34 + r2() * 48, ay = fy - 40 + r2() * 30; strand(x, [[ax, ay], [ax + 4, ay - 4, ax + 7, ay + 1]], k.hairL, 1.4); } },
+    hairFront(c, fx, fy, k) {
+      for (const [x, y, r] of [[-14, -18, 6.5], [-5, -22, 6.5], [5, -23, 6], [14, -20, 5.5]]) ink(c, ell(fx + x, fy + y, r, r * 0.9), { fill: k.hairC, line: 2.2, detail: (q) => strand(q, [[fx + x - 2, fy + y + 1], [fx + x, fy + y - 3, fx + x + 3, fy + y]], k.hairL, 1.2) });
+      c.save(); c.fillStyle = 'rgba(176,90,50,.65)'; for (const [a, b] of [[-11, 5], [-7, 7], [15, 4], [18, 6], [-9, 9]]) c.fill(ell(fx + a, fy + b, 0.9, 0.9)); c.restore();
+    },
   },
 };
 
@@ -220,7 +240,7 @@ export const CAST = {
     ...base, skin: '#f2cdac', skinShade: '#dcae8a', skinDeep: '#b38462', robe: '#fdf6e6', robeShade: '#e3d2b4', robeDeep: '#cdb894', fold: '#c4a982', rim: 'rgba(255,255,255,.7)',
     sleeve: 0.86, sleeveW2: 29, eyes: 'white', expr: 'smile', halo: true, nailMark: true, sandal: '#735239',
     hairC: '#7b5131', hairD: '#5a3820', hairL: '#a3734a', beardC: '#6a4429', browC: '#5a3820',
-    hair: HAIR.jesusFront, hairBack: null, hairBackLayer: HAIR.jesusBack, beard: HAIR.jesusBeard,
+    ...HAIR.jesus,
     paintBody(c) { // red mantle over the back shoulder + wide red waist wrap + rope belt
       ink(c, P([['M', 6, -200], ['L', 18, -194], ['L', -18, -140], ['L', -28, -146], ['Z']]), { fill: '#b1332a', shade: '#8a2a22', shadeFn: (x) => x.fillRect(-32, -160, 12, 30), detail: (x) => lines(x, [[[12, -194], [-20, -146]]], '#d54b38', 1.4) });
       ink(c, P([['M', -27, -146], ['Q', -2, -141, 23, -147], ['L', 24, -126], ['Q', -2, -120, -28, -124], ['Z']]), { fill: '#bf3e38', shade: '#8f2c25', shadeFn: (x) => x.fillRect(-32, -131, 60, 8), detail: (x) => lines(x, [[[-24, -137], [-2, -133, 20, -139]]], '#d9584a', 1.3) });
@@ -230,7 +250,7 @@ export const CAST = {
   },
   proud: { // royal purple robe, gold trim, gold collar chain, hand mirror
     ...base, skin: '#f6d6b8', skinShade: '#e2b893', skinDeep: '#bd916d', robe: '#6c4c90', robeShade: '#553a75', robeDeep: '#432c5e', fold: '#4a3268', rim: 'rgba(190,160,230,.55)',
-    expr: 'smug', hairC: '#2d2433', hairD: '#1c1520', hairL: '#55496a', browC: '#2b2230', hair: HAIR.quiff, sandal: '#5e432c', strap: '#8a6a3a', handB: 'fist',
+    expr: 'smug', hairC: '#2d2433', hairD: '#1c1520', hairL: '#55496a', browC: '#2b2230', ...HAIR.quiff, sandal: '#5e432c', strap: '#8a6a3a', handB: 'fist',
     hemDetail(x) { x.fillStyle = '#e2b14a'; x.fill(P([['M', -40, -30], ['Q', -2, -22, 36, -30], ['L', 36, -14], ['L', -40, -14], ['Z']])); lines(x, [[-40, -30], [-2, -22, 36, -30]], INK, 2); },
     paintBody(c) {
       ink(c, P([['M', -27, -134], ['Q', -2, -128, 24, -136], ['L', 24.5, -125], ['Q', -2, -117, -27.5, -123], ['Z']]), { fill: '#e2b14a', shade: '#b8862c', shadeFn: (x) => x.fillRect(-32, -128, 14, 14), detail: (x) => lines(x, [[-24, -131], [-2, -126, 22, -133]], '#fff0b0', 1.2) });
@@ -246,7 +266,7 @@ export const CAST = {
   },
   anxious: { // rust-orange tunic, olive sash, patched hem, ginger curls
     ...base, skin: '#f6d6b8', skinShade: '#e2b893', skinDeep: '#bd916d', robe: '#c46e36', robeShade: '#a05427', robeDeep: '#7e3f1c', fold: '#8e4720', rim: 'rgba(255,190,140,.45)',
-    sleeve: 0.35, expr: 'worried', hairC: '#c8602a', hairD: '#9a4518', hairL: '#ec8d50', browC: '#9a4518', hair: HAIR.ginger, sandal: '#5e432c', strap: '#6a4a30',
+    sleeve: 0.35, expr: 'worried', hairC: '#c8602a', hairD: '#9a4518', hairL: '#ec8d50', browC: '#9a4518', ...HAIR.ginger, sandal: '#5e432c', strap: '#6a4a30',
     hemDetail(x) { lines(x, [[[-36, -27], [-28, -21], [-20, -26], [-12, -20], [-4, -25], [4, -19], [12, -24], [20, -19], [28, -24], [34, -20]]], '#8e4720', 1.3); },
     paintBody(c) {
       ink(c, P([['M', -27, -130], ['Q', -2, -125, 24, -132], ['L', 24.5, -121], ['Q', -2, -114, -27.5, -119], ['Z']]), { fill: '#6f7a3a', shade: '#545d2a', shadeFn: (x) => x.fillRect(-32, -126, 14, 14) });
