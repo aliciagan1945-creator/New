@@ -199,6 +199,8 @@ function hearts(t) {
 
 // ---------------------------------------------------------------- FX
 const SHAKES = [[0.12, 9, 0.5], [4.85, 7, 0.35], [9.15, 6, 0.3], [12.0, 5, 0.35], [10.65, 4, 0.3], [17.4, 8, 0.45], [23.0, 6, 0.3]];
+const PUNCH = [[0.12, 0.07, 0.45, 372, 820], [4.75, 0.09, 0.4, 230, 800], [9.15, 0.06, 0.35, 610, 860], [12.0, 0.05, 0.35, 520, 820], [17.4, 0.08, 0.5, 360, 820]];
+function punchAt(t) { let z = 1, fx = 360, fy = 800; for (const [t0, a, d, x, y] of PUNCH) { const u = t - t0; if (u < 0 || u > d) continue; const k = a * Math.pow(1 - u / d, 2); if (k > z - 1) { z = 1 + k; fx = x; fy = y; } } return [z, fx, fy]; }
 function shakeAt(t) { let x = 0, y = 0; for (const [t0, amp, d] of SHAKES) { const a = t - t0; if (a < 0 || a > d) continue; const k = amp * (1 - a / d); x += Math.sin(a * 71) * k; y += Math.cos(a * 53) * k * 0.7; } return [x, y]; }
 function roarLines(c, x, y, dir, a) { if (a < 0.6) return; c.save(); c.globalAlpha = (a - 0.6) / 0.4; for (let i = -2; i <= 2; i++) { const ang = i * 0.28; lines(c, [[x + dir * Math.cos(ang) * 30, y + Math.sin(ang) * 30], [x + dir * Math.cos(ang) * 62, y + Math.sin(ang) * 62]], '#ffffff', 3.4); } c.restore(); }
 function dust(c, x, y, age, size = 1) { if (age < 0 || age > 0.8) return; const R = rng(Math.round(x + y)), a = 1 - age / 0.8; for (let i = 0; i < 9; i++) { const dx = (R() - 0.5) * 2, r = (10 + R() * 14) * size * (0.6 + age), px = x + dx * (40 + age * 90) * size, py = y - 6 - R() * 18 * size - age * 20; c.globalAlpha = a * 0.75; ink(c, ell(px, py, r, r * 0.7), { fill: '#b59a76', line: 2 }); } c.globalAlpha = 1; }
@@ -240,15 +242,28 @@ function ctaOverlay(c, t) { // unskippable comment CTA: pulsing comment bubble +
   c.restore();
 }
 
+function embers(c, t, gold) { // torch embers rising + dust motes drifting in the light beam
+  const R = rng(77);
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 26; i++) { const tx = R() < 0.5 ? 120 : 600, sp = 40 + R() * 50, ph = R() * 10, u = ((t * sp / 260) + ph) % 1, x = tx + Math.sin((t + ph) * 2.2) * 14 + (R() - 0.5) * 40, y = 600 - u * 260; c.globalAlpha = (1 - u) * 0.9; c.fillStyle = gold > 0.5 ? '#fff1b0' : '#ffb050'; c.fill(ell(x, y, 1.6 + R(), 1.6 + R())); }
+  for (let i = 0; i < 34; i++) { const ph = R() * 50, x = 360 + (R() - 0.5) * 300 + Math.sin(t * 0.6 + ph) * 18, y = 480 + ((R() * 420 + t * (8 + R() * 10)) % 420); c.globalAlpha = 0.25 + 0.35 * Math.abs(Math.sin(t + ph)); c.fillStyle = gold > 0.5 ? '#ffe9a8' : '#c8d6ff'; c.fill(ell(x, y, 1.2, 1.2)); }
+  c.restore();
+}
+function speedLines(c, t, x, y, a) { if (a <= 0) return; const R = rng(Math.floor(t * 20)); c.save(); c.globalAlpha = a; c.strokeStyle = '#ffffff'; for (let i = 0; i < 40; i++) { const ang = R() * Math.PI * 2, r0 = 260 + R() * 120, r1 = r0 + 160 + R() * 300; c.lineWidth = 1 + R() * 3; c.beginPath(); c.moveTo(x + Math.cos(ang) * r0, y + Math.sin(ang) * r0); c.lineTo(x + Math.cos(ang) * r1, y + Math.sin(ang) * r1); c.stroke(); } c.restore(); }
+function grade(c, t, gold) { // cinematic grade: cool shadows / warm light, strong vignette
+  const v = c.createRadialGradient(360, 760, 260, 360, 760, 820); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(${gold > 0.5 ? '40,10,0' : '0,4,20'},${0.55 - gold * 0.15})`); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  c.save(); c.globalCompositeOperation = 'soft-light'; c.fillStyle = gold > 0.01 ? `rgba(255,170,60,${0.35 * gold})` : 'rgba(0,0,0,0)'; c.fillRect(0, 0, W, H); c.fillStyle = `rgba(40,90,160,${0.3 * (1 - gold)})`; c.fillRect(0, 0, W, H); c.restore();
+}
+function impactFrame(c, t) { for (const t0 of [4.75, 17.4]) if (t >= t0 && t < t0 + 3 / FPS) { c.save(); c.globalCompositeOperation = 'difference'; c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.restore(); } }
 // ---------------------------------------------------------------- frame
 let FRAME0 = null;
 function person(o) { const { k, st } = o; if (!st.rot) return drawChar(c, k, st); c.save(); c.translate(st.x, st.y); c.rotate(st.rot); drawChar(c, k, { ...st, x: 0, y: 0 }); c.restore(); }
 function drawWorld(t) {
-  const gold = sm(seg(t, 15.8, 17.1)), [sx, sy] = shakeAt(t);
-  c.setTransform(1, 0, 0, 1, sx * S, sy * S); c.drawImage(DEN_N, 0, 0);
+  const gold = sm(seg(t, 15.8, 17.1)), [sx0, sy0] = shakeAt(t), [z, zx, zy] = punchAt(t), sx = sx0 + zx * (1 - z), sy = sy0 + zy * (1 - z);
+  c.setTransform(z, 0, 0, z, sx * S, sy * S); c.drawImage(DEN_N, 0, 0);
   if (gold > 0) { c.globalAlpha = gold; c.drawImage(DEN_G, 0, 0); c.globalAlpha = 1; }
-  c.setTransform(S, 0, 0, S, sx * S, sy * S);
-  torch(c, 120, t); torch(c, 600, t);
+  c.setTransform(S * z, 0, 0, S * z, sx * S, sy * S);
+  torch(c, 120, t); torch(c, 600, t); embers(c, t, gold);
   const J = jesus(t), Bf = boastful(t), Sc = scared(t), LA = lionA(t), LB = lionB(t);
   c.save(); c.globalCompositeOperation = 'lighter';
   c.save(); c.translate(360, 40); c.scale(0.6, 1); const beam = c.createLinearGradient(0, 0, 0, 900); beam.addColorStop(0, `rgba(170,190,240,${0.22 + gold * 0.3})`); beam.addColorStop(1, 'rgba(170,190,240,0)'); c.fillStyle = beam; c.beginPath(); c.moveTo(-110, 0); c.lineTo(110, 0); c.lineTo(260, 900); c.lineTo(-260, 900); c.fill(); c.restore();
@@ -279,8 +294,12 @@ function drawWorld(t) {
   badge(c, 210, 606, 'SAFE', '#5bbf6a', t - 20.9);
   badge(c, 540, 606, 'SAVED', '#4aa8d8', t - 22.2);
   graceStamp(c, t, 23.0, 500);
+  speedLines(c, t, 300, 820, t > 4.45 && t < 4.95 ? 0.85 : 0);
+  speedLines(c, t, 360, 800, t > 14.8 && t < 17.4 ? 0.55 * sm(seg(t, 14.8, 15.0)) : 0);
+  speedLines(c, t, 360, 700, t > 16.6 && t < 17.45 ? 0.7 : 0);
   // slow-mo vignette during the pounce
   if (t > 14.8 && t < 17.5) { const a = sm(seg(t, 14.8, 15.1)) * (1 - sm(seg(t, 17.3, 17.5))) * 0.55; const v = c.createRadialGradient(360, 760, 200, 360, 760, 700); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`); c.fillStyle = v; c.fillRect(0, 0, W, H); }
+  grade(c, t, gold); impactFrame(c, t);
   if (t > 17.38 && t < 17.6) { c.fillStyle = `rgba(255,245,210,${0.85 * (1 - seg(t, 17.38, 17.6))})`; c.fillRect(0, 0, W, H); } // landing flash
 }
 function renderFrame(f, fmt = 'png', q = 0.95) {
@@ -295,6 +314,29 @@ function renderFrame(f, fmt = 'png', q = 0.95) {
   return fmt === 'none' ? '' : out.toDataURL(fmt === 'jpeg' ? 'image/jpeg' : 'image/png', q);
 }
 window.renderFrame = renderFrame;
+window.renderThumbArt = () => { // reference-style thumbnail: saturated sunburst, huge close-up cast, one clear emotion, no text
+  c.setTransform(S, 0, 0, S, 0, 0); c.clearRect(0, 0, W, H);
+  const g = c.createRadialGradient(360, 470, 20, 360, 560, 900); g.addColorStop(0, '#fff3b0'); g.addColorStop(0.18, '#ffc247'); g.addColorStop(0.42, '#ff6a2c'); g.addColorStop(0.7, '#c21f4f'); g.addColorStop(1, '#3a0d4f');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.globalCompositeOperation = 'soft-light'; c.translate(360, 470); for (let i = 0; i < 24; i++) { c.rotate(Math.PI / 12); c.fillStyle = i % 2 ? 'rgba(255,255,255,.35)' : 'rgba(120,0,60,.25)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-90, -1400); c.lineTo(90, -1400); c.fill(); } c.restore();
+  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 360, 470, 330, 'rgba(255,236,170,.9)'); c.restore();
+  // den arch silhouette + grate light
+  c.fillStyle = '#2a0a33'; c.fill(P([['M', 0, 1280], ['L', 0, 980], ['C', 120, 940, 220, 1010, 360, 1000], ['C', 500, 990, 600, 930, 720, 970], ['L', 720, 1280], ['Z']]));
+  c.fillStyle = 'rgba(40,8,50,.85)'; for (const x of [40, 680]) { c.beginPath(); c.moveTo(x - 40, 1280); c.lineTo(x - 30, 700); c.quadraticCurveTo(x, 680, x + 30, 700); c.lineTo(x + 40, 1280); c.fill(); }
+  // Jesus descending, arms open, big
+  drawChar(c, CAST.jesus, { x: 360, y: 810, scale: 1.75, shF: 1.75, elF: 0.35, shB: -1.75, elB: -0.35, tilt: 0.02 });
+  // roaring lion, huge, bottom-left
+  drawLion(c, { x: -60, y: 1290, scale: 2.45, face: 1, roar: 1, crouch: 0.2, tilt: -0.12, t: 1.3 });
+  roarLines(c, 420, 980, 1, 1);
+  // SCARED, huge close-up, bottom-right, crying + sweat
+  drawChar(c, { ...SCARED, expr: 'worried' }, { x: 610, y: 1390, scale: 2.35, face: -1, shF: 0.4, elF: 2.85, shB: 0.4, elB: 2.4, tilt: 0.12 });
+  for (const [x, y, sc] of [[505, 720, 2.2], [690, 700, 1.7]]) ink(c, P([['M', x, y - 9 * sc], ['C', x + 6 * sc, y, x + 5 * sc, y + 6 * sc, x, y + 6 * sc], ['C', x - 5 * sc, y + 6 * sc, x - 6 * sc, y, x, y - 9 * sc], ['Z']]), { fill: '#bfe2ff', line: 3 });
+  tremble(c, 600, 820); lines(c, [[[470, 700], [458, 720, 470, 740]], [[455, 692], [440, 720, 455, 748]]], '#ffffff', 4);
+  // broken spear + helmet on the floor = BOASTFUL already down
+  c.save(); c.translate(430, 1210); c.rotate(-0.25); c.lineCap = 'round'; c.beginPath(); c.moveTo(-60, 0); c.lineTo(50, 0); c.strokeStyle = INK; c.lineWidth = 14; c.stroke(); c.strokeStyle = '#9a6a3a'; c.lineWidth = 8; c.stroke(); c.restore();
+  const v = c.createRadialGradient(360, 640, 380, 360, 640, 900); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(30,0,30,.55)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  return out.toDataURL('image/jpeg', 0.95);
+};
 window.renderThumb = (t = 15.3) => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W * S, H * S); drawWorld(t); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(CARD_IMG[0], 0, 0); return out.toDataURL('image/jpeg', 0.95); };
 await document.fonts.load('600 38px Barlow'); await document.fonts.load('900 56px Barlow'); await document.fonts.load('800 28px Barlow'); await document.fonts.load('800 25px Barlow'); await document.fonts.ready;
 CARD_IMG = CARDS.map((cd) => offscreen((x) => paintCard(x, cd)));
