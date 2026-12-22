@@ -2,6 +2,8 @@
 // Local space = 720-design px, origin at the feet (ground contact), y grows down, character faces RIGHT (3/4 view).
 // Rig: articulated arms (shoulder + elbow), head tilt, body lean; everything else is drawn as illustrated shapes.
 import { INK, P, ell, ink, lines, rng } from './paint.js';
+import { jesusHeadBack, jesusHeadFront, jesusHalo, JESUS_SKIN } from './jesus_head.js';
+const HEAD_F = [4, -238];
 
 const dirv = (a) => [Math.sin(a), Math.cos(a)]; // angle 0 = straight down, + = forward (toward facing side)
 const add = (p, v, s = 1) => [p[0] + v[0] * s, p[1] + v[1] * s];
@@ -85,6 +87,7 @@ function foot(c, x, k, back) {
 // 1 hair silhouette (big, frames everything) → 2 face window (small skin shape, top edge = fringe line)
 // → 3 ear → 4 eyes / brows / blush / nose → 5 beard + mouth + moustache → 6 front locks / fringe curls
 function head(c, F, k, t) {
+  if (k.headFront) return k.headFront(c, F, k);
   const [fx, fy] = F;
   if (k.hairDraw) k.hairDraw(c, fx, fy, k); else ink(c, k.hairShape(fx, fy), { fill: k.hairC, shade: k.hairD, shadeFn: (x) => k.hairShadeFn && k.hairShadeFn(x, fx, fy), detail: (x) => k.hairStrands && k.hairStrands(x, fx, fy, k) });
   const faceP = (k.faceShape || defaultFace)(fx, fy);                  // layer 2
@@ -103,19 +106,15 @@ function defaultFace(fx, fy) { // forehead under a soft hairline, cheek, jaw tap
 function face(c, fx, fy, k) {
   const e = k.expr || 'smile', dark = '#24110a', E1 = [fx - 3, fy - 2], E2 = [fx + 12, fy - 2.5];
   c.save(); c.globalAlpha = 0.36; c.fillStyle = '#ef8d86'; c.fill(ell(fx - 9, fy + 7, 4.6, 2.8)); c.fill(ell(fx + 17, fy + 6, 3.4, 2.5)); c.restore();
-  const brow = (p, tilt, dy = -9.5, w = 4.2) => lines(c, [[p[0] - w, p[1] + dy - tilt], [p[0], p[1] + dy - 1.3 - tilt * 0.2, p[0] + w, p[1] + dy + tilt]], k.browC || '#4a2a16', 1.9);
-  const eye = (p, s = 1) => { // big dark oval with a thin white rim + glint (reference eyes)
-    ink(c, ell(p[0], p[1], 4.4 * s, 5.9 * s), { fill: '#ffffff', line: 1.3, stroke: dark });
-    c.fillStyle = dark; c.fill(ell(p[0] + 0.6, p[1] + 0.5, 3.4 * s, 4.9 * s));
-    c.fillStyle = '#ffffff'; c.fill(ell(p[0] + 1.3, p[1] - 1.3, 0.8, 1.0));
-  };
+  const brow = (p, tilt, dy = -10.5, w = 4.4) => lines(c, [[p[0] - w, p[1] + dy - tilt], [p[0], p[1] + dy - 1.6 - tilt * 0.2, p[0] + w, p[1] + dy + tilt]], '#1c0600', 1.7);
+  const eye = (p, s = 1, far = false) => { c.fillStyle = '#2a0b00'; c.fill(ell(p[0], p[1], (far ? 2.2 : 3.0) * s, (far ? 4.3 : 4.6) * s)); }; // solid dark oval, no white (measured)
   if (e === 'smug') {
     for (const [p, sc] of [[E1, 1], [E2, 0.92]]) { c.fillStyle = dark; c.fill(P([['M', p[0] - 3.8 * sc, p[1] - 0.2], ['L', p[0] + 3.8 * sc, p[1] - 1.2], ['C', p[0] + 3.6 * sc, p[1] + 3.8 * sc, p[0] - 3.6 * sc, p[1] + 4 * sc, p[0] - 3.8 * sc, p[1] - 0.2], ['Z']])); }
     lines(c, [[[E1[0] - 4.5, E1[1] - 0.6], [E1[0] + 4.5, E1[1] - 2]], [[E2[0] - 4, E2[1] - 1.4], [E2[0] + 4, E2[1] - 2.6]]], dark, 2);
     brow(E1, -1.4, -8.5); brow(E2, -2.2, -9);
   } else {
-    eye(E1, e === 'worried' ? 1.08 : 1); eye(E2, e === 'worried' ? 1.0 : 0.92);
-    if (e === 'worried') { brow(E1, -2.4, -10.5); brow(E2, 2.4, -10.5, 3.8); } else { brow(E1, 0); brow(E2, 0, -9.5, 3.8); }
+    eye(E1, e === 'worried' ? 1.12 : 1); eye(E2, e === 'worried' ? 1.08 : 1, true);
+    if (e === 'worried') { brow(E1, -2.4, -11.5); brow(E2, 2.4, -11.5, 3.6); } else { brow(E1, 0); brow(E2, 0, -10, 3.2); }
   }
   if (!k.beard) lines(c, [[fx + 16, fy + 3], [fx + 18.5, fy + 7.5, fx + 15, fy + 8.5]], k.skinDeep, 1.4); // small nose tick
 }
@@ -151,14 +150,15 @@ export function drawChar(c, k, s) {
   c.save(); c.translate(st.x, st.y); c.scale(st.flip ? -st.scale : st.scale, st.scale);
   foot(c, -14, k, true);
   c.save(); c.rotate(st.lean);
+  if (k.headBack) { c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); k.headBack(c, HEAD_F, k); c.restore(); }
   const shB = [-17, -188], shF = [10, -186];
   arm(c, shB, st.shB, st.elB, k, true);
   c.restore();
   foot(c, 3, k, false);
   c.save(); c.rotate(st.lean);
   body(c, k);
-  c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); head(c, [4, -238], k, st.t);
-  if (k.halo) halo(c, -4, -291);
+  c.save(); c.translate(0, -204); c.rotate(st.tilt); c.translate(0, 204); head(c, HEAD_F, k, st.t);
+  if (k.halo) jesusHalo(c, HEAD_F[0] + 3 - 11.5, HEAD_F[1] + 1 - 58); // measured: halo centre = eye line - (11.5, 58)
   c.restore();
   const A = arm(c, shF, st.shF, st.elF, k, false);
   if (k.prop) k.prop(c, A, st);
@@ -237,10 +237,10 @@ export const HAIR = {
 const base = { strap: '#7c5a3e', sandal: '#6e5240', sleeve: 0.55, sleeveW0: 21, sleeveW1: 22, sleeveW2: 27, handF: 'open', handB: 'open' };
 export const CAST = {
   jesus: {
-    ...base, skin: '#f2cdac', skinShade: '#dcae8a', skinDeep: '#b38462', robe: '#fdf6e6', robeShade: '#e3d2b4', robeDeep: '#cdb894', fold: '#c4a982', rim: 'rgba(255,255,255,.7)',
+    ...base, skin: JESUS_SKIN, skinShade: '#e0ae84', skinDeep: '#b88a62', robe: '#fdf6e6', robeShade: '#e3d2b4', robeDeep: '#cdb894', fold: '#c4a982', rim: 'rgba(255,255,255,.7)',
     sleeve: 0.86, sleeveW2: 29, eyes: 'white', expr: 'smile', halo: true, nailMark: true, sandal: '#735239',
     hairC: '#7b5131', hairD: '#5a3820', hairL: '#a3734a', beardC: '#6a4429', browC: '#5a3820',
-    ...HAIR.jesus,
+    headBack: (c, F) => jesusHeadBack(c, F), headFront: (c, F) => jesusHeadFront(c, F),
     paintBody(c) { // red mantle over the back shoulder + wide red waist wrap + rope belt
       ink(c, P([['M', 6, -200], ['L', 18, -194], ['L', -18, -140], ['L', -28, -146], ['Z']]), { fill: '#b1332a', shade: '#8a2a22', shadeFn: (x) => x.fillRect(-32, -160, 12, 30), detail: (x) => lines(x, [[[12, -194], [-20, -146]]], '#d54b38', 1.4) });
       ink(c, P([['M', -27, -146], ['Q', -2, -141, 23, -147], ['L', 24, -126], ['Q', -2, -120, -28, -124], ['Z']]), { fill: '#bf3e38', shade: '#8f2c25', shadeFn: (x) => x.fillRect(-32, -131, 60, 8), detail: (x) => lines(x, [[[-24, -137], [-2, -133, 20, -139]]], '#d9584a', 1.3) });
