@@ -13,6 +13,7 @@ Each character and object has two files with the same name:
 | `backgrounds/` | hills, wheat_field, dusk_sky, cave, ground, flood, storm_sky |
 | `scenes/` | farm_tornado: the approved picture, built only from the files above |
 | `core/` | `film.hpp` = fast renderer for moving pictures (free camera, firelight, haze, flash). The rest: shared drawing code and the style numbers from `../../style.md` |
+| `core/camera.hpp` | camera movement that never stops. Curves (`peak`, `softPeak`, `longBrake`, `lateStart`, `geo`), `Track` (moves that overlap) and `glide` (arrives on a word, then drifts). Rules from https://paullabs.github.io/historias-em-codigo/movimento.md. Check a film with `episodes/dumbest_man_cavemen/camera_check.py`. |
 
 **Make a new scene:** copy `scenes/farm_tornado.cpp`, include the items you want and place each one with `item.at({x, y, z}, turn, tilt, size)`.
 
