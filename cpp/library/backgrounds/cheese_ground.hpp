@@ -1,9 +1,10 @@
 // BACKGROUND: the Moon's ground: cheese with real holes under grey dust. clean: radius around wipe where the dust is gone (big number = all cheese). crackW: width of the crack along z at x = crackX.
 #pragma once
 #include "../core/core.hpp"
-struct CheeseGround : Item { V wipe; float clean=0,crackW=0,crackX=0; std::vector<K> keepOut; float curve=.010f; enum { TOP, PIT, DEEP };      // keepOut: places without holes (feet)
+struct CheeseGround : Item { V wipe; float clean=0,crackW=0,crackX=0; std::vector<K> keepOut,extra; float curve=.010f; enum { TOP, PIT, DEEP };      // keepOut: places without holes (feet); extra: holes put by hand
   static float jag(float z){ return .30f*sinf(z*1.3f)+.16f*sinf(z*3.1f+1); }
   void shape(Hit&h,V q) const override { float r2=q.x*q.x+q.z*q.z; float y=q.y+curve*r2/(1+.03f*sqrtf(r2))-.05f*sinf(q.x*.8f)*sinf(q.z*.7f); float d=y; int id=TOP; const float G=2.1f; int ci=floorf(q.x/G),cj=floorf(q.z/G); if(y<1.6f) for(int i=ci-1;i<=ci+1;i++)for(int j=cj-1;j<=cj+1;j++){ if(hash(i,j,1)<.22f) continue; float R=.24f+.52f*hash(i,j,2)*hash(i,j,6); V c{(i+.25f+.5f*hash(i,j,3))*G,R*.28f,(j+.25f+.5f*hash(i,j,4))*G}; bool no=false; for(auto&k:keepOut) if(hypotf(c.x-k.c.x,c.z-k.c.z)<k.r+R) no=true; if(no) continue; float p=R-len(V(q.x-c.x,y-c.y,q.z-c.z)); if(p>d){ d=p; id=PIT; } }
+    for(auto&k:extra){ float p=k.r-len(V(q.x-k.c.x,y-k.c.y,q.z-k.c.z)); if(p>d){ d=p; id=PIT; } }
     if(crackW>0){ float x=fabsf(q.x-crackX-jag(q.z))-crackW; float p=max(-x*.7f,-(y+6)); if(p>d){ d=p; id=DEEP; } } add(h,d*.85f,id); }
   Mat paint(const Hit&h,V q) const override { const V S{.70f,.56f,.60f}; if(h.id==DEEP) return{mix(hex(0xffd560),hex(0x7a3f1c),clampf(-q.y/3.5f)),S}; float n=fbm(q.x*1.1f+3,q.z*1.1f+1),e=hypotf(q.x-wipe.x,q.z-wipe.z)+(n-.5f)*1.1f; bool cheese=e<clean; if(h.id==PIT){ Mat m{cheese?hex(0xdc942a):hex(0x8a8494),S}; m.jump=.3f; return m; } V c=cheese?mix(hex(0xffc93e),hex(0xf6b530),ss(.50f,.53f,n)):mix(hex(0xc9c3c6),hex(0xaea8b2),ss(.50f,.53f,n)); if(clean>0&&fabsf(e-clean)<.045f) c=hex(0x7a6f7a); return{c,cheese?S:V(.58f,.56f,.70f)}; }
   Frame frame() const override { return{{0,0,0},6,false}; } Frame ball() const override { return{{0,0,0},-1,false}; } };
