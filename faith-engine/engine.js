@@ -237,8 +237,8 @@ function drawNet(ctx, s, rope, full, waterY, t, wiggle = 1) {
   x.beginPath(); x.moveTo(hx - 6, hy); x.lineTo(hx - 24, hy + rope); x.moveTo(hx + 6, hy); x.lineTo(hx + 24, hy + rope); x.stroke();
   const top = hy + rope, w = full ? 150 : 78, h = full ? 165 : 190;
   const path = () => { x.beginPath(); x.moveTo(hx - 26, top); x.bezierCurveTo(hx - w * 0.75, top + h * 0.35, hx - w * 0.6, top + h, hx, top + h); x.bezierCurveTo(hx + w * 0.6, top + h, hx + w * 0.75, top + h * 0.35, hx + 26, top); x.closePath(); };
-  if (full) { // fish inside
-    x.save(); path(); x.clip();
+  if (full) { // fish inside, over a deep-water backing
+    x.save(); path(); x.fillStyle = 'rgba(28,66,98,0.92)'; x.fill(); x.clip();
     const R = rng(7);
     for (let i = 0; i < 14; i++) {
       const fx = hx + (R() - 0.5) * w * 0.9, fy = top + 30 + R() * (h - 40), a = (R() - 0.5) * 1.2 + Math.sin(t * 9 + i) * 0.15 * wiggle;
@@ -684,3 +684,35 @@ window.renderFrame = async (f, opts = {}) => {
 window.N = N; window.FPS = FPS;
 await document.fonts.load(`40px ${FONT}`);
 window.ready = true;
+
+// ---------- thumbnail (separately composed, sunburst close-up, thick outlines, no text) ----------
+function outlined(src, px, col) {
+  const c = canvas(src.width + px * 4, src.height + px * 4), x = c.getContext('2d');
+  const sil = canvas(src.width, src.height), sx = sil.getContext('2d');
+  sx.drawImage(src, 0, 0); const id = sx.getImageData(0, 0, sil.width, sil.height), d = id.data, cc = hex(col);
+  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] > 150; d[i] = cc.r * 255; d[i + 1] = cc.g * 255; d[i + 2] = cc.b * 255; d[i + 3] = on ? 255 : 0; }
+  sx.putImageData(id, 0, 0);
+  for (let a = 0; a < 24; a++) { const ang = a / 24 * Math.PI * 2; x.drawImage(sil, px * 2 + Math.cos(ang) * px, px * 2 + Math.sin(ang) * px); }
+  x.drawImage(src, px * 2, px * 2); return c;
+}
+window.renderThumb = () => {
+  const ctx = octx; ctx.save();
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ff9a3c'); g.addColorStop(0.45, '#e8364a'); g.addColorStop(1, '#5b1f8f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const cx = W * 0.62, cy = H * 0.42;
+  for (let i = 0; i < 28; i++) { const a0 = i / 28 * Math.PI * 2, a1 = a0 + Math.PI / 28; ctx.fillStyle = i % 2 ? 'rgba(255,230,160,0.16)' : 'rgba(255,255,255,0.05)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * 3000, cy + Math.sin(a0) * 3000); ctx.lineTo(cx + Math.cos(a1) * 3000, cy + Math.sin(a1) * 3000); ctx.fill(); }
+  const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 700); rg.addColorStop(0, 'rgba(255,240,190,0.75)'); rg.addColorStop(1, 'rgba(255,240,190,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  // Jesus, huge, left, cropped
+  const jc = canvas(CHW, CHH), jx = jc.getContext('2d'); drawJesus(jx, { ...POSE.command, aF: [120, 135] });
+  ctx.drawImage(outlined(jc, 9, '#1a0f14'), -1180, -60, CHW * 2.3, CHH * 2.3);
+  // YOU holding the bursting net, right
+  const yc = canvas(CHW, CHH), yx = yc.getContext('2d'); const s = drawYou(yx, POSE.hold, { glow: 0 });
+  drawNet(yx, s, 10, true, 5000, 0.4, 1);
+  const yo = outlined(yc, 9, '#1a0f14');
+  ctx.save(); ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.shadowBlur = 40; ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(yo, -1006, 174, yo.width * 2.0, yo.height * 2.0); ctx.restore();
+  // glints + water spray
+  const R = rng(5); ctx.fillStyle = '#fffbe8';
+  for (let i = 0; i < 26; i++) star4(ctx, 280 + R() * 520, 700 + R() * 800, 12 + R() * 22, 0.6 + R() * 0.4);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(30,0,40,0)'); vg.addColorStop(1, 'rgba(30,0,40,0.45)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  ctx.restore(); return true;
+};

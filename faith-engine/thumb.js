@@ -1,0 +1,5 @@
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');const ROOT=__dirname;
+const srv=http.createServer((q,r)=>{const p=path.join(ROOT,q.url.split('?')[0]);if(!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':p.endsWith('.js')?'text/javascript':'text/html'});fs.createReadStream(p).pipe(r);});
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg=await b.newPage({viewport:{width:1080,height:1920}});
+pg.on('pageerror',e=>console.log(e.message));await pg.goto(`http://localhost:${srv.address().port}/index.html`);await pg.waitForFunction('window.ready===true');
+await pg.evaluate(()=>window.renderThumb());const d=await pg.evaluate(()=>document.getElementById('out').toDataURL('image/png'));fs.mkdirSync('out',{recursive:true});fs.writeFileSync('out/thumbnail.png',Buffer.from(d.split(',')[1],'base64'));await b.close();srv.close();})();
