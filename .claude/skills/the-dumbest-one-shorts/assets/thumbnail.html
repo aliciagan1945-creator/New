@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Title;src:url(title_font.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:url(scene.png) 0 0/1080px 1920px}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-family:Title;white-space:nowrap;line-height:1}.t span{position:absolute;left:0;width:1080px}
+.o{-webkit-text-stroke:44px #120b16;paint-order:stroke fill;stroke-linejoin:round;color:#120b16}
+#a{top:58px;font-size:390px;letter-spacing:6px}#b{top:384px;font-size:164px;letter-spacing:4px}</style>
+<div class=t id=a></div><div class=t id=b></div>
+<script>
+// letters with a thick side, drawn as stacked copies: black outline, coloured side, bright face
+function word(id,txt,face,side,depth,stroke){ const e=document.getElementById(id); let h=''; for(let i=depth;i>=0;i-=2) h+=`<span class=o style="top:${i}px;left:${i*.25}px;-webkit-text-stroke-width:${stroke}px">${txt}</span>`; for(let i=depth;i>0;i-=1) h+=`<span style="top:${i}px;left:${i*.25}px;color:${side}">${txt}</span>`; h+=`<span style="background:${face};-webkit-background-clip:text;color:transparent">${txt}</span>`; e.innerHTML=h; }
+word('a','LINE ONE','linear-gradient(#ffe94a 15%,#ffcf0a 80%)','#b9780a',30,46); word('b','LINE TWO','linear-gradient(#fff 35%,#e6e6f2 85%)','#8b8fb0',18,34);
+// long words shrink until they fit
+document.fonts.load('10px Title').then(()=>{ for(const e of document.querySelectorAll('.t')){ const m=document.createElement('i'); m.style.cssText='position:absolute;font-style:normal;visibility:hidden'; m.textContent=e.lastChild.textContent; e.append(m); const w=m.offsetWidth; m.remove(); if(w>960) e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*960/w+'px'; } document.title='ok'; });</script>

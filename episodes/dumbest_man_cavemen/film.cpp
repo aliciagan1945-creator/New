@@ -1,5 +1,5 @@
 // "What if the dumbest man alive met cavemen who just discovered fire?" - 31 scenes, timed to the voiceover (timing.hpp).
-// film still <seconds> <out.ppm> [size 1 or 2]        film range <first frame> <end frame>  -> raw pictures on stdout
+// film still <seconds> <out.ppm> [size 1 or 2]        film range <first frame> <end frame> [height, 960]  -> raw pictures on stdout
 #include "timing.hpp"
 #include "../../cpp/library/core/film.hpp"
 #include "../../cpp/library/core/camera.hpp"
@@ -131,4 +131,4 @@ int main(int n,char**a){ if(n<4){ fprintf(stderr,"film still <seconds> <out.ppm>
   if(m=="still"){ for(int i=2;i+1<n;i+=2){ picture((int)roundf(atof(a[i])*30),540,960,1,o); FILE*f=fopen(a[i+1],"wb"); if(!f) return 1; fprintf(f,"P6\n540 960\n255\n"); fwrite(o.data(),1,o.size(),f); fclose(f); } return 0; }
   if(m=="scan"){ std::vector<unsigned char> o; for(int f=atoi(a[2]);f<atoi(a[3]);f+=atoi(a[4])){ picture(f,90,160,1,o); fwrite(o.data(),1,90*160*3,stdout); } return 0; }      // film scan <first> <end> <step>: tiny pictures, to look for blank moments
   if(m=="camera"){ steady=true; for(int f=atoi(a[2]);f<atoi(a[3]);f++){ begin(f); printf("%d %d %f %f %f %f %f %f %f\n",f,N,cam.eye.x,cam.eye.y,cam.eye.z,cam.look.x,cam.look.y,cam.look.z,cam.tanf); } return 0; }      // film camera <first> <end>: the camera path as numbers
-  for(int f=atoi(a[2]);f<atoi(a[3]);f++){ picture(f,540,960,2,o); fwrite(o.data(),1,o.size(),stdout); } }
+  int H=n>4?atoi(a[4]):960; for(int f=atoi(a[2]);f<atoi(a[3]);f++){ picture(f,H*9/16,H,2,o); fwrite(o.data(),1,o.size(),stdout); }  return 0; }
