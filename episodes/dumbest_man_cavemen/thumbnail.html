@@ -1,8 +1,11 @@
-<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:linear-gradient(#ffb02e,#ff5a2a 38%,#d81f4a 66%,#5b1a86)}div,img{position:absolute}
-.r{inset:-900px;background:repeating-conic-gradient(from 3deg at 50% 47%,rgba(255,236,120,.55) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle at 50% 47%,#000 10%,transparent 62%)}.g{left:-60px;top:420px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,250,200,.95),rgba(255,220,90,.5) 35%,transparent 66%)}
-.v{inset:0;box-shadow:inset 0 0 260px 40px rgba(60,0,60,.55)}</style>
-<div class=r></div><div class=g></div>
-<img src="mammoth.png" style="left:-590px;top:-40px;width:1500px"><img src="chief.png" style="left:100px;top:-75px;width:1500px;transform:rotate(6deg)">
-<img src="flame.png" style="left:-480px;top:690px;width:1260px"><img src="flame.png" style="left:330px;top:660px;width:1300px;transform:scaleX(-1)">
-<img src="boy.png" style="left:-300px;top:540px;width:1660px">
-<div class=v></div>
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Title;src:url(title_font.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:url(scene.png) 0 0/1080px 1920px}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-family:Title;white-space:nowrap;line-height:1}.t span{position:absolute;left:0;width:1080px}
+.o{-webkit-text-stroke:44px #120b16;paint-order:stroke fill;stroke-linejoin:round;color:#120b16}
+#a{top:58px;font-size:390px;letter-spacing:6px}#b{top:384px;font-size:164px;letter-spacing:4px}</style>
+<div class=t id=a></div><div class=t id=b></div>
+<script>
+// letters with a thick side, drawn as stacked copies: black outline, coloured side, bright face
+function word(id,txt,face,side,depth,stroke){ const e=document.getElementById(id); let h=''; for(let i=depth;i>=0;i-=2) h+=`<span class=o style="top:${i}px;left:${i*.25}px;-webkit-text-stroke-width:${stroke}px">${txt}</span>`; for(let i=depth;i>0;i-=1) h+=`<span style="top:${i}px;left:${i*.25}px;color:${side}">${txt}</span>`; h+=`<span style="background:${face};-webkit-background-clip:text;color:transparent">${txt}</span>`; e.innerHTML=h; }
+word('a','0 IQ','linear-gradient(#ffe94a 15%,#ffcf0a 80%)','#b9780a',30,46); word('b','VS CAVEMEN','linear-gradient(#fff 35%,#e6e6f2 85%)','#8b8fb0',18,34);
+document.fonts.load('10px Title').then(()=>document.title='ok');</script>
