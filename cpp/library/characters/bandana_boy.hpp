@@ -23,7 +23,8 @@ inline void paintSkin(Ink2D&k,float x,float y){
 struct Boy : Item {
   Part part=ALL; Expression face=calm(); bool full=false;                                 // full = legs and relaxed hands
   V SA[2],SB[2],SC[2];                                                                    // shoulder, elbow, wrist
-  V AN[2]; bool bent=false; float toe[2]={0,0}; HandKind hand[2]={PINCH,GRIP}; V skin=hex(0xf6bd8c); float soot=0;     // ankles (when bent), foot tilt, hands, skin colour
+  V AN[2]; bool bent=false; float toe[2]={0,0}; HandKind hand[2]={PINCH,GRIP}; V skin=hex(0xf6bd8c); float soot=0; bool headOnly=false;      // headOnly: the finished head without the body
+      // ankles (when bent), foot tilt, hands, skin colour
   float cY,sY,cR,sR,cP,sP;
   float stretch=1;                                                                        // head: above 1 = tall and thin, below 1 = squashed
   Boy(){ popcorn(); }
@@ -66,7 +67,7 @@ struct Boy : Item {
   if(part>=EYE_L){ add(h,ell(toHead(p),{0,.37f,0},{.352f,.37f,.335f}),FACE); return; }
   // far(c, r): the part inside this ball cannot be nearer than what was already found, so skip it
   auto far=[&](V c,float r){ return (len(p-c)-r)*.6f>h.d; };
-  if(part!=HEAD) body(h,p,far);
+  if(part!=HEAD&&!headOnly) body(h,p,far);
   float bs=len(p-V(0,.5f,0));
   if(part==BODY||far({0,.5f,0},.72f)); else if(bs>.95f) add(h,bs-.72f,HAIR); else {
     V q=toHead(p);
