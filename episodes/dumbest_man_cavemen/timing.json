@@ -1,0 +1,1340 @@
+{
+ "duration": 64.52,
+ "words": [
+  {
+   "i": 1,
+   "word": "What",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "i": 2,
+   "word": "if",
+   "start": 0.26,
+   "end": 0.41
+  },
+  {
+   "i": 3,
+   "word": "the",
+   "start": 0.41,
+   "end": 0.52
+  },
+  {
+   "i": 4,
+   "word": "dumbest",
+   "start": 0.52,
+   "end": 1.07
+  },
+  {
+   "i": 5,
+   "word": "man",
+   "start": 1.07,
+   "end": 1.29
+  },
+  {
+   "i": 6,
+   "word": "alive",
+   "start": 1.29,
+   "end": 1.77
+  },
+  {
+   "i": 7,
+   "word": "had",
+   "start": 1.77,
+   "end": 1.95
+  },
+  {
+   "i": 8,
+   "word": "to",
+   "start": 1.95,
+   "end": 2.04
+  },
+  {
+   "i": 9,
+   "word": "survive",
+   "start": 2.04,
+   "end": 2.53
+  },
+  {
+   "i": 10,
+   "word": "a",
+   "start": 2.53,
+   "end": 2.59
+  },
+  {
+   "i": 11,
+   "word": "caveman",
+   "start": 2.59,
+   "end": 3.23
+  },
+  {
+   "i": 12,
+   "word": "tribe",
+   "start": 3.23,
+   "end": 3.67
+  },
+  {
+   "i": 13,
+   "word": "that",
+   "start": 3.67,
+   "end": 3.81
+  },
+  {
+   "i": 14,
+   "word": "just",
+   "start": 3.81,
+   "end": 4.2
+  },
+  {
+   "i": 15,
+   "word": "discovered",
+   "start": 4.2,
+   "end": 4.68
+  },
+  {
+   "i": 16,
+   "word": "fire?",
+   "start": 4.68,
+   "end": 5.25
+  },
+  {
+   "i": 17,
+   "word": "They've",
+   "start": 5.67,
+   "end": 5.82
+  },
+  {
+   "i": 18,
+   "word": "had",
+   "start": 5.82,
+   "end": 6.05
+  },
+  {
+   "i": 19,
+   "word": "it",
+   "start": 6.05,
+   "end": 6.16
+  },
+  {
+   "i": 20,
+   "word": "for",
+   "start": 6.16,
+   "end": 6.31
+  },
+  {
+   "i": 21,
+   "word": "nine",
+   "start": 6.31,
+   "end": 6.74
+  },
+  {
+   "i": 22,
+   "word": "minutes.",
+   "start": 6.74,
+   "end": 7.29
+  },
+  {
+   "i": 23,
+   "word": "Half",
+   "start": 7.57,
+   "end": 7.82
+  },
+  {
+   "i": 24,
+   "word": "the",
+   "start": 7.82,
+   "end": 7.93
+  },
+  {
+   "i": 25,
+   "word": "cave",
+   "start": 7.93,
+   "end": 8.28
+  },
+  {
+   "i": 26,
+   "word": "is",
+   "start": 8.28,
+   "end": 8.47
+  },
+  {
+   "i": 27,
+   "word": "burning.",
+   "start": 8.47,
+   "end": 9.08
+  },
+  {
+   "i": 28,
+   "word": "He",
+   "start": 9.32,
+   "end": 9.46
+  },
+  {
+   "i": 29,
+   "word": "thinks",
+   "start": 9.46,
+   "end": 9.76
+  },
+  {
+   "i": 30,
+   "word": "it's",
+   "start": 9.76,
+   "end": 9.88
+  },
+  {
+   "i": 31,
+   "word": "a",
+   "start": 9.88,
+   "end": 9.94
+  },
+  {
+   "i": 32,
+   "word": "barbecue",
+   "start": 9.94,
+   "end": 10.47
+  },
+  {
+   "i": 33,
+   "word": "place.",
+   "start": 10.47,
+   "end": 10.97
+  },
+  {
+   "i": 34,
+   "word": "One",
+   "start": 11.28,
+   "end": 11.52
+  },
+  {
+   "i": 35,
+   "word": "problem.",
+   "start": 11.52,
+   "end": 12.05
+  },
+  {
+   "i": 36,
+   "word": "His",
+   "start": 12.38,
+   "end": 12.54
+  },
+  {
+   "i": 37,
+   "word": "hot",
+   "start": 12.54,
+   "end": 12.81
+  },
+  {
+   "i": 38,
+   "word": "dog",
+   "start": 12.81,
+   "end": 13.15
+  },
+  {
+   "i": 39,
+   "word": "is",
+   "start": 13.15,
+   "end": 13.33
+  },
+  {
+   "i": 40,
+   "word": "cold.",
+   "start": 13.33,
+   "end": 13.94
+  },
+  {
+   "i": 41,
+   "word": "The",
+   "start": 14.31,
+   "end": 14.4
+  },
+  {
+   "i": 42,
+   "word": "chief",
+   "start": 14.4,
+   "end": 14.73
+  },
+  {
+   "i": 43,
+   "word": "shoves",
+   "start": 14.73,
+   "end": 15.04
+  },
+  {
+   "i": 44,
+   "word": "a",
+   "start": 15.04,
+   "end": 15.09
+  },
+  {
+   "i": 45,
+   "word": "burning",
+   "start": 15.09,
+   "end": 15.55
+  },
+  {
+   "i": 46,
+   "word": "stick",
+   "start": 15.55,
+   "end": 15.9
+  },
+  {
+   "i": 47,
+   "word": "in",
+   "start": 15.9,
+   "end": 15.98
+  },
+  {
+   "i": 48,
+   "word": "his",
+   "start": 15.98,
+   "end": 16.15
+  },
+  {
+   "i": 49,
+   "word": "face.",
+   "start": 16.15,
+   "end": 16.62
+  },
+  {
+   "i": 50,
+   "word": "He",
+   "start": 16.91,
+   "end": 17.03
+  },
+  {
+   "i": 51,
+   "word": "makes",
+   "start": 17.03,
+   "end": 17.28
+  },
+  {
+   "i": 52,
+   "word": "a",
+   "start": 17.28,
+   "end": 17.32
+  },
+  {
+   "i": 53,
+   "word": "wish,",
+   "start": 17.32,
+   "end": 17.8
+  },
+  {
+   "i": 54,
+   "word": "and",
+   "start": 18.04,
+   "end": 18.17
+  },
+  {
+   "i": 55,
+   "word": "blows",
+   "start": 18.17,
+   "end": 18.5
+  },
+  {
+   "i": 56,
+   "word": "it",
+   "start": 18.5,
+   "end": 18.59
+  },
+  {
+   "i": 57,
+   "word": "out.",
+   "start": 18.59,
+   "end": 18.96
+  },
+  {
+   "i": 58,
+   "word": "Nobody",
+   "start": 19.31,
+   "end": 19.79
+  },
+  {
+   "i": 59,
+   "word": "knew",
+   "start": 19.79,
+   "end": 20.04
+  },
+  {
+   "i": 60,
+   "word": "fire",
+   "start": 20.04,
+   "end": 20.48
+  },
+  {
+   "i": 61,
+   "word": "had",
+   "start": 20.48,
+   "end": 20.66
+  },
+  {
+   "i": 62,
+   "word": "an",
+   "start": 20.66,
+   "end": 20.78
+  },
+  {
+   "i": 63,
+   "word": "off",
+   "start": 20.78,
+   "end": 21.1
+  },
+  {
+   "i": 64,
+   "word": "button.",
+   "start": 21.1,
+   "end": 21.51
+  },
+  {
+   "i": 65,
+   "word": "So",
+   "start": 21.88,
+   "end": 22.23
+  },
+  {
+   "i": 66,
+   "word": "they",
+   "start": 22.23,
+   "end": 22.38
+  },
+  {
+   "i": 67,
+   "word": "build",
+   "start": 22.38,
+   "end": 22.65
+  },
+  {
+   "i": 68,
+   "word": "him",
+   "start": 22.65,
+   "end": 22.76
+  },
+  {
+   "i": 69,
+   "word": "a",
+   "start": 22.76,
+   "end": 22.79
+  },
+  {
+   "i": 70,
+   "word": "throne.",
+   "start": 22.79,
+   "end": 23.31
+  },
+  {
+   "i": 71,
+   "word": "Out",
+   "start": 23.65,
+   "end": 23.8
+  },
+  {
+   "i": 72,
+   "word": "of",
+   "start": 23.8,
+   "end": 23.86
+  },
+  {
+   "i": 73,
+   "word": "firewood.",
+   "start": 23.86,
+   "end": 24.5
+  },
+  {
+   "i": 74,
+   "word": "And",
+   "start": 24.82,
+   "end": 24.98
+  },
+  {
+   "i": 75,
+   "word": "light",
+   "start": 24.98,
+   "end": 25.31
+  },
+  {
+   "i": 76,
+   "word": "it.",
+   "start": 25.31,
+   "end": 25.62
+  },
+  {
+   "i": 77,
+   "word": "Heated",
+   "start": 25.83,
+   "end": 26.24
+  },
+  {
+   "i": 78,
+   "word": "seats.",
+   "start": 26.24,
+   "end": 26.87
+  },
+  {
+   "i": 79,
+   "word": "Fancy.",
+   "start": 27.02,
+   "end": 27.71
+  },
+  {
+   "i": 80,
+   "word": "He",
+   "start": 28.04,
+   "end": 28.16
+  },
+  {
+   "i": 81,
+   "word": "gets",
+   "start": 28.16,
+   "end": 28.44
+  },
+  {
+   "i": 82,
+   "word": "up",
+   "start": 28.44,
+   "end": 28.63
+  },
+  {
+   "i": 83,
+   "word": "to",
+   "start": 28.63,
+   "end": 28.74
+  },
+  {
+   "i": 84,
+   "word": "find",
+   "start": 28.74,
+   "end": 29.05
+  },
+  {
+   "i": 85,
+   "word": "ketchup.",
+   "start": 29.05,
+   "end": 29.62
+  },
+  {
+   "i": 86,
+   "word": "The",
+   "start": 29.9,
+   "end": 29.99
+  },
+  {
+   "i": 87,
+   "word": "throne",
+   "start": 29.99,
+   "end": 30.46
+  },
+  {
+   "i": 88,
+   "word": "explodes",
+   "start": 30.46,
+   "end": 31.26
+  },
+  {
+   "i": 89,
+   "word": "behind",
+   "start": 31.26,
+   "end": 31.66
+  },
+  {
+   "i": 90,
+   "word": "him.",
+   "start": 31.66,
+   "end": 31.89
+  },
+  {
+   "i": 91,
+   "word": "The",
+   "start": 32.23,
+   "end": 32.31
+  },
+  {
+   "i": 92,
+   "word": "noise",
+   "start": 32.31,
+   "end": 32.76
+  },
+  {
+   "i": 93,
+   "word": "wakes",
+   "start": 32.76,
+   "end": 33.02
+  },
+  {
+   "i": 94,
+   "word": "up",
+   "start": 33.02,
+   "end": 33.15
+  },
+  {
+   "i": 95,
+   "word": "a",
+   "start": 33.15,
+   "end": 33.2
+  },
+  {
+   "i": 96,
+   "word": "mammoth.",
+   "start": 33.2,
+   "end": 33.81
+  },
+  {
+   "i": 97,
+   "word": "He",
+   "start": 34.1,
+   "end": 34.25
+  },
+  {
+   "i": 98,
+   "word": "thinks",
+   "start": 34.25,
+   "end": 34.51
+  },
+  {
+   "i": 99,
+   "word": "it's",
+   "start": 34.51,
+   "end": 34.65
+  },
+  {
+   "i": 100,
+   "word": "a",
+   "start": 34.65,
+   "end": 34.7
+  },
+  {
+   "i": 101,
+   "word": "dog.",
+   "start": 34.7,
+   "end": 35.22
+  },
+  {
+   "i": 102,
+   "word": "So",
+   "start": 35.42,
+   "end": 35.74
+  },
+  {
+   "i": 103,
+   "word": "he",
+   "start": 35.74,
+   "end": 35.87
+  },
+  {
+   "i": 104,
+   "word": "throws",
+   "start": 35.87,
+   "end": 36.21
+  },
+  {
+   "i": 105,
+   "word": "it",
+   "start": 36.21,
+   "end": 36.3
+  },
+  {
+   "i": 106,
+   "word": "a",
+   "start": 36.3,
+   "end": 36.33
+  },
+  {
+   "i": 107,
+   "word": "stick.",
+   "start": 36.33,
+   "end": 36.85
+  },
+  {
+   "i": 108,
+   "word": "A",
+   "start": 37.11,
+   "end": 37.17
+  },
+  {
+   "i": 109,
+   "word": "burning",
+   "start": 37.17,
+   "end": 37.67
+  },
+  {
+   "i": 110,
+   "word": "one.",
+   "start": 37.67,
+   "end": 37.97
+  },
+  {
+   "i": 111,
+   "word": "Good",
+   "start": 38.31,
+   "end": 38.57
+  },
+  {
+   "i": 112,
+   "word": "boy.",
+   "start": 38.57,
+   "end": 39.15
+  },
+  {
+   "i": 113,
+   "word": "It",
+   "start": 39.42,
+   "end": 39.54
+  },
+  {
+   "i": 114,
+   "word": "runs",
+   "start": 39.54,
+   "end": 39.91
+  },
+  {
+   "i": 115,
+   "word": "through",
+   "start": 39.91,
+   "end": 40.09
+  },
+  {
+   "i": 116,
+   "word": "the",
+   "start": 40.09,
+   "end": 40.17
+  },
+  {
+   "i": 117,
+   "word": "whole",
+   "start": 40.17,
+   "end": 40.62
+  },
+  {
+   "i": 118,
+   "word": "village.",
+   "start": 40.62,
+   "end": 41.12
+  },
+  {
+   "i": 119,
+   "word": "Now",
+   "start": 41.39,
+   "end": 41.67
+  },
+  {
+   "i": 120,
+   "word": "everything",
+   "start": 41.82,
+   "end": 42.3
+  },
+  {
+   "i": 121,
+   "word": "is",
+   "start": 42.3,
+   "end": 42.43
+  },
+  {
+   "i": 122,
+   "word": "on",
+   "start": 42.43,
+   "end": 42.55
+  },
+  {
+   "i": 123,
+   "word": "fire.",
+   "start": 42.55,
+   "end": 43.03
+  },
+  {
+   "i": 124,
+   "word": "He",
+   "start": 43.42,
+   "end": 43.55
+  },
+  {
+   "i": 125,
+   "word": "leans",
+   "start": 43.55,
+   "end": 43.87
+  },
+  {
+   "i": 126,
+   "word": "on",
+   "start": 43.87,
+   "end": 43.97
+  },
+  {
+   "i": 127,
+   "word": "a",
+   "start": 43.97,
+   "end": 44.01
+  },
+  {
+   "i": 128,
+   "word": "rock",
+   "start": 44.01,
+   "end": 44.36
+  },
+  {
+   "i": 129,
+   "word": "to",
+   "start": 44.36,
+   "end": 44.49
+  },
+  {
+   "i": 130,
+   "word": "think.",
+   "start": 44.49,
+   "end": 45.0
+  },
+  {
+   "i": 131,
+   "word": "First",
+   "start": 45.33,
+   "end": 45.73
+  },
+  {
+   "i": 132,
+   "word": "time",
+   "start": 45.73,
+   "end": 46.01
+  },
+  {
+   "i": 133,
+   "word": "ever.",
+   "start": 46.01,
+   "end": 46.47
+  },
+  {
+   "i": 134,
+   "word": "The",
+   "start": 46.79,
+   "end": 46.88
+  },
+  {
+   "i": 135,
+   "word": "rock",
+   "start": 46.88,
+   "end": 47.28
+  },
+  {
+   "i": 136,
+   "word": "was",
+   "start": 47.28,
+   "end": 47.41
+  },
+  {
+   "i": 137,
+   "word": "holding",
+   "start": 47.41,
+   "end": 47.79
+  },
+  {
+   "i": 138,
+   "word": "back",
+   "start": 47.79,
+   "end": 48.02
+  },
+  {
+   "i": 139,
+   "word": "a",
+   "start": 48.02,
+   "end": 48.05
+  },
+  {
+   "i": 140,
+   "word": "river.",
+   "start": 48.05,
+   "end": 48.62
+  },
+  {
+   "i": 141,
+   "word": "The",
+   "start": 48.95,
+   "end": 49.02
+  },
+  {
+   "i": 142,
+   "word": "flood",
+   "start": 49.02,
+   "end": 49.44
+  },
+  {
+   "i": 143,
+   "word": "puts",
+   "start": 49.44,
+   "end": 49.73
+  },
+  {
+   "i": 144,
+   "word": "out",
+   "start": 49.73,
+   "end": 49.91
+  },
+  {
+   "i": 145,
+   "word": "every",
+   "start": 50.04,
+   "end": 50.37
+  },
+  {
+   "i": 146,
+   "word": "flame.",
+   "start": 50.37,
+   "end": 50.88
+  },
+  {
+   "i": 147,
+   "word": "They",
+   "start": 51.19,
+   "end": 51.31
+  },
+  {
+   "i": 148,
+   "word": "make",
+   "start": 51.31,
+   "end": 51.57
+  },
+  {
+   "i": 149,
+   "word": "him",
+   "start": 51.57,
+   "end": 51.7
+  },
+  {
+   "i": 150,
+   "word": "king.",
+   "start": 51.7,
+   "end": 52.17
+  },
+  {
+   "i": 151,
+   "word": "But",
+   "start": 52.43,
+   "end": 52.56
+  },
+  {
+   "i": 152,
+   "word": "with",
+   "start": 52.56,
+   "end": 52.69
+  },
+  {
+   "i": 153,
+   "word": "no",
+   "start": 52.69,
+   "end": 52.88
+  },
+  {
+   "i": 154,
+   "word": "fire,",
+   "start": 52.88,
+   "end": 53.49
+  },
+  {
+   "i": 155,
+   "word": "his",
+   "start": 53.67,
+   "end": 53.82
+  },
+  {
+   "i": 156,
+   "word": "hot",
+   "start": 53.82,
+   "end": 54.07
+  },
+  {
+   "i": 157,
+   "word": "dog",
+   "start": 54.07,
+   "end": 54.36
+  },
+  {
+   "i": 158,
+   "word": "is",
+   "start": 54.36,
+   "end": 54.43
+  },
+  {
+   "i": 159,
+   "word": "still",
+   "start": 54.43,
+   "end": 54.77
+  },
+  {
+   "i": 160,
+   "word": "cold.",
+   "start": 54.77,
+   "end": 55.32
+  },
+  {
+   "i": 161,
+   "word": "Then",
+   "start": 55.59,
+   "end": 55.76
+  },
+  {
+   "i": 162,
+   "word": "lightning",
+   "start": 55.76,
+   "end": 56.24
+  },
+  {
+   "i": 163,
+   "word": "hits",
+   "start": 56.24,
+   "end": 56.52
+  },
+  {
+   "i": 164,
+   "word": "his",
+   "start": 56.52,
+   "end": 56.7
+  },
+  {
+   "i": 165,
+   "word": "fork.",
+   "start": 56.7,
+   "end": 57.18
+  },
+  {
+   "i": 166,
+   "word": "Perfectly",
+   "start": 57.42,
+   "end": 58.03
+  },
+  {
+   "i": 167,
+   "word": "cooked.",
+   "start": 58.03,
+   "end": 58.53
+  },
+  {
+   "i": 168,
+   "word": "He",
+   "start": 58.77,
+   "end": 58.88
+  },
+  {
+   "i": 169,
+   "word": "takes",
+   "start": 58.88,
+   "end": 59.16
+  },
+  {
+   "i": 170,
+   "word": "a",
+   "start": 59.16,
+   "end": 59.21
+  },
+  {
+   "i": 171,
+   "word": "bite.",
+   "start": 59.21,
+   "end": 59.61
+  },
+  {
+   "i": 172,
+   "word": "Of",
+   "start": 59.91,
+   "end": 60.05
+  },
+  {
+   "i": 173,
+   "word": "the",
+   "start": 60.05,
+   "end": 60.12
+  },
+  {
+   "i": 174,
+   "word": "fork.",
+   "start": 60.12,
+   "end": 60.68
+  },
+  {
+   "i": 175,
+   "word": "Comment",
+   "start": 60.98,
+   "end": 61.36
+  },
+  {
+   "i": 176,
+   "word": "where",
+   "start": 61.36,
+   "end": 61.51
+  },
+  {
+   "i": 177,
+   "word": "he",
+   "start": 61.51,
+   "end": 61.6
+  },
+  {
+   "i": 178,
+   "word": "gets",
+   "start": 61.6,
+   "end": 61.8
+  },
+  {
+   "i": 179,
+   "word": "lost",
+   "start": 61.8,
+   "end": 62.1
+  },
+  {
+   "i": 180,
+   "word": "next.",
+   "start": 62.1,
+   "end": 62.6
+  },
+  {
+   "i": 181,
+   "word": "He's",
+   "start": 62.87,
+   "end": 63.05
+  },
+  {
+   "i": 182,
+   "word": "already",
+   "start": 63.05,
+   "end": 63.43
+  },
+  {
+   "i": 183,
+   "word": "in",
+   "start": 63.43,
+   "end": 63.54
+  },
+  {
+   "i": 184,
+   "word": "the",
+   "start": 63.54,
+   "end": 63.63
+  },
+  {
+   "i": 185,
+   "word": "wrong",
+   "start": 63.63,
+   "end": 63.9
+  },
+  {
+   "i": 186,
+   "word": "cave.",
+   "start": 63.9,
+   "end": 64.42
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0,
+   "end": 1.77,
+   "seconds": 1.77,
+   "voice": "What if the dumbest man alive"
+  },
+  {
+   "scene": 2,
+   "start": 1.77,
+   "end": 3.67,
+   "seconds": 1.9,
+   "voice": "had to survive a caveman tribe"
+  },
+  {
+   "scene": 3,
+   "start": 3.67,
+   "end": 5.46,
+   "seconds": 1.79,
+   "voice": "that just discovered fire?"
+  },
+  {
+   "scene": 4,
+   "start": 5.46,
+   "end": 7.43,
+   "seconds": 1.97,
+   "voice": "They've had it for nine minutes."
+  },
+  {
+   "scene": 5,
+   "start": 7.43,
+   "end": 9.2,
+   "seconds": 1.77,
+   "voice": "Half the cave is burning."
+  },
+  {
+   "scene": 6,
+   "start": 9.2,
+   "end": 11.12,
+   "seconds": 1.92,
+   "voice": "He thinks it's a barbecue place."
+  },
+  {
+   "scene": 7,
+   "start": 11.12,
+   "end": 14.12,
+   "seconds": 3.0,
+   "voice": "One problem. His hot dog is cold."
+  },
+  {
+   "scene": 8,
+   "start": 14.12,
+   "end": 16.77,
+   "seconds": 2.65,
+   "voice": "The chief shoves a burning stick in his face."
+  },
+  {
+   "scene": 9,
+   "start": 16.77,
+   "end": 19.13,
+   "seconds": 2.36,
+   "voice": "He makes a wish, and blows it out."
+  },
+  {
+   "scene": 10,
+   "start": 19.13,
+   "end": 21.7,
+   "seconds": 2.57,
+   "voice": "Nobody knew fire had an off button."
+  },
+  {
+   "scene": 11,
+   "start": 21.7,
+   "end": 23.48,
+   "seconds": 1.78,
+   "voice": "So they build him a throne."
+  },
+  {
+   "scene": 12,
+   "start": 23.48,
+   "end": 25.73,
+   "seconds": 2.25,
+   "voice": "Out of firewood. And light it."
+  },
+  {
+   "scene": 13,
+   "start": 25.73,
+   "end": 27.88,
+   "seconds": 2.15,
+   "voice": "Heated seats. Fancy."
+  },
+  {
+   "scene": 14,
+   "start": 27.88,
+   "end": 29.76,
+   "seconds": 1.88,
+   "voice": "He gets up to find ketchup."
+  },
+  {
+   "scene": 15,
+   "start": 29.76,
+   "end": 32.06,
+   "seconds": 2.3,
+   "voice": "The throne explodes behind him."
+  },
+  {
+   "scene": 16,
+   "start": 32.06,
+   "end": 33.95,
+   "seconds": 1.89,
+   "voice": "The noise wakes up a mammoth."
+  },
+  {
+   "scene": 17,
+   "start": 33.95,
+   "end": 35.32,
+   "seconds": 1.37,
+   "voice": "He thinks it's a dog."
+  },
+  {
+   "scene": 18,
+   "start": 35.32,
+   "end": 38.14,
+   "seconds": 2.82,
+   "voice": "So he throws it a stick. A burning one."
+  },
+  {
+   "scene": 19,
+   "start": 38.14,
+   "end": 41.25,
+   "seconds": 3.11,
+   "voice": "Good boy. It runs through the whole village."
+  },
+  {
+   "scene": 20,
+   "start": 41.25,
+   "end": 43.23,
+   "seconds": 1.98,
+   "voice": "Now everything is on fire."
+  },
+  {
+   "scene": 21,
+   "start": 43.23,
+   "end": 45.16,
+   "seconds": 1.93,
+   "voice": "He leans on a rock to think."
+  },
+  {
+   "scene": 22,
+   "start": 45.16,
+   "end": 46.63,
+   "seconds": 1.47,
+   "voice": "First time ever."
+  },
+  {
+   "scene": 23,
+   "start": 46.63,
+   "end": 48.78,
+   "seconds": 2.15,
+   "voice": "The rock was holding back a river."
+  },
+  {
+   "scene": 24,
+   "start": 48.78,
+   "end": 51.03,
+   "seconds": 2.25,
+   "voice": "The flood puts out every flame."
+  },
+  {
+   "scene": 25,
+   "start": 51.03,
+   "end": 52.3,
+   "seconds": 1.27,
+   "voice": "They make him king."
+  },
+  {
+   "scene": 26,
+   "start": 52.3,
+   "end": 55.45,
+   "seconds": 3.15,
+   "voice": "But with no fire, his hot dog is still cold."
+  },
+  {
+   "scene": 27,
+   "start": 55.45,
+   "end": 57.3,
+   "seconds": 1.85,
+   "voice": "Then lightning hits his fork."
+  },
+  {
+   "scene": 28,
+   "start": 57.3,
+   "end": 58.65,
+   "seconds": 1.35,
+   "voice": "Perfectly cooked."
+  },
+  {
+   "scene": 29,
+   "start": 58.65,
+   "end": 60.83,
+   "seconds": 2.18,
+   "voice": "He takes a bite. Of the fork."
+  },
+  {
+   "scene": 30,
+   "start": 60.83,
+   "end": 62.73,
+   "seconds": 1.9,
+   "voice": "Comment where he gets lost next."
+  },
+  {
+   "scene": 31,
+   "start": 62.73,
+   "end": 64.52,
+   "seconds": 1.79,
+   "voice": "He's already in the wrong cave."
+  }
+ ]
+}
