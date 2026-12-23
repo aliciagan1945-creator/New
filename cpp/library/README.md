@@ -23,6 +23,13 @@ Each character and object has two files with the same name:
 - Code: `eye.hpp`, `eyebrow.hpp`, `mouth.hpp`, and `expressions.hpp`, which combines them.
 - Redraw with `./make_character_sheet.sh`.
 
+**Motion rules:** `characters/bandana_boy/motion.hpp`, stills in `motion_sheet.jpg`
+- Blink every 3 to 4 seconds: 3 frames down, 2 closed, 4 up.
+- Hearing a sound: the eyes move first, the head follows 6 frames later. Use `react()`.
+- Bigger faces for phone screens. Use `forPhone(expression)`.
+- Expressions change with a bounce (gather, pop past the pose, settle), never a jump. Use `change()`.
+- Stills and timing check: `make_motion_stills.cpp`, laid out by `make_motion_sheet.py`.
+
 **Redraw everything else:** `./build.sh` (needs g++ and ffmpeg).
 
 **Limits**

@@ -62,6 +62,12 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 
 **Alternate outfit** (`outfit: 'tee'`): a black crewneck tee with a white-outlined green clover print, the same jeans and sneakers, and a triangle sandwich as the prop.
 
+**Motion rules for every character:**
+- Blink every 3 to 4 seconds. Vary the gap so it never looks mechanical.
+- Reacting to a sound: the eyes move first, the head follows about 6 frames later, then the expression changes.
+- Exaggerate expressions so they read on a small phone screen: push brows, lids and mouth about 35 % further from neutral. The calm hero stays calm: exaggerate his calm looks (slower blink, higher brow, bigger smirk), not panic.
+- Change expressions with a bounce: a 3-frame gather, a pop past the pose, then settle in about half a second. Never jump from one face to another in one frame. (Scene cuts stay hard cuts.)
+
 **Personality in poses:** totally relaxed. He leans back while falling, sits cross-legged on objects, and carries his delivery box at belly height. The weight is lazy and he never panics. **His reaction to every disaster is calm**: a slow blink, a side glance, a tiny shrug of the box, then a smirk. With the tee outfit, the reaction is a calm bite of the sandwich instead.
 
 **Side characters, same build rules:**

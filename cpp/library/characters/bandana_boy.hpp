@@ -23,12 +23,13 @@ struct Boy : Item {
   Part part=ALL; Expression face=calm(); bool full=false;                                 // full = legs and relaxed hands
   V SA[2],SB[2],SC[2];                                                                    // shoulder, elbow, wrist
   float cY,sY,cR,sR,cP,sP;
+  float stretch=1;                                                                        // head: above 1 = tall and thin, below 1 = squashed
   Boy(){ popcorn(); }
   void headTurn(float yaw,float roll,float pitch){ cY=cosf(yaw);sY=sinf(yaw);cR=cosf(roll);sR=sinf(roll);cP=cosf(pitch);sP=sinf(pitch); }
   void arms(V eL,V wL,V eR,V wR){ SA[0]={-.285f,-.335f,-.02f};SA[1]={.285f,-.335f,-.02f};SB[0]=eL;SC[0]=wL;SB[1]=eR;SC[1]=wR; }
   void popcorn(){ full=false; headTurn(.20f,-.055f,.03f); arms({-.500f,-.80f,.16f},{-.300f,-.40f,.52f},{.575f,-.84f,.14f},{.485f,-.66f,.56f}); }
   void standing(){ full=true; headTurn(0,0,0); arms({-.440f,-.76f,-.03f},{-.475f,-1.10f,.05f},{.440f,-.76f,-.03f},{.475f,-1.10f,.05f}); }
-  V toHead(V p) const { p.y-=.04f; p={cR*p.x+sR*p.y,-sR*p.x+cR*p.y,p.z}; p={cY*p.x-sY*p.z,p.y,sY*p.x+cY*p.z}; p={p.x,cP*p.y+sP*p.z,-sP*p.y+cP*p.z}; p.y+=.04f; return p; }
+  V toHead(V p) const { p.y-=.04f; p={cR*p.x+sR*p.y,-sR*p.x+cR*p.y,p.z}; p={cY*p.x-sY*p.z,p.y,sY*p.x+cY*p.z}; p={p.x,cP*p.y+sP*p.z,-sP*p.y+cP*p.z}; p.y+=.04f; if(stretch!=1){ float w=sqrtf(stretch); p={p.x*w,p.y/stretch,p.z*w}; } return p; }
   Ink2D facePiece(V q,V skin) const { Ink2D k; if(q.z<.02f) return k; bool all=part==ALL;
     if(all||part==HEAD) paintSkin(k,q.x,q.y);
     if(all||part==EYE_L) paintEye(k,q.x,q.y,-1,face.eye[0],skin); if(all||part==EYE_R) paintEye(k,q.x,q.y,1,face.eye[1],skin);
