@@ -53,6 +53,12 @@ Positive turn = faces left in the picture, negative = faces right. He is about 2
 | Flames as one lump | separate flames left, right and in front, each with its yellow core |
 | A trunk or fist beside a stick, not holding it | curl round it (`m.grip`) or use `gripPoint()` |
 | Two people standing side by side with tangled elbows | give every second one another pose |
+| The camera stood outside a closed room and drew plain brown | keep it inside, or push the near wall back (`back` in `bunker()`) |
+| Fingers poking through a page or a potato as dots | move the thing 1 to 2 hundredths forward or back and zoom in |
+| He jumped and the fork stayed behind | place the hot dog after the last change of his body |
+| Tanks turned round but looked the same from behind | red tail lights and a grille, and let them really drive away |
+| Hero walked in front of the joke | the joke in the middle and higher, he at the side |
+| A thing right behind his head at the same height | move it until there is clear background between them |
 | A build failed and the old pictures were judged as new | `film.sh build` stops on errors; read its answer |
 
 ## Speed

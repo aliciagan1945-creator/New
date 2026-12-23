@@ -51,6 +51,13 @@ Covers last 8 to 23 pictures (0.3 to 0.8 s). The swap happens while the picture 
 - Cover: the last 5 to 8 pictures of a scene fill the lens with one thing (smoke, flame, water, a body, a dark mouth), and the next scene starts inside the same thing and it clears in 5 to 8 pictures. Use the same colour on both sides of the cut.
 - One long move: write the two lines as one shared `case`, as scenes 14 and 15 of the caveman film do.
 
+- Ready-made in `episodes/dumbest_man_ww2/film.cpp`: `onLens()` puts any object on the lens (page, lunch box, card, flying papers), `cover()` fills the picture with its colour for two or three pictures, `dustOnLens()` does it with a dirt or smoke cloud, and `whip()` is a quick turn of the camera for two scenes in the same room.
+- A quick turn shows the side walls. Look at them: a harmless poster there once looked like a flag.
+
+## Measured on the World War Two film
+
+51% of the picture moves half of the time, 0% quiet, no scene under 15%. It took about ten object covers, four quick turns and a gesture on a word in every scene.
+
 ## Example: what the caveman film should have done
 
 | Scene | Was | Better |
