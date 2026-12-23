@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(Anton.ttf)}@font-face{font-family:Hand;src:url(Gochi.ttf)}
+*{margin:0;box-sizing:border-box}body{overflow:hidden;background:#3fb9ea;position:relative;width:2560px;height:1440px}img,div,svg{position:absolute}
+.t{font-family:Anton;color:#1d1720;line-height:1;white-space:nowrap}.y{color:#ffe24d;-webkit-text-stroke:12px #1d1720;paint-order:stroke fill;letter-spacing:.022em}
+.d{font-family:Hand;color:#2797cb;white-space:nowrap;line-height:1.1}</style><body><script>
+// YouTube banner, 2560x1440. Phones show only the middle 1546x423 (x 507-2053, y 508-931), computers the middle 2560x423.
+const W=2560,H=1440,line=866,b=document.body,C=560,bx=372,by=line-.742*C;
+const add=h=>b.insertAdjacentHTML('beforeend',h);
+const doodle=(x,y,s,r,t)=>add(`<div class=d style="left:${x}px;top:${y}px;font-size:${s}px;transform:rotate(${r}deg)">${t}</div>`);
+const cx=bx+.48*C,cr=262; add(`<div style="left:${cx-cr}px;top:${line-cr*1.12}px;width:${2*cr}px;height:${2*cr}px;border-radius:50%;background:#8fdcf7"></div>`);
+const bulb=(x,y,s)=>add(`<svg style="left:${x}px;top:${y}px" width="${s}" height="${s*1.5}" viewBox="0 0 100 150" fill="none" stroke="#2797cb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M35 78C10 60 14 14 50 14s40 46 15 64v12H35zM37 100h26M42 110h16M40 62l6-20 5 12 5-12 5 20M50 110c0 18-26 8-22 26M20 140l8-8M34 144l-4-12"/></svg>`);
+const maze=(x,y,s)=>add(`<svg style="left:${x}px;top:${y}px" width="${s}" height="${s}" viewBox="-5 0 130 120" fill="none" stroke="#2797cb" stroke-width="5" stroke-linecap="round"><path d="M20 25h80v75H20zM35 25v25h25M50 65h35V40H75M35 100V70M65 100V80h20"/><path d="M8 62C-2 8 40 6 70 8c46 2 52 30 44 60" stroke-dasharray="3 10"/><path d="M106 58l8 12 6-13"/></svg>`);
+doodle(70,560,64,-7,'1 + 1 = 11');doodle(110,740,50,5,'UP <span style="-webkit-text-stroke:4px #2797cb">↓</span>');bulb(290,690,72);maze(2120,545,130);doodle(2310,560,60,6,'2 + 2 = 22');doodle(2290,715,48,-5,'A, B, D, C…');
+doodle(180,130,110,-6,'1 + 1 = 11');doodle(820,90,84,4,'Q: How many? &nbsp;A: Yes.');bulb(620,150,150);maze(1960,90,230);doodle(2240,340,80,8,'UP <span style="-webkit-text-stroke:4px #2797cb">↓</span>');doodle(150,360,74,5,'PLAN: 1. ?? &nbsp;2. ???');doodle(1130,300,92,-3,'2 + 2 = 22');doodle(1690,370,64,4,'A, B, D, C…');
+add(`<div style="left:0;top:${line}px;width:${W}px;height:${H-line}px;background:#fff8e3;border-top:4px solid #1d1720"></div>`);
+for(let i=0;i<7;i++) add(`<div style="left:0;top:${980+i*66}px;width:${W}px;height:33px;background:#f6d9a2;opacity:.45"></div>`);
+add(`<div style="left:0;top:0;width:${W}px;height:${line+2}px;overflow:hidden"><img src="boy.png" style="left:${bx}px;top:${by}px;width:${C}px"></div>`);
+// the hot dogs: lying, falling, standing
+const h=122,base=916,step=60,x0=905,row=[]; for(let i=0,x=x0;x<W+60;i++,x+=step) row.push({n:'up'+Math.round(4+3.9*Math.sin(i*.42)),x,y:base-h*.46-7*Math.sin(i*.33)});
+[[0,.72,.0],[1,1.45,.02],[2,2.25,.05],[3,3.15,.10],[4,4.15,.15],[5,5.2,.19]].forEach(([f,k,d])=>row.unshift({n:'fall'+f,x:x0-step*k,y:base-h*(.46-d)}));
+for(let i=1;x0-step*(5.2+i*1.18)>-100;i++) row.unshift({n:'fall'+(i%4==3?5:6),x:x0-step*(5.2+i*1.18),y:base-h*(.25-.03*Math.sin(i*.9))});
+row.reverse().forEach(d=>add(`<img src="${d.n}.png" style="left:${d.x-h*.56}px;top:${d.y-h*.56}px;width:${h*1.12}px">`));
+const fit=(txt,x,y,w)=>{ add(`<div class="t" style="left:${x}px;top:${y}px;font-size:100px">${txt}</div>`); const e=b.lastElementChild; e.style.fontSize=w/e.offsetWidth*100+'px'; };
+Promise.all([document.fonts.load('10px Anton'),document.fonts.load('10px Hand')]).then(()=>{ fit('THE <span class=y>DUMBEST</span> ONE',918,522,1118); fit('No plan. Just a hot dog.',920,716,560); document.title='ok'; });
+</script>
