@@ -5,12 +5,16 @@ void leaf(float x,float y,float a,float l,float w,float lit=1){auto P2=[&](float
   for(int i=1;i<5;i++)for(int s=-1;s<=1;s+=2)put(blur(line({P2(i*.18f,0),P2(i*.18f+.13f,s*.32f)},.5f),.25f),hex(0xdff0b4),.45f,&m);edge(m,hex(0x20351a),.7f,1.5f);}
 void title(const std::string&t,float x,float y,float z,C c,int al){static Font f("Figtree.ttf");x-=f.width(t,z,800)*al/2;Mask m=shape([&](cairo_t*q){f.draw(q,t,x,y,z,800);});put(blur(m,z*.12f),hex(0x000000),.65f,nullptr,0,z*.03f);put(m,c);}
 void finish(float k,float dark){screen();float w=W/S,h=H/S;for(int y=0;y<H;y++)for(int x=0;x<W;x++){float u=(x/S-w/2)/(w/2),v=(y/S-h/2)/(h/2),q=k*(1-dark*ss(.55f,1.35f,hypotf(u,v)));C&d=img[size_t(y)*W+x];d={cl(d.r*q),cl(d.g*q),cl(d.b*q)};}}
-void profile(){
-  start(3);H=W;img.assign(size_t(W)*H,{0,0,0});camera(183,315,1.18f);Man o;o.calm=true;o.dens=1.5f;o.wide=.8f;
-  put(all(),[](float x,float y){return mix(hex(0xe0a457),hex(0x43331f),ss(30,185,hypotf(x-190,y-285)));});glow(blur(ell(190,280,70,80),30),hex(0xffd08a),.45f);
-  body(o);head(o);finish(1.1f,.35f);
-  Mask b=rrect(63,255,234,52,26);put(blur(b,5),hex(0x000000),.6f,nullptr,0,4);put(b,[](float,float y){return mix(hex(0x3f6a35),hex(0x213c1d),ss(255,307,y));});inner(b,0,3,3,hex(0xc6e39a),.35f);edge(b,hex(0x12230f),.7f,2);
-  title("Easy Remedy",180,292.5f,33,hex(0xfffaf0),1);leaf(180,259,-2.2f,30,16);leaf(180,259,-.95f,30,16);leaf(180,261,-1.57f,34,17);
+void profile(){                                              // words and a symbol only: mortar and pestle with fresh leaves
+  start(3);H=W;img.assign(size_t(W)*H,{0,0,0});
+  put(all(),[](float x,float y){return mix(hex(0x3f7a45),hex(0x0f2a1a),ss(10,200,hypotf(x-180,y-130)));});glow(blur(ell(180,120,70,60),30),hex(0xd8e88a),.30f);
+  leaf(172,122,-2.45f,80,42);leaf(186,122,-.95f,66,36);leaf(178,124,-1.72f,94,46);
+  Mask ps=tube({{196,140,8},{226,92,7},{250,52,10.5f}});put(blur(ps,4),hex(0x07140b),.6f,nullptr,-2,5);put(ps,[](float x,float y){return mix(hex(0xb98a55),hex(0xffe3b4),ss(-16,14,(x-226)*.8f+(y-92)*.5f));});inner(ps,2,-2,5,hex(0x6b421c),.5f);edge(ps,hex(0x3a220e),.75f,2.4f);
+  Mask bw=blob({{102,124},{108,150},{124,176},{146,190},{180,194},{214,190},{236,176},{252,150},{258,124},{220,128},{180,130},{140,128}}),ft=blob({{146,186},{140,200},{150,206},{180,208},{210,206},{220,200},{214,186},{180,190}}),rm=rrect(94,112,172,19,9.5f);
+  auto cream=[](float x,float y){return mix(hex(0xc79f6b),hex(0xfff1d6),ss(100,236,x)*(1-.25f*ss(130,200,y)));};
+  for(auto*m:{&ft,&bw,&rm}){put(blur(*m,4),hex(0x07140b),.55f,nullptr,-1,5);put(*m,cream);inner(*m,2,-4,9,hex(0x7a4f24),.5f);edge(*m,hex(0x3a220e),.75f,2.4f);}
+  put(blur(taper({{232,142},{224,162},{208,178}},8),2.4f),hex(0xffffff),.65f,&bw);leaf(180,172,-1.57f,34,20);
+  screen();title("Easy",180,257,54,hex(0xffffff),1);title("Remedy",180,306,54,hex(0xffc06b),1);
 }
 void cover(){
   S0=S=2;W=1640;H=720;img.assign(size_t(W)*H,{0,0,0});camera(-12,369,.86f);Man o;o.calm=true;
