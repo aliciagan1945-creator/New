@@ -16,10 +16,17 @@ Each character and object has two files with the same name:
 
 **Make a new scene:** copy `scenes/farm_tornado.cpp`, include the items you want and place each one with `item.at({x, y, z}, turn, tilt, size)`.
 
-**Redraw everything:** `./build.sh` (needs g++ and ffmpeg).
+**Bandana boy, separate pieces:** `characters/bandana_boy/`
+- `character_sheet.jpg`: front and three-quarter view, 6 expressions. `face_pieces.jpg`: every piece on its own.
+- `front/` and `three_quarter/`: `body.png`, `head_empty_face.png`, and a folder for each expression with `eye_left`, `eye_right`, `eyebrow_left`, `eyebrow_right`, `mouth` and `assembled`. Left and right are as you see them in the picture.
+- All these pictures are 1500x2300, so pieces of the same view stack in place with no moving: body, head, eyes, eyebrows, mouth.
+- Code: `eye.hpp`, `eyebrow.hpp`, `mouth.hpp`, and `expressions.hpp`, which combines them.
+- Redraw with `./make_character_sheet.sh`.
+
+**Redraw everything else:** `./build.sh` (needs g++ and ffmpeg).
 
 **Limits**
-- `bandana_boy` is the upper body only, in one pose: right hand raised, left hand gripping. He has no legs yet.
+- `bandana_boy` has two poses: `popcorn()` (the approved picture, upper body) and `standing()` (full body, arms down).
 - `tornado` keeps widening upwards, so its picture is cut at the top.
 - `popcorn_piece.png` is drawn large; make it small in a scene.
 

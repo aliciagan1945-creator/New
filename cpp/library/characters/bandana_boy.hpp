@@ -1,41 +1,44 @@
-// CHARACTER: the calm boy with the red bandana, green check shirt and cheek plaster. Upper body, right hand raised, left hand gripping.
+// CHARACTER: the calm boy with the red bandana, green check shirt and cheek plaster.
+// Poses: popcorn() = the approved picture (upper body); standing() = full body, arms down. Face: set "face" to any Expression.
+// "part" draws one piece alone: BODY (no head), HEAD (empty face), or a single eye, eyebrow or mouth.
 // Origin: bottom of the chin. 1 unit is about the head height with the bandana.
 #pragma once
-#include "../core/core.hpp"
+#include "bandana_boy/expressions.hpp"
 namespace bandana_boy {
-enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COLLAR, FLAPL, FLAPR, SHIRT, SLEEVEL, SLEEVER, CUFFL, CUFFR, TEE, PALML, PALMR, FINGER=30, KERNEL=60 };
+enum Part { ALL, BODY, HEAD, EYE_L, EYE_R, BROW_L, BROW_R, MOUTH_ };
+enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COLLAR, FLAPL, FLAPR, SHIRT, SLEEVEL, SLEEVER, CUFFL, CUFFR, TEE, PALML, PALMR, JEANSL, JEANSR, JCUFF, SHOE, TOE, SOLE, FINGER=30, KERNEL=60 };
 const V SKIN_SH{.985f,.915f,.87f};
-const V HP{0,.04f,0}; const float YAW=.20f, ROLL=-.055f, PITCH=.03f;
-inline V toHead(V p){p=p-HP;p=rotZ(p,-ROLL);p=rotY(p,-YAW);p=rotX(p,-PITCH);return p+HP;}
-float around(V q){return atan2f(fabsf(q.x),q.z+.02f);}                  // 0 = front of the head, pi = back
-float bandEdge(float a){return .612f-.115f*ss(.45f,1.7f,a)-.06f*ss(1.7f,2.8f,a);}   // lower edge of the bandana
-float hairEdge(V q){ float a=around(q),x=atan2f(q.x,q.z+.02f)*2.55f+.32f,t=fabsf(x-floorf(x)-.5f)*2; return bandEdge(a)-.012f-.062f*t*(.75f+.4f*sinf(x*2.1f))*(1-.62f*ss(.07f,.11f,q.x)*ss(.27f,.23f,q.x))-.055f*ss(.95f,1.25f,a)-.20f*ss(1.75f,2.3f,a); }
+inline float around(V q){return atan2f(fabsf(q.x),q.z+.02f);}                  // 0 = front of the head, pi = back
+inline float bandEdge(float a){return .612f-.115f*ss(.45f,1.7f,a)-.06f*ss(1.7f,2.8f,a);}   // lower edge of the bandana
+inline float hairEdge(V q){ float a=around(q),x=atan2f(q.x,q.z+.02f)*2.55f+.32f,t=fabsf(x-floorf(x)-.5f)*2; return bandEdge(a)-.012f-.062f*t*(.75f+.4f*sinf(x*2.1f))*(1-.62f*ss(.07f,.11f,q.x)*ss(.27f,.23f,q.x))-.055f*ss(.95f,1.25f,a)-.20f*ss(1.75f,2.3f,a); }
 const V KN{-.385f,.500f,-.045f};                                      // bandana knot
-const V SA[2]={{-.285f,-.335f,-.02f},{.285f,-.335f,-.02f}},SB[2]={{-.500f,-.80f,.16f},{.575f,-.84f,.14f}},SC[2]={{-.300f,-.40f,.52f},{.485f,-.66f,.56f}}; // shoulder, elbow, wrist
 const V HL{-.235f,-.215f,.60f};                                       // raised hand
-inline V facePaint(V q,V skin){            // drawn lines scale with the head: 1 unit = head height
-  V c=skin; const V INK=hex(0x21171f); float x=q.x,y=q.y;
-  if(q.z<.02f) return c;
-  auto line=[&](float d,float w,V col){ c=mix(c,col,1-ss(w*.5f-.0012f,w*.5f+.0012f,d)); };
-  for(int s=-1;s<=1;s+=2){ float bx=(x-s*.222f)/.050f,by=(y-.205f)/.021f; c=mix(c,hex(0xf08a6c),.55f*(1-ss(.75f,1.05f,sqrtf(bx*bx+by*by)))); }
-  { float a=.45f,dx=x+.205f,dy=y-.150f,u=dx*cosf(a)+dy*sinf(a),v=-dx*sinf(a)+dy*cosf(a); float d=hypotf(max(fabsf(u)-.030f,0.f),v)-.0175f;   // sticking plaster
-    if(d<.004f){ c=mix(hex(0xe9b98a),hex(0xfbe6c4),ss(.011f,.013f,fabsf(u))); line(fabsf(d),.0062f,INK); } }
-  for(int s=-1;s<=1;s+=2){ float ex=s*.152f,ey=.352f,rx=.119f,ry=.123f; float u=(x-ex)/rx,v=(y-ey)/ry,r=sqrtf(u*u+v*v); float R=(r-1)*min(rx,ry);
-    if(r<1){ float lid=ey+ry*(1-2*LID_COVER)+.006f*(s*u)*-1; V w=mix(hex(0xfdf1d2),hex(0xeed9b4),ss(.2f,-1.f,v)*.6f); c=w;
-      float px=ex+.036f,py=lid-.021f; float pu=(x-px)/.0290f,pv=(y-py)/.037f; c=mix(c,hex(0x1b1216),1-ss(.95f,1.05f,sqrtf(pu*pu+pv*pv)));
-      c=mix(c,V(1),1-ss(.0062f,.0082f,hypotf(x-px-.006f,y-py-.002f)));
-      if(y>lid) c=mix(hex(0xe79a72),skin*V(.985f,.93f,.88f),ss(0,.045f,y-lid));
-      line(fabsf(y-lid),LID_LINE,INK); }
-    line(fabsf(R),EYE_RING,INK); }
-  auto seg=[&](V a,V b){V d=b-a,t=V(x,y,0)-a;float h=clampf(dot(t,d)/dot(d,d));return len(t-d*h);};
-  float bl=1e9f,br=1e9f; for(int i=0;i<8;i++){ float a=i/8.f,b=(i+1)/8.f; auto L=[](float t){return V(-.215f+.125f*t,.512f+.012f*sinf(t*3.14f),0);}; auto Q=[](float t){return V(.085f+.130f*t,.522f+.030f*sinf(t*3.14f)-.004f*t,0);}; bl=min(bl,seg(L(a),L(b))); br=min(br,seg(Q(a),Q(b))); }
-  line(bl,BROW,hex(0x351a20)); line(br,BROW,hex(0x351a20));
-  float no=1e9f,mo=1e9f; for(int i=0;i<8;i++){ float a=i/8.f,b=(i+1)/8.f; auto N=[](float t){return V(-.026f+.052f*t,.212f-.014f*sinf(t*3.14f),0);}; auto M=[](float t){return V(-.060f+.125f*t,.108f-.018f*sinf(t*2.7f)+.018f*t,0);}; no=min(no,seg(N(a),N(b))); mo=min(mo,seg(M(a),M(b))); }
-  line(no,.0085f,hex(0xc4714c)); mo=min(mo,seg({.055f,.134f,0},{.076f,.110f,0})); line(mo,MOUTH,INK);
-  return c; }
-inline Mat colour(const Hit&h,V p){
+// The empty face: blush, sticking plaster, nose. Drawn lines scale with the head: 1 unit = head height.
+inline void paintSkin(Ink2D&k,float x,float y){
+  for(int s=-1;s<=1;s+=2){ float bx=(x-s*.222f)/.050f,by=(y-.205f)/.021f; k.over(hex(0xf08a6c),.55f*(1-ss(.75f,1.05f,sqrtf(bx*bx+by*by)))); }
+  { float a=.45f,dx=x+.205f,dy=y-.150f,u=dx*cosf(a)+dy*sinf(a),v=-dx*sinf(a)+dy*cosf(a); float d=hypotf(max(fabsf(u)-.030f,0.f),v)-.0175f;
+    if(d<.004f){ k.over(mix(hex(0xe9b98a),hex(0xfbe6c4),ss(.011f,.013f,fabsf(u))),1); k.line(fabsf(d),.0062f,FACE_INK); } }
+  auto N=[](float t){return V(-.026f+.052f*t,.212f-.014f*sinf(t*3.14f),0);}; float no=1e9f; for(int i=0;i<8;i++) no=min(no,segDist(x,y,N(i/8.f),N((i+1)/8.f))); k.line(no,.0085f,hex(0xc4714c)); }
+struct Boy : Item {
+  Part part=ALL; Expression face=calm(); bool full=false;                                 // full = legs and relaxed hands
+  V SA[2],SB[2],SC[2];                                                                    // shoulder, elbow, wrist
+  float cY,sY,cR,sR,cP,sP;
+  Boy(){ popcorn(); }
+  void headTurn(float yaw,float roll,float pitch){ cY=cosf(yaw);sY=sinf(yaw);cR=cosf(roll);sR=sinf(roll);cP=cosf(pitch);sP=sinf(pitch); }
+  void arms(V eL,V wL,V eR,V wR){ SA[0]={-.285f,-.335f,-.02f};SA[1]={.285f,-.335f,-.02f};SB[0]=eL;SC[0]=wL;SB[1]=eR;SC[1]=wR; }
+  void popcorn(){ full=false; headTurn(.20f,-.055f,.03f); arms({-.500f,-.80f,.16f},{-.300f,-.40f,.52f},{.575f,-.84f,.14f},{.485f,-.66f,.56f}); }
+  void standing(){ full=true; headTurn(0,0,0); arms({-.440f,-.76f,-.03f},{-.475f,-1.10f,.05f},{.440f,-.76f,-.03f},{.475f,-1.10f,.05f}); }
+  V toHead(V p) const { p.y-=.04f; p={cR*p.x+sR*p.y,-sR*p.x+cR*p.y,p.z}; p={cY*p.x-sY*p.z,p.y,sY*p.x+cY*p.z}; p={p.x,cP*p.y+sP*p.z,-sP*p.y+cP*p.z}; p.y+=.04f; return p; }
+  Ink2D facePiece(V q,V skin) const { Ink2D k; if(q.z<.02f) return k; bool all=part==ALL;
+    if(all||part==HEAD) paintSkin(k,q.x,q.y);
+    if(all||part==EYE_L) paintEye(k,q.x,q.y,-1,face.eye[0],skin); if(all||part==EYE_R) paintEye(k,q.x,q.y,1,face.eye[1],skin);
+    if(all||part==BROW_L) paintBrow(k,q.x,q.y,face.brow[0]); if(all||part==BROW_R) paintBrow(k,q.x,q.y,face.brow[1]);
+    if(all||part==MOUTH_) paintMouth(k,q.x,q.y,face.mouth); return k; }
+  Mat colour(const Hit&h,V p) const {
   int id=h.id; const V skin=hex(0xf6bd8c);
-  if(id==FACE) return{facePaint(toHead(p),skin),SKIN_SH,true};
+  if(id==FACE){ Ink2D k=facePiece(toHead(p),skin); if(part>=EYE_L){ Mat m{k.c,SKIN_SH,false}; m.cover=k.a; return m; } return{k.on(skin),SKIN_SH,true}; }
+  if(id==JEANSL||id==JEANSR) return{hex(0x44649a),CLOTH_SH,true}; if(id==JCUFF) return{hex(0x86a3cc),CLOTH_SH,true};
+  if(id==SHOE) return{hex(0xcf3a30),CLOTH_SH,true}; if(id==TOE||id==SOLE) return{hex(0xfbeed2),{.72f,.66f,.76f},true};
   if(id==NECK||id==PALML||id==PALMR||(id>=FINGER&&id<KERNEL)) return{id==NECK?skin*V(.99f,.88f,.83f):skin,SKIN_SH,true};
   if(id==EARL||id==EARR){ V q=toHead(p); float s=id==EARL?-1:1,d=hypotf((q.x-s*.372f)/.026f,(q.y-.315f)/.045f); return{mix(hex(0xdf8f66),skin,ss(.75f,1.05f,d)),SKIN_SH,true}; }
   if(id==HAIR){ V q=toHead(p); float n=noise(atan2f(q.x,q.z+.02f)*9+5,q.y*2.5f); return{mix(hex(0x3a2426),hex(0x5b3c38),ss(.60f,.72f,n)),{.66f,.60f,.68f},true}; }
@@ -51,10 +54,10 @@ inline Mat colour(const Hit&h,V p){
     auto band=[](float x,float w){x/=.150f;x-=floorf(x);return x<w;}; int n=band(u,.46f)+band(v,.46f); V c=n==0?hex(0x5fa262):n==1?hex(0x3f8054):hex(0x2a5a41);
     auto thin=[](float x){x/=.150f;x-=floorf(x);return fabsf(x-.73f)<.035f;}; if(thin(u)||thin(v)) c=mix(c,hex(0xf3dfa8),.75f); return{c,CLOTH_SH,true}; }
   return{skin,SKIN_SH,true}; }
-struct Boy : Item {
   void shape(Hit&h,V p) const override {
+  if(part>=EYE_L){ add(h,ell(toHead(p),{0,.37f,0},{.352f,.37f,.335f}),FACE); return; }
   float bs=len(p-V(0,.5f,0));
-  if(bs>.95f) add(h,bs-.72f,HAIR); else {
+  if(part==BODY); else if(bs>.95f) add(h,bs-.72f,HAIR); else {
     V q=toHead(p);
     add(h,ell(q,{0,.37f,0},{.352f,.37f,.335f}),FACE);
     add(h,max(ell(q,{0,.455f,-.025f},{.374f,.385f,.365f}),(hairEdge(q)-q.y)*.55f),HAIR);
@@ -67,13 +70,23 @@ struct Boy : Item {
     add(h,tail({-.03f,.01f,0},{-.105f,.065f,0},{-.170f,.070f,-.02f},{-.255f,.135f,-.02f}),TAIL1);
     add(h,tail({-.03f,-.02f,0},{-.080f,-.085f,.03f},{-.135f,-.115f,.03f},{-.215f,-.095f,.03f}),TAIL2);
   }
+  if(part==HEAD) return;
   add(h,cap(p,{0,.10f,-.03f},{0,-.20f,-.03f},.092f,.10f),NECK);
-  { V q{p.x,p.y,p.z/.78f}; float d=cap(q,{0,-.36f,-.02f},{0,-1.35f,0},.255f,.40f)*.8f; d=smin(d,cap(p,{-.20f,-.29f,-.02f},{.20f,-.29f,-.02f},.115f,.115f),.10f);
+  { V q{p.x,p.y,p.z/.78f}; float d=cap(q,{0,-.36f,-.02f},{0,-1.35f,0},.255f,.40f)*.8f; d=smin(d,cap(p,{-.20f,-.29f,-.02f},{.20f,-.29f,-.02f},.115f,.115f),.10f); if(full) d=max(d,-1.13f-p.y);
     int id=(p.z>0&&fabsf(p.x)<.105f+.085f*ss(-.25f,-1.0f,p.y))?TEE:SHIRT; if(id==TEE&&hypotf(p.x,p.z+.03f)<.158f&&p.y>-.40f) id=COLLAR; add(h,d,id); }
   for(int s=-1;s<=1;s+=2){ V q=p-V(s*(s<0?.150f:.165f),s<0?-.285f:-.262f,.150f); q=rotZ(q,s*-.50f); q=rotX(q,.55f); add(h,box(q,{0,0,0},{.062f,.110f,.020f},.018f)*.9f,s<0?FLAPL:FLAPR); }
   for(int s=0;s<2;s++){ V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
     add(h,smin(cap(p,a,b,.114f,.110f),cap(p,b,e,.110f,.104f),.05f),SLEEVEL+s);
     add(h,cap(p,e-d*.015f,e+d*.040f,.118f,.116f),CUFFL+s); add(h,cap(p,b,c+d*.03f,.084f,.058f),PALML+s); }
+  if(full){ for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k];                                 // relaxed hands
+      if(len(p-w)>.5f) add(h,len(p-w)-.30f,PALML+k); else { add(h,smin(ell(p,w+V(0,-.085f,.005f),{.046f,.075f,.062f}),cap(p,w,w+V(0,-.05f,0),.056f,.05f),.03f),PALML+k);
+        for(int i=0;i<4;i++){ V b=w+V(-s*.5f,0,.87f)*((1.5f-i)*.034f)+V(0,-.125f+.006f*fabsf(i-1.3f),.005f),c=b+V(-s*.004f,-.062f,.004f),d=c+V(-s*.022f,-.045f+.008f*fabsf(i-1.f),-.002f); add(h,smin(cap(p,b,c,.024f,.022f),cap(p,c,d,.022f,.019f),.012f),FINGER+8*k+i); }
+        add(h,smin(cap(p,w+V(-s*.022f,-.05f,.035f),w+V(-s*.040f,-.105f,.070f),.026f,.024f),cap(p,w+V(-s*.040f,-.105f,.070f),w+V(-s*.046f,-.155f,.076f),.024f,.019f),.012f),FINGER+8*k+4); }
+      add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),cap(p,{s*.145f,-1.16f,-.01f},{s*.165f,-1.74f,-.01f},.135f,.108f),.06f),JEANSL+k);
+      add(h,cap(p,{s*.165f,-1.725f,-.01f},{s*.165f,-1.755f,-.01f},.120f,.120f),JCUFF);
+      V q=rotY(p-V(s*.165f,-1.99f,-.01f),-s*.22f); float u=smin(cap(q,{0,.22f,-.01f},{0,.11f,0},.086f,.088f),ell(q,{0,.075f,.09f},{.094f,.085f,.165f}),.06f); u=max(u,.03f-q.y); add(h,u,q.z>.165f?TOE:SHOE);
+      float g=max(len(V(q.x,0,q.z-clampf(q.z,-.02f,.155f)))-.105f,fabsf(q.y-.032f)-.024f); add(h,g-.008f,SOLE); }
+    return; }
   // raised hand pinching one popcorn
   if(len(p-HL)>.40f) add(h,len(p-HL)-.24f,PALML); else {
     add(h,smin(ell(p,HL+V(-.005f,-.015f,-.01f),{.068f,.080f,.050f}),cap(p,HL+V(-.03f,-.09f,-.03f),HL,.052f,.05f),.03f),PALML);

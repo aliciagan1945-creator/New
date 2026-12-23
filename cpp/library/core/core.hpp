@@ -40,9 +40,9 @@ struct Hit { float d=1e9f; int id=0; float u=0; };
 inline void add(Hit&h,float d,int id,float u=0){if(d<h.d){h.d=d;h.id=id;h.u=u;}}
 struct K{V c;float r;};
 // How one point of a surface is painted and inked.
-struct Mat { V c, sh; bool ink=true; bool fine=false; bool lilac=false; bool flat=false; bool ground=false; float jump=-1; };
+struct Mat { V c, sh; bool ink=true; bool fine=false; bool lilac=false; bool flat=false; bool ground=false; float jump=-1; float cover=1; };
 //           colour, shadow tint; ink = gets outlines; fine = thinner lines between fine parts; lilac = soft lilac ink;
-//           flat = no cast shadow (faces); ground = no line where things stand on it; jump = depth step that draws a line (-1 = default)
+//           flat = no cast shadow (faces); ground = no line where things stand on it; jump = depth step that draws a line (-1 = default); cover = see-through amount
 struct Frame { V c; float r; bool near; };       // preview framing: centre, half size, close-up quality
 // One character or object. Coordinates inside shape() and paint() are its own; place it with at().
 struct Item {
