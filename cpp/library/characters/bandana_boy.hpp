@@ -64,8 +64,11 @@ struct Boy : Item {
   return{skin,SKIN_SH,true}; }
   void shape(Hit&h,V p) const override {
   if(part>=EYE_L){ add(h,ell(toHead(p),{0,.37f,0},{.352f,.37f,.335f}),FACE); return; }
+  // far(c, r): the part inside this ball cannot be nearer than what was already found, so skip it
+  auto far=[&](V c,float r){ return (len(p-c)-r)*.6f>h.d; };
+  if(part!=HEAD) body(h,p,far);
   float bs=len(p-V(0,.5f,0));
-  if(part==BODY); else if(bs>.95f) add(h,bs-.72f,HAIR); else {
+  if(part==BODY||far({0,.5f,0},.72f)); else if(bs>.95f) add(h,bs-.72f,HAIR); else {
     V q=toHead(p);
     add(h,ell(q,{0,.37f,0},{.352f,.37f,.335f}),FACE);
     add(h,max(ell(q,{0,.455f,-.025f},{.374f,.385f,.365f}),(hairEdge(q)-q.y)*.55f),HAIR);
@@ -78,24 +81,25 @@ struct Boy : Item {
     add(h,tail({-.03f,.01f,0},{-.105f,.065f,0},{-.170f,.070f,-.02f},{-.255f,.135f,-.02f}),TAIL1);
     add(h,tail({-.03f,-.02f,0},{-.080f,-.085f,.03f},{-.135f,-.115f,.03f},{-.215f,-.095f,.03f}),TAIL2);
   }
-  if(part==HEAD) return;
+  }
+  template<class Far> void body(Hit&h,V p,Far far) const {
   add(h,cap(p,{0,.10f,-.03f},{0,-.20f,-.03f},.092f,.10f),NECK);
   { V q{p.x,p.y,p.z/.78f}; float d=cap(q,{0,-.36f,-.02f},{0,-1.35f,0},.255f,.40f)*.8f; d=smin(d,cap(p,{-.20f,-.29f,-.02f},{.20f,-.29f,-.02f},.115f,.115f),.10f); if(full) d=max(d,-1.13f-p.y);
     int id=(p.z>0&&fabsf(p.x)<.105f+.085f*ss(-.25f,-1.0f,p.y))?TEE:SHIRT; if(id==TEE&&hypotf(p.x,p.z+.03f)<.158f&&p.y>-.40f) id=COLLAR; add(h,d,id); }
-  for(int s=-1;s<=1;s+=2){ V q=p-V(s*(s<0?.150f:.165f),s<0?-.285f:-.262f,.150f); q=rotZ(q,s*-.50f); q=rotX(q,.55f); add(h,box(q,{0,0,0},{.062f,.110f,.020f},.018f)*.9f,s<0?FLAPL:FLAPR); }
-  for(int s=0;s<2;s++){ V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
+  for(int s=-1;s<=1;s+=2){ V fc(s*(s<0?.150f:.165f),s<0?-.285f:-.262f,.150f); if(far(fc,.15f)) continue; V q=p-fc; q=rotZ(q,s*-.50f); q=rotX(q,.55f); add(h,box(q,{0,0,0},{.062f,.110f,.020f},.018f)*.9f,s<0?FLAPL:FLAPR); }
+  for(int s=0;s<2;s++){ if(far(SB[s],.70f)) continue; V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
     add(h,smin(cap(p,a,b,.114f,.110f),cap(p,b,e,.110f,.104f),.05f),SLEEVEL+s);
     add(h,cap(p,e-d*.015f,e+d*.040f,.118f,.116f),CUFFL+s); add(h,cap(p,b,c+d*.03f,.084f,.058f),PALML+s); }
-  for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k]; if(hand[k]!=HANG) continue;                 // relaxed hands
+  for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k]; if(hand[k]!=HANG||far(w,.30f)) continue;    // relaxed hands
       if(len(p-w)>.5f) add(h,len(p-w)-.30f,PALML+k); else { add(h,smin(ell(p,w+V(0,-.085f,.005f),{.046f,.075f,.062f}),cap(p,w,w+V(0,-.05f,0),.056f,.05f),.03f),PALML+k);
         for(int i=0;i<4;i++){ V b=w+V(-s*.5f,0,.87f)*((1.5f-i)*.034f)+V(0,-.125f+.006f*fabsf(i-1.3f),.005f),c=b+V(-s*.004f,-.062f,.004f),d=c+V(-s*.022f,-.045f+.008f*fabsf(i-1.f),-.002f); add(h,smin(cap(p,b,c,.024f,.022f),cap(p,c,d,.022f,.019f),.012f),FINGER+8*k+i); }
         add(h,smin(cap(p,w+V(-s*.022f,-.05f,.035f),w+V(-s*.040f,-.105f,.070f),.026f,.024f),cap(p,w+V(-s*.040f,-.105f,.070f),w+V(-s*.046f,-.155f,.076f),.024f,.019f),.012f),FINGER+8*k+4); } }
-  if(full) for(int s=-1;s<=1;s+=2){ int k=s>0; if(bent){ V hp{s*.145f,-1.16f,-.01f},an=AN[k],kn=bend(hp,an,.31f,.31f,{s*.12f,.15f,1}),sh=norm(an-kn); add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),smin(cap(p,hp,kn,.135f,.118f),cap(p,kn,an,.118f,.106f),.04f),.06f),JEANSL+k); add(h,cap(p,an-sh*.015f,an+sh*.015f,.120f,.120f),JCUFF); }
+  if(full) for(int s=-1;s<=1;s+=2){ int k=s>0; if(far(bent?(V(s*.145f,-1.16f,-.01f)+AN[k])*.5f:V(s*.15f,-1.50f,0),.78f)) continue; if(bent){ V hp{s*.145f,-1.16f,-.01f},an=AN[k],kn=bend(hp,an,.31f,.31f,{s*.12f,.15f,1}),sh=norm(an-kn); add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),smin(cap(p,hp,kn,.135f,.118f),cap(p,kn,an,.118f,.106f),.04f),.06f),JEANSL+k); add(h,cap(p,an-sh*.015f,an+sh*.015f,.120f,.120f),JCUFF); }
       else { add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),cap(p,{s*.145f,-1.16f,-.01f},{s*.165f,-1.74f,-.01f},.135f,.108f),.06f),JEANSL+k);
       add(h,cap(p,{s*.165f,-1.725f,-.01f},{s*.165f,-1.755f,-.01f},.120f,.120f),JCUFF); }
       V q=bent?rotX(rotY(p-AN[k],-s*.22f),toe[k])+V(0,.25f,0):rotY(p-V(s*.165f,-1.99f,-.01f),-s*.22f); float u=smin(cap(q,{0,.22f,-.01f},{0,.11f,0},.086f,.088f),ell(q,{0,.075f,.09f},{.094f,.085f,.165f}),.06f); u=max(u,.03f-q.y); add(h,u,q.z>.165f?TOE:SHOE);
       float g=max(len(V(q.x,0,q.z-clampf(q.z,-.02f,.155f)))-.105f,fabsf(q.y-.032f)-.024f); add(h,g-.008f,SOLE); }
-  const V at0{-.300f,-.40f,.52f},at1{.485f,-.66f,.56f},P0=p; for(int k=0;k<2;k++){ if(hand[k]==HANG) continue; int home=hand[k]==GRIP; V p=P0-SC[k]; if(k!=home) p.x=-p.x; p=p+(home?at1:at0); const int F=FINGER+8*k,PA=PALML+k;
+  const V at0{-.300f,-.40f,.52f},at1{.485f,-.66f,.56f},P0=p; for(int k=0;k<2;k++){ if(hand[k]==HANG||far(SC[k],.42f)) continue; int home=hand[k]==GRIP; V p=P0-SC[k]; if(k!=home) p.x=-p.x; p=p+(home?at1:at0); const int F=FINGER+8*k,PA=PALML+k;
   if(!home){
   // raised hand pinching one popcorn
   if(len(p-HL)>.40f) add(h,len(p-HL)-.24f,PA); else {

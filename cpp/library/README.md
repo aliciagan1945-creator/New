@@ -8,11 +8,11 @@ Each character and object has two files with the same name:
 
 | Folder | Items |
 |---|---|
-| `characters/` | bandana_boy, flying_cow |
-| `objects/` | popcorn_bucket, popcorn_piece, barn, tornado, dust_cloud, storm_cloud, hay_bale, plank, roof_sheet, tree, fence |
-| `backgrounds/` | hills, wheat_field, dusk_sky |
+| `characters/` | bandana_boy, flying_cow, caveman (seed 0 to 3 = four different looks, `chief = true` = the chief), mammoth |
+| `objects/` | popcorn_bucket, popcorn_piece, barn, tornado, dust_cloud, storm_cloud, hay_bale, plank, roof_sheet, tree, fence, logs (throne, torch, raft), flame, puffs (smoke, explosion, water), steam, hotdog_fork, bone_crown, rock, hut, lightning, club, leaf, tally_wall, cave_mouth |
+| `backgrounds/` | hills, wheat_field, dusk_sky, cave, ground, flood, storm_sky |
 | `scenes/` | farm_tornado: the approved picture, built only from the files above |
-| `core/` | shared drawing code and the style numbers from `../../style.md` |
+| `core/` | `film.hpp` = fast renderer for moving pictures (free camera, firelight, haze, flash). The rest: shared drawing code and the style numbers from `../../style.md` |
 
 **Make a new scene:** copy `scenes/farm_tornado.cpp`, include the items you want and place each one with `item.at({x, y, z}, turn, tilt, size)`.
 
@@ -32,8 +32,10 @@ Each character and object has two files with the same name:
 
 **Redraw everything else:** `./build.sh` (needs g++ and ffmpeg).
 
+**Make a film:** see `../../episodes/dumbest_man_cavemen/film.cpp`: 31 scenes, each timed with `cue(word)` to the voiceover.
+
 **Limits**
-- `bandana_boy` has two poses: `popcorn()` (the approved picture, upper body) and `standing()` (full body, arms down).
+- `bandana_boy` poses: `popcorn()` (the approved picture, upper body), `standing()`, `walk()`, `sit()`. Move an arm with `reach(hand, point)` and a leg with `leg(foot, point)`. `hand[] = GRIP` holds a stick at `gripPoint()`.
 - `tornado` keeps widening upwards, so its picture is cut at the top.
 - `popcorn_piece.png` is drawn large; make it small in a scene.
 
