@@ -1,0 +1,1249 @@
+{
+ "duration": 64.52,
+ "words": [
+  {
+   "i": 1,
+   "word": "What",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "i": 2,
+   "word": "if",
+   "start": 0.26,
+   "end": 0.39
+  },
+  {
+   "i": 3,
+   "word": "the",
+   "start": 0.39,
+   "end": 0.5
+  },
+  {
+   "i": 4,
+   "word": "dumbest",
+   "start": 0.5,
+   "end": 1.03
+  },
+  {
+   "i": 5,
+   "word": "man",
+   "start": 1.03,
+   "end": 1.24
+  },
+  {
+   "i": 6,
+   "word": "alive",
+   "start": 1.24,
+   "end": 1.7
+  },
+  {
+   "i": 7,
+   "word": "wandered",
+   "start": 1.7,
+   "end": 2.18
+  },
+  {
+   "i": 8,
+   "word": "into",
+   "start": 2.18,
+   "end": 2.41
+  },
+  {
+   "i": 9,
+   "word": "World",
+   "start": 2.41,
+   "end": 2.77
+  },
+  {
+   "i": 10,
+   "word": "War",
+   "start": 2.77,
+   "end": 2.95
+  },
+  {
+   "i": 11,
+   "word": "Two",
+   "start": 2.95,
+   "end": 3.36
+  },
+  {
+   "i": 12,
+   "word": "looking",
+   "start": 3.36,
+   "end": 3.66
+  },
+  {
+   "i": 13,
+   "word": "for",
+   "start": 3.66,
+   "end": 3.79
+  },
+  {
+   "i": 14,
+   "word": "fries?",
+   "start": 3.79,
+   "end": 4.49
+  },
+  {
+   "i": 15,
+   "word": "He",
+   "start": 4.84,
+   "end": 4.98
+  },
+  {
+   "i": 16,
+   "word": "walks",
+   "start": 4.98,
+   "end": 5.29
+  },
+  {
+   "i": 17,
+   "word": "right",
+   "start": 5.29,
+   "end": 5.68
+  },
+  {
+   "i": 18,
+   "word": "into",
+   "start": 5.68,
+   "end": 5.89
+  },
+  {
+   "i": 19,
+   "word": "Hitler's",
+   "start": 5.89,
+   "end": 6.33
+  },
+  {
+   "i": 20,
+   "word": "secret",
+   "start": 6.33,
+   "end": 6.74
+  },
+  {
+   "i": 21,
+   "word": "bunker.",
+   "start": 6.74,
+   "end": 7.23
+  },
+  {
+   "i": 22,
+   "word": "A",
+   "start": 7.74,
+   "end": 7.79
+  },
+  {
+   "i": 23,
+   "word": "spy",
+   "start": 7.79,
+   "end": 8.29
+  },
+  {
+   "i": 24,
+   "word": "slips",
+   "start": 8.29,
+   "end": 8.66
+  },
+  {
+   "i": 25,
+   "word": "him",
+   "start": 8.66,
+   "end": 8.77
+  },
+  {
+   "i": 26,
+   "word": "a",
+   "start": 8.77,
+   "end": 8.81
+  },
+  {
+   "i": 27,
+   "word": "blank",
+   "start": 8.81,
+   "end": 9.18
+  },
+  {
+   "i": 28,
+   "word": "page.",
+   "start": 9.18,
+   "end": 9.76
+  },
+  {
+   "i": 29,
+   "word": "He",
+   "start": 10.09,
+   "end": 10.18
+  },
+  {
+   "i": 30,
+   "word": "thinks",
+   "start": 10.18,
+   "end": 10.42
+  },
+  {
+   "i": 31,
+   "word": "it's",
+   "start": 10.42,
+   "end": 10.58
+  },
+  {
+   "i": 32,
+   "word": "the",
+   "start": 10.58,
+   "end": 10.68
+  },
+  {
+   "i": 33,
+   "word": "menu,",
+   "start": 10.68,
+   "end": 11.25
+  },
+  {
+   "i": 34,
+   "word": "so",
+   "start": 11.37,
+   "end": 11.58
+  },
+  {
+   "i": 35,
+   "word": "he",
+   "start": 11.58,
+   "end": 11.65
+  },
+  {
+   "i": 36,
+   "word": "holds",
+   "start": 11.65,
+   "end": 11.97
+  },
+  {
+   "i": 37,
+   "word": "it",
+   "start": 11.97,
+   "end": 12.03
+  },
+  {
+   "i": 38,
+   "word": "over",
+   "start": 12.03,
+   "end": 12.3
+  },
+  {
+   "i": 39,
+   "word": "a",
+   "start": 12.3,
+   "end": 12.33
+  },
+  {
+   "i": 40,
+   "word": "hot",
+   "start": 12.33,
+   "end": 12.6
+  },
+  {
+   "i": 41,
+   "word": "lamp.",
+   "start": 12.6,
+   "end": 12.95
+  },
+  {
+   "i": 42,
+   "word": "A",
+   "start": 13.36,
+   "end": 13.42
+  },
+  {
+   "i": 43,
+   "word": "secret",
+   "start": 13.42,
+   "end": 13.95
+  },
+  {
+   "i": 44,
+   "word": "map",
+   "start": 13.95,
+   "end": 14.33
+  },
+  {
+   "i": 45,
+   "word": "appears.",
+   "start": 14.33,
+   "end": 14.96
+  },
+  {
+   "i": 46,
+   "word": "Hitler",
+   "start": 15.31,
+   "end": 15.75
+  },
+  {
+   "i": 47,
+   "word": "calls",
+   "start": 15.75,
+   "end": 16.12
+  },
+  {
+   "i": 48,
+   "word": "him",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "i": 49,
+   "word": "a",
+   "start": 16.32,
+   "end": 16.38
+  },
+  {
+   "i": 50,
+   "word": "genius.",
+   "start": 16.38,
+   "end": 17.21
+  },
+  {
+   "i": 51,
+   "word": "One",
+   "start": 17.62,
+   "end": 17.9
+  },
+  {
+   "i": 52,
+   "word": "guard",
+   "start": 17.9,
+   "end": 18.18
+  },
+  {
+   "i": 53,
+   "word": "lunges",
+   "start": 18.18,
+   "end": 18.68
+  },
+  {
+   "i": 54,
+   "word": "to",
+   "start": 18.68,
+   "end": 18.87
+  },
+  {
+   "i": 55,
+   "word": "arrest",
+   "start": 18.87,
+   "end": 19.22
+  },
+  {
+   "i": 56,
+   "word": "him.",
+   "start": 19.22,
+   "end": 19.43
+  },
+  {
+   "i": 57,
+   "word": "He",
+   "start": 19.79,
+   "end": 19.93
+  },
+  {
+   "i": 58,
+   "word": "sneezes.",
+   "start": 19.93,
+   "end": 20.64
+  },
+  {
+   "i": 59,
+   "word": "The",
+   "start": 21.02,
+   "end": 21.19
+  },
+  {
+   "i": 60,
+   "word": "ink",
+   "start": 21.19,
+   "end": 21.45
+  },
+  {
+   "i": 61,
+   "word": "lands",
+   "start": 21.45,
+   "end": 21.81
+  },
+  {
+   "i": 62,
+   "word": "on",
+   "start": 21.81,
+   "end": 21.89
+  },
+  {
+   "i": 63,
+   "word": "the",
+   "start": 21.89,
+   "end": 21.97
+  },
+  {
+   "i": 64,
+   "word": "guard's",
+   "start": 21.97,
+   "end": 22.33
+  },
+  {
+   "i": 65,
+   "word": "lip",
+   "start": 22.33,
+   "end": 22.61
+  },
+  {
+   "i": 66,
+   "word": "as",
+   "start": 22.61,
+   "end": 22.85
+  },
+  {
+   "i": 67,
+   "word": "Hitler's",
+   "start": 22.85,
+   "end": 23.35
+  },
+  {
+   "i": 68,
+   "word": "exact",
+   "start": 23.35,
+   "end": 23.99
+  },
+  {
+   "i": 69,
+   "word": "mustache.",
+   "start": 23.99,
+   "end": 24.7
+  },
+  {
+   "i": 70,
+   "word": "Now",
+   "start": 25.06,
+   "end": 25.51
+  },
+  {
+   "i": 71,
+   "word": "everyone",
+   "start": 25.62,
+   "end": 26.08
+  },
+  {
+   "i": 72,
+   "word": "salutes",
+   "start": 26.08,
+   "end": 26.49
+  },
+  {
+   "i": 73,
+   "word": "the",
+   "start": 26.49,
+   "end": 26.57
+  },
+  {
+   "i": 74,
+   "word": "guard.",
+   "start": 26.57,
+   "end": 26.97
+  },
+  {
+   "i": 75,
+   "word": "He",
+   "start": 27.42,
+   "end": 27.57
+  },
+  {
+   "i": 76,
+   "word": "thinks",
+   "start": 27.57,
+   "end": 27.86
+  },
+  {
+   "i": 77,
+   "word": "it's",
+   "start": 27.86,
+   "end": 28.02
+  },
+  {
+   "i": 78,
+   "word": "rock,",
+   "start": 28.02,
+   "end": 28.31
+  },
+  {
+   "i": 79,
+   "word": "paper,",
+   "start": 28.31,
+   "end": 28.59
+  },
+  {
+   "i": 80,
+   "word": "scissors.",
+   "start": 28.59,
+   "end": 29.17
+  },
+  {
+   "i": 81,
+   "word": "He",
+   "start": 29.48,
+   "end": 29.64
+  },
+  {
+   "i": 82,
+   "word": "throws",
+   "start": 29.64,
+   "end": 30.01
+  },
+  {
+   "i": 83,
+   "word": "scissors.",
+   "start": 30.01,
+   "end": 30.64
+  },
+  {
+   "i": 84,
+   "word": "Best",
+   "start": 30.93,
+   "end": 31.2
+  },
+  {
+   "i": 85,
+   "word": "of",
+   "start": 31.2,
+   "end": 31.31
+  },
+  {
+   "i": 86,
+   "word": "three!",
+   "start": 31.31,
+   "end": 31.79
+  },
+  {
+   "i": 87,
+   "word": "A",
+   "start": 32.23,
+   "end": 32.27
+  },
+  {
+   "i": 88,
+   "word": "sniper",
+   "start": 32.27,
+   "end": 32.79
+  },
+  {
+   "i": 89,
+   "word": "has",
+   "start": 32.79,
+   "end": 33.04
+  },
+  {
+   "i": 90,
+   "word": "him",
+   "start": 33.04,
+   "end": 33.14
+  },
+  {
+   "i": 91,
+   "word": "in",
+   "start": 33.14,
+   "end": 33.22
+  },
+  {
+   "i": 92,
+   "word": "his",
+   "start": 33.22,
+   "end": 33.31
+  },
+  {
+   "i": 93,
+   "word": "sights,",
+   "start": 33.31,
+   "end": 33.85
+  },
+  {
+   "i": 94,
+   "word": "but",
+   "start": 34.03,
+   "end": 34.19
+  },
+  {
+   "i": 95,
+   "word": "two",
+   "start": 34.19,
+   "end": 34.45
+  },
+  {
+   "i": 96,
+   "word": "fingers",
+   "start": 34.45,
+   "end": 35.02
+  },
+  {
+   "i": 97,
+   "word": "means",
+   "start": 35.02,
+   "end": 35.33
+  },
+  {
+   "i": 98,
+   "word": "go",
+   "start": 35.33,
+   "end": 35.55
+  },
+  {
+   "i": 99,
+   "word": "home.",
+   "start": 35.55,
+   "end": 35.92
+  },
+  {
+   "i": 100,
+   "word": "So",
+   "start": 36.24,
+   "end": 36.55
+  },
+  {
+   "i": 101,
+   "word": "the",
+   "start": 36.55,
+   "end": 36.65
+  },
+  {
+   "i": 102,
+   "word": "sniper",
+   "start": 36.65,
+   "end": 37.01
+  },
+  {
+   "i": 103,
+   "word": "goes",
+   "start": 37.01,
+   "end": 37.24
+  },
+  {
+   "i": 104,
+   "word": "home.",
+   "start": 37.24,
+   "end": 37.53
+  },
+  {
+   "i": 105,
+   "word": "Still",
+   "start": 37.91,
+   "end": 38.37
+  },
+  {
+   "i": 106,
+   "word": "no",
+   "start": 38.37,
+   "end": 38.53
+  },
+  {
+   "i": 107,
+   "word": "fries.",
+   "start": 38.53,
+   "end": 39.21
+  },
+  {
+   "i": 108,
+   "word": "He",
+   "start": 39.55,
+   "end": 39.66
+  },
+  {
+   "i": 109,
+   "word": "finds",
+   "start": 39.66,
+   "end": 39.98
+  },
+  {
+   "i": 110,
+   "word": "a",
+   "start": 39.98,
+   "end": 40.02
+  },
+  {
+   "i": 111,
+   "word": "machine",
+   "start": 40.02,
+   "end": 40.49
+  },
+  {
+   "i": 112,
+   "word": "and",
+   "start": 40.49,
+   "end": 40.62
+  },
+  {
+   "i": 113,
+   "word": "orders",
+   "start": 40.62,
+   "end": 41.04
+  },
+  {
+   "i": 114,
+   "word": "large",
+   "start": 41.04,
+   "end": 41.48
+  },
+  {
+   "i": 115,
+   "word": "fries.",
+   "start": 41.48,
+   "end": 42.0
+  },
+  {
+   "i": 116,
+   "word": "Outside,",
+   "start": 42.39,
+   "end": 43.09
+  },
+  {
+   "i": 117,
+   "word": "forty",
+   "start": 43.09,
+   "end": 43.55
+  },
+  {
+   "i": 118,
+   "word": "of",
+   "start": 43.55,
+   "end": 43.63
+  },
+  {
+   "i": 119,
+   "word": "Hitler's",
+   "start": 43.63,
+   "end": 44.03
+  },
+  {
+   "i": 120,
+   "word": "tanks",
+   "start": 44.03,
+   "end": 44.45
+  },
+  {
+   "i": 121,
+   "word": "turn",
+   "start": 44.45,
+   "end": 44.68
+  },
+  {
+   "i": 122,
+   "word": "around.",
+   "start": 44.68,
+   "end": 45.21
+  },
+  {
+   "i": 123,
+   "word": "You",
+   "start": 45.58,
+   "end": 45.66
+  },
+  {
+   "i": 124,
+   "word": "see,",
+   "start": 45.66,
+   "end": 46.02
+  },
+  {
+   "i": 125,
+   "word": "that",
+   "start": 46.02,
+   "end": 46.33
+  },
+  {
+   "i": 126,
+   "word": "wasn't",
+   "start": 46.33,
+   "end": 46.61
+  },
+  {
+   "i": 127,
+   "word": "the",
+   "start": 46.61,
+   "end": 46.69
+  },
+  {
+   "i": 128,
+   "word": "kitchen.",
+   "start": 46.69,
+   "end": 47.24
+  },
+  {
+   "i": 129,
+   "word": "It",
+   "start": 47.5,
+   "end": 47.58
+  },
+  {
+   "i": 130,
+   "word": "was",
+   "start": 47.58,
+   "end": 47.73
+  },
+  {
+   "i": 131,
+   "word": "the",
+   "start": 47.73,
+   "end": 47.83
+  },
+  {
+   "i": 132,
+   "word": "radio",
+   "start": 47.83,
+   "end": 48.34
+  },
+  {
+   "i": 133,
+   "word": "to",
+   "start": 48.34,
+   "end": 48.45
+  },
+  {
+   "i": 134,
+   "word": "the",
+   "start": 48.45,
+   "end": 48.53
+  },
+  {
+   "i": 135,
+   "word": "front",
+   "start": 48.53,
+   "end": 48.86
+  },
+  {
+   "i": 136,
+   "word": "line.",
+   "start": 48.86,
+   "end": 49.23
+  },
+  {
+   "i": 137,
+   "word": "Hitler",
+   "start": 49.63,
+   "end": 50.02
+  },
+  {
+   "i": 138,
+   "word": "screams.",
+   "start": 50.02,
+   "end": 50.96
+  },
+  {
+   "i": 139,
+   "word": "Our",
+   "start": 51.33,
+   "end": 51.52
+  },
+  {
+   "i": 140,
+   "word": "guy",
+   "start": 51.52,
+   "end": 51.77
+  },
+  {
+   "i": 141,
+   "word": "asks",
+   "start": 51.77,
+   "end": 52.13
+  },
+  {
+   "i": 142,
+   "word": "for",
+   "start": 52.13,
+   "end": 52.23
+  },
+  {
+   "i": 143,
+   "word": "the",
+   "start": 52.23,
+   "end": 52.31
+  },
+  {
+   "i": 144,
+   "word": "manager.",
+   "start": 52.31,
+   "end": 52.88
+  },
+  {
+   "i": 145,
+   "word": "He",
+   "start": 53.25,
+   "end": 53.4
+  },
+  {
+   "i": 146,
+   "word": "naps",
+   "start": 53.4,
+   "end": 53.8
+  },
+  {
+   "i": 147,
+   "word": "in",
+   "start": 53.8,
+   "end": 53.94
+  },
+  {
+   "i": 148,
+   "word": "the",
+   "start": 53.94,
+   "end": 54.0
+  },
+  {
+   "i": 149,
+   "word": "last",
+   "start": 54.0,
+   "end": 54.43
+  },
+  {
+   "i": 150,
+   "word": "tank.",
+   "start": 54.43,
+   "end": 54.85
+  },
+  {
+   "i": 151,
+   "word": "It's",
+   "start": 55.06,
+   "end": 55.22
+  },
+  {
+   "i": 152,
+   "word": "inflatable.",
+   "start": 55.22,
+   "end": 55.93
+  },
+  {
+   "i": 153,
+   "word": "One",
+   "start": 56.24,
+   "end": 56.55
+  },
+  {
+   "i": 154,
+   "word": "blast",
+   "start": 56.55,
+   "end": 57.01
+  },
+  {
+   "i": 155,
+   "word": "bounces",
+   "start": 57.01,
+   "end": 57.45
+  },
+  {
+   "i": 156,
+   "word": "him",
+   "start": 57.45,
+   "end": 57.58
+  },
+  {
+   "i": 157,
+   "word": "into",
+   "start": 57.58,
+   "end": 57.83
+  },
+  {
+   "i": 158,
+   "word": "a",
+   "start": 57.83,
+   "end": 57.86
+  },
+  {
+   "i": 159,
+   "word": "potato",
+   "start": 57.86,
+   "end": 58.38
+  },
+  {
+   "i": 160,
+   "word": "field.",
+   "start": 58.38,
+   "end": 58.82
+  },
+  {
+   "i": 161,
+   "word": "Finally,",
+   "start": 59.13,
+   "end": 60.0
+  },
+  {
+   "i": 162,
+   "word": "fries.",
+   "start": 60.15,
+   "end": 60.9
+  },
+  {
+   "i": 163,
+   "word": "Comment",
+   "start": 61.25,
+   "end": 61.61
+  },
+  {
+   "i": 164,
+   "word": "where",
+   "start": 61.61,
+   "end": 61.75
+  },
+  {
+   "i": 165,
+   "word": "he",
+   "start": 61.75,
+   "end": 61.84
+  },
+  {
+   "i": 166,
+   "word": "lands",
+   "start": 61.84,
+   "end": 62.15
+  },
+  {
+   "i": 167,
+   "word": "next,",
+   "start": 62.15,
+   "end": 62.75
+  },
+  {
+   "i": 168,
+   "word": "because",
+   "start": 62.75,
+   "end": 63.08
+  },
+  {
+   "i": 169,
+   "word": "these",
+   "start": 63.08,
+   "end": 63.36
+  },
+  {
+   "i": 170,
+   "word": "ones",
+   "start": 63.36,
+   "end": 63.69
+  },
+  {
+   "i": 171,
+   "word": "are",
+   "start": 63.69,
+   "end": 63.87
+  },
+  {
+   "i": 172,
+   "word": "raw.",
+   "start": 63.87,
+   "end": 64.36
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 1.7,
+   "seconds": 1.7,
+   "voice": "What if the dumbest man alive"
+  },
+  {
+   "scene": 2,
+   "start": 1.7,
+   "end": 4.67,
+   "seconds": 2.97,
+   "voice": "wandered into World War Two looking for fries?"
+  },
+  {
+   "scene": 3,
+   "start": 4.67,
+   "end": 7.49,
+   "seconds": 2.82,
+   "voice": "He walks right into Hitler's secret bunker."
+  },
+  {
+   "scene": 4,
+   "start": 7.49,
+   "end": 9.93,
+   "seconds": 2.44,
+   "voice": "A spy slips him a blank page."
+  },
+  {
+   "scene": 5,
+   "start": 9.93,
+   "end": 11.31,
+   "seconds": 1.38,
+   "voice": "He thinks it's the menu,"
+  },
+  {
+   "scene": 6,
+   "start": 11.31,
+   "end": 13.15,
+   "seconds": 1.84,
+   "voice": "so he holds it over a hot lamp."
+  },
+  {
+   "scene": 7,
+   "start": 13.15,
+   "end": 15.14,
+   "seconds": 1.99,
+   "voice": "A secret map appears."
+  },
+  {
+   "scene": 8,
+   "start": 15.14,
+   "end": 17.41,
+   "seconds": 2.27,
+   "voice": "Hitler calls him a genius."
+  },
+  {
+   "scene": 9,
+   "start": 17.41,
+   "end": 19.61,
+   "seconds": 2.2,
+   "voice": "One guard lunges to arrest him."
+  },
+  {
+   "scene": 10,
+   "start": 19.61,
+   "end": 20.83,
+   "seconds": 1.22,
+   "voice": "He sneezes."
+  },
+  {
+   "scene": 11,
+   "start": 20.83,
+   "end": 22.61,
+   "seconds": 1.78,
+   "voice": "The ink lands on the guard's lip"
+  },
+  {
+   "scene": 12,
+   "start": 22.61,
+   "end": 24.88,
+   "seconds": 2.27,
+   "voice": "as Hitler's exact mustache."
+  },
+  {
+   "scene": 13,
+   "start": 24.88,
+   "end": 27.2,
+   "seconds": 2.32,
+   "voice": "Now everyone salutes the guard."
+  },
+  {
+   "scene": 14,
+   "start": 27.2,
+   "end": 29.33,
+   "seconds": 2.13,
+   "voice": "He thinks it's rock, paper, scissors."
+  },
+  {
+   "scene": 15,
+   "start": 29.33,
+   "end": 32.01,
+   "seconds": 2.68,
+   "voice": "He throws scissors. Best of three!"
+  },
+  {
+   "scene": 16,
+   "start": 32.01,
+   "end": 33.94,
+   "seconds": 1.93,
+   "voice": "A sniper has him in his sights,"
+  },
+  {
+   "scene": 17,
+   "start": 33.94,
+   "end": 36.08,
+   "seconds": 2.14,
+   "voice": "but two fingers means go home."
+  },
+  {
+   "scene": 18,
+   "start": 36.08,
+   "end": 37.72,
+   "seconds": 1.64,
+   "voice": "So the sniper goes home."
+  },
+  {
+   "scene": 19,
+   "start": 37.72,
+   "end": 39.38,
+   "seconds": 1.66,
+   "voice": "Still no fries."
+  },
+  {
+   "scene": 20,
+   "start": 39.38,
+   "end": 42.2,
+   "seconds": 2.82,
+   "voice": "He finds a machine and orders large fries."
+  },
+  {
+   "scene": 21,
+   "start": 42.2,
+   "end": 45.39,
+   "seconds": 3.19,
+   "voice": "Outside, forty of Hitler's tanks turn around."
+  },
+  {
+   "scene": 22,
+   "start": 45.39,
+   "end": 47.37,
+   "seconds": 1.98,
+   "voice": "You see, that wasn't the kitchen."
+  },
+  {
+   "scene": 23,
+   "start": 47.37,
+   "end": 49.43,
+   "seconds": 2.06,
+   "voice": "It was the radio to the front line."
+  },
+  {
+   "scene": 24,
+   "start": 49.43,
+   "end": 51.14,
+   "seconds": 1.71,
+   "voice": "Hitler screams."
+  },
+  {
+   "scene": 25,
+   "start": 51.14,
+   "end": 53.06,
+   "seconds": 1.92,
+   "voice": "Our guy asks for the manager."
+  },
+  {
+   "scene": 26,
+   "start": 53.06,
+   "end": 56.09,
+   "seconds": 3.03,
+   "voice": "He naps in the last tank. It's inflatable."
+  },
+  {
+   "scene": 27,
+   "start": 56.09,
+   "end": 58.98,
+   "seconds": 2.89,
+   "voice": "One blast bounces him into a potato field."
+  },
+  {
+   "scene": 28,
+   "start": 58.98,
+   "end": 61.08,
+   "seconds": 2.1,
+   "voice": "Finally, fries."
+  },
+  {
+   "scene": 29,
+   "start": 61.08,
+   "end": 62.75,
+   "seconds": 1.67,
+   "voice": "Comment where he lands next,"
+  },
+  {
+   "scene": 30,
+   "start": 62.75,
+   "end": 64.52,
+   "seconds": 1.77,
+   "voice": "because these ones are raw."
+  }
+ ]
+}
