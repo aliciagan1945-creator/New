@@ -11,7 +11,9 @@ enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COL
 const V SKIN_SH{.985f,.915f,.87f};
 inline float around(V q){return atan2f(fabsf(q.x),q.z+.02f);}                  // 0 = front of the head, pi = back
 inline float bandEdge(float a){return .612f-.115f*ss(.45f,1.7f,a)-.06f*ss(1.7f,2.8f,a);}   // lower edge of the bandana
-inline float hairEdge(V q){ float a=around(q),x=atan2f(q.x,q.z+.02f)*2.55f+.32f,t=fabsf(x-floorf(x)-.5f)*2; return bandEdge(a)-.012f-.062f*t*(.75f+.4f*sinf(x*2.1f))*(1-.62f*ss(.07f,.11f,q.x)*ss(.27f,.23f,q.x))-.055f*ss(.95f,1.25f,a)-.20f*ss(1.75f,2.3f,a); }
+inline float hairEdge(V q){ float a=around(q),x=atan2f(q.x,q.z+.02f)*2.55f+.32f,t=fabsf(x-floorf(x)-.5f)*2; return bandEdge(a)-.012f-.062f*t*(.75f+.4f*sinf(x*2.1f))*(1-.62f*ss(.07f,.11f,q.x)*ss(.27f,.23f,q.x))-.055f*ss(.95f,1.25f,a)-.20f*ss(1.75f,2.3f,a)-(.09f+.07f*t)*ss(2.05f,2.5f,a); }
+// way around the bandana for its pattern; behind the ears it follows the real curve, so the dots stay round at the back
+inline float wrap(V q){ const float z0=-.06f; if(q.z>=z0) return atan2f(q.x,q.z+.30f)*.62f; float r=hypotf(q.x,q.z+.015f),x0=sqrtf(max(1e-6f,r*r-(z0+.015f)*(z0+.015f))); float u=atan2f(x0,z0+.30f)*.62f+r*max(0.f,atan2f(fabsf(q.x),q.z+.015f)-atan2f(x0,z0+.015f)); return q.x<0?-u:u; }
 const V KN{-.385f,.500f,-.045f};                                      // bandana knot
 const V HL{-.235f,-.215f,.60f};                                       // raised hand
 // The empty face: blush, sticking plaster, nose. Drawn lines scale with the head: 1 unit = head height.
@@ -52,8 +54,8 @@ struct Boy : Item {
   if(id==EARL||id==EARR){ V q=toHead(p); float s=id==EARL?-1:1,d=hypotf((q.x-s*.372f)/.026f,(q.y-.315f)/.045f); return{mix(hex(0xdf8f66),skin,ss(.75f,1.05f,d)),SKIN_SH,true}; }
   if(id==HAIR){ V q=toHead(p); float n=noise(atan2f(q.x,q.z+.02f)*9+5,q.y*2.5f); return{mix(hex(0x3a2426),hex(0x5b3c38),ss(.60f,.72f,n)),{.66f,.60f,.68f},true}; }
   if(id==BANDANA||id==HEM||id==KNOT||id==TAIL1||id==TAIL2){ V q=toHead(p); const V RED=hex(0xcf3a30),CR=hex(0xfbeed2); V c=RED; const V SH{.66f,.52f,.60f};
-    if(id==BANDANA||id==TAIL1||id==TAIL2){ float g=id==BANDANA?.105f:.062f,u=(id==BANDANA?atan2f(q.x,q.z+.30f)*.62f:q.x)/g+.25f,v=q.y/(g*.80f),R=id==BANDANA?.020f:.012f; float row=floorf(v); u+=.5f*(((int)row)&1); float dx=(u-floorf(u)-.5f)*g,dy=(v-row-.5f)*g*.80f,d=hypotf(dx,dy); c=mix(CR,c,ss(R-.0015f,R+.0015f,d)); if(id==BANDANA) c=mix(RED,c,ss(.0060f,.0085f,d)); }
-    if(id==HEM){ float u=atan2f(q.x,q.z+.30f)*.62f/.052f; u-=floorf(u); float v=(q.y-bandEdge(around(q))-.038f)/.017f,d=fabsf(u-.5f)*2.6f+fabsf(v); c=mix(CR,hex(0xb52f2a),ss(.90f,1.05f,d)); }
+    if(id==BANDANA||id==TAIL1||id==TAIL2){ float g=id==BANDANA?.105f:.062f,u=(id==BANDANA?wrap(q):q.x)/g+.25f,v=q.y/(g*.80f),R=id==BANDANA?.020f:.012f; float row=floorf(v); u+=.5f*(((int)row)&1); float dx=(u-floorf(u)-.5f)*g,dy=(v-row-.5f)*g*.80f,d=hypotf(dx,dy); c=mix(CR,c,ss(R-.0015f,R+.0015f,d)); if(id==BANDANA) c=mix(RED,c,ss(.0060f,.0085f,d)); }
+    if(id==HEM){ float u=wrap(q)/.052f; u-=floorf(u); float v=(q.y-bandEdge(around(q))-.038f)/.017f,d=fabsf(u-.5f)*2.6f+fabsf(v); c=mix(CR,hex(0xb52f2a),ss(.90f,1.05f,d)); }
     return{c,SH,true}; }
   if(id==TEE||id==COLLAR) return{id==TEE?hex(0xfbefd6):hex(0xeed3a6),{.74f,.68f,.76f},true};
   if(id==SHIRT||id==SLEEVEL||id==SLEEVER||id==CUFFL||id==CUFFR||id==FLAPL||id==FLAPR){            // green flannel check
@@ -72,7 +74,7 @@ struct Boy : Item {
   if(part==BODY||far({0,.5f,0},.72f)); else if(bs>.95f) add(h,bs-.72f,HAIR); else {
     V q=toHead(p);
     add(h,ell(q,{0,.37f,0},{.352f,.37f,.335f}),FACE);
-    add(h,max(ell(q,{0,.455f,-.025f},{.374f,.385f,.365f}),(hairEdge(q)-q.y)*.55f),HAIR);
+    add(h,max(min(ell(q,{0,.455f,-.025f},{.374f,.385f,.365f}),ell(q,{0,.37f,0},{.352f,.37f,.335f})-.020f+.12f*(1-ss(1.6f,2.2f,around(q)))),(hairEdge(q)-q.y)*.55f),HAIR);
     float e=bandEdge(around(q)), kd=len(q-KN), fold=.003f*sinf(9*atan2f(q.y-KN.y,q.z-KN.z+.35f*(q.x-KN.x)))*ss(.55f,.12f,kd);
     add(h,max(ell(q,{0,.478f,-.015f},{.393f,.408f,.386f})-fold,(e-q.y)*.8f),BANDANA);
     add(h,max(max(ell(q,{0,.478f,-.015f},{.408f,.420f,.401f}),(e-q.y)*.8f),(q.y-e-.078f)*.8f)-.004f,HEM);
@@ -91,7 +93,8 @@ struct Boy : Item {
   for(int s=0;s<2;s++){ if(far(SB[s],.70f)) continue; V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
     add(h,smin(cap(p,a,b,.114f,.110f),cap(p,b,e,.110f,.104f),.05f),SLEEVEL+s);
     add(h,cap(p,e-d*.015f,e+d*.040f,.118f,.116f),CUFFL+s); add(h,cap(p,b,c+d*.03f,.084f,.058f),PALML+s); }
-  for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k]; if(hand[k]!=HANG||far(w,.30f)) continue;    // relaxed hands
+  for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k]; if(hand[k]!=HANG||far(w,.30f)) continue;    // relaxed hands: they follow the forearm when the arm goes up
+      const V p0=p; V p=p0; { V d=norm(SC[k]-SB[k]); d=norm(mix(V(0,-1,0),d,ss(-.6f,.1f,d.y))); float c=max(-.998f,-d.y); V x(d.z,0,-d.x),v=p0-w; p=w+v*c+V(x.y*v.z-x.z*v.y,x.z*v.x-x.x*v.z,x.x*v.y-x.y*v.x)+x*(dot(x,v)/(1+c)); }
       if(len(p-w)>.5f) add(h,len(p-w)-.30f,PALML+k); else { add(h,smin(ell(p,w+V(0,-.085f,.005f),{.046f,.075f,.062f}),cap(p,w,w+V(0,-.05f,0),.056f,.05f),.03f),PALML+k);
         for(int i=0;i<4;i++){ V b=w+V(-s*.5f,0,.87f)*((1.5f-i)*.034f)+V(0,-.125f+.006f*fabsf(i-1.3f),.005f),c=b+V(-s*.004f,-.062f,.004f),d=c+V(-s*.022f,-.045f+.008f*fabsf(i-1.f),-.002f); add(h,smin(cap(p,b,c,.024f,.022f),cap(p,c,d,.022f,.019f),.012f),FINGER+8*k+i); }
         add(h,smin(cap(p,w+V(-s*.022f,-.05f,.035f),w+V(-s*.040f,-.105f,.070f),.026f,.024f),cap(p,w+V(-s*.040f,-.105f,.070f),w+V(-s*.046f,-.155f,.076f),.024f,.019f),.012f),FINGER+8*k+4); } }
