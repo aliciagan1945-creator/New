@@ -1,0 +1,1348 @@
+{
+ "duration": 69.41,
+ "words": [
+  {
+   "i": 1,
+   "word": "What",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "i": 2,
+   "word": "if",
+   "start": 0.26,
+   "end": 0.39
+  },
+  {
+   "i": 3,
+   "word": "the",
+   "start": 0.39,
+   "end": 0.51
+  },
+  {
+   "i": 4,
+   "word": "dumbest",
+   "start": 0.51,
+   "end": 1.09
+  },
+  {
+   "i": 5,
+   "word": "man",
+   "start": 1.09,
+   "end": 1.32
+  },
+  {
+   "i": 6,
+   "word": "alive",
+   "start": 1.32,
+   "end": 1.82
+  },
+  {
+   "i": 7,
+   "word": "rode",
+   "start": 1.82,
+   "end": 2.07
+  },
+  {
+   "i": 8,
+   "word": "the",
+   "start": 2.07,
+   "end": 2.14
+  },
+  {
+   "i": 9,
+   "word": "first",
+   "start": 2.14,
+   "end": 2.6
+  },
+  {
+   "i": 10,
+   "word": "rocket",
+   "start": 2.6,
+   "end": 2.93
+  },
+  {
+   "i": 11,
+   "word": "to",
+   "start": 2.93,
+   "end": 3.06
+  },
+  {
+   "i": 12,
+   "word": "the",
+   "start": 3.06,
+   "end": 3.15
+  },
+  {
+   "i": 13,
+   "word": "Moon?",
+   "start": 3.15,
+   "end": 3.57
+  },
+  {
+   "i": 14,
+   "word": "He",
+   "start": 3.95,
+   "end": 4.17
+  },
+  {
+   "i": 15,
+   "word": "thinks",
+   "start": 4.17,
+   "end": 4.57
+  },
+  {
+   "i": 16,
+   "word": "it's",
+   "start": 4.57,
+   "end": 4.76
+  },
+  {
+   "i": 17,
+   "word": "an",
+   "start": 4.76,
+   "end": 4.85
+  },
+  {
+   "i": 18,
+   "word": "elevator.",
+   "start": 4.85,
+   "end": 5.44
+  },
+  {
+   "i": 19,
+   "word": "And",
+   "start": 5.79,
+   "end": 5.92
+  },
+  {
+   "i": 20,
+   "word": "he",
+   "start": 5.92,
+   "end": 6.06
+  },
+  {
+   "i": 21,
+   "word": "just",
+   "start": 6.06,
+   "end": 6.27
+  },
+  {
+   "i": 22,
+   "word": "pressed",
+   "start": 6.27,
+   "end": 6.68
+  },
+  {
+   "i": 23,
+   "word": "every",
+   "start": 6.83,
+   "end": 7.19
+  },
+  {
+   "i": 24,
+   "word": "button.",
+   "start": 7.19,
+   "end": 7.63
+  },
+  {
+   "i": 25,
+   "word": "Boom!",
+   "start": 8.0,
+   "end": 8.61
+  },
+  {
+   "i": 26,
+   "word": "Three",
+   "start": 8.83,
+   "end": 9.26
+  },
+  {
+   "i": 27,
+   "word": "astronauts",
+   "start": 9.26,
+   "end": 9.94
+  },
+  {
+   "i": 28,
+   "word": "scream.",
+   "start": 9.94,
+   "end": 10.52
+  },
+  {
+   "i": 29,
+   "word": "He",
+   "start": 10.85,
+   "end": 10.96
+  },
+  {
+   "i": 30,
+   "word": "says,",
+   "start": 10.96,
+   "end": 11.37
+  },
+  {
+   "i": 31,
+   "word": "\"Going",
+   "start": 11.63,
+   "end": 12.04
+  },
+  {
+   "i": 32,
+   "word": "up.\"",
+   "start": 12.04,
+   "end": 12.36
+  },
+  {
+   "i": 33,
+   "word": "One",
+   "start": 12.86,
+   "end": 13.1
+  },
+  {
+   "i": 34,
+   "word": "problem.",
+   "start": 13.1,
+   "end": 13.64
+  },
+  {
+   "i": 35,
+   "word": "His",
+   "start": 13.97,
+   "end": 14.13
+  },
+  {
+   "i": 36,
+   "word": "hot",
+   "start": 14.13,
+   "end": 14.34
+  },
+  {
+   "i": 37,
+   "word": "dog",
+   "start": 14.34,
+   "end": 14.69
+  },
+  {
+   "i": 38,
+   "word": "has",
+   "start": 14.69,
+   "end": 14.93
+  },
+  {
+   "i": 39,
+   "word": "no",
+   "start": 14.93,
+   "end": 15.09
+  },
+  {
+   "i": 40,
+   "word": "cheese.",
+   "start": 15.09,
+   "end": 15.75
+  },
+  {
+   "i": 41,
+   "word": "It's",
+   "start": 16.1,
+   "end": 16.25
+  },
+  {
+   "i": 42,
+   "word": "getting",
+   "start": 16.25,
+   "end": 16.57
+  },
+  {
+   "i": 43,
+   "word": "warm,",
+   "start": 16.57,
+   "end": 16.95
+  },
+  {
+   "i": 44,
+   "word": "so",
+   "start": 16.95,
+   "end": 17.28
+  },
+  {
+   "i": 45,
+   "word": "he",
+   "start": 17.28,
+   "end": 17.46
+  },
+  {
+   "i": 46,
+   "word": "opens",
+   "start": 17.46,
+   "end": 17.75
+  },
+  {
+   "i": 47,
+   "word": "a",
+   "start": 17.75,
+   "end": 17.79
+  },
+  {
+   "i": 48,
+   "word": "window.",
+   "start": 17.79,
+   "end": 18.28
+  },
+  {
+   "i": 49,
+   "word": "Out",
+   "start": 18.58,
+   "end": 18.79
+  },
+  {
+   "i": 50,
+   "word": "goes",
+   "start": 18.79,
+   "end": 19.03
+  },
+  {
+   "i": 51,
+   "word": "the",
+   "start": 19.03,
+   "end": 19.2
+  },
+  {
+   "i": 52,
+   "word": "air.",
+   "start": 19.2,
+   "end": 19.53
+  },
+  {
+   "i": 53,
+   "word": "Out",
+   "start": 19.78,
+   "end": 19.99
+  },
+  {
+   "i": 54,
+   "word": "goes",
+   "start": 19.99,
+   "end": 20.22
+  },
+  {
+   "i": 55,
+   "word": "the",
+   "start": 20.22,
+   "end": 20.31
+  },
+  {
+   "i": 56,
+   "word": "lunch.",
+   "start": 20.31,
+   "end": 20.86
+  },
+  {
+   "i": 57,
+   "word": "Out",
+   "start": 21.16,
+   "end": 21.32
+  },
+  {
+   "i": 58,
+   "word": "goes",
+   "start": 21.32,
+   "end": 21.58
+  },
+  {
+   "i": 59,
+   "word": "the",
+   "start": 21.58,
+   "end": 21.67
+  },
+  {
+   "i": 60,
+   "word": "captain.",
+   "start": 21.67,
+   "end": 22.31
+  },
+  {
+   "i": 61,
+   "word": "He",
+   "start": 22.62,
+   "end": 22.73
+  },
+  {
+   "i": 62,
+   "word": "pulls",
+   "start": 22.73,
+   "end": 23.02
+  },
+  {
+   "i": 63,
+   "word": "the",
+   "start": 23.02,
+   "end": 23.1
+  },
+  {
+   "i": 64,
+   "word": "captain",
+   "start": 23.1,
+   "end": 23.51
+  },
+  {
+   "i": 65,
+   "word": "back",
+   "start": 23.51,
+   "end": 23.77
+  },
+  {
+   "i": 66,
+   "word": "in,",
+   "start": 23.77,
+   "end": 24.09
+  },
+  {
+   "i": 67,
+   "word": "and",
+   "start": 24.09,
+   "end": 24.24
+  },
+  {
+   "i": 68,
+   "word": "unplugs",
+   "start": 24.24,
+   "end": 24.68
+  },
+  {
+   "i": 69,
+   "word": "the",
+   "start": 24.68,
+   "end": 24.76
+  },
+  {
+   "i": 70,
+   "word": "computer",
+   "start": 24.76,
+   "end": 25.31
+  },
+  {
+   "i": 71,
+   "word": "to",
+   "start": 25.31,
+   "end": 25.44
+  },
+  {
+   "i": 72,
+   "word": "toast",
+   "start": 25.44,
+   "end": 25.77
+  },
+  {
+   "i": 73,
+   "word": "his",
+   "start": 25.77,
+   "end": 25.92
+  },
+  {
+   "i": 74,
+   "word": "bun.",
+   "start": 25.92,
+   "end": 26.33
+  },
+  {
+   "i": 75,
+   "word": "Now",
+   "start": 26.7,
+   "end": 27.15
+  },
+  {
+   "i": 76,
+   "word": "nobody",
+   "start": 27.26,
+   "end": 27.8
+  },
+  {
+   "i": 77,
+   "word": "is",
+   "start": 27.8,
+   "end": 27.95
+  },
+  {
+   "i": 78,
+   "word": "flying",
+   "start": 27.95,
+   "end": 28.25
+  },
+  {
+   "i": 79,
+   "word": "the",
+   "start": 28.25,
+   "end": 28.34
+  },
+  {
+   "i": 80,
+   "word": "rocket.",
+   "start": 28.34,
+   "end": 28.81
+  },
+  {
+   "i": 81,
+   "word": "It",
+   "start": 29.17,
+   "end": 29.29
+  },
+  {
+   "i": 82,
+   "word": "spins.",
+   "start": 29.29,
+   "end": 30.2
+  },
+  {
+   "i": 83,
+   "word": "It",
+   "start": 30.2,
+   "end": 30.34
+  },
+  {
+   "i": 84,
+   "word": "flips.",
+   "start": 30.34,
+   "end": 31.0
+  },
+  {
+   "i": 85,
+   "word": "It",
+   "start": 31.18,
+   "end": 31.3
+  },
+  {
+   "i": 86,
+   "word": "lands",
+   "start": 31.3,
+   "end": 31.79
+  },
+  {
+   "i": 87,
+   "word": "perfectly.",
+   "start": 31.79,
+   "end": 32.66
+  },
+  {
+   "i": 88,
+   "word": "He",
+   "start": 32.95,
+   "end": 33.09
+  },
+  {
+   "i": 89,
+   "word": "walks",
+   "start": 33.09,
+   "end": 33.4
+  },
+  {
+   "i": 90,
+   "word": "out",
+   "start": 33.4,
+   "end": 33.54
+  },
+  {
+   "i": 91,
+   "word": "first.",
+   "start": 33.54,
+   "end": 34.08
+  },
+  {
+   "i": 92,
+   "word": "The",
+   "start": 34.3,
+   "end": 34.39
+  },
+  {
+   "i": 93,
+   "word": "whole",
+   "start": 34.39,
+   "end": 34.73
+  },
+  {
+   "i": 94,
+   "word": "world",
+   "start": 34.73,
+   "end": 35.2
+  },
+  {
+   "i": 95,
+   "word": "waits",
+   "start": 35.2,
+   "end": 35.51
+  },
+  {
+   "i": 96,
+   "word": "for",
+   "start": 35.51,
+   "end": 35.64
+  },
+  {
+   "i": 97,
+   "word": "his",
+   "start": 35.64,
+   "end": 35.82
+  },
+  {
+   "i": 98,
+   "word": "first",
+   "start": 35.82,
+   "end": 36.13
+  },
+  {
+   "i": 99,
+   "word": "words.",
+   "start": 36.13,
+   "end": 36.63
+  },
+  {
+   "i": 100,
+   "word": "\"Is",
+   "start": 37.01,
+   "end": 37.17
+  },
+  {
+   "i": 101,
+   "word": "this",
+   "start": 37.17,
+   "end": 37.37
+  },
+  {
+   "i": 102,
+   "word": "the",
+   "start": 37.37,
+   "end": 37.46
+  },
+  {
+   "i": 103,
+   "word": "cheese",
+   "start": 37.46,
+   "end": 37.83
+  },
+  {
+   "i": 104,
+   "word": "floor?\"",
+   "start": 37.83,
+   "end": 38.18
+  },
+  {
+   "i": 105,
+   "word": "Then",
+   "start": 38.6,
+   "end": 38.88
+  },
+  {
+   "i": 106,
+   "word": "he",
+   "start": 38.88,
+   "end": 39.09
+  },
+  {
+   "i": 107,
+   "word": "looks",
+   "start": 39.09,
+   "end": 39.34
+  },
+  {
+   "i": 108,
+   "word": "down.",
+   "start": 39.34,
+   "end": 39.73
+  },
+  {
+   "i": 109,
+   "word": "Yellow.",
+   "start": 40.09,
+   "end": 40.59
+  },
+  {
+   "i": 110,
+   "word": "Holes.",
+   "start": 40.92,
+   "end": 41.58
+  },
+  {
+   "i": 111,
+   "word": "He's",
+   "start": 41.8,
+   "end": 42.0
+  },
+  {
+   "i": 112,
+   "word": "standing",
+   "start": 42.0,
+   "end": 42.56
+  },
+  {
+   "i": 113,
+   "word": "on",
+   "start": 42.56,
+   "end": 42.75
+  },
+  {
+   "i": 114,
+   "word": "it.",
+   "start": 42.75,
+   "end": 42.94
+  },
+  {
+   "i": 115,
+   "word": "So",
+   "start": 43.21,
+   "end": 43.52
+  },
+  {
+   "i": 116,
+   "word": "he",
+   "start": 43.52,
+   "end": 43.67
+  },
+  {
+   "i": 117,
+   "word": "cuts",
+   "start": 43.67,
+   "end": 43.91
+  },
+  {
+   "i": 118,
+   "word": "a",
+   "start": 43.91,
+   "end": 43.96
+  },
+  {
+   "i": 119,
+   "word": "slice.",
+   "start": 43.96,
+   "end": 44.52
+  },
+  {
+   "i": 120,
+   "word": "A",
+   "start": 44.75,
+   "end": 44.85
+  },
+  {
+   "i": 121,
+   "word": "big",
+   "start": 44.85,
+   "end": 45.31
+  },
+  {
+   "i": 122,
+   "word": "slice.",
+   "start": 45.31,
+   "end": 45.91
+  },
+  {
+   "i": 123,
+   "word": "The",
+   "start": 46.15,
+   "end": 46.24
+  },
+  {
+   "i": 124,
+   "word": "Moon",
+   "start": 46.24,
+   "end": 46.62
+  },
+  {
+   "i": 125,
+   "word": "cracks.",
+   "start": 46.62,
+   "end": 47.34
+  },
+  {
+   "i": 126,
+   "word": "Half",
+   "start": 47.52,
+   "end": 47.77
+  },
+  {
+   "i": 127,
+   "word": "of",
+   "start": 47.77,
+   "end": 47.91
+  },
+  {
+   "i": 128,
+   "word": "it",
+   "start": 47.91,
+   "end": 48.05
+  },
+  {
+   "i": 129,
+   "word": "floats",
+   "start": 48.05,
+   "end": 48.39
+  },
+  {
+   "i": 130,
+   "word": "away.",
+   "start": 48.39,
+   "end": 48.88
+  },
+  {
+   "i": 131,
+   "word": "On",
+   "start": 49.11,
+   "end": 49.27
+  },
+  {
+   "i": 132,
+   "word": "Earth,",
+   "start": 49.27,
+   "end": 49.82
+  },
+  {
+   "i": 133,
+   "word": "the",
+   "start": 49.82,
+   "end": 49.97
+  },
+  {
+   "i": 134,
+   "word": "ocean",
+   "start": 49.97,
+   "end": 50.38
+  },
+  {
+   "i": 135,
+   "word": "leaves",
+   "start": 50.38,
+   "end": 50.76
+  },
+  {
+   "i": 136,
+   "word": "the",
+   "start": 50.76,
+   "end": 50.86
+  },
+  {
+   "i": 137,
+   "word": "beach.",
+   "start": 50.86,
+   "end": 51.35
+  },
+  {
+   "i": 138,
+   "word": "Wolves",
+   "start": 51.51,
+   "end": 52.03
+  },
+  {
+   "i": 139,
+   "word": "howl",
+   "start": 52.03,
+   "end": 52.55
+  },
+  {
+   "i": 140,
+   "word": "at",
+   "start": 52.55,
+   "end": 52.62
+  },
+  {
+   "i": 141,
+   "word": "half",
+   "start": 52.62,
+   "end": 52.91
+  },
+  {
+   "i": 142,
+   "word": "price.",
+   "start": 52.91,
+   "end": 53.49
+  },
+  {
+   "i": 143,
+   "word": "He",
+   "start": 53.76,
+   "end": 53.86
+  },
+  {
+   "i": 144,
+   "word": "grabs",
+   "start": 53.86,
+   "end": 54.23
+  },
+  {
+   "i": 145,
+   "word": "the",
+   "start": 54.23,
+   "end": 54.32
+  },
+  {
+   "i": 146,
+   "word": "flag",
+   "start": 54.32,
+   "end": 54.74
+  },
+  {
+   "i": 147,
+   "word": "and",
+   "start": 54.74,
+   "end": 54.9
+  },
+  {
+   "i": 148,
+   "word": "nails",
+   "start": 54.9,
+   "end": 55.3
+  },
+  {
+   "i": 149,
+   "word": "the",
+   "start": 55.3,
+   "end": 55.38
+  },
+  {
+   "i": 150,
+   "word": "Moon",
+   "start": 55.38,
+   "end": 55.66
+  },
+  {
+   "i": 151,
+   "word": "back",
+   "start": 55.66,
+   "end": 55.9
+  },
+  {
+   "i": 152,
+   "word": "together.",
+   "start": 55.9,
+   "end": 56.45
+  },
+  {
+   "i": 153,
+   "word": "Backwards.",
+   "start": 56.77,
+   "end": 57.5
+  },
+  {
+   "i": 154,
+   "word": "The",
+   "start": 57.76,
+   "end": 57.84
+  },
+  {
+   "i": 155,
+   "word": "world",
+   "start": 57.84,
+   "end": 58.25
+  },
+  {
+   "i": 156,
+   "word": "cheers.",
+   "start": 58.25,
+   "end": 59.0
+  },
+  {
+   "i": 157,
+   "word": "They",
+   "start": 59.14,
+   "end": 59.24
+  },
+  {
+   "i": 158,
+   "word": "call",
+   "start": 59.24,
+   "end": 59.53
+  },
+  {
+   "i": 159,
+   "word": "him",
+   "start": 59.53,
+   "end": 59.63
+  },
+  {
+   "i": 160,
+   "word": "a",
+   "start": 59.63,
+   "end": 59.68
+  },
+  {
+   "i": 161,
+   "word": "hero.",
+   "start": 59.68,
+   "end": 60.3
+  },
+  {
+   "i": 162,
+   "word": "Finally,",
+   "start": 60.63,
+   "end": 61.36
+  },
+  {
+   "i": 163,
+   "word": "he",
+   "start": 61.36,
+   "end": 61.47
+  },
+  {
+   "i": 164,
+   "word": "puts",
+   "start": 61.47,
+   "end": 61.76
+  },
+  {
+   "i": 165,
+   "word": "the",
+   "start": 61.76,
+   "end": 61.85
+  },
+  {
+   "i": 166,
+   "word": "cheese",
+   "start": 61.85,
+   "end": 62.25
+  },
+  {
+   "i": 167,
+   "word": "on",
+   "start": 62.25,
+   "end": 62.38
+  },
+  {
+   "i": 168,
+   "word": "his",
+   "start": 62.38,
+   "end": 62.52
+  },
+  {
+   "i": 169,
+   "word": "hot",
+   "start": 62.52,
+   "end": 62.72
+  },
+  {
+   "i": 170,
+   "word": "dog.",
+   "start": 62.72,
+   "end": 63.11
+  },
+  {
+   "i": 171,
+   "word": "It",
+   "start": 63.38,
+   "end": 63.59
+  },
+  {
+   "i": 172,
+   "word": "floats",
+   "start": 63.59,
+   "end": 64.03
+  },
+  {
+   "i": 173,
+   "word": "away.",
+   "start": 64.03,
+   "end": 64.52
+  },
+  {
+   "i": 174,
+   "word": "Comment",
+   "start": 64.79,
+   "end": 65.14
+  },
+  {
+   "i": 175,
+   "word": "which",
+   "start": 65.14,
+   "end": 65.38
+  },
+  {
+   "i": 176,
+   "word": "button",
+   "start": 65.38,
+   "end": 65.66
+  },
+  {
+   "i": 177,
+   "word": "he",
+   "start": 65.66,
+   "end": 65.78
+  },
+  {
+   "i": 178,
+   "word": "presses",
+   "start": 65.78,
+   "end": 66.17
+  },
+  {
+   "i": 179,
+   "word": "next.",
+   "start": 66.17,
+   "end": 66.69
+  },
+  {
+   "i": 180,
+   "word": "Because",
+   "start": 66.87,
+   "end": 67.13
+  },
+  {
+   "i": 181,
+   "word": "scientists",
+   "start": 67.13,
+   "end": 67.81
+  },
+  {
+   "i": 182,
+   "word": "still",
+   "start": 67.81,
+   "end": 68.09
+  },
+  {
+   "i": 183,
+   "word": "have",
+   "start": 68.09,
+   "end": 68.29
+  },
+  {
+   "i": 184,
+   "word": "one",
+   "start": 68.29,
+   "end": 68.62
+  },
+  {
+   "i": 185,
+   "word": "question.",
+   "start": 68.62,
+   "end": 69.26
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 1.82,
+   "seconds": 1.82,
+   "voice": "What if the dumbest man alive"
+  },
+  {
+   "scene": 2,
+   "start": 1.82,
+   "end": 3.76,
+   "seconds": 1.94,
+   "voice": "rode the first rocket to the Moon?"
+  },
+  {
+   "scene": 3,
+   "start": 3.76,
+   "end": 5.62,
+   "seconds": 1.86,
+   "voice": "He thinks it's an elevator."
+  },
+  {
+   "scene": 4,
+   "start": 5.62,
+   "end": 7.81,
+   "seconds": 2.19,
+   "voice": "And he just pressed every button."
+  },
+  {
+   "scene": 5,
+   "start": 7.81,
+   "end": 8.72,
+   "seconds": 0.91,
+   "voice": "Boom!"
+  },
+  {
+   "scene": 6,
+   "start": 8.72,
+   "end": 10.68,
+   "seconds": 1.96,
+   "voice": "Three astronauts scream."
+  },
+  {
+   "scene": 7,
+   "start": 10.68,
+   "end": 12.61,
+   "seconds": 1.93,
+   "voice": "He says, \"Going up.\""
+  },
+  {
+   "scene": 8,
+   "start": 12.61,
+   "end": 15.93,
+   "seconds": 3.32,
+   "voice": "One problem. His hot dog has no cheese."
+  },
+  {
+   "scene": 9,
+   "start": 15.93,
+   "end": 18.43,
+   "seconds": 2.5,
+   "voice": "It's getting warm, so he opens a window."
+  },
+  {
+   "scene": 10,
+   "start": 18.43,
+   "end": 19.66,
+   "seconds": 1.23,
+   "voice": "Out goes the air."
+  },
+  {
+   "scene": 11,
+   "start": 19.66,
+   "end": 21.01,
+   "seconds": 1.35,
+   "voice": "Out goes the lunch."
+  },
+  {
+   "scene": 12,
+   "start": 21.01,
+   "end": 22.46,
+   "seconds": 1.45,
+   "voice": "Out goes the captain."
+  },
+  {
+   "scene": 13,
+   "start": 22.46,
+   "end": 24.09,
+   "seconds": 1.63,
+   "voice": "He pulls the captain back in,"
+  },
+  {
+   "scene": 14,
+   "start": 24.09,
+   "end": 26.52,
+   "seconds": 2.43,
+   "voice": "and unplugs the computer to toast his bun."
+  },
+  {
+   "scene": 15,
+   "start": 26.52,
+   "end": 28.99,
+   "seconds": 2.47,
+   "voice": "Now nobody is flying the rocket."
+  },
+  {
+   "scene": 16,
+   "start": 28.99,
+   "end": 31.09,
+   "seconds": 2.1,
+   "voice": "It spins. It flips."
+  },
+  {
+   "scene": 17,
+   "start": 31.09,
+   "end": 32.8,
+   "seconds": 1.71,
+   "voice": "It lands perfectly."
+  },
+  {
+   "scene": 18,
+   "start": 32.8,
+   "end": 34.19,
+   "seconds": 1.39,
+   "voice": "He walks out first."
+  },
+  {
+   "scene": 19,
+   "start": 34.19,
+   "end": 36.82,
+   "seconds": 2.63,
+   "voice": "The whole world waits for his first words."
+  },
+  {
+   "scene": 20,
+   "start": 36.82,
+   "end": 38.39,
+   "seconds": 1.57,
+   "voice": "\"Is this the cheese floor?\""
+  },
+  {
+   "scene": 21,
+   "start": 38.39,
+   "end": 41.69,
+   "seconds": 3.3,
+   "voice": "Then he looks down. Yellow. Holes."
+  },
+  {
+   "scene": 22,
+   "start": 41.69,
+   "end": 43.08,
+   "seconds": 1.39,
+   "voice": "He's standing on it."
+  },
+  {
+   "scene": 23,
+   "start": 43.08,
+   "end": 46.03,
+   "seconds": 2.95,
+   "voice": "So he cuts a slice. A big slice."
+  },
+  {
+   "scene": 24,
+   "start": 46.03,
+   "end": 49.0,
+   "seconds": 2.97,
+   "voice": "The Moon cracks. Half of it floats away."
+  },
+  {
+   "scene": 25,
+   "start": 49.0,
+   "end": 51.43,
+   "seconds": 2.43,
+   "voice": "On Earth, the ocean leaves the beach."
+  },
+  {
+   "scene": 26,
+   "start": 51.43,
+   "end": 53.62,
+   "seconds": 2.19,
+   "voice": "Wolves howl at half price."
+  },
+  {
+   "scene": 27,
+   "start": 53.62,
+   "end": 56.61,
+   "seconds": 2.99,
+   "voice": "He grabs the flag and nails the Moon back together."
+  },
+  {
+   "scene": 28,
+   "start": 56.61,
+   "end": 57.63,
+   "seconds": 1.02,
+   "voice": "Backwards."
+  },
+  {
+   "scene": 29,
+   "start": 57.63,
+   "end": 60.47,
+   "seconds": 2.84,
+   "voice": "The world cheers. They call him a hero."
+  },
+  {
+   "scene": 30,
+   "start": 60.47,
+   "end": 63.25,
+   "seconds": 2.78,
+   "voice": "Finally, he puts the cheese on his hot dog."
+  },
+  {
+   "scene": 31,
+   "start": 63.25,
+   "end": 64.66,
+   "seconds": 1.41,
+   "voice": "It floats away."
+  },
+  {
+   "scene": 32,
+   "start": 64.66,
+   "end": 66.78,
+   "seconds": 2.12,
+   "voice": "Comment which button he presses next."
+  },
+  {
+   "scene": 33,
+   "start": 66.78,
+   "end": 69.41,
+   "seconds": 2.63,
+   "voice": "Because scientists still have one question."
+  }
+ ]
+}
