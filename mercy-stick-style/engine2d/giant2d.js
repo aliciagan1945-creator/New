@@ -10,7 +10,7 @@ function limb(c, a, b, d, w, col) { // a → b → d thick ink-outlined limb
 }
 const dirv = (a) => [Math.sin(a), Math.cos(a)];
 export function drawGiant(c, s) {
-  const st = { x: 0, y: 0, scale: 1, club: 0.3, armL: 0.25, stomp: 0, laugh: 0, dizzy: 0, fall: 0, bump: 0, t: 0, ...s };
+  const st = { x: 0, y: 0, scale: 1, club: 0.3, armL: 0.25, armLUp: 0, noClub: false, stomp: 0, laugh: 0, dizzy: 0, fall: 0, bump: 0, t: 0, ...s };
   c.save(); c.translate(st.x, st.y); c.scale(st.scale, st.scale);
   c.save(); c.globalAlpha = 0.3 * (1 - st.fall); c.fillStyle = '#000'; c.fill(ell(0, 4, 130, 16)); c.restore();
   c.rotate(st.fall * 1.42);
@@ -28,7 +28,8 @@ export function drawGiant(c, s) {
   for (let i = 0; i < 9; i++) { const x0 = -96 + i * 21.5; ink(c, P([['M', x0, -238], ['L', x0 + 20, -238], ['L', x0 + 21, -168 + (i % 2) * 6], ['L', x0 + 1, -168 + (i % 2) * 6], ['Z']]), { fill: i % 2 ? C.leather : '#7d5432', line: 2.6 }); }
   // back (left) arm
   const shL = [-104, -384], shR = [104, -384];
-  const elL = [shL[0] - 30 - st.laugh * 10, shL[1] + 92 - st.laugh * 30], wrL = [elL[0] - 4 + Math.sin(st.armL) * -40, elL[1] + 88 - Math.sin(st.armL) * 60 - st.laugh * 40];
+  const u = st.armLUp, elL0 = [shL[0] - 30 - st.laugh * 10, shL[1] + 92 - st.laugh * 30], wrL0 = [elL0[0] - 4 + Math.sin(st.armL) * -40, elL0[1] + 88 - Math.sin(st.armL) * 60 - st.laugh * 40];
+  const elL = [lerp(elL0[0], -170, u), lerp(elL0[1], -360, u)], wrL = [lerp(wrL0[0], -200, u), lerp(wrL0[1], -300, u)];
   limb(c, shL, elL, wrL, 46, C.skinS);
   ink(c, ell(wrL[0], wrL[1] + 8, 22, 20), { fill: C.skinS });
   // torso
@@ -62,10 +63,11 @@ export function drawGiant(c, s) {
   const wr = [el[0] + 18 - st.club * 30, el[1] + 80 - st.club * 150];
   limb(c, shR, el, wr, 48, C.skin);
   const ca = -st.club * 2.6 + 0.35; // club angle from the fist (0 = pointing down)
-  c.save(); c.translate(...wr); c.rotate(ca);
+  if (!st.noClub) { c.save(); c.translate(...wr); c.rotate(ca);
   ink(c, P([['M', -9, -10], ['L', 9, -10], ['L', 26, 200], ['C', 26, 222, -26, 222, -26, 200], ['Z']]), { fill: C.club, shade: C.clubS, shadeFn: (x) => x.fillRect(4, -12, 26, 240), detail: (x) => { lines(x, [[[-4, 40], [-8, 180]]], '#b07a48', 2.4); for (const [sx, sy] of [[-22, 150], [24, 170], [-24, 196], [20, 120], [0, 214]]) ink(x, P([['M', sx - 5, sy], ['L', sx + 5, sy], ['L', sx + Math.sign(sx || 1) * 14, sy + 4], ['Z']]), { fill: '#d8dde6', line: 2 }); } });
-  c.restore();
+  c.restore(); }
   ink(c, ell(wr[0], wr[1], 26, 24), { fill: C.skin, detail: (x) => lines(x, [[[wr[0] - 14, wr[1] - 4], [wr[0] + 12, wr[1] - 4]], [[wr[0] - 14, wr[1] + 6], [wr[0] + 12, wr[1] + 6]]], C.skinS, 1.8) });
   c.restore();
-  return { forehead: [st.x, st.y - 480 * st.scale] };
+  const a = st.fall * 1.42, toW = (p) => { const px = p[0] + shake * 0.5, py = p[1]; return [st.x + st.scale * (px * Math.cos(a) - py * Math.sin(a)), st.y + st.scale * (px * Math.sin(a) + py * Math.cos(a))]; };
+  return { forehead: toW([0, -480]), handL: toW(wrL), handR: toW(wr), clubTip: toW([wr[0] - Math.sin(ca) * 210, wr[1] + Math.cos(ca) * 210]) };
 }
