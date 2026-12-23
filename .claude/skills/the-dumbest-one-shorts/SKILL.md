@@ -21,7 +21,7 @@ Do all the work in this session, send files into the chat, and write in short, p
 | 4 | Word times | MP3 | the second of every word, scene lengths |
 | 5 | Scenes in C++ | - | new library pieces and all scenes, timed to the words |
 | 6 | Look, fix, director | - | worst problems fixed, two director rounds at most |
-| 7 | Draft | - | half-size video with the voice |
+| 7 | Draft | - | half-size video with the voice, captions, tags and music |
 | 8 | Thumbnail | - | 1080x1920 picture in the channel style |
 | 9 | Delivery | - | video, thumbnail, title, description |
 | 10 | After approval | "approved" | full-size video, library updated |
@@ -92,10 +92,10 @@ scripts/film.sh episodes/<name> join voice.mp3 videos/<name>_draft.mp4
 
 Fix everything `check` reports before the render, since a render costs almost an hour. Look at its `joins.jpg`: three pictures before and three after every cut. A new place that is not covered, or a movement that stops at the cut, goes back to step 5. For movement, aim for half of the picture moving and under 10% quiet time (the reference has 55% and 5%; the caveman draft had only 20% and 26%, and the user noticed). A scene it lists may stay only when standing still is the joke. Get the user's yes before a long render. After joining, take pictures out of the finished MP4 at five or more punch words and compare them with the words, look at the first and last picture (they should match, for the loop), and only then call it finished. After changing one scene, delete only its clip and run `render` again.
 
-When the user sends music or asks for captions (no new render is needed for either):
+**Captions and tags are always part of the draft** (the user's standing wish). Tags are small cream labels near the top, like "FRIES FOUND: 0". Write them in `episodes/<name>/tags.txt`, one a line: `scene.word  seconds  TEXT` (word 0 = the scene's first word). Use them only where they add something: a running count, a label for somebody who is not obvious, a dry joke the voice does not say. About one in three scenes, up to 4 words, at least 0.5 s, never the same words as the caption under it. `captions.py` draws both. Look at each tag on its picture: it must not cover a face. Music goes in too when the user has sent some. None of this needs a new render:
 
 ```bash
-$PY scripts/captions.py episodes/<name> /tmp/caps.ass                         # then join with CAPS=/tmp/caps.ass in front
+$PY scripts/captions.py episodes/<name> /tmp/caps.ass                         # captions + tags; then join with CAPS=/tmp/caps.ass in front
 scripts/music.sh joined.mp4 voice.mp3 music.mp3 videos/<name>_draft_v2.mp4    # music 17 dB under the voice, last number changes it
 ```
 

@@ -1,6 +1,6 @@
 # What If the Dumbest Man Alive Wandered Into World War Two?
 
-Plan, before the voice. Times are estimates (2.88 words a second); the real ones come from the MP3.
+The plan as it was before the voice came, with estimated times. In the film, lines 9, 23 and 24 became two scenes each, so it has 30 scenes; the real lines are in `scenes.txt`, the real times in `timing.json`, the small labels in `tags.txt`.
 
 | # | Time | Voice | What we see and what his body does | Face | Camera | How it joins the next scene |
 |---|---|---|---|---|---|---|
