@@ -41,7 +41,7 @@ Read `references/story.md`. In short: one idea, about 185 words, 60 to 70 second
 
 ## 2. Scene plan
 
-One line of voice = one scene of 2 to 3 seconds (1.3 s is fine for a two-word joke). A table with: number, time, voice, what appears, his expression, camera. One clear action per scene, readable on a phone in half a second. Put sudden scene changes on the punch lines.
+Read `references/movement_and_joins.md` first: he moves in every scene, and every change of place is covered. One line of voice = one scene of 2 to 3 seconds (1.3 s is fine for a two-word joke). A table with: number, time, voice, what appears, what his body does, his expression, camera, how it joins the next scene. One clear action per scene, readable on a phone in half a second. Put sudden scene changes on the punch lines.
 
 ## 3. Voice text
 
