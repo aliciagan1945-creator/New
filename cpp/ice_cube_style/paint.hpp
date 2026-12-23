@@ -33,7 +33,9 @@ inline float rnd(float a=0,float b=1){return a+(b-a)*(rng()&0xffffff)/16777215.f
 struct Mask { int x0=0,y0=0,x1=0,y1=0; vector<float> v; float at(int x,int y)const{return x<x0||y<y0||x>=x1||y>=y1?0:v[size_t(y-y0)*(x1-x0)+x-x0];} };
 using Draw=std::function<void(cairo_t*)>; using Paint=std::function<C(float,float)>;
 struct Turn{float cx=0,cy=0,a=0,dx=0;P at(float x,float y)const{float c=cosf(a),s=sinf(a);x+=dx-cx;y-=cy;return{cx+c*x-s*y,cy+s*x+c*y};}void set(cairo_t*k)const{cairo_translate(k,cx,cy);cairo_rotate(k,a);cairo_translate(k,dx-cx,-cy);}} turn;
-bool PLACED=false; cairo_matrix_t PLACE;                 // optional move/turn/scale for a whole group of shapes (used by paper.hpp)
+bool PLACED=false; cairo_matrix_t PLACE;                 // optional move/turn/scale for a whole group of shapes
+// In _(x,y,s,r,m): everything drawn while it lives is flipped (m=-1), scaled, turned and moved to (x,y). They nest.
+struct In{cairo_matrix_t old;bool was;In(float x,float y,float s=1,float r=0,int m=1):old(PLACE),was(PLACED){cairo_matrix_t n;cairo_matrix_init_translate(&n,x,y);cairo_matrix_rotate(&n,r);cairo_matrix_scale(&n,s*m,s);if(was)cairo_matrix_multiply(&PLACE,&n,&old);else PLACE=n;PLACED=true;}~In(){PLACE=old;PLACED=was;}};
 inline Mask shape(const Draw&d){                      // coverage of whatever d draws
   static cairo_surface_t*s=nullptr;static cairo_t*c=nullptr;static int sw=0,sh=0;if(sw!=W||sh!=H){if(s){cairo_destroy(c);cairo_surface_destroy(s);}s=cairo_image_surface_create(CAIRO_FORMAT_A8,W,H);c=cairo_create(s);sw=W;sh=H;}
   cairo_save(c);cairo_set_operator(c,CAIRO_OPERATOR_CLEAR);cairo_paint(c);cairo_restore(c);
@@ -80,7 +82,7 @@ inline Mask both(const Mask&a,const Mask&b){Mask m=a;for(int y=a.y0;y<a.y1;y++)f
 // many thin strokes of different colours, kept inside clip
 struct Hair{vector<P> p;float w;C c;float a;};
 inline void strands(const vector<Hair>&h,const Mask*clip,float soft=0){
-  cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_ARGB32,W,H);cairo_t*c=cairo_create(s);cairo_translate(c,-OX,-OY);cairo_scale(c,S,S);turn.set(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);
+  cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_ARGB32,W,H);cairo_t*c=cairo_create(s);cairo_translate(c,-OX,-OY);cairo_scale(c,S,S);turn.set(c);if(PLACED)cairo_transform(c,&PLACE);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);
   for(auto&k:h){auto q=curve(k.p,false,8);int n=q.size();cairo_set_source_rgba(c,k.c.r,k.c.g,k.c.b,k.a);for(int j=0;j<3;j++){int a=n*j/3,b=min(n-1,n*(j+1)/3);cairo_set_line_width(c,k.w*(j==1?1:.6f));cairo_move_to(c,q[a].x,q[a].y);for(int i=a+1;i<=b;i++)cairo_line_to(c,q[i].x,q[i].y);cairo_stroke(c);}}
   cairo_surface_flush(s);auto*p=cairo_image_surface_get_data(s);int st=cairo_image_surface_get_stride(s);
   if(soft>0){int x0=W,y0=H,x1=0,y1=0;for(int y=0;y<H;y++){auto*q=(unsigned*)(p+y*st);for(int x=0;x<W;x++)if(q[x]){x0=min(x0,x);x1=max(x1,x+1);y0=min(y0,y);y1=max(y1,y+1);}}
