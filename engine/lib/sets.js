@@ -355,8 +355,8 @@ export const SETS = {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), toon(0xffffff, { map: tex })); road.rotation.x = -Math.PI / 2; road.position.z = -6; road.receiveShadow = true; scene.add(road);
     const walk = rbox(30, 0.28, 6, 0xcfc3ae, 0.05, 0.02); walk.position.set(0, 0.14, 1.5); scene.add(walk);
     const curbE = rbox(30, 0.3, 0.3, 0xe6dccb, 0.05, 0.02); curbE.position.set(0, 0.15, -1.5); scene.add(curbE);
-    // apartment building behind him (the one he just delivered to)
-    const apt = BG(building(8, 12, 0xd99a7a, 0x8ec9e6)); apt.position.set(-2, 6, 6.5); scene.add(apt);
+    // apartment building behind the camera (must stay clear of it: z > 6.6, or its outline hides the street)
+    const apt = BG(building(8, 12, 0xd99a7a, 0x8ec9e6)); apt.position.set(-2, 6, 9.5); scene.add(apt);
     [[6, -14, 5, 9, 0x8f9ad0], [-7, -14, 5, 10, 0xe3b47a], [0, -18, 6, 13, 0x7fbfb0]].forEach(([x, z, w, hh, c]) => { const b = BG(building(w, hh, c)); b.position.set(x, hh / 2, z); scene.add(b); });
     // police car arriving, sirens
     const cop = car(0xf4f4f4, { siren: true, stripe: 0x2f5fd6 }); cop.position.set(-2.0, 0, -5.0); cop.rotation.y = 0.5; scene.add(cop);

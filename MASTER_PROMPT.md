@@ -9,7 +9,7 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 
 ## 1. Look: what you see in every frame
 - **Rendering:** 3D cel shading. Use `MeshToonMaterial` with a **3-band ramp** (shadow ≈ 41 %, mid ≈ 75 %, lit 100 %) and **nearest** filtering. The bands have soft edges, never smooth Phong. Shadows lean cool purple (hemisphere ground colour `#8a6fb0`). The key light is warm (`#ffe2b8`) from the upper front. A pink rim light (`#ffc9e8`) comes from behind.
-- **Ink:** every mesh has an inverted-hull outline, extruded along normals in the shader at a constant world width. Ink colour is near-black aubergine `#1a1420`. Characters get about 1.5 % of head width. Explosions get a darker orange ink (`#c2501e`), clouds a lilac ink (`#a88fb8`). Facial lines (brows, lid line, mouth, nose) are separate ink tubes, not textures.
+- **Ink:** every mesh has an inverted-hull outline, extruded along normals in the shader at a **constant screen width: 4.9 px on the 1080×1920 frame**, the same in close-ups and wide shots (measured, see `style.md`). Small details (buttons, fingers) go down to 3 px. Eye, lid, brow and mouth lines are the exception: they scale with the head. Ink colour is near-black aubergine `#1a1420`. Explosions get a darker orange ink (`#c2501e`), clouds a lilac ink (`#a88fb8`). Facial lines (brows, lid line, mouth, nose) are separate ink tubes, not textures.
 - **Post (always on):** 
   1. **Depth of field.** Draw the background layer with a 2–6 px blur, then the subject sharp on top.
   2. **Soft bloom.** Blur the frame by 28 px and screen it back at 0.2–0.3.
@@ -29,7 +29,7 @@ Build vertical **1080×1920, 30 fps, 60–75 s** story shorts that match the ref
 - **Size and shape:** big tall ovals, about 35 % of head width each, height 1.17× width. They nearly touch at the nose bridge and sit at mid-face.
 - **Outline:** a thick, uniform, **closed ink circle** (about 8.5 % of eye radius).
 - **Sclera:** mint-white `#eef7f1`, shading slightly to `#d9ebe4` at the bottom.
-- **Lid at rest:** the heavy upper lid covers **about 55 %**. The lid line sits **just below the centre**, so only the lower ~40 % shows white.
+- **Lid at rest:** the heavy upper lid covers **about 50 %** (the references measure 45–52 %). The lid line sits **at the centre**, so the lower half shows white.
 - **Lid colour:** skin `#f3d1a6` with a **warm pink-orange band `#eba585` directly above the lid line** (bottom ~25 % of the lid).
 - **Lid line:** a **thick, almost straight ink line** (about 10 % of eye radius) running edge to edge, with the outer corner a touch lower.
 - **Pupils:** black ovals about 25 % of eye width, with **a white catch-light dot**. The **top of the pupil is always clipped by the lid line** (pupil tucked under the lid). This is the signature bored, smug look.
@@ -122,7 +122,7 @@ Each new video gets **new sets**, built from these same primitives.
 **Narration voice:** a fast, dry, deadpan male narrator, about 3.2 words per second, with no pauses between beats. Short declarative sentences in the present tense ("He lands. On a bomb. Which is now his table."). Make the voiceover script ElevenLabs-ready: plain text with no labels. Write the beats around eating ("He takes a bite.") where the reference has sipping.
 
 ## 7. Engine contract (as implemented in `engine/`)
-- `lib/toon.js`: toon ramp, shader outline, `inked()`, `stroke()`, `tube()`, `blob()` and `capsule()`.
+- `lib/toon.js`: toon ramp, shader outline (`INK_PX` sets the screen width; `hull(geo)` closes corners and is required on any mesh that uses `outlineMat()` directly), `inked()`, `stroke()`, `tube()`, `blob()` and `capsule()`.
 - `lib/hero.js`:
   - `makeHero({scale})`. The default scale is 0.55, which makes him about 2.35 world units tall and matches the sets.
   - `setFace(h,{lid,low,gx,gy,brow,browTilt,mouth})`. `lid` runs 0 (wide) → 0.5 (signature) → 1 (shut). `gx` runs from −1 to 1 for pupils sideways. `mouth` is `smirk`, `flat`, `chew` or `open`. This call repaints the eye domes.
@@ -138,13 +138,14 @@ Each new video gets **new sets**, built from these same primitives.
 
 ## 8. Quality bar (check every still against the reference sheets)
 - [ ] He is about 4 heads tall, with a **visible neck** and a crew neckline.
-- [ ] The eyes are big tall domes with a closed outline, the lid line just below centre, the pink-orange band above it, and pupils clipped by the lid.
+- [ ] The eyes are big tall domes with a closed outline, the lid line at the centre (lid covers about 50 %), the pink-orange band above it, and pupils clipped by the lid.
 - [ ] Closed eyes show a low "u" lash arc inside the circle. The blink runs 3 frames down, 2 held, 4 up.
 - [ ] Brows are short thick bars set high. The smirk is small and lopsided.
 - [ ] The hair is the original short crop: soft cap, short swept fringe and one crown tuft.
 - [ ] The body is a soft bean torso with sloped shoulders. He wears the blue cap (brim above the brows) and blue polo (collar, placket, cuff bands), jeans and chunky white sneakers.
 - [ ] Both hands sit correctly on the delivery box: left palm-up under it, right gripping the side.
 - [ ] The hands are smooth: touching tapered fingers, a separate thumb, no nail lines.
+- [ ] Outlines are the same width (about 5 px) in the close-ups and the wide shots, with no gaps at corners.
 - [ ] The toon bands are visible, with purple shadows and an ink outline on everything. There are no hard shadows on the face.
 - [ ] The background is blurred, there is a warm glow, and there is grain plus vignette.
 - [ ] The caption is 1–2 words in Anton at 71.5 % height, popping in from 70 %.

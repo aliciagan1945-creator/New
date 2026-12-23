@@ -100,7 +100,7 @@ Inside a smoke wipe the exact swap frame is hidden by the smoke; the listed fram
 | brow | 5 | 5.62 to 8.37, median 6.86 | 20.6 | 2.63 (2.27 to 2.89) |
 | mouth | 1 | 3.91 to 3.91, median 3.91 | 11.7 | 1.14 (1.14 to 1.14) |
 
-- **Outline to use at 1080x1920:** 4.9 px (median of 20 samples, with the head from 20% to 64% of frame height).
+- **Outline to use at 1080x1920:** 4.9 px (median of 20 samples, with the head from 20% to 64% of frame height). Eight more samples in wide shots (head 10 to 16% of frame height) measure 4.7 to 7.2 px, so the line does not get thinner as the camera pulls back.
 - **Ink colour:** near-black warm purple. Hair base `#2c1f26`, brow `#371f28`.
 - **Eye:** ring height 0.25 of head height including hair; the lid covers 45 to 52% of the eye at rest.
 
@@ -464,5 +464,5 @@ These values include the scenery as well as the vignette effect, so treat about 
 ## 7. Where this differs from the older notes
 
 - `reference/SHOT_BREAKDOWN.md` lists about 53 Titanic "shots" because it splits long takes into story beats. Counting only real cuts and transitions gives 30 shots.
-- `MASTER_PROMPT.md` asks for a constant **world** outline width. The outlines measured here have a constant **screen** width instead.
-- `MASTER_PROMPT.md` has the lid covering about 55% of the eye. It measures 45 to 52% here.
+- Fixed in `MASTER_PROMPT.md` and the engine: outlines used a constant **world** width. They now have a constant **screen** width of 4.9 px.
+- Fixed in `MASTER_PROMPT.md` and the engine: the lid covered about 55% of the eye. It now covers about 50%.

@@ -2,7 +2,7 @@
 // Eyes = bulging 3D domes with a live-painted eye graphic (lid, lid band, lid line, pupil),
 // so the flat cartoon read of the reference is exact while the eye still has real volume.
 import * as THREE from 'three';
-import { toon, flat, inked, tube, stroke, blob, capsule, INK, outlineMat } from './toon.js';
+import { toon, flat, inked, tube, stroke, blob, capsule, INK, outlineMat, hull } from './toon.js';
 import { RoundedBoxGeometry } from '../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const PAL = {
@@ -22,13 +22,14 @@ const surfZ = (x, y, push = 0) => HR.z * Math.sqrt(Math.max(0, 1 - (x / HR.x) **
 const EYE_R = 0.176;         // visible circle radius (eye diameter ≈ 38 % of head width)
 const EYE_TALL = 1.17;       // taller than wide (reference eyes are tall ovals)
 const TEX = 512;
+const LID_REST = -0.04;        // lid-line height at lid 0.5: covers ~50 % of the eye (reference measures 45-52 %, see ../style.md)
 
 function paintEye(ctx, st, P) {
   const S = TEX, c = S / 2, r = S * 0.462;              // r = drawn eye radius in px (outline outer edge = dome silhouette)
   const { lid, low, gx, gy, tilt, side } = st;
   ctx.clearRect(0, 0, S, S);
   // lid line position: -1 top … +1 bottom (normalized to r)
-  const lidY = lid <= 0.5 ? THREE.MathUtils.lerp(-1.05, 0.1, lid / 0.5) : THREE.MathUtils.lerp(0.1, 0.5, (lid - 0.5) / 0.5);
+  const lidY = lid <= 0.5 ? THREE.MathUtils.lerp(-1.05, LID_REST, lid / 0.5) : THREE.MathUtils.lerp(LID_REST, 0.5, (lid - 0.5) / 0.5);
   const curve = lid > 0.75 ? THREE.MathUtils.lerp(0.03, 0.28, (lid - 0.75) / 0.25) : 0.03;   // closing lid line sags into a "u" arc
   const shut = lid >= 0.95;
   const tl = tilt * side;                                 // outer corner slightly lower
@@ -199,7 +200,7 @@ function makeCap(P) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const crownG = new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5);
   const crown = new THREE.Mesh(crownG, toon(0xffffff, { map: tex })); crown.scale.set(0.4, 0.33, 0.43);
-  const crownO = new THREE.Mesh(crownG, outlineMat(0.018)); crownO.scale.copy(crown.scale);
+  const crownO = new THREE.Mesh(hull(crownG), outlineMat(0.018)); crownO.scale.copy(crown.scale);
   const crownIn = new THREE.Mesh(crownG, toon(P.poloDk, { side: THREE.BackSide })); crownIn.scale.copy(crown.scale);
   const tilt = new THREE.Group(); tilt.position.set(0, 0.36, -0.04); tilt.rotation.x = -0.12; tilt.add(crown, crownO, crownIn); cap.add(tilt);
   const btn = blob(0.028, P.polo, 1, 0.6, 1, 0.01); btn.position.set(0, 0.33, 0); tilt.add(btn);
@@ -314,7 +315,7 @@ export function makeHero(opts = {}) {
   const shell = (theta, rotX, sc, sy = sc) => {
     const g = new THREE.SphereGeometry(1, 48, 28, 0, Math.PI * 2, 0, theta);
     const m = new THREE.Mesh(g, hairMat); m.scale.set(HR.x * sc, HR.y * sy, HR.z * sc); m.rotation.x = rotX;
-    const o = new THREE.Mesh(g, outlineMat(0.018)); o.scale.copy(m.scale); o.rotation.copy(m.rotation);
+    const o = new THREE.Mesh(hull(g), outlineMat(0.018)); o.scale.copy(m.scale); o.rotation.copy(m.rotation);
     hair.add(m, o); return m;
   };
   shell(Math.PI * 0.25, 0.0, 1.05, 1.08);        // front/top: hairline sits at ≈ y 0.42
@@ -328,7 +329,7 @@ export function makeHero(opts = {}) {
     .forEach(([x, y, L, rz]) => clump(L, 0.06, [x, y, surfZ(x, y - 0.03) + 0.035], [Math.PI - 0.5, 0, rz]));
   // gentle top volume + one small crown tuft (the only "spike")
   const vol = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), hairMat); vol.scale.set(0.44, 0.17, 0.42); vol.position.set(0.0, 0.47, -0.04);
-  const volO = new THREE.Mesh(vol.geometry, outlineMat(0.018)); volO.scale.copy(vol.scale); volO.position.copy(vol.position); hair.add(vol, volO);
+  const volO = new THREE.Mesh(hull(vol.geometry), outlineMat(0.018)); volO.scale.copy(vol.scale); volO.position.copy(vol.position); hair.add(vol, volO);
   const tuftGeo = new THREE.ConeGeometry(0.07, 0.16, 12); tuftGeo.translate(0, 0.08, 0); tuftGeo.scale(1, 1, 0.5);
   const tuft = inked(tuftGeo, hairMat, 0.014); tuft.position.set(0.06, 0.58, -0.12); tuft.rotation.set(-0.6, 0, -0.35); hair.add(tuft);
   // short sides over the ears
@@ -432,7 +433,7 @@ export function makeHero(opts = {}) {
 }
 
 // ---- face + pose controls ----
-// lid: 0 = wide open, 0.5 = signature heavy lid (line just below centre), 1 = shut
+// lid: 0 = wide open, 0.5 = signature heavy lid (line at the centre), 1 = shut
 // gx: pupils sideways (-1 … 1), gy: small vertical nudge, low: lower lid (content squint)
 export function setFace(h, { lid = 0.5, low = 0, gx = 0, gy = 0, brow = 0, browTilt = 0, mouth = 'smirk' } = {}) {
   const { eyes, brows, mouths } = h.userData;
