@@ -24,6 +24,15 @@ He is never in the same place, at the same size, in the same pose for two scenes
 
 Covers last 8 to 23 pictures (0.3 to 0.8 s). The swap happens while the picture is full of one colour or one thing.
 
+## Measured
+
+| | Reference | Caveman draft |
+|---|---|---|
+| part of the picture that moves, camera taken away | 55% | 20% |
+| quiet time (almost nothing moves) | 5% | 26% |
+
+`film.sh <episode> check` gives these numbers for a new film and names the scenes under 15%.
+
 ## Rules for our films
 
 - Scene plan gets two more columns: **what his body does** and **how it joins the next scene**.
@@ -33,3 +42,23 @@ Covers last 8 to 23 pictures (0.3 to 0.8 s). The swap happens while the picture 
 - Same place: change the angle clearly, keep his direction and his movement.
 - Prefer one long scene over two short ones when the thought is the same.
 - Change the covers; the same one at most twice in a film.
+
+## How to build it
+
+- Walking: `b.walk(T*7.4f)` with his place moving forward, and the camera going with him. Use `T` (film time) so the steps go on over a cut.
+- Carried, floating, riding: move him and the thing together, add a slow tilt and a bob; his feet or seat stay in contact.
+- Hot dog business: sniff it, blow on it, warm it at a fire, shake the ice off, offer it to someone, look for ketchup.
+- Cover: the last 5 to 8 pictures of a scene fill the lens with one thing (smoke, flame, water, a body, a dark mouth), and the next scene starts inside the same thing and it clears in 5 to 8 pictures. Use the same colour on both sides of the cut.
+- One long move: write the two lines as one shared `case`, as scenes 14 and 15 of the caveman film do.
+
+## Example: what the caveman film should have done
+
+| Scene | Was | Better |
+|---|---|---|
+| opening | stands | strolls through the cave while cavemen run past |
+| meets the mammoth | stands beside it | walks up and pets it |
+| everything on fire | stands in the middle | strolls through, looking for ketchup |
+| they make him king | stands on a stone | cavemen lift and carry him |
+| hot dog still cold | stands sad | walks off, shaking the frozen hot dog |
+| cave to outside | bare cut | smoke of the blown-out torch fills the picture, then we are outside |
+| storm to the wrong cave | bare cut | camera into his open mouth, out of the dark cave |

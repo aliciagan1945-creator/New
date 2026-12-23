@@ -13,6 +13,8 @@
 
 ## Rules
 
+- **Make it a journey.** Every two or three lines something pushes him on to a new spot: he walks off, falls in, floats away, gets carried, rides something. Write lines with verbs he can act out (walks, climbs, throws, rides, sits), not lines that only describe. If a line leaves him standing, give him something to do with the hot dog.
+- Five to eight places that lie next to each other, so the camera can go from one to the next. The way out of each place is part of the story (a door, a wave, smoke, a fall).
 - Each line causes the next one ("so", "but", "then"). If two lines could swap places, the story is a list; rewrite it.
 - Lines of 3 to 9 words. Short lines after long ones: "Heated seats. Fancy."
 - The narrator is serious and never explains the joke.

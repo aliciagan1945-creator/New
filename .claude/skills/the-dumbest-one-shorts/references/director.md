@@ -8,7 +8,7 @@ One general-purpose agent. Keep it alive for round 2 so it remembers its own com
 >
 > Look at ALL the sheets in [work folder]/sheets/: 01.jpg and up are stills every 0.75 s with the time in the corner; motion1.jpg and up are strips with one tiny picture every 0.1 s, for motion, cuts and camera. Single stills are in [work folder]/st/<seconds>.ppm; to zoom: [python] [skill]/scripts/sheet.py [work folder]/z_NAME.jpg <columns> <width> <label> <picture>:x,y,w,h ... (shares 0 to 1). Zoom in on faces, hands, feet and contacts in at least 12 frames. The spoken words and their times: [episode]/words.csv.
 >
-> Judge for a phone viewer who sees each shot for 1.3 to 3 seconds: does the joke read at once and match the words at that second? Staging, framing, cut-off heads, clutter, empty space, things over the face, silhouettes, acting, anatomy, floating or intersecting objects, hands really holding things, scale, contact with the ground, continuity, light, drawing glitches.
+> Judge for a phone viewer who sees each shot for 1.3 to 3 seconds: does the joke read at once and match the words at that second? Staging, framing, cut-off heads, clutter, empty space, things over the face, silhouettes, acting, anatomy, floating or intersecting objects, hands really holding things, scale, contact with the ground, continuity, light, drawing glitches. Two points matter most to the owner: does he DO something with his body in every scene (list each scene where he only stands), and is every change of place hidden or carried by a movement (list each cut that jumps; see [work folder]/joins.jpg)?
 >
 > Known and intended: [the flat thick-line style, his design and half-shut eyes, his hot dog on a long fork, draft size, last picture = first picture, anything the user asked for].
 >

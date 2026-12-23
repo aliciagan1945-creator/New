@@ -7,6 +7,8 @@ description: The full process for making a vertical cartoon short for the channe
 
 The show: a calm boy who understands nothing walks into the worst moment in history, causes every disaster himself, and never notices. The comedy is the gap between total chaos behind him and his sleepy face. Keep that gap in every scene, in the camera and in the thumbnail.
 
+Two things the user cares about most, learned from the first episode: **he keeps moving in every scene**, and **scene changes are smooth, never obvious**. Plan both from the script on (`references/movement_and_joins.md`).
+
 Do all the work in this session, send files into the chat, and write in short, plain words with no technical terms. A message can be only a picture or an MP3: work out which step it belongs to.
 
 ## The steps
@@ -14,7 +16,7 @@ Do all the work in this session, send files into the chat, and write in short, p
 | # | Step | The user gives | You give back |
 |---|---|---|---|
 | 1 | Story | an idea | title, script, one or two questions that matter |
-| 2 | Scene plan | "ok" | table: every scene 2 to 3 s, what appears, expression, camera |
+| 2 | Scene plan | "ok" | table: every scene 2 to 3 s, what appears, what his body does, expression, camera, join |
 | 3 | Voice text | - | clean text for ElevenLabs and settings, then wait for the MP3 |
 | 4 | Word times | MP3 | the second of every word, scene lengths |
 | 5 | Scenes in C++ | - | new library pieces and all scenes, timed to the words |
@@ -37,11 +39,11 @@ Copy the steps into a task list, because one episode is long and may run past th
 
 ## 1. Story
 
-Read `references/story.md`. In short: one idea, about 185 words, 60 to 70 seconds. The danger is in the first sentence, he makes everything worse by himself, one running joke (his hot dog), and a last line that sends him into the next disaster so the video loops. Use new places and new gags in every episode.
+Read `references/story.md`. In short: one idea, about 185 words, 60 to 70 seconds. The danger is in the first sentence, he travels from place to place and makes everything worse by himself, one running joke (his hot dog), and a last line that sends him into the next disaster so the video loops. Use new places and new gags in every episode.
 
 ## 2. Scene plan
 
-Read `references/movement_and_joins.md` first: he moves in every scene, and every change of place is covered. One line of voice = one scene of 2 to 3 seconds (1.3 s is fine for a two-word joke). A table with: number, time, voice, what appears, what his body does, his expression, camera, how it joins the next scene. One clear action per scene, readable on a phone in half a second. Put sudden scene changes on the punch lines.
+Read `references/movement_and_joins.md` first: he moves in every scene, and every change of place is covered. One line of voice = one scene of 2 to 3 seconds (1.3 s is fine for a two-word joke). A table with: number, time, voice, what appears, what his body does, his expression, camera, how it joins the next scene. One clear action per scene, readable on a phone in half a second.
 
 ## 3. Voice text
 
@@ -63,6 +65,7 @@ Copy `assets/film_template.cpp` to `episodes/<name>/film.cpp` and write one `cas
 
 - New characters, objects and places go into `cpp/library/`, one file each, so later episodes can use them. Keep the bandana boy as he is; he is approved.
 - Every gag happens on its word: use `cue(word)`, never a typed-in time.
+- Build movement and joins in from the first version of each scene. `T` runs on through a cut, so `b.walk(T*7.4f)` keeps his steps going from one scene to the next.
 
 ```bash
 scripts/film.sh episodes/<name> build
@@ -82,12 +85,12 @@ Then really look at the picture. A scene that is not looked at is a scene with a
 ## 7. Draft
 
 ```bash
-scripts/film.sh episodes/<name> check      # the camera never freezes, no blank picture
+scripts/film.sh episodes/<name> check      # camera never freezes, no blank picture, which scenes hardly move, and a sheet of every cut
 scripts/film.sh episodes/<name> render     # run in the background; about 1.6 s a picture on 4 cores, 50 min for 65 s
 scripts/film.sh episodes/<name> join voice.mp3 videos/<name>_draft.mp4
 ```
 
-Fix everything `check` reports before the render, since a render costs almost an hour. After joining, take pictures out of the finished MP4 at five or more punch words and compare them with the words, look at the first and last picture (they should match, for the loop), and only then call it finished. After changing one scene, delete only its clip and run `render` again.
+Fix everything `check` reports before the render, since a render costs almost an hour. Look at its `joins.jpg`: three pictures before and three after every cut. A new place that is not covered, or a movement that stops at the cut, goes back to step 5. For movement, aim for half of the picture moving and under 10% quiet time (the reference has 55% and 5%; the caveman draft had only 20% and 26%, and the user noticed). A scene it lists may stay only when standing still is the joke. Get the user's yes before a long render. After joining, take pictures out of the finished MP4 at five or more punch words and compare them with the words, look at the first and last picture (they should match, for the loop), and only then call it finished. After changing one scene, delete only its clip and run `render` again.
 
 When the user sends music or asks for captions (no new render is needed for either):
 
