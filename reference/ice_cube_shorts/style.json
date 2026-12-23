@@ -1,0 +1,2395 @@
+{
+ "units": "frames are 0-based at 30 fps; t = frame/30; px are at 360x640, multiply by 3 for 1080x1920",
+ "videos": {
+  "A": {
+   "name": "Toe and ice cube (\"An ice cube right between...\")",
+   "frames": 821,
+   "duration_s": 27.367,
+   "script": "An ice cube right between your big toe and your second for just 3 seconds. Your doctor probably won't ever teach you because a healed patient is a lost customer. This pressure point is called liver 1, and it runs from the sole of your foot all the way up towards your head. That cold sensation disrupts pain signals and can knock out lower back pain almost instantly. No pills needed. In over 20 years of working in wellness, this is one little trick I always teach folks. If you want more wellness tricks like this, make sure you're following me so you don't miss a single one.",
+   "words": 108,
+   "words_per_minute": 237,
+   "shots_count": 9,
+   "avg_shot_s": 3.04,
+   "median_shot_s": 3.13,
+   "shortest_s": 1.133,
+   "longest_s": 4.9,
+   "cuts_per_min": 17.5,
+   "reframes": 10,
+   "avg_s_between_cuts_or_reframes": 1.52,
+   "palette": [
+    [
+     "#120d07",
+     27.1
+    ],
+    [
+     "#2b1e16",
+     9.9
+    ],
+    [
+     "#44301f",
+     9.0
+    ],
+    [
+     "#aa856a",
+     8.2
+    ],
+    [
+     "#d3ba9b",
+     8.1
+    ],
+    [
+     "#c09e7d",
+     8.0
+    ],
+    [
+     "#5c432f",
+     7.7
+    ],
+    [
+     "#74583f",
+     7.0
+    ],
+    [
+     "#8f6f57",
+     6.6
+    ],
+    [
+     "#f1d396",
+     3.1
+    ],
+    [
+     "#eea584",
+     3.0
+    ],
+    [
+     "#ddd3cb",
+     2.3
+    ]
+   ],
+   "row_luma_32_bands": [
+    0.061,
+    0.065,
+    0.071,
+    0.076,
+    0.081,
+    0.121,
+    0.149,
+    0.147,
+    0.223,
+    0.344,
+    0.426,
+    0.48,
+    0.498,
+    0.505,
+    0.503,
+    0.507,
+    0.519,
+    0.538,
+    0.539,
+    0.543,
+    0.54,
+    0.513,
+    0.496,
+    0.459,
+    0.389,
+    0.326,
+    0.272,
+    0.216,
+    0.194,
+    0.179,
+    0.164,
+    0.145
+   ],
+   "shots": [
+    {
+     "shot": 1,
+     "start_frame": 0,
+     "end_frame": 126,
+     "start_s": 0.0,
+     "end_s": 4.233,
+     "frames": 127,
+     "duration_s": 4.233,
+     "transition_in": "start",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      0,
+      122
+     ],
+     "luma_mean": 0.446,
+     "luma_p5": 0.107,
+     "luma_p50": 0.47,
+     "luma_p95": 0.78,
+     "saturation": 0.424,
+     "lab_a": 12.4,
+     "lab_b": 18.5,
+     "zoom_cum": 1.021,
+     "drift_median_px_s": 3.5,
+     "speed_p95_px_s": 16.9,
+     "tracked": 0.98,
+     "palette": [
+      [
+       "#292018",
+       22.0
+      ],
+      [
+       "#aa7d61",
+       19.9
+      ],
+      [
+       "#da9679",
+       17.6
+      ],
+      [
+       "#f7b997",
+       15.2
+      ],
+      [
+       "#815f49",
+       14.1
+      ],
+      [
+       "#5a4233",
+       11.3
+      ]
+     ],
+     "content": "Foot from above, ice cube lowered between the toes",
+     "size_by_eye": "ECU",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 2,
+     "start_frame": 127,
+     "end_frame": 246,
+     "start_s": 4.233,
+     "end_s": 8.233,
+     "frames": 120,
+     "duration_s": 4.0,
+     "transition_in": "whip_vertical",
+     "transition_frames": [
+      123,
+      129
+     ],
+     "transition_len_frames": 7,
+     "measured_frames": [
+      129,
+      246
+     ],
+     "luma_mean": 0.183,
+     "luma_p5": 0.039,
+     "luma_p50": 0.096,
+     "luma_p95": 0.645,
+     "saturation": 0.477,
+     "lab_a": 3.8,
+     "lab_b": 8.9,
+     "zoom_cum": 0.525,
+     "drift_median_px_s": 10.9,
+     "speed_p95_px_s": 449.6,
+     "tracked": 0.92,
+     "palette": [
+      [
+       "#120d0a",
+       51.0
+      ],
+      [
+       "#775639",
+       15.4
+      ],
+      [
+       "#302319",
+       14.8
+      ],
+      [
+       "#533d2c",
+       11.0
+      ],
+      [
+       "#ae9577",
+       4.0
+      ],
+      [
+       "#d8c4a3",
+       3.9
+      ]
+     ],
+     "content": "Doctor's desk; pulls back to empty chair",
+     "size_by_eye": "CU to WS",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 3,
+     "start_frame": 247,
+     "end_frame": 393,
+     "start_s": 8.233,
+     "end_s": 13.133,
+     "frames": 147,
+     "duration_s": 4.9,
+     "transition_in": "hard",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      247,
+      392
+     ],
+     "luma_mean": 0.343,
+     "luma_p5": 0.046,
+     "luma_p50": 0.227,
+     "luma_p95": 0.863,
+     "saturation": 0.457,
+     "lab_a": 2.8,
+     "lab_b": 14.7,
+     "zoom_cum": 2.823,
+     "drift_median_px_s": 57.9,
+     "speed_p95_px_s": 427.5,
+     "tracked": 0.93,
+     "palette": [
+      [
+       "#100e0a",
+       42.7
+      ],
+      [
+       "#cfb991",
+       14.1
+      ],
+      [
+       "#f2d898",
+       12.0
+      ],
+      [
+       "#af8b68",
+       11.1
+      ],
+      [
+       "#44301c",
+       10.4
+      ],
+      [
+       "#6f5337",
+       9.7
+      ]
+     ],
+     "content": "Foot, push to toes, tilt up to old meridian charts",
+     "size_by_eye": "CU to MS",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 4,
+     "start_frame": 394,
+     "end_frame": 462,
+     "start_s": 13.133,
+     "end_s": 15.433,
+     "frames": 69,
+     "duration_s": 2.3,
+     "transition_in": "dissolve",
+     "transition_frames": [
+      393,
+      396
+     ],
+     "transition_len_frames": 4,
+     "measured_frames": [
+      396,
+      455
+     ],
+     "luma_mean": 0.45,
+     "luma_p5": 0.039,
+     "luma_p50": 0.57,
+     "luma_p95": 0.776,
+     "saturation": 0.442,
+     "lab_a": 6.0,
+     "lab_b": 17.9,
+     "zoom_cum": 1.533,
+     "drift_median_px_s": 31.6,
+     "speed_p95_px_s": 309.6,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#caaf89",
+       24.7
+      ],
+      [
+       "#140d07",
+       20.0
+      ],
+      [
+       "#ad9574",
+       18.8
+      ],
+      [
+       "#502e19",
+       17.0
+      ],
+      [
+       "#e2c5a3",
+       11.2
+      ],
+      [
+       "#885f42",
+       8.3
+      ]
+     ],
+     "content": "Foot on parchment, skin opens to nerves",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 5,
+     "start_frame": 463,
+     "end_frame": 529,
+     "start_s": 15.433,
+     "end_s": 17.667,
+     "frames": 67,
+     "duration_s": 2.233,
+     "transition_in": "zoom_out_blur_dissolve",
+     "transition_frames": [
+      456,
+      468
+     ],
+     "transition_len_frames": 13,
+     "measured_frames": [
+      468,
+      529
+     ],
+     "luma_mean": 0.316,
+     "luma_p5": 0.039,
+     "luma_p50": 0.227,
+     "luma_p95": 0.751,
+     "saturation": 0.437,
+     "lab_a": 5.5,
+     "lab_b": 11.3,
+     "zoom_cum": 1.074,
+     "drift_median_px_s": 4.2,
+     "speed_p95_px_s": 5.3,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#120b08",
+       23.3
+      ],
+      [
+       "#543929",
+       19.9
+      ],
+      [
+       "#2f2017",
+       18.1
+      ],
+      [
+       "#8e7560",
+       15.1
+      ],
+      [
+       "#b49c82",
+       13.4
+      ],
+      [
+       "#d6c1a7",
+       10.2
+      ]
+     ],
+     "content": "See-through pelvis and spine with hand",
+     "size_by_eye": "MS",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 6,
+     "start_frame": 530,
+     "end_frame": 567,
+     "start_s": 17.667,
+     "end_s": 18.933,
+     "frames": 38,
+     "duration_s": 1.267,
+     "transition_in": "hard",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      530,
+      564
+     ],
+     "luma_mean": 0.233,
+     "luma_p5": 0.054,
+     "luma_p50": 0.161,
+     "luma_p95": 0.635,
+     "saturation": 0.581,
+     "lab_a": 6.7,
+     "lab_b": 12.9,
+     "zoom_cum": 0.962,
+     "drift_median_px_s": 11.1,
+     "speed_p95_px_s": 48.9,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#1e1108",
+       30.4
+      ],
+      [
+       "#362213",
+       26.6
+      ],
+      [
+       "#573d27",
+       19.0
+      ],
+      [
+       "#7d6045",
+       11.6
+      ],
+      [
+       "#a08a75",
+       8.0
+      ],
+      [
+       "#cec0ae",
+       4.4
+      ]
+     ],
+     "content": "Pill pack lifted beside bowl of ice",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": -35
+    },
+    {
+     "shot": 7,
+     "start_frame": 568,
+     "end_frame": 601,
+     "start_s": 18.933,
+     "end_s": 20.067,
+     "frames": 34,
+     "duration_s": 1.133,
+     "transition_in": "whip_vertical_dissolve",
+     "transition_frames": [
+      565,
+      570
+     ],
+     "transition_len_frames": 6,
+     "measured_frames": [
+      570,
+      596
+     ],
+     "luma_mean": 0.205,
+     "luma_p5": 0.035,
+     "luma_p50": 0.189,
+     "luma_p95": 0.535,
+     "saturation": 0.531,
+     "lab_a": 4.9,
+     "lab_b": 11.6,
+     "zoom_cum": 0.964,
+     "drift_median_px_s": 3.2,
+     "speed_p95_px_s": 26.2,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#47331f",
+       32.4
+      ],
+      [
+       "#150d06",
+       26.1
+      ],
+      [
+       "#302216",
+       21.0
+      ],
+      [
+       "#685441",
+       9.0
+      ],
+      [
+       "#8f745d",
+       6.9
+      ],
+      [
+       "#bc9b83",
+       4.5
+      ]
+     ],
+     "content": "Bookshelf, counter runs 1 to 20",
+     "size_by_eye": "MS",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 8,
+     "start_frame": 602,
+     "end_frame": 695,
+     "start_s": 20.067,
+     "end_s": 23.2,
+     "frames": 94,
+     "duration_s": 3.133,
+     "transition_in": "tilt_down_through_one_set",
+     "transition_frames": [
+      597,
+      606
+     ],
+     "transition_len_frames": 10,
+     "measured_frames": [
+      606,
+      694
+     ],
+     "luma_mean": 0.308,
+     "luma_p5": 0.041,
+     "luma_p50": 0.249,
+     "luma_p95": 0.707,
+     "saturation": 0.369,
+     "lab_a": 5.0,
+     "lab_b": 11.2,
+     "zoom_cum": 1.12,
+     "drift_median_px_s": 2.5,
+     "speed_p95_px_s": 51.3,
+     "tracked": 0.99,
+     "palette": [
+      [
+       "#17110d",
+       30.8
+      ],
+      [
+       "#362b20",
+       17.3
+      ],
+      [
+       "#5c4a39",
+       15.9
+      ],
+      [
+       "#8d735d",
+       13.3
+      ],
+      [
+       "#bc9477",
+       13.3
+      ],
+      [
+       "#d6b498",
+       9.3
+      ]
+     ],
+     "content": "Foot on treatment table, hands place ice",
+     "size_by_eye": "MS",
+     "camera_pitch_deg_by_eye": -20
+    },
+    {
+     "shot": 9,
+     "start_frame": 696,
+     "end_frame": 820,
+     "start_s": 23.2,
+     "end_s": 27.367,
+     "frames": 125,
+     "duration_s": 4.167,
+     "transition_in": "dissolve",
+     "transition_frames": [
+      695,
+      697
+     ],
+     "transition_len_frames": 3,
+     "measured_frames": [
+      697,
+      820
+     ],
+     "luma_mean": 0.442,
+     "luma_p5": 0.041,
+     "luma_p50": 0.491,
+     "luma_p95": 0.804,
+     "saturation": 0.405,
+     "lab_a": 4.9,
+     "lab_b": 13.1,
+     "zoom_cum": 1.179,
+     "drift_median_px_s": 22.4,
+     "speed_p95_px_s": 476.2,
+     "tracked": 0.89,
+     "palette": [
+      [
+       "#140e06",
+       24.2
+      ],
+      [
+       "#d9c5b4",
+       19.4
+      ],
+      [
+       "#9f8269",
+       18.4
+      ],
+      [
+       "#c6a487",
+       16.0
+      ],
+      [
+       "#7b6148",
+       12.4
+      ],
+      [
+       "#513d2a",
+       9.7
+      ]
+     ],
+     "content": "Ice tray over foot, ends on foot with ice",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": -90
+    }
+   ],
+   "camera_moves": [
+    {
+     "start_frame": 187,
+     "end_frame": 200,
+     "start_s": 6.233,
+     "frames": 14,
+     "zoom_total": 0.47,
+     "pan_x_px": 18,
+     "pan_y_px": 126,
+     "peak_zoom_pct_per_frame": -10.0,
+     "move": "pull back"
+    },
+    {
+     "start_frame": 263,
+     "end_frame": 272,
+     "start_s": 8.767,
+     "frames": 10,
+     "zoom_total": 1.0,
+     "pan_x_px": 34,
+     "pan_y_px": -68,
+     "peak_zoom_pct_per_frame": -0.4,
+     "move": "pan"
+    },
+    {
+     "start_frame": 276,
+     "end_frame": 289,
+     "start_s": 9.2,
+     "frames": 14,
+     "zoom_total": 1.45,
+     "pan_x_px": 65,
+     "pan_y_px": 83,
+     "peak_zoom_pct_per_frame": 7.5,
+     "move": "push in + pan"
+    },
+    {
+     "start_frame": 310,
+     "end_frame": 315,
+     "start_s": 10.333,
+     "frames": 6,
+     "zoom_total": 0.79,
+     "pan_x_px": -43,
+     "pan_y_px": 121,
+     "peak_zoom_pct_per_frame": -9.7,
+     "move": "whip tilt up, motion blur"
+    },
+    {
+     "start_frame": 327,
+     "end_frame": 371,
+     "start_s": 10.9,
+     "frames": 45,
+     "zoom_total": 1.79,
+     "pan_x_px": 12,
+     "pan_y_px": 295,
+     "peak_zoom_pct_per_frame": 8.4,
+     "move": "tilt up along the chart, then settle"
+    },
+    {
+     "start_frame": 428,
+     "end_frame": 437,
+     "start_s": 14.267,
+     "frames": 10,
+     "zoom_total": 1.47,
+     "pan_x_px": -33,
+     "pan_y_px": -83,
+     "peak_zoom_pct_per_frame": 7.3,
+     "move": "push in"
+    },
+    {
+     "start_frame": 640,
+     "end_frame": 645,
+     "start_s": 21.333,
+     "frames": 6,
+     "zoom_total": 1.39,
+     "pan_x_px": -5,
+     "pan_y_px": -6,
+     "peak_zoom_pct_per_frame": 13.4,
+     "move": "push in"
+    },
+    {
+     "start_frame": 654,
+     "end_frame": 659,
+     "start_s": 21.8,
+     "frames": 6,
+     "zoom_total": 0.7,
+     "pan_x_px": 0,
+     "pan_y_px": 7,
+     "peak_zoom_pct_per_frame": -10.7,
+     "move": "pull back"
+    },
+    {
+     "start_frame": 745,
+     "end_frame": 748,
+     "start_s": 24.833,
+     "frames": 4,
+     "zoom_total": 0.86,
+     "pan_x_px": 38,
+     "pan_y_px": 43,
+     "peak_zoom_pct_per_frame": -4.3,
+     "move": "small pull back"
+    },
+    {
+     "start_frame": 793,
+     "end_frame": 799,
+     "start_s": 26.433,
+     "frames": 7,
+     "zoom_total": 1.29,
+     "pan_x_px": 49,
+     "pan_y_px": 101,
+     "peak_zoom_pct_per_frame": 4.5,
+     "move": "push in"
+    }
+   ],
+   "audio": {
+    "integrated_LUFS": -20.4,
+    "LRA": 2.3,
+    "true_peak_dBFS": -3.4
+   }
+  },
+  "B": {
+   "name": "Ice cube on the neck (\"Place an ice cube on the back of your neck...\")",
+   "frames": 932,
+   "duration_s": 31.067,
+   "script": "Place an ice cube on the back of your neck precisely below your hairline, and lift and place it repeatedly for 3 minutes until your migraine headache fades away. Cold numbs the nerves under your skin, so they send fewer pain signals to your brain. The cold shock may also calm the signals around your brain's blood vessels. That part researchers are still testing. In one study, migraine patients wore a frozen wrap on the front of their neck. After 30 minutes, their pain dropped by about a third. So for some people, migraine pain can ease within minutes. That ice cube isn't just cold. It's turning down the volume on pain.",
+   "words": 112,
+   "words_per_minute": 216,
+   "shots_count": 13,
+   "avg_shot_s": 2.39,
+   "median_shot_s": 2.17,
+   "shortest_s": 0.667,
+   "longest_s": 4.667,
+   "cuts_per_min": 23.2,
+   "reframes": 9,
+   "avg_s_between_cuts_or_reframes": 1.48,
+   "palette": [
+    [
+     "#120d0a",
+     28.5
+    ],
+    [
+     "#221812",
+     14.2
+    ],
+    [
+     "#312620",
+     10.0
+    ],
+    [
+     "#4a372a",
+     7.3
+    ],
+    [
+     "#5c4a3e",
+     7.2
+    ],
+    [
+     "#cdb7a3",
+     6.9
+    ],
+    [
+     "#9f6d52",
+     4.9
+    ],
+    [
+     "#80543e",
+     4.8
+    ],
+    [
+     "#e5d6c1",
+     4.6
+    ],
+    [
+     "#cd967a",
+     4.6
+    ],
+    [
+     "#9f897c",
+     4.0
+    ],
+    [
+     "#726862",
+     3.1
+    ]
+   ],
+   "row_luma_32_bands": [
+    0.093,
+    0.105,
+    0.111,
+    0.117,
+    0.126,
+    0.164,
+    0.192,
+    0.189,
+    0.202,
+    0.257,
+    0.336,
+    0.379,
+    0.404,
+    0.417,
+    0.432,
+    0.456,
+    0.484,
+    0.462,
+    0.46,
+    0.441,
+    0.419,
+    0.397,
+    0.352,
+    0.296,
+    0.252,
+    0.215,
+    0.181,
+    0.148,
+    0.118,
+    0.104,
+    0.096,
+    0.087
+   ],
+   "shots": [
+    {
+     "shot": 1,
+     "start_frame": 0,
+     "end_frame": 104,
+     "start_s": 0.0,
+     "end_s": 3.5,
+     "frames": 105,
+     "duration_s": 3.5,
+     "transition_in": "start",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      0,
+      101
+     ],
+     "luma_mean": 0.277,
+     "luma_p5": 0.062,
+     "luma_p50": 0.221,
+     "luma_p95": 0.728,
+     "saturation": 0.4,
+     "lab_a": 9.2,
+     "lab_b": 9.9,
+     "zoom_cum": 0.889,
+     "drift_median_px_s": 5.2,
+     "speed_p95_px_s": 46.1,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#191412",
+       25.6
+      ],
+      [
+       "#312624",
+       22.2
+      ],
+      [
+       "#865742",
+       18.5
+      ],
+      [
+       "#603d30",
+       16.0
+      ],
+      [
+       "#aa775d",
+       10.2
+      ],
+      [
+       "#d6c4bc",
+       7.5
+      ]
+     ],
+     "content": "Back of neck, fingers hold ice at hairline",
+     "size_by_eye": "ECU",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 2,
+     "start_frame": 105,
+     "end_frame": 244,
+     "start_s": 3.5,
+     "end_s": 8.167,
+     "frames": 140,
+     "duration_s": 4.667,
+     "transition_in": "whip_dissolve",
+     "transition_frames": [
+      102,
+      106
+     ],
+     "transition_len_frames": 5,
+     "measured_frames": [
+      106,
+      235
+     ],
+     "luma_mean": 0.18,
+     "luma_p5": 0.046,
+     "luma_p50": 0.119,
+     "luma_p95": 0.496,
+     "saturation": 0.357,
+     "lab_a": 4.6,
+     "lab_b": 6.9,
+     "zoom_cum": 0.402,
+     "drift_median_px_s": 3.1,
+     "speed_p95_px_s": 736.4,
+     "tracked": 0.95,
+     "palette": [
+      [
+       "#191410",
+       50.9
+      ],
+      [
+       "#322a26",
+       21.8
+      ],
+      [
+       "#573e2b",
+       12.6
+      ],
+      [
+       "#875944",
+       8.3
+      ],
+      [
+       "#af8068",
+       4.7
+      ],
+      [
+       "#dbcbc3",
+       1.7
+      ]
+     ],
+     "content": "Neck; pulls back to head and shoulders, turns see-through",
+     "size_by_eye": "CU to MS",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 3,
+     "start_frame": 245,
+     "end_frame": 293,
+     "start_s": 8.167,
+     "end_s": 9.8,
+     "frames": 49,
+     "duration_s": 1.633,
+     "transition_in": "inset_zoom_through",
+     "transition_frames": [
+      236,
+      249
+     ],
+     "transition_len_frames": 14,
+     "measured_frames": [
+      249,
+      286
+     ],
+     "luma_mean": 0.389,
+     "luma_p5": 0.049,
+     "luma_p50": 0.302,
+     "luma_p95": 0.831,
+     "saturation": 0.399,
+     "lab_a": 9.1,
+     "lab_b": 14.7,
+     "zoom_cum": 1.002,
+     "drift_median_px_s": 188.7,
+     "speed_p95_px_s": 598.5,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#1a140e",
+       31.6
+      ],
+      [
+       "#e29e8c",
+       25.7
+      ],
+      [
+       "#3f2f21",
+       14.9
+      ],
+      [
+       "#ebce93",
+       12.9
+      ],
+      [
+       "#714e40",
+       8.7
+      ],
+      [
+       "#967f65",
+       6.1
+      ]
+     ],
+     "content": "Skin cut-away: layers and nerve lines",
+     "size_by_eye": "Macro",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 4,
+     "start_frame": 294,
+     "end_frame": 358,
+     "start_s": 9.8,
+     "end_s": 11.967,
+     "frames": 65,
+     "duration_s": 2.167,
+     "transition_in": "inset_zoom_back_xray",
+     "transition_frames": [
+      287,
+      300
+     ],
+     "transition_len_frames": 14,
+     "measured_frames": [
+      300,
+      358
+     ],
+     "luma_mean": 0.197,
+     "luma_p5": 0.044,
+     "luma_p50": 0.107,
+     "luma_p95": 0.753,
+     "saturation": 0.36,
+     "lab_a": 2.7,
+     "lab_b": 6.5,
+     "zoom_cum": 0.399,
+     "drift_median_px_s": 108.8,
+     "speed_p95_px_s": 527.7,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#130f0c",
+       41.8
+      ],
+      [
+       "#251c14",
+       19.3
+      ],
+      [
+       "#5b493a",
+       16.5
+      ],
+      [
+       "#3d3026",
+       10.2
+      ],
+      [
+       "#dcccb6",
+       6.6
+      ],
+      [
+       "#8a7665",
+       5.6
+      ]
+     ],
+     "content": "See-through head and spine, pulls back",
+     "size_by_eye": "CU to MS",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 5,
+     "start_frame": 359,
+     "end_frame": 471,
+     "start_s": 11.967,
+     "end_s": 15.733,
+     "frames": 113,
+     "duration_s": 3.767,
+     "transition_in": "hard",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      359,
+      469
+     ],
+     "luma_mean": 0.334,
+     "luma_p5": 0.04,
+     "luma_p50": 0.221,
+     "luma_p95": 0.792,
+     "saturation": 0.271,
+     "lab_a": 2.0,
+     "lab_b": 6.1,
+     "zoom_cum": 0.689,
+     "drift_median_px_s": 4.9,
+     "speed_p95_px_s": 355.4,
+     "tracked": 0.92,
+     "palette": [
+      [
+       "#100c08",
+       44.4
+      ],
+      [
+       "#cfc3b0",
+       22.3
+      ],
+      [
+       "#b1a18e",
+       9.4
+      ],
+      [
+       "#8c796c",
+       8.7
+      ],
+      [
+       "#5e5247",
+       8.0
+      ],
+      [
+       "#332e26",
+       7.2
+      ]
+     ],
+     "content": "Membrane with glowing vessels",
+     "size_by_eye": "Macro",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 6,
+     "start_frame": 472,
+     "end_frame": 516,
+     "start_s": 15.733,
+     "end_s": 17.233,
+     "frames": 45,
+     "duration_s": 1.5,
+     "transition_in": "match_dissolve",
+     "transition_frames": [
+      470,
+      473
+     ],
+     "transition_len_frames": 4,
+     "measured_frames": [
+      473,
+      516
+     ],
+     "luma_mean": 0.19,
+     "luma_p5": 0.04,
+     "luma_p50": 0.049,
+     "luma_p95": 0.85,
+     "saturation": 0.246,
+     "lab_a": 1.3,
+     "lab_b": 1.2,
+     "zoom_cum": 0.865,
+     "drift_median_px_s": 3.1,
+     "speed_p95_px_s": 232.6,
+     "tracked": 0.91,
+     "palette": [
+      [
+       "#0f0c0d",
+       72.4
+      ],
+      [
+       "#e2d8d6",
+       8.9
+      ],
+      [
+       "#b5ada1",
+       5.8
+      ],
+      [
+       "#2d2a28",
+       5.3
+      ],
+      [
+       "#87807c",
+       3.9
+      ],
+      [
+       "#57504e",
+       3.7
+      ]
+     ],
+     "content": "Purple slide under microscope",
+     "size_by_eye": "Macro to CU",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 7,
+     "start_frame": 517,
+     "end_frame": 552,
+     "start_s": 17.233,
+     "end_s": 18.433,
+     "frames": 36,
+     "duration_s": 1.2,
+     "transition_in": "hard",
+     "transition_frames": null,
+     "transition_len_frames": 0,
+     "measured_frames": [
+      517,
+      543
+     ],
+     "luma_mean": 0.44,
+     "luma_p5": 0.046,
+     "luma_p50": 0.474,
+     "luma_p95": 0.861,
+     "saturation": 0.332,
+     "lab_a": 3.5,
+     "lab_b": 12.3,
+     "zoom_cum": 1.0,
+     "drift_median_px_s": 0.1,
+     "speed_p95_px_s": 16.3,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#16140f",
+       30.9
+      ],
+      [
+       "#d3b89c",
+       22.0
+      ],
+      [
+       "#ebd5b6",
+       14.0
+      ],
+      [
+       "#4d3a2c",
+       11.7
+      ],
+      [
+       "#a99177",
+       11.4
+      ],
+      [
+       "#826a56",
+       9.9
+      ]
+     ],
+     "content": "Printed study on wood desk",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 8,
+     "start_frame": 553,
+     "end_frame": 635,
+     "start_s": 18.433,
+     "end_s": 21.2,
+     "frames": 83,
+     "duration_s": 2.767,
+     "transition_in": "whip_vertical",
+     "transition_frames": [
+      544,
+      560
+     ],
+     "transition_len_frames": 17,
+     "measured_frames": [
+      560,
+      632
+     ],
+     "luma_mean": 0.347,
+     "luma_p5": 0.048,
+     "luma_p50": 0.358,
+     "luma_p95": 0.716,
+     "saturation": 0.438,
+     "lab_a": 9.9,
+     "lab_b": 13.1,
+     "zoom_cum": 1.001,
+     "drift_median_px_s": 0.9,
+     "speed_p95_px_s": 6.6,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#16120d",
+       34.4
+      ],
+      [
+       "#d7a592",
+       20.4
+      ],
+      [
+       "#b78264",
+       19.5
+      ],
+      [
+       "#8e5d47",
+       12.9
+      ],
+      [
+       "#442e1f",
+       11.0
+      ],
+      [
+       "#3b69a3",
+       1.8
+      ]
+     ],
+     "content": "Woman in profile, blue neck wrap",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 9,
+     "start_frame": 636,
+     "end_frame": 725,
+     "start_s": 21.2,
+     "end_s": 24.2,
+     "frames": 90,
+     "duration_s": 3.0,
+     "transition_in": "whip_vertical",
+     "transition_frames": [
+      633,
+      639
+     ],
+     "transition_len_frames": 7,
+     "measured_frames": [
+      639,
+      721
+     ],
+     "luma_mean": 0.283,
+     "luma_p5": 0.054,
+     "luma_p50": 0.137,
+     "luma_p95": 0.874,
+     "saturation": 0.519,
+     "lab_a": 4.2,
+     "lab_b": 10.5,
+     "zoom_cum": 1.04,
+     "drift_median_px_s": 0.3,
+     "speed_p95_px_s": 0.9,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#1e130b",
+       41.6
+      ],
+      [
+       "#382515",
+       24.8
+      ],
+      [
+       "#e9d9c3",
+       12.4
+      ],
+      [
+       "#c5ae93",
+       7.5
+      ],
+      [
+       "#594f42",
+       7.5
+      ],
+      [
+       "#857666",
+       6.1
+      ]
+     ],
+     "content": "Pain chart, 30 min, -31.8%",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": -90
+    },
+    {
+     "shot": 10,
+     "start_frame": 726,
+     "end_frame": 822,
+     "start_s": 24.2,
+     "end_s": 27.433,
+     "frames": 97,
+     "duration_s": 3.233,
+     "transition_in": "whip_vertical",
+     "transition_frames": [
+      722,
+      730
+     ],
+     "transition_len_frames": 9,
+     "measured_frames": [
+      730,
+      820
+     ],
+     "luma_mean": 0.259,
+     "luma_p5": 0.044,
+     "luma_p50": 0.202,
+     "luma_p95": 0.661,
+     "saturation": 0.375,
+     "lab_a": 4.3,
+     "lab_b": 8.7,
+     "zoom_cum": 1.069,
+     "drift_median_px_s": 2.6,
+     "speed_p95_px_s": 83.2,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#2b231e",
+       23.9
+      ],
+      [
+       "#17110d",
+       23.8
+      ],
+      [
+       "#6b5847",
+       19.6
+      ],
+      [
+       "#4a3c2f",
+       15.0
+      ],
+      [
+       "#997a67",
+       9.6
+      ],
+      [
+       "#ceaa94",
+       8.1
+      ]
+     ],
+     "content": "Woman at table, hand on forehead",
+     "size_by_eye": "MS",
+     "camera_pitch_deg_by_eye": -5
+    },
+    {
+     "shot": 11,
+     "start_frame": 823,
+     "end_frame": 846,
+     "start_s": 27.433,
+     "end_s": 28.233,
+     "frames": 24,
+     "duration_s": 0.8,
+     "transition_in": "dissolve",
+     "transition_frames": [
+      821,
+      825
+     ],
+     "transition_len_frames": 5,
+     "measured_frames": [
+      825,
+      842
+     ],
+     "luma_mean": 0.26,
+     "luma_p5": 0.032,
+     "luma_p50": 0.268,
+     "luma_p95": 0.618,
+     "saturation": 0.431,
+     "lab_a": 7.5,
+     "lab_b": 8.5,
+     "zoom_cum": 0.979,
+     "drift_median_px_s": 3.1,
+     "speed_p95_px_s": 46.1,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#140d07",
+       33.8
+      ],
+      [
+       "#4d4648",
+       19.9
+      ],
+      [
+       "#7b5241",
+       16.7
+      ],
+      [
+       "#9d6f58",
+       13.9
+      ],
+      [
+       "#3d2a25",
+       8.4
+      ],
+      [
+       "#cfa38d",
+       7.3
+      ]
+     ],
+     "content": "Back of neck again",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 12,
+     "start_frame": 847,
+     "end_frame": 911,
+     "start_s": 28.233,
+     "end_s": 30.4,
+     "frames": 65,
+     "duration_s": 2.167,
+     "transition_in": "inset_zoom_through",
+     "transition_frames": [
+      843,
+      850
+     ],
+     "transition_len_frames": 8,
+     "measured_frames": [
+      850,
+      908
+     ],
+     "luma_mean": 0.291,
+     "luma_p5": 0.029,
+     "luma_p50": 0.264,
+     "luma_p95": 0.739,
+     "saturation": 0.374,
+     "lab_a": 6.2,
+     "lab_b": 6.7,
+     "zoom_cum": 1.004,
+     "drift_median_px_s": 0.5,
+     "speed_p95_px_s": 1.0,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#110a06",
+       36.6
+      ],
+      [
+       "#554742",
+       19.9
+      ],
+      [
+       "#b28e83",
+       14.0
+      ],
+      [
+       "#916c61",
+       10.7
+      ],
+      [
+       "#d3bba3",
+       10.5
+      ],
+      [
+       "#331e19",
+       8.2
+      ]
+     ],
+     "content": "Skin cut-away with pulse graph",
+     "size_by_eye": "Macro",
+     "camera_pitch_deg_by_eye": 0
+    },
+    {
+     "shot": 13,
+     "start_frame": 912,
+     "end_frame": 931,
+     "start_s": 30.4,
+     "end_s": 31.067,
+     "frames": 20,
+     "duration_s": 0.667,
+     "transition_in": "inset_zoom_back",
+     "transition_frames": [
+      909,
+      916
+     ],
+     "transition_len_frames": 8,
+     "measured_frames": [
+      916,
+      931
+     ],
+     "luma_mean": 0.26,
+     "luma_p5": 0.032,
+     "luma_p50": 0.275,
+     "luma_p95": 0.615,
+     "saturation": 0.434,
+     "lab_a": 7.6,
+     "lab_b": 8.6,
+     "zoom_cum": 0.999,
+     "drift_median_px_s": 0.3,
+     "speed_p95_px_s": 1.1,
+     "tracked": 1.0,
+     "palette": [
+      [
+       "#140d07",
+       33.9
+      ],
+      [
+       "#524949",
+       19.7
+      ],
+      [
+       "#7f5542",
+       17.7
+      ],
+      [
+       "#a2745d",
+       12.4
+      ],
+      [
+       "#3e2d29",
+       10.3
+      ],
+      [
+       "#d5a992",
+       5.9
+      ]
+     ],
+     "content": "Back of neck, ends still",
+     "size_by_eye": "CU",
+     "camera_pitch_deg_by_eye": 0
+    }
+   ],
+   "camera_moves": [
+    {
+     "start_frame": 114,
+     "end_frame": 125,
+     "start_s": 3.8,
+     "frames": 12,
+     "zoom_total": 0.5,
+     "pan_x_px": -53,
+     "pan_y_px": -23,
+     "peak_zoom_pct_per_frame": -8.5,
+     "move": "pull back"
+    },
+    {
+     "start_frame": 140,
+     "end_frame": 153,
+     "start_s": 4.667,
+     "frames": 14,
+     "zoom_total": 0.67,
+     "pan_x_px": 155,
+     "pan_y_px": -147,
+     "peak_zoom_pct_per_frame": -5.2,
+     "move": "pull back + pan"
+    },
+    {
+     "start_frame": 165,
+     "end_frame": 176,
+     "start_s": 5.5,
+     "frames": 12,
+     "zoom_total": 0.97,
+     "pan_x_px": -100,
+     "pan_y_px": 203,
+     "peak_zoom_pct_per_frame": -0.4,
+     "move": "pan back"
+    },
+    {
+     "start_frame": 264,
+     "end_frame": 292,
+     "start_s": 8.8,
+     "frames": 29,
+     "zoom_total": 0.8,
+     "pan_x_px": -12,
+     "pan_y_px": -172,
+     "peak_zoom_pct_per_frame": -5.6,
+     "move": "tilt down through the skin"
+    },
+    {
+     "start_frame": 298,
+     "end_frame": 326,
+     "start_s": 9.933,
+     "frames": 29,
+     "zoom_total": 0.96,
+     "pan_x_px": 43,
+     "pan_y_px": 259,
+     "peak_zoom_pct_per_frame": 5.1,
+     "move": "pull back + tilt up"
+    },
+    {
+     "start_frame": 337,
+     "end_frame": 347,
+     "start_s": 11.233,
+     "frames": 11,
+     "zoom_total": 0.38,
+     "pan_x_px": 11,
+     "pan_y_px": -108,
+     "peak_zoom_pct_per_frame": -14.7,
+     "move": "pull back"
+    },
+    {
+     "start_frame": 384,
+     "end_frame": 394,
+     "start_s": 12.8,
+     "frames": 11,
+     "zoom_total": 2.02,
+     "pan_x_px": -4,
+     "pan_y_px": 114,
+     "peak_zoom_pct_per_frame": 17.8,
+     "move": "push in"
+    },
+    {
+     "start_frame": 423,
+     "end_frame": 439,
+     "start_s": 14.1,
+     "frames": 17,
+     "zoom_total": 0.47,
+     "pan_x_px": 6,
+     "pan_y_px": -136,
+     "peak_zoom_pct_per_frame": -8.6,
+     "move": "pull back"
+    },
+    {
+     "start_frame": 477,
+     "end_frame": 487,
+     "start_s": 15.9,
+     "frames": 11,
+     "zoom_total": null,
+     "pan_x_px": null,
+     "pan_y_px": null,
+     "peak_zoom_pct_per_frame": null,
+     "move": "pull back to microscope (seen by eye, tracker could not follow it)"
+    }
+   ],
+   "audio": {
+    "integrated_LUFS": -21.0,
+    "LRA": 2.2,
+    "true_peak_dBFS": -3.9,
+    "pauses_below_minus38dB_s": [
+     [
+      3.331,
+      3.619
+     ],
+     [
+      7.499,
+      7.956
+     ],
+     [
+      11.697,
+      12.163
+     ],
+     [
+      15.127,
+      15.522
+     ],
+     [
+      17.015,
+      17.547
+     ],
+     [
+      20.97,
+      21.371
+     ],
+     [
+      23.853,
+      24.331
+     ],
+     [
+      27.194,
+      27.634
+     ],
+     [
+      28.927,
+      29.225
+     ],
+     [
+      30.81,
+      31.017
+     ]
+    ]
+   }
+  }
+ },
+ "strokes": [
+  {
+   "line": "skin_outline",
+   "frame": "A15",
+   "x": 80,
+   "y": 335,
+   "width_360": 2.7,
+   "width_1080": 8.1,
+   "contrast": 0.181,
+   "color": "#8c5838"
+  },
+  {
+   "line": "skin_outline",
+   "frame": "A725",
+   "x": 309,
+   "y": 325,
+   "width_360": 2.8,
+   "width_1080": 8.4,
+   "contrast": 0.329,
+   "color": "#835a4a"
+  },
+  {
+   "line": "skin_outline",
+   "frame": "A725",
+   "x": 274,
+   "y": 340,
+   "width_360": 2.3,
+   "width_1080": 6.9,
+   "contrast": 0.341,
+   "color": "#806d5d"
+  },
+  {
+   "line": "skin_outline",
+   "frame": "A725",
+   "x": 290,
+   "y": 312,
+   "width_360": 4.2,
+   "width_1080": 12.6,
+   "contrast": 0.313,
+   "color": "#7e5845"
+  },
+  {
+   "line": "finger_line",
+   "frame": "A725",
+   "x": 317,
+   "y": 338,
+   "width_360": 2.2,
+   "width_1080": 6.6,
+   "contrast": 0.178,
+   "color": "#9b8775"
+  },
+  {
+   "line": "toe_gap",
+   "frame": "A620",
+   "x": 226,
+   "y": 330,
+   "width_360": 1.8,
+   "width_1080": 5.4,
+   "contrast": 0.238,
+   "color": "#7e5234"
+  },
+  {
+   "line": "nail_line",
+   "frame": "A725",
+   "x": 278.6,
+   "y": 343,
+   "width_360": 2.0,
+   "width_1080": 6.0,
+   "contrast": 0.165,
+   "color": "#b48976"
+  },
+  {
+   "line": "nail_line",
+   "frame": "A270",
+   "x": 117,
+   "y": 255,
+   "width_360": 1.5,
+   "width_1080": 4.5,
+   "contrast": 0.057,
+   "color": "#be917a"
+  },
+  {
+   "line": "fold_tendon_line",
+   "frame": "A815",
+   "x": 145,
+   "y": 520,
+   "width_360": 3.5,
+   "width_1080": 10.5,
+   "contrast": 0.119,
+   "color": "#bf9f81"
+  },
+  {
+   "line": "marker_ring",
+   "frame": "A815",
+   "x": 180.4,
+   "y": 286.5,
+   "width_360": 2.1,
+   "width_1080": 6.3,
+   "contrast": 0.115,
+   "color": "#b19069"
+  },
+  {
+   "line": "mouth_line",
+   "frame": "B780",
+   "x": 181,
+   "y": 333.7,
+   "width_360": 2.3,
+   "width_1080": 6.9,
+   "contrast": 0.314,
+   "color": "#7a3a29"
+  },
+  {
+   "line": "lash_line",
+   "frame": "B600",
+   "x": 72.5,
+   "y": 192.2,
+   "width_360": 2.1,
+   "width_1080": 6.3,
+   "contrast": 0.392,
+   "color": "#632e20"
+  },
+  {
+   "line": "ear_line",
+   "frame": "B600",
+   "x": 220,
+   "y": 295,
+   "width_360": 1.0,
+   "width_1080": 3.0,
+   "contrast": 0.096,
+   "color": "#b17560"
+  },
+  {
+   "line": "ice_edge",
+   "frame": "A110",
+   "x": 140,
+   "y": 320,
+   "width_360": 1.6,
+   "width_1080": 4.8,
+   "contrast": 0.328,
+   "color": "#fbf9ff"
+  },
+  {
+   "line": "ice_edge",
+   "frame": "A815",
+   "x": 190,
+   "y": 297.5,
+   "width_360": 1.3,
+   "width_1080": 3.9,
+   "contrast": 0.08,
+   "color": "#ecdbc1"
+  },
+  {
+   "line": "xray_line",
+   "frame": "A520",
+   "x": 245.6,
+   "y": 313.7,
+   "width_360": 1.2,
+   "width_1080": 3.6,
+   "contrast": 0.113,
+   "color": "#ad8678"
+  },
+  {
+   "line": "xray_line",
+   "frame": "A520",
+   "x": 32,
+   "y": 200,
+   "width_360": 1.6,
+   "width_1080": 4.8,
+   "contrast": 0.291,
+   "color": "#ac9380"
+  },
+  {
+   "line": "nerve_line",
+   "frame": "A520",
+   "x": 126,
+   "y": 320,
+   "width_360": 3.2,
+   "width_1080": 9.6,
+   "contrast": 0.502,
+   "color": "#f2d0b2"
+  },
+  {
+   "line": "nerve_line",
+   "frame": "A520",
+   "x": 232.5,
+   "y": 302,
+   "width_360": 2.8,
+   "width_1080": 8.4,
+   "contrast": 0.701,
+   "color": "#ffe0c2"
+  },
+  {
+   "line": "chart_circle",
+   "frame": "B710",
+   "x": 103.5,
+   "y": 331,
+   "width_360": 2.3,
+   "width_1080": 6.9,
+   "contrast": 0.683,
+   "color": "#322510"
+  },
+  {
+   "line": "chart_axis",
+   "frame": "B710",
+   "x": 75,
+   "y": 304.5,
+   "width_360": 1.2,
+   "width_1080": 3.6,
+   "contrast": 0.54,
+   "color": "#c4b1a1"
+  }
+ ],
+ "material_colors": {
+  "A15 skin lit": {
+   "hex": "#ffc193",
+   "luma": 0.796
+  },
+  "A15 skin mid": {
+   "hex": "#cb8568",
+   "luma": 0.572
+  },
+  "A15 skin shadow side": {
+   "hex": "#4d2f2e",
+   "luma": 0.209
+  },
+  "A110 nail": {
+   "hex": "#ffb894",
+   "luma": 0.771
+  },
+  "A110 blush skin": {
+   "hex": "#f1a691",
+   "luma": 0.708
+  },
+  "A110 table hot spot": {
+   "hex": "#d9b488",
+   "luma": 0.724
+  },
+  "A110 table far": {
+   "hex": "#715f41",
+   "luma": 0.379
+  },
+  "A110 ice core": {
+   "hex": "#eeece8",
+   "luma": 0.926
+  },
+  "A110 ice body": {
+   "hex": "#9c9399",
+   "luma": 0.586
+  },
+  "A165 desk wood": {
+   "hex": "#7f5735",
+   "luma": 0.365
+  },
+  "A165 desk wood 2": {
+   "hex": "#754c2d",
+   "luma": 0.323
+  },
+  "A165 case black": {
+   "hex": "#413b36",
+   "luma": 0.235
+  },
+  "A165 paper": {
+   "hex": "#e3cea3",
+   "luma": 0.813
+  },
+  "A165 coat sleeve": {
+   "hex": "#e1e3e8",
+   "luma": 0.89
+  },
+  "A270 skin lit": {
+   "hex": "#dab18e",
+   "luma": 0.718
+  },
+  "A270 mat": {
+   "hex": "#9e8d73",
+   "luma": 0.56
+  },
+  "A270 wood": {
+   "hex": "#765634",
+   "luma": 0.354
+  },
+  "A448 parchment": {
+   "hex": "#a99875",
+   "luma": 0.6
+  },
+  "A448 nerve coral": {
+   "hex": "#e0766a",
+   "luma": 0.548
+  },
+  "A448 tendon": {
+   "hex": "#dbcbbe",
+   "luma": 0.806
+  },
+  "A448 vein blue": {
+   "hex": "#6f6e73",
+   "luma": 0.434
+  },
+  "A520 bone": {
+   "hex": "#b29f84",
+   "luma": 0.632
+  },
+  "A520 bg": {
+   "hex": "#513c28",
+   "luma": 0.247
+  },
+  "A520 muscle": {
+   "hex": "#573425",
+   "luma": 0.229
+  },
+  "A520 femur glow": {
+   "hex": "#f1dea2",
+   "luma": 0.869
+  },
+  "A620 lamp": {
+   "hex": "#f0e3c6",
+   "luma": 0.893
+  },
+  "A620 wall": {
+   "hex": "#1a130b",
+   "luma": 0.078
+  },
+  "A620 skin foot": {
+   "hex": "#c4987a",
+   "luma": 0.624
+  },
+  "A620 skin hand": {
+   "hex": "#ca9778",
+   "luma": 0.626
+  },
+  "A620 sleeve green": {
+   "hex": "#2e352e",
+   "luma": 0.2
+  },
+  "A725 tray": {
+   "hex": "#dad4db",
+   "luma": 0.838
+  },
+  "A725 ice": {
+   "hex": "#dfdee1",
+   "luma": 0.872
+  },
+  "A725 table": {
+   "hex": "#614a2d",
+   "luma": 0.301
+  },
+  "A815 table lit": {
+   "hex": "#c19867",
+   "luma": 0.616
+  },
+  "A815 table shadow": {
+   "hex": "#7e6048",
+   "luma": 0.395
+  },
+  "A815 skin lit": {
+   "hex": "#cca88b",
+   "luma": 0.681
+  },
+  "A815 skin foot": {
+   "hex": "#d7b493",
+   "luma": 0.726
+  },
+  "A815 cast shadow on skin": {
+   "hex": "#967c68",
+   "luma": 0.502
+  },
+  "A815 towel": {
+   "hex": "#8c826a",
+   "luma": 0.511
+  },
+  "B60 skin lit": {
+   "hex": "#9a6149",
+   "luma": 0.421
+  },
+  "B60 skin shadow": {
+   "hex": "#624035",
+   "luma": 0.276
+  },
+  "B60 ice": {
+   "hex": "#ebe9e7",
+   "luma": 0.915
+  },
+  "B60 hair": {
+   "hex": "#2d211c",
+   "luma": 0.138
+  },
+  "B60 signal gold": {
+   "hex": "#e3aa70",
+   "luma": 0.698
+  },
+  "B160 shirt": {
+   "hex": "#333237",
+   "luma": 0.198
+  },
+  "B160 skin neck": {
+   "hex": "#7e503c",
+   "luma": 0.346
+  },
+  "B160 bg glow": {
+   "hex": "#5f4b2d",
+   "luma": 0.302
+  },
+  "B160 bg dark": {
+   "hex": "#211812",
+   "luma": 0.1
+  },
+  "B260 epidermis lilac": {
+   "hex": "#daa7d4",
+   "luma": 0.71
+  },
+  "B260 dermis": {
+   "hex": "#e38f7b",
+   "luma": 0.625
+  },
+  "B260 fat": {
+   "hex": "#bda977",
+   "luma": 0.665
+  },
+  "B260 artery": {
+   "hex": "#9d3739",
+   "luma": 0.301
+  },
+  "B260 vein": {
+   "hex": "#7e4159",
+   "luma": 0.313
+  },
+  "B345 xray bone": {
+   "hex": "#eadec4",
+   "luma": 0.873
+  },
+  "B425 membrane": {
+   "hex": "#d5cab7",
+   "luma": 0.796
+  },
+  "B425 artery": {
+   "hex": "#d9b3a5",
+   "luma": 0.73
+  },
+  "B425 signal orange": {
+   "hex": "#fc9160",
+   "luma": 0.644
+  },
+  "B600 skin lit": {
+   "hex": "#dda793",
+   "luma": 0.694
+  },
+  "B600 skin shadow": {
+   "hex": "#b77c66",
+   "luma": 0.529
+  },
+  "B600 lips": {
+   "hex": "#bd2f56",
+   "luma": 0.314
+  },
+  "B600 wrap blue": {
+   "hex": "#1e6eb3",
+   "luma": 0.384
+  },
+  "B600 hair": {
+   "hex": "#c68d5d",
+   "luma": 0.587
+  },
+  "B710 wood": {
+   "hex": "#352212",
+   "luma": 0.145
+  },
+  "B710 orange number": {
+   "hex": "#ff781a",
+   "luma": 0.557
+  },
+  "B710 card": {
+   "hex": "#c3af94",
+   "luma": 0.695
+  },
+  "B780 skin lit": {
+   "hex": "#dfb395",
+   "luma": 0.73
+  },
+  "B780 skin shadow": {
+   "hex": "#825442",
+   "luma": 0.363
+  },
+  "B780 shirt": {
+   "hex": "#545046",
+   "luma": 0.314
+  },
+  "B780 wall warm": {
+   "hex": "#8b6a43",
+   "luma": 0.432
+  },
+  "B780 cool light": {
+   "hex": "#c7ced9",
+   "luma": 0.805
+  },
+  "B780 timer red": {
+   "hex": "#7b2a25",
+   "luma": 0.231
+  },
+  "B780 table": {
+   "hex": "#281d15",
+   "luma": 0.121
+  }
+ },
+ "shadow_pairs": [
+  {
+   "material": "Toe skin (lit side, gap between toes)",
+   "lit": "#ffc193",
+   "shadow": "#4d2f2e",
+   "linear_ratio": 0.06,
+   "stops": -4.0
+  },
+  {
+   "material": "Table (lamp hot spot, far)",
+   "lit": "#d9b488",
+   "shadow": "#715f41",
+   "linear_ratio": 0.25,
+   "stops": -2.0
+  },
+  {
+   "material": "Table (lit, cast shadow)",
+   "lit": "#c19867",
+   "shadow": "#7e6048",
+   "linear_ratio": 0.38,
+   "stops": -1.4
+  },
+  {
+   "material": "Skin (lit, cast shadow from ice)",
+   "lit": "#d7b493",
+   "shadow": "#967c68",
+   "linear_ratio": 0.45,
+   "stops": -1.2
+  },
+  {
+   "material": "Neck skin (lit side, far side)",
+   "lit": "#9a6149",
+   "shadow": "#624035",
+   "linear_ratio": 0.41,
+   "stops": -1.3
+  },
+  {
+   "material": "Profile face (cheek, jaw)",
+   "lit": "#dda793",
+   "shadow": "#b77c66",
+   "linear_ratio": 0.56,
+   "stops": -0.8
+  },
+  {
+   "material": "Woman face (forehead, cheek edge)",
+   "lit": "#dfb395",
+   "shadow": "#825442",
+   "linear_ratio": 0.23,
+   "stops": -2.1
+  }
+ ],
+ "captions": {
+  "center_x": 180,
+  "line1_letter_top": 111,
+  "line1_baseline": 127,
+  "line2_baseline": 155,
+  "letter_height": 17,
+  "line_pitch": 28,
+  "max_lines": 2,
+  "current_word": "#ffffff bold",
+  "past_word": "#787370 light weight",
+  "box": {
+   "top": 106,
+   "bottom": 133,
+   "height": 28,
+   "fill": "#001130",
+   "stroke": "#406296",
+   "stroke_width": 1,
+   "handle": "#3776fa",
+   "handle_diameter": 7
+  },
+  "word_in_frames": {
+   "blurred": 1,
+   "crisp_from": 2,
+   "box_handles_from": 3,
+   "box_full_from": 5
+  }
+ },
+ "big_numbers": {
+  "orange": "#ff781a",
+  "orange_digit_height": 34,
+  "white_label_digit_height": 25
+ },
+ "zoom_easing_per_frame": {
+  "pull back A f187-200": [
+   0.99,
+   0.977,
+   0.967,
+   0.951,
+   0.938,
+   0.919,
+   0.901,
+   0.9,
+   0.92,
+   0.937,
+   0.952,
+   0.965,
+   0.978,
+   0.986
+  ],
+  "push in A f428-437": [
+   1.021,
+   1.033,
+   1.051,
+   1.073,
+   1.071,
+   1.055,
+   1.039,
+   1.026,
+   1.015,
+   1.01
+  ],
+  "pull back B f337-347": [
+   0.971,
+   0.943,
+   0.916,
+   0.889,
+   0.863,
+   0.853,
+   0.879,
+   0.903,
+   0.929,
+   0.957,
+   0.986
+  ],
+  "push in B f384-394": [
+   1.022,
+   1.046,
+   1.074,
+   1.104,
+   1.151,
+   1.178,
+   1.126,
+   1.086,
+   1.055,
+   1.032,
+   1.016
+  ]
+ }
+}
