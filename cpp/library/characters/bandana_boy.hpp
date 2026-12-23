@@ -5,7 +5,7 @@
 #pragma once
 #include "bandana_boy/expressions.hpp"
 namespace bandana_boy {
-enum HandKind { HANG, GRIP, PINCH, FIST, SCISSORS };      // FIST and SCISSORS (two fingers) point along the forearm
+enum HandKind { HANG, GRIP, PINCH, FIST, SCISSORS, POINTING };      // FIST, SCISSORS (two fingers) and POINTING (one finger) point along the forearm
 enum Part { ALL, BODY, HEAD, EYE_L, EYE_R, BROW_L, BROW_R, MOUTH_ };
 enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COLLAR, FLAPL, FLAPR, SHIRT, SLEEVEL, SLEEVER, CUFFL, CUFFR, TEE, PALML, PALMR, JEANSL, JEANSR, JCUFF, SHOE, TOE, SOLE, FINGER=30, KERNEL=60 };
 const V SKIN_SH{.985f,.915f,.87f};
@@ -104,7 +104,7 @@ struct Boy : Item {
       V q=bent?rotX(rotY(p-AN[k],-s*.22f),toe[k])+V(0,.25f,0):rotY(p-V(s*.165f,-1.99f,-.01f),-s*.22f); float u=smin(cap(q,{0,.22f,-.01f},{0,.11f,0},.086f,.088f),ell(q,{0,.075f,.09f},{.094f,.085f,.165f}),.06f); u=max(u,.03f-q.y); add(h,u,q.z>.165f?TOE:SHOE);
       float g=max(len(V(q.x,0,q.z-clampf(q.z,-.02f,.155f)))-.105f,fabsf(q.y-.032f)-.024f); add(h,g-.008f,SOLE); }
   for(int k=0;k<2;k++) if(hand[k]>=FIST&&!far(SC[k],.55f)){ V w=SC[k],n=norm(SC[k]-SB[k]),x=norm(V(n.y,-n.x,0)+V(1e-4f,0,0)),f=norm(V(0,0,1)-n*n.z+V(0,1e-4f,0)),c=w+n*.075f; int F=FINGER+8*k; add(h,smin(ell(p,c,{.074f,.074f,.066f}),cap(p,w,c,.058f,.060f),.03f),PALML+k);
-      for(int i=0;i<4;i++){ V o=c+x*((i-1.5f)*.040f); if(hand[k]==SCISSORS&&(i==1||i==2)){ V e=o+n*.235f+x*((i==1?-1:1)*.055f); add(h,cap(p,o+n*.03f,e,.027f,.023f),F+i); } else add(h,smin(cap(p,o+n*.045f+f*.02f,o+n*.050f+f*.072f,.025f,.024f),cap(p,o+n*.050f+f*.072f,o-n*.012f+f*.080f,.024f,.021f),.012f),F+i); }
+      for(int i=0;i<4;i++){ V o=c+x*((i-1.5f)*.040f); if((hand[k]==SCISSORS&&(i==1||i==2))||(hand[k]==POINTING&&i==1)){ V e=o+n*.235f+x*(hand[k]==POINTING?0:(i==1?-1:1)*.055f); add(h,cap(p,o+n*.03f,e,.027f,.023f),F+i); } else add(h,smin(cap(p,o+n*.045f+f*.02f,o+n*.050f+f*.072f,.025f,.024f),cap(p,o+n*.050f+f*.072f,o-n*.012f+f*.080f,.024f,.021f),.012f),F+i); }
       add(h,cap(p,c-x*.070f-n*.01f+f*.03f,c+x*.01f+n*.004f+f*.108f,.026f,.021f),F+4); }
   const V at0{-.300f,-.40f,.52f},at1{.485f,-.66f,.56f},P0=p; for(int k=0;k<2;k++){ if(hand[k]==HANG||hand[k]>=FIST||far(SC[k],.42f)) continue; int home=hand[k]==GRIP; V p=P0-SC[k]; if(k!=home) p.x=-p.x; p=p+(home?at1:at0); const int F=FINGER+8*k,PA=PALML+k;
   if(!home){
