@@ -1,0 +1,30 @@
+// Episode: "WHO FILLS THE NET?" (night fishing). All times in seconds, locked to the 30.5 s grid.
+export default {
+  slug: 'who-fills-the-net',
+  duration: 30.5,
+  title: { text: 'WHO FILLS THE NET?', gold: 'NET?' },
+  labels: { top: 'FISH ALONE', bottom: 'LET HIM FISH' },
+  caption: 'HE FILLED IT FOR HIM.',
+  counterWord: 'FISH',
+  finalCount: 153,
+  pills: [[0, '1ST CAST'], [4.6, '1 HOUR'], [8.4, '3 HOURS'], [12.4, '6 HOURS'], [16.4, 'MIDNIGHT'], [21.8, 'ALL NIGHT']],
+  bubbles: [
+    { t: 0.0, panel: 'top', who: 'you', text: 'I KNOW THESE WATERS.', end: 2.25 },
+    { t: 0.0, panel: 'bottom', who: 'you', text: 'WHERE SHOULD I CAST, LORD?', end: 2.25 },
+    { t: 4.6, panel: 'bottom', who: 'jesus', text: 'THE RIGHT SIDE.' },
+    { t: 6.2, panel: 'bottom', who: 'you', text: "IT'S SO DEEP THERE." },
+    { t: 7.6, panel: 'bottom', who: 'jesus', text: 'TRUST ME.' },
+    { t: 8.6, panel: 'top', who: 'jesus', text: 'TRY THE OTHER SIDE.' },
+    { t: 9.8, panel: 'top', who: 'you', text: "I'VE DONE THIS FOR YEARS." },
+    { t: 12.6, panel: 'bottom', who: 'you', text: "IT'S TOO HEAVY!" },
+    { t: 16.4, panel: 'top', who: 'you', text: 'WHERE ARE ALL THE FISH?' },
+    { t: 19.0, panel: 'bottom', who: 'you', text: 'YOU NEVER RUN OUT.' },
+    { t: 20.4, panel: 'bottom', who: 'jesus', text: "THERE'S ALWAYS MORE." },
+    { t: 22.7, panel: 'top', who: 'you', text: 'I CAUGHT NOTHING.', end: 25.45 },
+    { t: 24.4, panel: 'bottom', who: 'jesus', text: 'LET DOWN THE NET.', end: 25.9 },
+  ],
+  beats: {
+    wave: 9.2, kneel: 22.4, collapse: 25.8, takeover: 26.0, walk: 26.8, raise: 27.55,
+    miracle: 27.93, labelDelete: 27.8, captionType: 28.2, ret: 29.0,
+  },
+};
