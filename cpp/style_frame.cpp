@@ -38,12 +38,16 @@ inline float box(V p,V c,V b,float r){p=p-c;V q{fabsf(p.x)-b.x+r,fabsf(p.y)-b.y+
 struct Hit { float d=1e9f; int id=0; float u=0; };
 inline void add(Hit&h,float d,int id,float u=0){if(d<h.d){h.d=d;h.id=id;h.u=u;}}
 // ---------- ids ----------
-enum { NONE, FACE, HAIR, BUNL, BUNR, TIEL, TIER, NECK, COLLAR, SWEATER, SLEEVEL, SLEEVER, CUFFL, CUFFR, BIB, STRAP, POCKET, BUTTON, BUCKET, RIM, RAIL, RAIL2, POST, PALML, PALMR, FINGER=30, KERNEL=60,
+enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COLLAR, FLAPL, FLAPR, SHIRT, SLEEVEL, SLEEVER, CUFFL, CUFFR, TEE, BUCKET, RIM, RAIL, RAIL2, POST, PALML, PALMR, FINGER=30, KERNEL=60,
        GROUND=200, HILL1, HILL2, BARN, BARNW, BARND, ROOF, ROOFFLY, TWIST, PUFF, CLOUD, COW, COWH, COWL, MUZZLE, HAY, MILL, MILLW, TREE, TRUNK, PLANK };
 // ---------- hero ----------
 const V HP{0,.04f,0}; const float YAW=.20f, ROLL=-.055f, PITCH=.03f;
 inline V toHead(V p){p=p-HP;p=rotZ(p,-ROLL);p=rotY(p,-YAW);p=rotX(p,-PITCH);return p+HP;}
-float fringe(float x){return .615f+.10f*x-.050f*powf(fabsf(cosf((x+.03f)*18.5f)),.75f);}
+float around(V q){return atan2f(fabsf(q.x),q.z+.02f);}                  // 0 = front of the head, pi = back
+float bandEdge(float a){return .612f-.115f*ss(.45f,1.7f,a)-.06f*ss(1.7f,2.8f,a);}   // lower edge of the bandana
+float hairEdge(V q){ float a=around(q),x=atan2f(q.x,q.z+.02f)*2.55f+.32f,t=fabsf(x-floorf(x)-.5f)*2; return bandEdge(a)-.012f-.062f*t*(.75f+.4f*sinf(x*2.1f))*(1-.62f*ss(.07f,.11f,q.x)*ss(.27f,.23f,q.x))-.055f*ss(.95f,1.25f,a)-.20f*ss(1.75f,2.3f,a); }
+const V KN{-.385f,.500f,-.045f};                                      // bandana knot
+const V SA[2]={{-.285f,-.335f,-.02f},{.285f,-.335f,-.02f}},SB[2]={{-.500f,-.80f,.16f},{.575f,-.84f,.14f}},SC[2]={{-.300f,-.40f,.52f},{.485f,-.66f,.56f}}; // shoulder, elbow, wrist
 const V BK{.23f,-.62f,.66f}; const float BB=-.86f, BT=-.36f;           // popcorn bucket
 const V COWP{-2.25f,6.75f,-27};
 struct K{V c;float r;}; std::vector<K> kern;
@@ -53,28 +57,23 @@ Hit hero(V p,bool shadow=false){
   if(bs>.95f) add(h,bs-.72f,HAIR); else {
     V q=toHead(p);
     add(h,ell(q,{0,.37f,0},{.352f,.37f,.335f}),FACE);
-    float c=ell(q,{0,.50f,-.02f},{.400f,.425f,.392f}); c=smin(c,ell(q,{0,.32f,-.10f},{.425f,.33f,.31f}),.08f);
-    float cut=max(max(q.y-fringe(q.x),-.02f-q.z),fabsf(q.x)-(.322f+.05f*ss(.05f,.4f,q.y)));
-    add(h,max(c,-cut),HAIR);
-    for(int s=-1;s<=1;s+=2){ V b{s*.285f,.905f,-.06f};
-      add(h,ell(q,b,{.150f,.140f,.145f}),s<0?BUNL:BUNR);
-      V t=rotZ(q-V(s*.225f,.805f,-.05f),s*.62f); add(h,sqrtf(powf(max(0.f,sqrtf(t.x*t.x+t.z*t.z)-.075f),2)+t.y*t.y)-.026f,s<0?TIEL:TIER); }
+    add(h,max(ell(q,{0,.455f,-.025f},{.374f,.385f,.365f}),(hairEdge(q)-q.y)*.55f),HAIR);
+    float e=bandEdge(around(q)), kd=len(q-KN), fold=.003f*sinf(9*atan2f(q.y-KN.y,q.z-KN.z+.35f*(q.x-KN.x)))*ss(.55f,.12f,kd);
+    add(h,max(ell(q,{0,.478f,-.015f},{.393f,.408f,.386f})-fold,(e-q.y)*.8f),BANDANA);
+    add(h,max(max(ell(q,{0,.478f,-.015f},{.408f,.420f,.401f}),(e-q.y)*.8f),(q.y-e-.078f)*.8f)-.004f,HEM);
+    for(int s=-1;s<=1;s+=2) add(h,ell(q,{s*.362f,.315f,-.02f},{.055f,.085f,.042f}),s<0?EARL:EARR);
+    V k=q-KN; add(h,ell(k,V(-.012f,0,0),{.052f,.060f,.055f}),KNOT);
+    auto tail=[&](V a,V b,V c,V d){ V z=k; z.z*=1.9f; float m=min(cap(z,a,b,.020f,.050f),min(cap(z,b,c,.050f,.046f),cap(z,c,d,.046f,.006f))); return m*.55f; };
+    add(h,tail({-.03f,.01f,0},{-.105f,.065f,0},{-.170f,.070f,-.02f},{-.255f,.135f,-.02f}),TAIL1);
+    add(h,tail({-.03f,-.02f,0},{-.080f,-.085f,.03f},{-.135f,-.115f,.03f},{-.215f,-.095f,.03f}),TAIL2);
   }
   add(h,cap(p,{0,.10f,-.03f},{0,-.20f,-.03f},.092f,.10f),NECK);
-  { V q=p-V(0,-.135f,-.02f); float r=sqrtf(q.x*q.x+q.z*q.z)-.120f; add(h,sqrtf(r*r+q.y*q.y*.45f)*.8f-.040f,COLLAR); }
-  { V q{p.x,p.y,p.z/.78f}; float t; float d=cap(q,{0,-.36f,-.02f},{0,-1.35f,0},.255f,.40f,&t)*.8f; d=smin(d,cap(p,{-.20f,-.29f,-.02f},{.20f,-.29f,-.02f},.115f,.115f),.10f);
-    int id=SWEATER; if(d<h.d&&p.z>0){ float w=.185f+.30f*powf(clampf((-.50f-p.y)/.30f),2.2f);
-      if(p.y<-.50f&&fabsf(p.x)<w) id=BIB; else if(p.y<-.80f) id=BIB;
-      if(p.y>=-.50f&&fabsf(fabsf(p.x)-.150f-.05f*(p.y+.5f))<.036f) id=STRAP;
-      if(fabsf(p.x+.02f)<.105f&&p.y<-.60f&&p.y>-.76f) id=POCKET; }
-    add(h,d,id); }
-  for(int s=-1;s<=1;s+=2) add(h,ell(p,{s*.150f,-.515f,.232f},{.030f,.030f,.018f}),BUTTON);
-  { float t1,t2; V a{-.285f,-.335f,-.02f},b{-.500f,-.80f,.16f},c{-.300f,-.40f,.52f};
-    float d1=cap(p,a,b,.112f,.105f,&t1),d2=cap(p,b,c,.105f,.076f,&t2),d=smin(d1,d2,.05f); add(h,d,SLEEVEL,d1<d2?t1*.52f:.52f+t2*.55f);
-    V dd=norm(c-b); add(h,cap(p,c-dd*.02f,c+dd*.035f,.086f,.086f),CUFFL);
-    V a2{.285f,-.335f,-.02f},b2{.575f,-.84f,.14f},c2{.485f,-.66f,.56f};
-    d1=cap(p,a2,b2,.112f,.105f,&t1);d2=cap(p,b2,c2,.105f,.076f,&t2);d=smin(d1,d2,.05f); add(h,d,SLEEVER,d1<d2?t1*.58f:.58f+t2*.48f);
-    dd=norm(c2-b2); add(h,cap(p,c2-dd*.02f,c2+dd*.035f,.086f,.086f),CUFFR); }
+  { V q{p.x,p.y,p.z/.78f}; float d=cap(q,{0,-.36f,-.02f},{0,-1.35f,0},.255f,.40f)*.8f; d=smin(d,cap(p,{-.20f,-.29f,-.02f},{.20f,-.29f,-.02f},.115f,.115f),.10f);
+    int id=(p.z>0&&fabsf(p.x)<.105f+.085f*ss(-.25f,-1.0f,p.y))?TEE:SHIRT; if(id==TEE&&hypotf(p.x,p.z+.03f)<.158f&&p.y>-.40f) id=COLLAR; add(h,d,id); }
+  for(int s=-1;s<=1;s+=2){ V q=p-V(s*(s<0?.150f:.165f),s<0?-.285f:-.262f,.150f); q=rotZ(q,s*-.50f); q=rotX(q,.55f); add(h,box(q,{0,0,0},{.062f,.110f,.020f},.018f)*.9f,s<0?FLAPL:FLAPR); }
+  for(int s=0;s<2;s++){ V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
+    add(h,smin(cap(p,a,b,.114f,.110f),cap(p,b,e,.110f,.104f),.05f),SLEEVEL+s);
+    add(h,cap(p,e-d*.015f,e+d*.040f,.118f,.116f),CUFFL+s); add(h,cap(p,b,c+d*.03f,.084f,.058f),PALML+s); }
   // raised hand pinching one popcorn
   if(len(p-HL)>.40f) add(h,len(p-HL)-.24f,PALML); else {
     add(h,smin(ell(p,HL+V(-.005f,-.015f,-.01f),{.068f,.080f,.050f}),cap(p,HL+V(-.03f,-.09f,-.03f),HL,.052f,.05f),.03f),PALML);
@@ -118,7 +117,7 @@ Hit back(V p){
     for(int s=-1;s<=1;s+=2){ add(h,ell(q,{.72f,.50f,s*.24f},{.10f,.06f,.15f}),COWL); add(h,cap(q,{-.45f,-.30f,s*.2f},{-.80f,-.78f,s*.26f},.10f,.085f),COWL+100+s); add(h,cap(q,{.40f,-.30f,s*.2f},{.72f,-.74f,s*.26f},.10f,.085f),COWL+104+s);}
     add(h,cap(q,{-.78f,.12f,0},{-1.18f,.42f,0},.03f,.025f),COWL+110); add(h,sph(q,{-1.22f,.47f,0},.085f),COWL+111); } }
   { V q=rotZ(rotY(p-V(4.7f,1.55f,-27),.7f),.5f); float r=sqrtf(q.x*q.x+q.y*q.y); V w{max(r-.42f,0.f),max(fabsf(q.z)-.34f,0.f),0}; add(h,len(w)-.05f+min(max(r-.42f,fabsf(q.z)-.34f),0.f),HAY,r); }
-  { V q=rotZ(rotY(p-V(2.35f,.35f,-27),.3f),-.7f); add(h,box(q,{0,0,0},{.62f,.09f,.05f},.02f),PLANK); q=rotZ(p-V(4.65f,4.2f,-28),1.0f); add(h,box(q,{0,0,0},{.55f,.09f,.05f},.02f),PLANK+200); q=rotZ(p-V(-3.9f,3.55f,-29),.75f); add(h,box(q,{0,0,0},{.50f,.08f,.05f},.02f),PLANK+201); }
+  { V q=rotZ(rotY(p-V(2.35f,.35f,-27),.3f),-.7f); add(h,box(q,{0,0,0},{.62f,.09f,.05f},.02f),PLANK); q=rotZ(p-V(4.65f,4.2f,-28),1.0f); add(h,box(q,{0,0,0},{.55f,.09f,.05f},.02f),PLANK+200); q=rotZ(p-V(-4.25f,4.75f,-29),.75f); add(h,box(q,{0,0,0},{.50f,.08f,.05f},.02f),PLANK+201); }
   struct T{float x,z,s;}; static const T tr[]={{-9.2f,-50,1.5f},{-6.9f,-52,1.1f},{8.6f,-50,1.3f},{1.2f,-54,1.0f},{2.8f,-55,.8f}};
   for(auto&t:tr){ V b{t.x,-2.7f,t.z}; if(len(p-b)>5*t.s) {add(h,len(p-b)-3.4f*t.s,TREE);continue;} add(h,cap(p,b,b+V(0,1.2f*t.s,0),.16f*t.s,.12f*t.s),TRUNK); add(h,smin(ell(p,b+V(.15f*t.s,1.75f*t.s,0),V(.95f,.75f,.8f)*t.s),sph(p,b+V(.45f*t.s,2.3f*t.s,0),.6f*t.s),.2f),TREE); }
   return h; }
@@ -130,7 +129,8 @@ V facePaint(V q,V skin){            // drawn lines scale with the head: 1 unit =
   if(q.z<.02f) return c;
   auto line=[&](float d,float w,V col){ c=mix(c,col,1-ss(w*.5f-.0012f,w*.5f+.0012f,d)); };
   for(int s=-1;s<=1;s+=2){ float bx=(x-s*.222f)/.050f,by=(y-.205f)/.021f; c=mix(c,hex(0xf08a6c),.55f*(1-ss(.75f,1.05f,sqrtf(bx*bx+by*by)))); }
-  for(int i=0;i<7;i++){ static const float f[7][2]={{-.255f,.232f},{-.215f,.222f},{-.180f,.200f},{.180f,.202f},{.215f,.225f},{.252f,.230f},{.232f,.187f}}; float d=hypotf(x-f[i][0],y-f[i][1]); c=mix(c,hex(0xb8683f),.75f*(1-ss(.0040f,.0062f,d))); }
+  { float a=.45f,dx=x+.205f,dy=y-.150f,u=dx*cosf(a)+dy*sinf(a),v=-dx*sinf(a)+dy*cosf(a); float d=hypotf(max(fabsf(u)-.030f,0.f),v)-.0175f;   // sticking plaster
+    if(d<.004f){ c=mix(hex(0xe9b98a),hex(0xfbe6c4),ss(.011f,.013f,fabsf(u))); line(fabsf(d),.0062f,INK); } }
   for(int s=-1;s<=1;s+=2){ float ex=s*.152f,ey=.352f,rx=.119f,ry=.123f; float u=(x-ex)/rx,v=(y-ey)/ry,r=sqrtf(u*u+v*v); float R=(r-1)*min(rx,ry);
     if(r<1){ float lid=ey+ry*(1-2*LID_COVER)+.006f*(s*u)*-1; V w=mix(hex(0xfdf1d2),hex(0xeed9b4),ss(.2f,-1.f,v)*.6f); c=w;
       float px=ex+.036f,py=lid-.021f; float pu=(x-px)/.0290f,pv=(y-py)/.037f; c=mix(c,hex(0x1b1216),1-ss(.95f,1.05f,sqrtf(pu*pu+pv*pv)));
@@ -148,14 +148,19 @@ Mat heroMat(const Hit&h,V p){
   int id=h.id; const V skin=hex(0xf6bd8c);
   if(id==FACE) return{facePaint(toHead(p),skin),SKIN_SH,true};
   if(id==NECK||id==PALML||id==PALMR||(id>=FINGER&&id<KERNEL)) return{id==NECK?skin*V(.99f,.88f,.83f):skin,SKIN_SH,true};
-  if(id==HAIR||id==BUNL||id==BUNR){ V q=toHead(p); V c=hex(0xa8451f);
-    if(id==HAIR){ float a=atan2f(q.x,.35f+fabsf(q.y-.35f)*.4f); float n=noise(a*17+5,q.y*2.1f); c=mix(c,hex(0xcf6a33),ss(.58f,.74f,n)); c=mix(c,hex(0x86321a),ss(.34f,.22f,n)*.75f);} 
-    else { V o{(id==BUNL?-1:1)*.285f,.905f,0}; float r=hypotf(q.x-o.x,q.y-o.y),a=atan2f(q.y-o.y,q.x-o.x); float t=r/.034f-a/6.2832f*(id==BUNL?1:-1); float f=fabsf(t-roundf(t)); if(r<.125f&&r>.012f) c=mix(hex(0x5a1f12),c,ss(.05f,.11f,f)); c=mix(c,hex(0xcf6a33),(f>.3f&&noise(a*3+9,r*20)>.55f)?.7f:0); }
-    return{c,{.62f,.52f,.58f},true}; }
-  if(id==TIEL||id==TIER) return{hex(0xf2b632),CLOTH_SH,true};
-  if(id==SLEEVEL||id==SLEEVER||id==SWEATER){ float s=id==SWEATER?p.y*9.0f:h.u*8.6f; float f=s-floorf(s); V c=(f<.46f)?hex(0xc9573f):hex(0xf5e4c3); return{c,{.66f,.60f,.68f},true}; }
-  if(id==COLLAR||id==CUFFL||id==CUFFR) return{hex(0xc9573f),{.66f,.60f,.68f},true};
-  if(id==BIB||id==STRAP) return{hex(0x3f7f83),CLOTH_SH,true}; if(id==POCKET) return{hex(0x4b8f92),CLOTH_SH,true}; if(id==BUTTON) return{hex(0xf0c04a),CLOTH_SH,true};
+  if(id==EARL||id==EARR){ V q=toHead(p); float s=id==EARL?-1:1,d=hypotf((q.x-s*.372f)/.026f,(q.y-.315f)/.045f); return{mix(hex(0xdf8f66),skin,ss(.75f,1.05f,d)),SKIN_SH,true}; }
+  if(id==HAIR){ V q=toHead(p); float n=noise(atan2f(q.x,q.z+.02f)*9+5,q.y*2.5f); return{mix(hex(0x3a2426),hex(0x5b3c38),ss(.60f,.72f,n)),{.66f,.60f,.68f},true}; }
+  if(id==BANDANA||id==HEM||id==KNOT||id==TAIL1||id==TAIL2){ V q=toHead(p); const V RED=hex(0xcf3a30),CR=hex(0xfbeed2); V c=RED; const V SH{.66f,.52f,.60f};
+    if(id==BANDANA||id==TAIL1||id==TAIL2){ float g=id==BANDANA?.105f:.062f,u=(id==BANDANA?atan2f(q.x,q.z+.30f)*.62f:q.x)/g+.25f,v=q.y/(g*.80f),R=id==BANDANA?.020f:.012f; float row=floorf(v); u+=.5f*(((int)row)&1); float dx=(u-floorf(u)-.5f)*g,dy=(v-row-.5f)*g*.80f,d=hypotf(dx,dy); c=mix(CR,c,ss(R-.0015f,R+.0015f,d)); if(id==BANDANA) c=mix(RED,c,ss(.0060f,.0085f,d)); }
+    if(id==HEM){ float u=atan2f(q.x,q.z+.30f)*.62f/.052f; u-=floorf(u); float v=(q.y-bandEdge(around(q))-.038f)/.017f,d=fabsf(u-.5f)*2.6f+fabsf(v); c=mix(CR,hex(0xb52f2a),ss(.90f,1.05f,d)); }
+    return{c,SH,true}; }
+  if(id==TEE||id==COLLAR) return{id==TEE?hex(0xfbefd6):hex(0xeed3a6),{.74f,.68f,.76f},true};
+  if(id==SHIRT||id==SLEEVEL||id==SLEEVER||id==CUFFL||id==CUFFR||id==FLAPL||id==FLAPR){            // green flannel check
+    float u=p.x,v=p.y; if(id==CUFFL||id==CUFFR) return{hex(0x2f6a48),CLOTH_SH,true};
+    if(id==FLAPL||id==FLAPR){ v=p.y+.6f*p.x*(id==FLAPL?1:-1); u=p.x*1.2f; }
+    if(id==SLEEVEL||id==SLEEVER){ int k=id-SLEEVEL; float t1,t2; V a=SA[k],b=SB[k],c=SC[k]; float d1=cap(p,a,b,.11f,.11f,&t1),d2=cap(p,b,c,.11f,.11f,&t2); V x=d1<d2?norm(b-a):norm(c-b),o=d1<d2?a:b; V n=norm(V(-x.y,x.x,0)); u=dot(p-o,n)+.03f; v=d1<d2?t1*len(b-a):len(b-a)+t2*len(c-b); }
+    auto band=[](float x,float w){x/=.150f;x-=floorf(x);return x<w;}; int n=band(u,.46f)+band(v,.46f); V c=n==0?hex(0x5fa262):n==1?hex(0x3f8054):hex(0x2a5a41);
+    auto thin=[](float x){x/=.150f;x-=floorf(x);return fabsf(x-.73f)<.035f;}; if(thin(u)||thin(v)) c=mix(c,hex(0xf3dfa8),.75f); return{c,CLOTH_SH,true}; }
   if(id==BUCKET){ float a=h.u*7/3.14159f; float f=a-floorf(a/2)*2; return{f<1?hex(0x5b3f8c):hex(0xfbeed2),{.70f,.64f,.74f},true}; }
   if(id==RIM) return{hex(0xfbeed2),{.7f,.64f,.74f},true};
   if(id>=KERNEL) { float n=noise(p.x*38,p.y*38+p.z*20); return{mix(hex(0xfff3d3),hex(0xf6c65a),ss(.60f,.80f,n)),{.86f,.74f,.66f},true}; }
@@ -194,7 +199,7 @@ Img layer(int W,int H,float px,bool front){                 // px = outline widt
       if(!front) c=mix(c,hex(0xe9c9a8),ss(28,95,t)*.55f);                                   // haze
       I.c[k]=c; I.a[k]=1; id[k]=h.id; Z[k]=t; noink[k]=!m.ink; } });
   // constant-width ink: a disc on every edge between parts, or on a depth jump inside one part
-  std::vector<unsigned char> E(W*H); par(H-1,[&](int j){ for(int i=0;i<W-1;i++){ int k=j*W+i; for(int q:{k+1,k+W}){ bool e=id[k]!=id[q]||fabsf(Z[k]-Z[q])>(front?.055f:.9f)*(Z[k]>1e8f&&Z[q]>1e8f?1e20f:1); if(!e) continue; int f=Z[k]<Z[q]?k:q; if(noink[f]) continue; if((id[k]==GROUND||id[q]==GROUND)&&(!front)&&fabsf(Z[k]-Z[q])<2.5f) continue; int g=f==k?q:k; bool tw=id[f]==TWIST; int a=id[f],b=id[g]; bool fine=a>=FINGER&&a<200&&b>=FINGER&&b<200; E[k]=tw?2:fine?3:1; } } });
+  std::vector<unsigned char> E(W*H); par(H-1,[&](int j){ for(int i=0;i<W-1;i++){ int k=j*W+i; for(int q:{k+1,k+W}){ bool e=id[k]!=id[q]||fabsf(Z[k]-Z[q])>(front?((id[k]==PALML||id[k]==PALMR)?.20f:.055f):.9f)*(Z[k]>1e8f&&Z[q]>1e8f?1e20f:1); if(!e) continue; int f=Z[k]<Z[q]?k:q; if(noink[f]) continue; if((id[k]==GROUND||id[q]==GROUND)&&(!front)&&fabsf(Z[k]-Z[q])<2.5f) continue; int g=f==k?q:k; bool tw=id[f]==TWIST; int a=id[f],b=id[g]; bool fine=a>=FINGER&&a<200&&b>=FINGER&&b<200; E[k]=tw?2:fine?3:1; } } });
   std::vector<float> A(W*H),T(W*H); float R=px*.5f; int r=ceilf(R+1);
   for(int j=0;j<H;j++)for(int i=0;i<W;i++) if(int e=E[j*W+i]){ float rr=e==3?R*.66f:R; for(int y=max(0,j-r);y<=min(H-1,j+r);y++)for(int x=max(0,i-r);x<=min(W-1,i+r);x++){ float v=clampf(rr+.5f-hypotf(x-i-.5f,y-j-.5f)); int q=y*W+x; if(v>A[q]){A[q]=v;T[q]=e==2;} } }
   const V INK=hex(0x21171f),LIL=hex(0x6d6079); for(int k=0;k<W*H;k++) if(A[k]>0){ V c=T[k]>.5f?LIL:INK; I.c[k]=I.a[k]>0?mix(I.c[k],c,A[k]):c; I.a[k]=max(I.a[k],A[k]); }
