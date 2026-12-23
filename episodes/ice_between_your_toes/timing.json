@@ -1,0 +1,732 @@
+{
+ "duration": 30.35,
+ "words": [
+  {
+   "i": 1,
+   "word": "Slide",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "i": 2,
+   "word": "an",
+   "start": 0.36,
+   "end": 0.47
+  },
+  {
+   "i": 3,
+   "word": "ice",
+   "start": 0.47,
+   "end": 0.66
+  },
+  {
+   "i": 4,
+   "word": "cube",
+   "start": 0.66,
+   "end": 0.93
+  },
+  {
+   "i": 5,
+   "word": "between",
+   "start": 0.93,
+   "end": 1.23
+  },
+  {
+   "i": 6,
+   "word": "your",
+   "start": 1.23,
+   "end": 1.33
+  },
+  {
+   "i": 7,
+   "word": "big",
+   "start": 1.33,
+   "end": 1.63
+  },
+  {
+   "i": 8,
+   "word": "toe",
+   "start": 1.63,
+   "end": 2.02
+  },
+  {
+   "i": 9,
+   "word": "and",
+   "start": 2.02,
+   "end": 2.17
+  },
+  {
+   "i": 10,
+   "word": "the",
+   "start": 2.17,
+   "end": 2.24
+  },
+  {
+   "i": 11,
+   "word": "toe",
+   "start": 2.24,
+   "end": 2.46
+  },
+  {
+   "i": 12,
+   "word": "beside",
+   "start": 2.46,
+   "end": 2.87
+  },
+  {
+   "i": 13,
+   "word": "it.",
+   "start": 2.87,
+   "end": 3.07
+  },
+  {
+   "i": 14,
+   "word": "Hold",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "i": 15,
+   "word": "it",
+   "start": 3.52,
+   "end": 3.58
+  },
+  {
+   "i": 16,
+   "word": "there",
+   "start": 3.58,
+   "end": 3.85
+  },
+  {
+   "i": 17,
+   "word": "for",
+   "start": 3.85,
+   "end": 4.0
+  },
+  {
+   "i": 18,
+   "word": "just",
+   "start": 4.0,
+   "end": 4.49
+  },
+  {
+   "i": 19,
+   "word": "three",
+   "start": 4.49,
+   "end": 4.72
+  },
+  {
+   "i": 20,
+   "word": "seconds.",
+   "start": 4.72,
+   "end": 5.26
+  },
+  {
+   "i": 21,
+   "word": "Your",
+   "start": 5.57,
+   "end": 5.68
+  },
+  {
+   "i": 22,
+   "word": "doctor",
+   "start": 5.68,
+   "end": 6.03
+  },
+  {
+   "i": 23,
+   "word": "has",
+   "start": 6.03,
+   "end": 6.15
+  },
+  {
+   "i": 24,
+   "word": "probably",
+   "start": 6.15,
+   "end": 6.58
+  },
+  {
+   "i": 25,
+   "word": "never",
+   "start": 6.58,
+   "end": 7.02
+  },
+  {
+   "i": 26,
+   "word": "shown",
+   "start": 7.02,
+   "end": 7.28
+  },
+  {
+   "i": 27,
+   "word": "you",
+   "start": 7.28,
+   "end": 7.38
+  },
+  {
+   "i": 28,
+   "word": "this",
+   "start": 7.38,
+   "end": 7.57
+  },
+  {
+   "i": 29,
+   "word": "one.",
+   "start": 7.57,
+   "end": 7.84
+  },
+  {
+   "i": 30,
+   "word": "In",
+   "start": 8.14,
+   "end": 8.27
+  },
+  {
+   "i": 31,
+   "word": "traditional",
+   "start": 8.27,
+   "end": 8.73
+  },
+  {
+   "i": 32,
+   "word": "Chinese",
+   "start": 8.73,
+   "end": 9.18
+  },
+  {
+   "i": 33,
+   "word": "medicine,",
+   "start": 9.18,
+   "end": 9.67
+  },
+  {
+   "i": 34,
+   "word": "this",
+   "start": 9.8,
+   "end": 9.98
+  },
+  {
+   "i": 35,
+   "word": "spot",
+   "start": 9.98,
+   "end": 10.34
+  },
+  {
+   "i": 36,
+   "word": "sits",
+   "start": 10.34,
+   "end": 10.61
+  },
+  {
+   "i": 37,
+   "word": "on",
+   "start": 10.61,
+   "end": 10.7
+  },
+  {
+   "i": 38,
+   "word": "the",
+   "start": 10.7,
+   "end": 10.76
+  },
+  {
+   "i": 39,
+   "word": "liver",
+   "start": 10.76,
+   "end": 11.08
+  },
+  {
+   "i": 40,
+   "word": "line,",
+   "start": 11.08,
+   "end": 11.45
+  },
+  {
+   "i": 41,
+   "word": "a",
+   "start": 11.6,
+   "end": 11.68
+  },
+  {
+   "i": 42,
+   "word": "path",
+   "start": 11.68,
+   "end": 12.06
+  },
+  {
+   "i": 43,
+   "word": "said",
+   "start": 12.06,
+   "end": 12.28
+  },
+  {
+   "i": 44,
+   "word": "to",
+   "start": 12.28,
+   "end": 12.36
+  },
+  {
+   "i": 45,
+   "word": "start",
+   "start": 12.36,
+   "end": 12.71
+  },
+  {
+   "i": 46,
+   "word": "at",
+   "start": 12.71,
+   "end": 12.77
+  },
+  {
+   "i": 47,
+   "word": "your",
+   "start": 12.77,
+   "end": 12.88
+  },
+  {
+   "i": 48,
+   "word": "big",
+   "start": 12.88,
+   "end": 13.16
+  },
+  {
+   "i": 49,
+   "word": "toe",
+   "start": 13.16,
+   "end": 13.58
+  },
+  {
+   "i": 50,
+   "word": "and",
+   "start": 13.58,
+   "end": 13.72
+  },
+  {
+   "i": 51,
+   "word": "climb",
+   "start": 13.72,
+   "end": 14.01
+  },
+  {
+   "i": 52,
+   "word": "all",
+   "start": 14.01,
+   "end": 14.32
+  },
+  {
+   "i": 53,
+   "word": "the",
+   "start": 14.32,
+   "end": 14.38
+  },
+  {
+   "i": 54,
+   "word": "way",
+   "start": 14.38,
+   "end": 14.56
+  },
+  {
+   "i": 55,
+   "word": "up",
+   "start": 14.56,
+   "end": 14.71
+  },
+  {
+   "i": 56,
+   "word": "your",
+   "start": 14.71,
+   "end": 14.81
+  },
+  {
+   "i": 57,
+   "word": "body.",
+   "start": 14.81,
+   "end": 15.19
+  },
+  {
+   "i": 58,
+   "word": "The",
+   "start": 15.51,
+   "end": 15.59
+  },
+  {
+   "i": 59,
+   "word": "sudden",
+   "start": 15.59,
+   "end": 15.93
+  },
+  {
+   "i": 60,
+   "word": "cold",
+   "start": 15.93,
+   "end": 16.36
+  },
+  {
+   "i": 61,
+   "word": "gives",
+   "start": 16.36,
+   "end": 16.57
+  },
+  {
+   "i": 62,
+   "word": "your",
+   "start": 16.57,
+   "end": 16.69
+  },
+  {
+   "i": 63,
+   "word": "nerves",
+   "start": 16.69,
+   "end": 17.03
+  },
+  {
+   "i": 64,
+   "word": "something",
+   "start": 17.03,
+   "end": 17.41
+  },
+  {
+   "i": 65,
+   "word": "new",
+   "start": 17.41,
+   "end": 17.6
+  },
+  {
+   "i": 66,
+   "word": "to",
+   "start": 17.6,
+   "end": 17.67
+  },
+  {
+   "i": 67,
+   "word": "notice,",
+   "start": 17.67,
+   "end": 18.15
+  },
+  {
+   "i": 68,
+   "word": "and",
+   "start": 18.3,
+   "end": 18.45
+  },
+  {
+   "i": 69,
+   "word": "that",
+   "start": 18.45,
+   "end": 18.71
+  },
+  {
+   "i": 70,
+   "word": "may",
+   "start": 18.71,
+   "end": 18.91
+  },
+  {
+   "i": 71,
+   "word": "turn",
+   "start": 18.91,
+   "end": 19.22
+  },
+  {
+   "i": 72,
+   "word": "down",
+   "start": 19.22,
+   "end": 19.5
+  },
+  {
+   "i": 73,
+   "word": "an",
+   "start": 19.5,
+   "end": 19.61
+  },
+  {
+   "i": 74,
+   "word": "aching",
+   "start": 19.61,
+   "end": 19.93
+  },
+  {
+   "i": 75,
+   "word": "lower",
+   "start": 19.93,
+   "end": 20.19
+  },
+  {
+   "i": 76,
+   "word": "back",
+   "start": 20.19,
+   "end": 20.49
+  },
+  {
+   "i": 77,
+   "word": "for",
+   "start": 20.49,
+   "end": 20.63
+  },
+  {
+   "i": 78,
+   "word": "a",
+   "start": 20.63,
+   "end": 20.66
+  },
+  {
+   "i": 79,
+   "word": "little",
+   "start": 20.66,
+   "end": 20.85
+  },
+  {
+   "i": 80,
+   "word": "while.",
+   "start": 20.85,
+   "end": 21.2
+  },
+  {
+   "i": 81,
+   "word": "No",
+   "start": 21.51,
+   "end": 21.68
+  },
+  {
+   "i": 82,
+   "word": "pills.",
+   "start": 21.68,
+   "end": 22.13
+  },
+  {
+   "i": 83,
+   "word": "Just",
+   "start": 22.35,
+   "end": 22.66
+  },
+  {
+   "i": 84,
+   "word": "ice.",
+   "start": 22.66,
+   "end": 23.01
+  },
+  {
+   "i": 85,
+   "word": "It's",
+   "start": 23.28,
+   "end": 23.41
+  },
+  {
+   "i": 86,
+   "word": "one",
+   "start": 23.41,
+   "end": 23.56
+  },
+  {
+   "i": 87,
+   "word": "of",
+   "start": 23.56,
+   "end": 23.62
+  },
+  {
+   "i": 88,
+   "word": "those",
+   "start": 23.62,
+   "end": 23.79
+  },
+  {
+   "i": 89,
+   "word": "simple",
+   "start": 23.79,
+   "end": 24.2
+  },
+  {
+   "i": 90,
+   "word": "old",
+   "start": 24.2,
+   "end": 24.39
+  },
+  {
+   "i": 91,
+   "word": "tricks",
+   "start": 24.39,
+   "end": 24.73
+  },
+  {
+   "i": 92,
+   "word": "worth",
+   "start": 24.73,
+   "end": 24.98
+  },
+  {
+   "i": 93,
+   "word": "passing",
+   "start": 24.98,
+   "end": 25.38
+  },
+  {
+   "i": 94,
+   "word": "on.",
+   "start": 25.38,
+   "end": 25.69
+  },
+  {
+   "i": 95,
+   "word": "Want",
+   "start": 26.04,
+   "end": 26.24
+  },
+  {
+   "i": 96,
+   "word": "more",
+   "start": 26.24,
+   "end": 26.51
+  },
+  {
+   "i": 97,
+   "word": "easy",
+   "start": 26.51,
+   "end": 26.78
+  },
+  {
+   "i": 98,
+   "word": "remedies",
+   "start": 26.78,
+   "end": 27.14
+  },
+  {
+   "i": 99,
+   "word": "like",
+   "start": 27.14,
+   "end": 27.32
+  },
+  {
+   "i": 100,
+   "word": "this?",
+   "start": 27.32,
+   "end": 27.62
+  },
+  {
+   "i": 101,
+   "word": "Follow",
+   "start": 27.81,
+   "end": 28.23
+  },
+  {
+   "i": 102,
+   "word": "Easy",
+   "start": 28.23,
+   "end": 28.5
+  },
+  {
+   "i": 103,
+   "word": "Remedy,",
+   "start": 28.5,
+   "end": 29.0
+  },
+  {
+   "i": 104,
+   "word": "so",
+   "start": 29.0,
+   "end": 29.09
+  },
+  {
+   "i": 105,
+   "word": "you",
+   "start": 29.09,
+   "end": 29.23
+  },
+  {
+   "i": 106,
+   "word": "never",
+   "start": 29.23,
+   "end": 29.57
+  },
+  {
+   "i": 107,
+   "word": "miss",
+   "start": 29.57,
+   "end": 29.8
+  },
+  {
+   "i": 108,
+   "word": "one.",
+   "start": 29.8,
+   "end": 30.08
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 3.17,
+   "seconds": 3.17,
+   "voice": "Slide an ice cube between your big toe and the toe beside it."
+  },
+  {
+   "scene": 2,
+   "start": 3.17,
+   "end": 5.42,
+   "seconds": 2.25,
+   "voice": "Hold it there for just three seconds."
+  },
+  {
+   "scene": 3,
+   "start": 5.42,
+   "end": 7.99,
+   "seconds": 2.57,
+   "voice": "Your doctor has probably never shown you this one."
+  },
+  {
+   "scene": 4,
+   "start": 7.99,
+   "end": 11.52,
+   "seconds": 3.53,
+   "voice": "In traditional Chinese medicine, this spot sits on the liver line,"
+  },
+  {
+   "scene": 5,
+   "start": 11.52,
+   "end": 15.35,
+   "seconds": 3.83,
+   "voice": "a path said to start at your big toe and climb all the way up your body."
+  },
+  {
+   "scene": 6,
+   "start": 15.35,
+   "end": 18.23,
+   "seconds": 2.88,
+   "voice": "The sudden cold gives your nerves something new to notice,"
+  },
+  {
+   "scene": 7,
+   "start": 18.23,
+   "end": 21.36,
+   "seconds": 3.13,
+   "voice": "and that may turn down an aching lower back for a little while."
+  },
+  {
+   "scene": 8,
+   "start": 21.36,
+   "end": 23.15,
+   "seconds": 1.79,
+   "voice": "No pills. Just ice."
+  },
+  {
+   "scene": 9,
+   "start": 23.15,
+   "end": 25.87,
+   "seconds": 2.72,
+   "voice": "It's one of those simple old tricks worth passing on."
+  },
+  {
+   "scene": 10,
+   "start": 25.87,
+   "end": 27.71,
+   "seconds": 1.84,
+   "voice": "Want more easy remedies like this?"
+  },
+  {
+   "scene": 11,
+   "start": 27.71,
+   "end": 30.35,
+   "seconds": 2.64,
+   "voice": "Follow Easy Remedy, so you never miss one."
+  }
+ ]
+}

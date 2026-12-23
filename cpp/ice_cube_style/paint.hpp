@@ -33,10 +33,11 @@ inline float rnd(float a=0,float b=1){return a+(b-a)*(rng()&0xffffff)/16777215.f
 struct Mask { int x0=0,y0=0,x1=0,y1=0; vector<float> v; float at(int x,int y)const{return x<x0||y<y0||x>=x1||y>=y1?0:v[size_t(y-y0)*(x1-x0)+x-x0];} };
 using Draw=std::function<void(cairo_t*)>; using Paint=std::function<C(float,float)>;
 struct Turn{float cx=0,cy=0,a=0,dx=0;P at(float x,float y)const{float c=cosf(a),s=sinf(a);x+=dx-cx;y-=cy;return{cx+c*x-s*y,cy+s*x+c*y};}void set(cairo_t*k)const{cairo_translate(k,cx,cy);cairo_rotate(k,a);cairo_translate(k,dx-cx,-cy);}} turn;
+bool PLACED=false; cairo_matrix_t PLACE;                 // optional move/turn/scale for a whole group of shapes (used by paper.hpp)
 inline Mask shape(const Draw&d){                      // coverage of whatever d draws
   static cairo_surface_t*s=nullptr;static cairo_t*c=nullptr;static int sw=0,sh=0;if(sw!=W||sh!=H){if(s){cairo_destroy(c);cairo_surface_destroy(s);}s=cairo_image_surface_create(CAIRO_FORMAT_A8,W,H);c=cairo_create(s);sw=W;sh=H;}
   cairo_save(c);cairo_set_operator(c,CAIRO_OPERATOR_CLEAR);cairo_paint(c);cairo_restore(c);
-  cairo_save(c);cairo_translate(c,-OX,-OY);cairo_scale(c,S,S);turn.set(c);cairo_new_path(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);d(c);cairo_restore(c);cairo_surface_flush(s);
+  cairo_save(c);cairo_translate(c,-OX,-OY);cairo_scale(c,S,S);turn.set(c);if(PLACED)cairo_transform(c,&PLACE);cairo_new_path(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);d(c);cairo_restore(c);cairo_surface_flush(s);
   auto*p=cairo_image_surface_get_data(s);int st=cairo_image_surface_get_stride(s);Mask m;m.x0=W;m.y0=H;
   for(int y=0;y<H;y++){auto*q=p+y*st;int a=0,b=W;while(a+8<=W&&!*(unsigned long long*)(q+a))a+=8;while(a<W&&!q[a])a++;if(a==W)continue;while(!q[b-1])b--;m.x0=min(m.x0,a);m.x1=max(m.x1,b);m.y0=min(m.y0,y);m.y1=y+1;}
   if(m.x1<=m.x0){m.x0=m.y0=m.x1=m.y1=0;return m;}
