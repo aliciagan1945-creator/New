@@ -30,7 +30,7 @@ Plan, before the voice. Times are estimates (2.88 words a second); the real ones
 | 24 | 49.9 | He naps in the last tank. It's inflatable. | Climbs on, lies down, it squeaks and sinks under him like a balloon | sleepy, eyes closing | follows him up, then close on the valve | blast flash fills the picture |
 | 25 | 52.7 | One blast bounces him into a potato field. | Tank and boy bounce three times across the field, he keeps the hot dog up | surprised, then sleepy | flies next to him | dirt covers the lens |
 | 26 | 55.5 | Finally, fries. Comment where he lands next, | Digs like a dog, pulls up a potato, hugs it | very happy | low, close | cut on the bite |
-| 27 | 57.9 | because these ones are raw, so | Bites, crunch, chews, gets up and strolls on into the first picture | disgust, then sleepy | rises with him to the first picture | last picture = first picture |
+| 27 | 57.9 | because these ones are raw. | Bites, crunch, chews, gets up and strolls on into the first picture | disgust, then sleepy | rises with him to the first picture | last picture = first picture |
 
 New for the library: Hitler as a small angry cartoon fool, guard, officer, spy, sniper, soldier; tank and inflatable tank, radio machine, lamp, page, map table, scope, potato; muddy battlefield, bunker, yard, potato field.
 No party symbols anywhere; the salute is a hand to the forehead.
