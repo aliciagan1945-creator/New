@@ -30,10 +30,11 @@ float S=3; int W=1080,H=1920; vector<C> img; std::mt19937 rng(7);
 inline float rnd(float a=0,float b=1){return a+(b-a)*(rng()&0xffffff)/16777215.f;}
 struct Mask { int x0=0,y0=0,x1=0,y1=0; vector<float> v; float at(int x,int y)const{return x<x0||y<y0||x>=x1||y>=y1?0:v[size_t(y-y0)*(x1-x0)+x-x0];} };
 using Draw=std::function<void(cairo_t*)>; using Paint=std::function<C(float,float)>;
+struct Turn{float cx=0,cy=0,a=0,dx=0;P at(float x,float y)const{float c=cosf(a),s=sinf(a);x+=dx-cx;y-=cy;return{cx+c*x-s*y,cy+s*x+c*y};}void set(cairo_t*k)const{cairo_translate(k,cx,cy);cairo_rotate(k,a);cairo_translate(k,dx-cx,-cy);}} turn;
 inline Mask shape(const Draw&d){                      // coverage of whatever d draws
   static cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_A8,W,H); static cairo_t*c=cairo_create(s);
   cairo_save(c);cairo_set_operator(c,CAIRO_OPERATOR_CLEAR);cairo_paint(c);cairo_restore(c);
-  cairo_save(c);cairo_scale(c,S,S);cairo_new_path(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);d(c);cairo_restore(c);cairo_surface_flush(s);
+  cairo_save(c);cairo_scale(c,S,S);turn.set(c);cairo_new_path(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);d(c);cairo_restore(c);cairo_surface_flush(s);
   auto*p=cairo_image_surface_get_data(s);int st=cairo_image_surface_get_stride(s);Mask m;m.x0=W;m.y0=H;
   for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(p[y*st+x]){m.x0=min(m.x0,x);m.x1=max(m.x1,x+1);m.y0=min(m.y0,y);m.y1=max(m.y1,y+1);}
   if(m.x1<=m.x0){m.x0=m.y0=m.x1=m.y1=0;return m;}
@@ -76,11 +77,14 @@ inline Mask both(const Mask&a,const Mask&b){Mask m=a;for(int y=a.y0;y<a.y1;y++)f
 // many thin strokes of different colours, kept inside clip
 struct Hair{vector<P> p;float w;C c;float a;};
 inline void strands(const vector<Hair>&h,const Mask*clip,float soft=0){
-  cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_ARGB32,W,H);cairo_t*c=cairo_create(s);cairo_scale(c,S,S);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);
+  cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_ARGB32,W,H);cairo_t*c=cairo_create(s);cairo_scale(c,S,S);turn.set(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);
   for(auto&k:h){auto q=curve(k.p,false,8);int n=q.size();cairo_set_source_rgba(c,k.c.r,k.c.g,k.c.b,k.a);for(int j=0;j<3;j++){int a=n*j/3,b=min(n-1,n*(j+1)/3);cairo_set_line_width(c,k.w*(j==1?1:.6f));cairo_move_to(c,q[a].x,q[a].y);for(int i=a+1;i<=b;i++)cairo_line_to(c,q[i].x,q[i].y);cairo_stroke(c);}}
   cairo_surface_flush(s);auto*p=cairo_image_surface_get_data(s);int st=cairo_image_surface_get_stride(s);
-  for(int y=0;y<H;y++){auto*q=(unsigned*)(p+y*st);for(int x=0;x<W;x++)if(q[x]){float k=clip?clip->at(x,y):1;if(k<=0)continue;float a=(q[x]>>24)/255.f*k;C&d=img[size_t(y)*W+x];d={d.r*(1-a)+(q[x]>>16&255)/255.f*k,d.g*(1-a)+(q[x]>>8&255)/255.f*k,d.b*(1-a)+(q[x]&255)/255.f*k};}}
-  cairo_destroy(c);cairo_surface_destroy(s);(void)soft;
+  if(soft>0){int x0=W,y0=H,x1=0,y1=0;for(int y=0;y<H;y++){auto*q=(unsigned*)(p+y*st);for(int x=0;x<W;x++)if(q[x]){x0=min(x0,x);x1=max(x1,x+1);y0=min(y0,y);y1=max(y1,y+1);}}
+    if(x1>x0){Mask m[4];for(int k=0;k<4;k++){Mask&a=m[k];a.x0=x0;a.x1=x1;a.y0=y0;a.y1=y1;a.v.resize(size_t(x1-x0)*(y1-y0));for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++)a.v[size_t(y-y0)*(x1-x0)+x-x0]=(((unsigned*)(p+y*st))[x]>>(k*8)&255)/255.f;a=blur(a,soft);}
+      for(int y=max(0,m[3].y0);y<min(H,m[3].y1);y++)for(int x=max(0,m[3].x0);x<min(W,m[3].x1);x++){float k=clip?clip->at(x,y):1,a=m[3].at(x,y)*k;if(a<=.002f)continue;C&d=img[size_t(y)*W+x];d={d.r*(1-a)+m[2].at(x,y)*k,d.g*(1-a)+m[1].at(x,y)*k,d.b*(1-a)+m[0].at(x,y)*k};}}}
+  else for(int y=0;y<H;y++){auto*q=(unsigned*)(p+y*st);for(int x=0;x<W;x++)if(q[x]){float k=clip?clip->at(x,y):1;if(k<=0)continue;float a=(q[x]>>24)/255.f*k;C&d=img[size_t(y)*W+x];d={d.r*(1-a)+(q[x]>>16&255)/255.f*k,d.g*(1-a)+(q[x]>>8&255)/255.f*k,d.b*(1-a)+(q[x]&255)/255.f*k};}}
+  cairo_destroy(c);cairo_surface_destroy(s);
 }
 inline void blurImage(float sig){for(int ch=0;ch<3;ch++){Mask m;m.x1=W;m.y1=H;m.v.resize(size_t(W)*H);Mask one=m;for(size_t i=0;i<img.size();i++){m.v[i]=(&img[i].r)[ch];one.v[i]=1;}m=blur(m,sig);one=blur(one,sig);for(int y=0;y<H;y++)for(int x=0;x<W;x++)(&img[size_t(y)*W+x].r)[ch]=m.at(x,y)/one.at(x,y);}}
 // ---- text (Figtree outlines at any weight) ----
@@ -94,3 +98,6 @@ struct Font{FT_Library l;FT_Face f;Font(const char*p){if(FT_Init_FreeType(&l)||F
     fn.cubic_to=[](const FT_Vector*a,const FT_Vector*b,const FT_Vector*d,void*v){U&u=*(U*)v;u.l={u.x+d->x*u.k,u.y-d->y*u.k};cairo_curve_to(u.c,u.x+a->x*u.k,u.y-a->y*u.k,u.x+b->x*u.k,u.y-b->y*u.k,u.l.x,u.l.y);return 0;};
     for(char ch:t){FT_Load_Char(f,ch,FT_LOAD_NO_SCALE);FT_Outline_Decompose(&f->glyph->outline,&fn,&u);cairo_close_path(c);u.x+=f->glyph->metrics.horiAdvance*k;}cairo_fill(c);}
 };
+
+// faint mirror image of obj on a glossy table; y0 = where the object touches the table
+inline void reflect(const Mask&obj,float y0,float a,float len,const Mask&on){int Y=y0*S;vector<C> src=img;for(int y=Y-int(3*S);y<min(H,Y+int(len*S));y++)for(int x=max(3,obj.x0);x<min(W-3,obj.x1);x++){if(obj.at(x,y)>.5f)continue;int m=2*Y-y;C c{0,0,0};float w=0;for(int j=-4;j<=4;j+=2)for(int i=-3;i<=3;i+=3){int yy=m+j*int(S)/2;if(yy<0||yy>=H)continue;float k=obj.at(x+i,yy);C q=src[size_t(yy)*W+x+i];c={c.r+q.r*k,c.g+q.g*k,c.b+q.b*k};w+=k;}if(w<=0)continue;c=mul(c,1/w);float k=a*w/15*(1-ss(0,len,(y-Y)/S))*on.at(x,y);C&d=img[size_t(y)*W+x];d=mix(d,c,cl(k));}}
