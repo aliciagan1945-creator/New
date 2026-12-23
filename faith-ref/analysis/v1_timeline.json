@@ -1,0 +1,669 @@
+[
+ {
+  "t": 0.0,
+  "panel": "global",
+  "type": "meta",
+  "action": "video start",
+  "duration": 30.5,
+  "resolution": [
+   720,
+   1280
+  ],
+  "fps": 30,
+  "notes": "Panel focus split: divider y as fraction of frame height (0=top). Bubble timing: start=first char, full=last char typed, out=fade start (fade 0.2s). Speaker tag (YOU/JESUS) hidden while that character's bubble is visible."
+ },
+ {
+  "t": 0.0,
+  "panel": "global",
+  "type": "audio",
+  "action": "music starts at full: sustained pad/string chord + plucked 8th-note arpeggio (intro, low-passed bass)"
+ },
+ {
+  "t": 0.0,
+  "panel": "global",
+  "type": "layout",
+  "action": "split",
+  "divider": 0.559,
+  "title_band": true
+ },
+ {
+  "t": 0.0,
+  "panel": "global",
+  "type": "title",
+  "text": "WHO REACHES THE DIAMONDS?",
+  "highlight": "DIAMONDS",
+  "action": "show (white text, highlight word gold) in black band at very top"
+ },
+ {
+  "t": 0.0,
+  "panel": "top",
+  "type": "header",
+  "text": "DO IT ALONE"
+ },
+ {
+  "t": 0.0,
+  "panel": "bottom",
+  "type": "header",
+  "text": "LET HIM MINE"
+ },
+ {
+  "t": 0.0,
+  "panel": "divider",
+  "type": "pill",
+  "text": "DAY 1"
+ },
+ {
+  "t": 0.0,
+  "panel": "top",
+  "type": "action",
+  "who": "JESUS",
+  "action": "stands idle at x~0.25, facing right toward YOU, arms at sides, gentle breathing; self-lit glow"
+ },
+ {
+  "t": 0.0,
+  "panel": "top",
+  "type": "action",
+  "who": "YOU",
+  "action": "at x~0.65 facing right, swings pickaxe at dark rock wall in a loop (cycle ~0.6s: raise 0.25s, strike 0.15s, recoil); rock chips at each strike"
+ },
+ {
+  "t": 0.0,
+  "panel": "top",
+  "type": "light",
+  "action": "cave lit by small wall lamps; dimmer/cooler than bottom; YOU tint light grey-white"
+ },
+ {
+  "t": 0.0,
+  "panel": "bottom",
+  "type": "action",
+  "who": "YOU",
+  "action": "stands relaxed at x~0.3 facing right, small idle sway/weight shifts, white with blue tie"
+ },
+ {
+  "t": 0.0,
+  "panel": "bottom",
+  "type": "action",
+  "who": "JESUS",
+  "action": "at x~0.65 digs the wall with pickaxe at the same tempo; rock chips; warm amber lamp light"
+ },
+ {
+  "t": 0.0,
+  "panel": "top",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "I CAN DO IT ALONE.",
+  "typed_full": 0.4,
+  "fade_out": 2.2,
+  "gone": 2.4,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 0.0,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "I TRUST YOU, LORD.",
+  "typed_full": 0.4,
+  "fade_out": 2.2,
+  "gone": 2.4,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 1.2,
+  "panel": "global",
+  "type": "audio",
+  "action": "intro decays (-11 -> -22 dB RMS by 2.0s)"
+ },
+ {
+  "t": 2.0,
+  "panel": "global",
+  "type": "audio",
+  "action": "quiet filtered intro (~-22..-28 dB RMS), soft plucks every 0.33s"
+ },
+ {
+  "t": 2.4,
+  "panel": "global",
+  "type": "title",
+  "action": "slide up and out (0.4s ease-in)",
+  "until": 2.8
+ },
+ {
+  "t": 2.5,
+  "panel": "global",
+  "type": "layout",
+  "action": "panels reflow upward; divider overshoots then settles",
+  "divider_path": [
+   [
+    2.5,
+    0.556
+   ],
+   [
+    2.8,
+    0.475
+   ],
+   [
+    3.2,
+    0.5
+   ]
+  ]
+ },
+ {
+  "t": 4.4,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.463,
+  "ease": 0.3,
+  "action": "bottom focus (bottom dialogue)"
+ },
+ {
+  "t": 4.6,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "JESUS",
+  "text": "FOLLOW ME.",
+  "typed_full": 4.8,
+  "fade_out": 6.0,
+  "gone": 6.2,
+  "style": "cream/ivory fill with soft gold glow",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 4.6,
+  "panel": "divider",
+  "type": "pill",
+  "text": "MONTH 1",
+  "action": "text swaps with pop (scale 1.3 -> 1.0 over ~0.3s)"
+ },
+ {
+  "t": 5.4,
+  "panel": "global",
+  "type": "audio",
+  "action": "DROP: full beat, heavy sub, side-chained pads (-7..-10 dB RMS) - holds to 24.0"
+ },
+ {
+  "t": 6.2,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "WHERE ARE WE GOING?",
+  "typed_full": 6.8,
+  "fade_out": 7.4,
+  "gone": 7.6,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 7.6,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "JESUS",
+  "text": "YOU'LL SEE.",
+  "typed_full": 7.8,
+  "fade_out": 8.2,
+  "gone": 8.4,
+  "style": "cream/ivory fill with soft gold glow",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 8.4,
+  "panel": "divider",
+  "type": "pill",
+  "text": "MONTH 3",
+  "action": "text swaps with pop (scale 1.3 -> 1.0 over ~0.3s)"
+ },
+ {
+  "t": 8.4,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.534,
+  "ease": 0.3,
+  "action": "top focus (LET ME HELP / I'VE GOT IT)"
+ },
+ {
+  "t": 8.4,
+  "panel": "top",
+  "type": "light",
+  "action": "top panel a step darker; YOU tint greyer"
+ },
+ {
+  "t": 8.4,
+  "panel": "top",
+  "type": "action",
+  "who": "JESUS",
+  "action": "turns to YOU, extends open hand (offer) while saying LET ME HELP; returns to idle at 10.0"
+ },
+ {
+  "t": 8.6,
+  "panel": "top",
+  "type": "bubble",
+  "who": "JESUS",
+  "text": "LET ME HELP.",
+  "typed_full": 8.8,
+  "fade_out": 9.6,
+  "gone": 9.8,
+  "style": "cream/ivory fill with soft gold glow",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 9.2,
+  "panel": "global",
+  "type": "audio",
+  "action": "SFX rock-fall crumble/rumble under rockfall beat (inferred)"
+ },
+ {
+  "t": 9.2,
+  "panel": "top",
+  "type": "fx",
+  "action": "ROCKFALL beat: brown rocks rain from ceiling around both characters and pile on floor (9.2-10.2)"
+ },
+ {
+  "t": 9.2,
+  "panel": "bottom",
+  "type": "fx",
+  "action": "ROCKFALL beat mirrored: rocks fall around YOU but dissolve into golden sparkles (protected) (9.2-10.2)"
+ },
+ {
+  "t": 9.8,
+  "panel": "top",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "I'VE GOT IT.",
+  "typed_full": 10.2,
+  "fade_out": 11.0,
+  "gone": 11.2,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 11.3,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.5,
+  "ease": 0.3,
+  "action": "neutral (no dialogue)"
+ },
+ {
+  "t": 12.3,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.463,
+  "ease": 0.3,
+  "action": "bottom focus"
+ },
+ {
+  "t": 12.4,
+  "panel": "divider",
+  "type": "pill",
+  "text": "YEAR 1",
+  "action": "text swaps with pop (scale 1.3 -> 1.0 over ~0.3s)"
+ },
+ {
+  "t": 12.4,
+  "panel": "top",
+  "type": "light",
+  "action": "darker again; YOU mid-grey"
+ },
+ {
+  "t": 12.6,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "I'M NOT EVEN TIRED.",
+  "typed_full": 13.0,
+  "fade_out": 14.2,
+  "gone": 14.4,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 14.5,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.5,
+  "ease": 0.3,
+  "action": "neutral"
+ },
+ {
+  "t": 16.3,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.534,
+  "ease": 0.3,
+  "action": "top focus"
+ },
+ {
+  "t": 16.4,
+  "panel": "top",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "WHY IS IT SO HARD?",
+  "typed_full": 17.0,
+  "fade_out": 18.2,
+  "gone": 18.4,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 16.4,
+  "panel": "divider",
+  "type": "pill",
+  "text": "YEAR 5",
+  "action": "text swaps with pop (scale 1.3 -> 1.0 over ~0.3s)"
+ },
+ {
+  "t": 16.4,
+  "panel": "top",
+  "type": "light",
+  "action": "much darker, vignette closes in; YOU dark grey, near silhouette by 19.0; lamps almost out"
+ },
+ {
+  "t": 18.5,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.5,
+  "ease": 0.3,
+  "action": "neutral"
+ },
+ {
+  "t": 18.9,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.463,
+  "ease": 0.3,
+  "action": "bottom focus"
+ },
+ {
+  "t": 19.0,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "YOU NEVER STOP.",
+  "typed_full": 19.4,
+  "fade_out": 20.2,
+  "gone": 20.4,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 20.4,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "JESUS",
+  "text": "I NEVER WILL.",
+  "typed_full": 20.8,
+  "fade_out": 21.4,
+  "gone": 21.6,
+  "style": "cream/ivory fill with soft gold glow",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 21.7,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.5,
+  "ease": 0.3,
+  "action": "neutral"
+ },
+ {
+  "t": 21.8,
+  "panel": "divider",
+  "type": "pill",
+  "text": "YEAR 10",
+  "action": "text swaps with pop (scale 1.3 -> 1.0 over ~0.3s)"
+ },
+ {
+  "t": 21.8,
+  "panel": "top",
+  "type": "light",
+  "action": "near-black; only Jesus' own glow lights the scene (spotlight vignette around Jesus)"
+ },
+ {
+  "t": 22.4,
+  "panel": "top",
+  "type": "action",
+  "who": "YOU",
+  "action": "drops to knees (0.2s), head down, pickaxe gone; kneels facing Jesus side"
+ },
+ {
+  "t": 22.4,
+  "panel": "bottom",
+  "type": "light",
+  "action": "bottom panel dimmed/desaturated ~40%; bottom YOU turns grey (directs attention to top)"
+ },
+ {
+  "t": 22.5,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.534,
+  "ease": 0.3,
+  "action": "top focus (collapse dialogue)"
+ },
+ {
+  "t": 22.7,
+  "panel": "top",
+  "type": "bubble",
+  "who": "YOU",
+  "text": "I CAN'T DO IT ALONE.",
+  "typed_full": 23.2,
+  "fade_out": 25.4,
+  "gone": 25.6,
+  "style": "white fill, thin dark outline",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 23.0,
+  "panel": "top",
+  "type": "camera",
+  "action": "slow push-in ~8% toward YOU and Jesus until 25.6"
+ },
+ {
+  "t": 24.0,
+  "panel": "global",
+  "type": "audio",
+  "action": "BREAKDOWN: music energy drops ~10 dB (to -22 dB at 25.0)"
+ },
+ {
+  "t": 24.2,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.5,
+  "ease": 0.3,
+  "action": "neutral (both panels have a bubble)"
+ },
+ {
+  "t": 24.4,
+  "panel": "bottom",
+  "type": "bubble",
+  "who": "JESUS",
+  "text": "ALMOST THERE.",
+  "typed_full": 24.6,
+  "fade_out": 25.8,
+  "gone": 26.0,
+  "style": "cream/ivory fill with soft gold glow",
+  "action": "bubble box appears at final size above speaker's head (tail down), text revealed char-by-char ~45-55 chars/s; speaker name tag hidden while visible"
+ },
+ {
+  "t": 25.2,
+  "panel": "global",
+  "type": "audio",
+  "action": "re-entry hit, mid-energy build (-11..-14 dB)"
+ },
+ {
+  "t": 25.7,
+  "panel": "divider",
+  "type": "split",
+  "divider": 0.466,
+  "ease": 0.3,
+  "action": "anticipation dip before takeover"
+ },
+ {
+  "t": 25.8,
+  "panel": "global",
+  "type": "audio",
+  "action": "SFX low boom/thud: YOU collapses, top panel takes over (inferred)"
+ },
+ {
+  "t": 25.8,
+  "panel": "top",
+  "type": "action",
+  "who": "YOU",
+  "action": "collapses face-down, prone, one arm reaching"
+ },
+ {
+  "t": 26.0,
+  "panel": "global",
+  "type": "layout",
+  "action": "top panel expands to full frame (ease-in-out)",
+  "divider_path": [
+   [
+    26.0,
+    0.466
+   ],
+   [
+    26.3,
+    0.56
+   ],
+   [
+    26.5,
+    0.75
+   ],
+   [
+    26.7,
+    0.94
+   ],
+   [
+    26.8,
+    1.0
+   ]
+  ]
+ },
+ {
+  "t": 26.8,
+  "panel": "full",
+  "type": "action",
+  "who": "JESUS",
+  "action": "walks right toward fallen YOU (26.8-27.4), stops beside YOU at the wall"
+ },
+ {
+  "t": 26.8,
+  "panel": "divider",
+  "type": "pill",
+  "action": "pill hidden during full-frame"
+ },
+ {
+  "t": 27.0,
+  "panel": "global",
+  "type": "audio",
+  "action": "tension gap / riser (-17..-20 dB)"
+ },
+ {
+  "t": 27.6,
+  "panel": "global",
+  "type": "audio",
+  "action": "SFX pickaxe swing whoosh (inferred)"
+ },
+ {
+  "t": 27.6,
+  "panel": "full",
+  "type": "action",
+  "who": "JESUS",
+  "action": "raises pickaxe high (27.6) and swings down at the wall (27.8-28.0)"
+ },
+ {
+  "t": 27.8,
+  "panel": "top",
+  "type": "header",
+  "action": "'DO IT ALONE' deletes backwards letter by letter",
+  "until": 28.1
+ },
+ {
+  "t": 28.0,
+  "panel": "global",
+  "type": "audio",
+  "action": "MIRACLE IMPACT: biggest hit of track (peak ~-2 dB RMS at 28.2) + wall-break blast"
+ },
+ {
+  "t": 28.0,
+  "panel": "full",
+  "type": "fx",
+  "action": "IMPACT: white/grey dust-flash fills frame (~0.15s), wall bursts open, rocks fly; glowing cyan DIAMOND PILE revealed at Jesus' feet; lighting switches to full warm"
+ },
+ {
+  "t": 28.2,
+  "panel": "full",
+  "type": "action",
+  "who": "YOU",
+  "action": "pushes up from rubble (28.2), stands by 28.4 - colour restored to bright white, blue tie visible, stands left of the diamond pile, Jesus right"
+ },
+ {
+  "t": 28.2,
+  "panel": "top",
+  "type": "caption",
+  "text": "HE REACHED THEM FOR HIM.",
+  "style": "cream-gold header text (replaces panel header)",
+  "typed_full": 29.2,
+  "action": "types ~24 chars/s"
+ },
+ {
+  "t": 28.6,
+  "panel": "global",
+  "type": "audio",
+  "action": "triumphant hit"
+ },
+ {
+  "t": 29.0,
+  "panel": "global",
+  "type": "layout",
+  "action": "bottom panel slides back up from bottom edge",
+  "divider_path": [
+   [
+    29.0,
+    0.95
+   ],
+   [
+    29.2,
+    0.65
+   ],
+   [
+    29.3,
+    0.53
+   ],
+   [
+    29.4,
+    0.5
+   ]
+  ]
+ },
+ {
+  "t": 29.2,
+  "panel": "global",
+  "type": "audio",
+  "action": "triumphant hit"
+ },
+ {
+  "t": 29.4,
+  "panel": "global",
+  "type": "endcard",
+  "action": "50/50 split, both panels show the SAME outcome: YOU (white) + Jesus beside glowing diamond pile. Top header = caption 'HE REACHED THEM FOR HIM.', bottom header 'LET HIM MINE', no pill, no bubbles. Diamonds sparkle; characters idle"
+ },
+ {
+  "t": 29.8,
+  "panel": "global",
+  "type": "audio",
+  "action": "triumphant hit"
+ },
+ {
+  "t": 30.2,
+  "panel": "global",
+  "type": "audio",
+  "action": "final hit; track ends 30.5"
+ },
+ {
+  "t": 30.5,
+  "panel": "global",
+  "type": "end",
+  "action": "video ends on end card (no crossfade in V1); platform loop jumps back to title at 0.0"
+ }
+]
