@@ -7,6 +7,7 @@ They follow timing.json, never cross a scene cut, and shrink to fit. film.sh joi
 import sys,json,os
 from fontTools.ttLib import TTFont
 ep,out=sys.argv[1:3]; Y=int(1920*float(sys.argv[3] if len(sys.argv)>3 else .765)); SIZE=140; MAXW=920
+assert 0<Y<1920,'height is a share of the picture, 0 to 1 (0.765 = normal), not pixels'
 f=TTFont(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../assets/title_font.ttf')); cm,hm=f.getBestCmap(),f['hmtx']; NAME=f['name'].getDebugName(1)
 em=f['OS/2'].usWinAscent+f['OS/2'].usWinDescent          # ASS sizes count ascent + descent
 width=lambda s,z=SIZE: sum(hm[cm[ord(c)]][0] for c in s)*z/em
