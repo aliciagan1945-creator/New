@@ -1,0 +1,18 @@
+// CHARACTER: the woolly mammoth that thinks it is a dog. Origin: ground, under the belly. It looks towards the camera at turn 0. About 4.8 tall.
+#pragma once
+#include "../core/ink2d.hpp"
+struct Mammoth : Item { float lid=.15f,lookx=0,looky=0,ph=0,trunk=0,wag=0,happy=0; bool runs=false; enum { BODY, HEAD, TRUNK, TUSKL, TUSKR, EARL, EARR, EYEL, EYER, LEG=10, NAIL=15, TAIL=20, LIP };      // trunk: 0 = hangs, 1 = curled up
+  V trunkP(int i) const { const V A[5]={{0,3.05f,2.30f},{0,2.35f,2.85f},{0,1.60f,2.95f},{0,.95f,2.90f},{0,.60f,3.20f}},B[5]={{0,3.05f,2.30f},{0,2.50f,2.95f},{0,2.30f,3.55f},{0,2.75f,3.95f},{0,3.30f,3.85f}}; V p=mix(A[i],B[i],trunk); p.x+=.10f*i*sinf(ph*.7f+i*.5f); return p; }
+  void shape(Hit&h,V p) const override { V q=p; float ax=q.x<0?-1:1; float a=atan2f(q.x,q.z);
+    float shag=.05f*sinf(a*9+q.y*2)+.06f*fabsf(sinf(a*7+q.y)); add(h,smin(ell(q,{0,2.65f,-.3f},{1.38f,1.30f,1.95f}),ell(q,{0,3.45f,.35f},{.95f,.85f,1.0f}),.5f)*.75f-shag*.6f,BODY);
+    add(h,smin(ell(q,{0,3.45f,1.60f},{.92f,.88f,.80f}),ell(q,{0,4.25f,1.45f},{.62f,.55f,.58f}),.30f)*.85f-.03f*fabsf(sinf(q.x*9+q.y*3)),HEAD);
+    float d=1e9f; const float R[5]={.44f,.34f,.27f,.22f,.17f}; for(int i=0;i<4;i++) d=smin(d,cap(q,trunkP(i),trunkP(i+1),R[i],R[i+1]),.08f); add(h,d*.95f,TRUNK);
+    { V s{fabsf(q.x),q.y,q.z}; const V T[5]={{.55f,2.80f,2.05f},{.85f,2.10f,2.65f},{.90f,1.75f,3.35f},{.66f,1.95f,3.95f},{.36f,2.45f,4.15f}}; const float r[5]={.19f,.17f,.14f,.10f,.03f}; float e=1e9f; for(int i=0;i<4;i++) e=smin(e,cap(s,T[i],T[i+1],r[i],r[i+1]),.12f); add(h,e,ax<0?TUSKL:TUSKR); V er=rotZ(s-V(1.02f,3.55f,1.35f),.25f+.18f*sinf(ph*2)); add(h,ell(er,{0,-.18f,0},{.30f,.52f,.14f}),ax<0?EARL:EARR); add(h,ell(s,{.46f,3.56f,2.22f},{.235f,.25f,.14f}),ax<0?EYEL:EYER); }
+    for(int k=0;k<4;k++){ float sx=k%2?1:-1,z=k<2?.95f:-1.35f,o=runs?ph+(k==1||k==2?3.1416f:0)+(k>1?.5f:0):0; V f{sx*.68f,.36f+(runs?max(0.f,.55f*cosf(o)):0),z+(runs?.75f*sinf(o):0)}; add(h,cap(q,{sx*.68f,2.0f,z},f,.50f,.40f)-.03f*fabsf(sinf(q.y*5+q.x*9)),LEG+k); for(int i=-1;i<=1;i++) add(h,ell(q,f+V(i*.21f,-.24f,.36f-.05f*i*i),{.115f,.12f,.08f}),NAIL+k); }
+    V t0{0,3.0f,-2.15f},t1{.5f*sinf(wag),3.3f,-2.75f},t2{1.0f*sinf(wag-.4f),2.95f,-3.15f}; add(h,smin(cap(q,t0,t1,.13f,.09f),cap(q,t1,t2,.09f,.06f),.05f),TAIL); add(h,ell(q,t2,{.17f,.24f,.17f}),TAIL+1); add(h,h.d+1,LIP); }
+  Mat paint(const Hit&h,V p) const override { int id=h.id; const V FUR=hex(0x9c5a36),DK=hex(0x7c4229); const V S{.62f,.55f,.66f};
+    if(id==EYEL||id==EYER){ int s=id==EYEL?-1:1; float x=(p.x-s*.46f)/.235f,y=(p.y-3.56f)/.25f; Ink2D k; k.over(hex(0xfdf1d2),1); float px=lookx*.45f,py=looky*.4f; k.over(hex(0x1b1216),1-ss(.33f,.37f,hypotf(x-px,y-py))); k.over(V(1),1-ss(.10f,.13f,hypotf(x-px-.10f,y-py-.12f))); float l=1-2*lid-.10f*x*x; if(y>l) k.over(mix(DK,FUR,.5f),1); k.line(fabsf(y-l),.10f,FACE_INK); if(happy>0){ float lo=-1+.62f*happy*(1-.5f*x*x); if(y<lo) k.over(FUR,1); k.line(fabsf(y-lo),.08f,FACE_INK); } Mat m{k.c,V(.95f)}; m.flat=true; return m; }
+    if(id==TUSKL||id==TUSKR||(id>=NAIL&&id<TAIL)) return{hex(0xf6e8cb),{.76f,.68f,.74f}};
+    if(id==TRUNK){ float d=1e9f,u=0; for(int i=0;i<4;i++){ float t,e=cap(p,trunkP(i),trunkP(i+1),.2f,.2f,&t); if(e<d){d=e;u=i+t;} } u*=5; u-=floorf(u); return{u<.12f?DK:mix(FUR,hex(0xb8744a),.35f),S}; }
+    float n=noise(atan2f(p.x,p.z+.4f)*13,p.y*1.6f); V c=mix(FUR,DK,ss(.55f,.62f,n)); c=mix(c,hex(0xb8744a),ss(.32f,.26f,n)); if(id==EARL||id==EARR) c=mix(FUR,hex(0xc98a72),.35f); if(id==TAIL+1) c=DK*.7f; Mat m{c,S}; m.jump=.3f; return m; }
+  Frame frame() const override { return{{0,2.45f,.6f},3.6f,false}; } Frame ball() const override { return{{0,2.45f,.4f},4.55f,false}; } };

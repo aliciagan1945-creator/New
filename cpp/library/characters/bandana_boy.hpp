@@ -5,6 +5,7 @@
 #pragma once
 #include "bandana_boy/expressions.hpp"
 namespace bandana_boy {
+enum HandKind { HANG, GRIP, PINCH };
 enum Part { ALL, BODY, HEAD, EYE_L, EYE_R, BROW_L, BROW_R, MOUTH_ };
 enum { NONE, FACE, HAIR, BANDANA, HEM, KNOT, TAIL1, TAIL2, EARL, EARR, NECK, COLLAR, FLAPL, FLAPR, SHIRT, SLEEVEL, SLEEVER, CUFFL, CUFFR, TEE, PALML, PALMR, JEANSL, JEANSR, JCUFF, SHOE, TOE, SOLE, FINGER=30, KERNEL=60 };
 const V SKIN_SH{.985f,.915f,.87f};
@@ -22,13 +23,19 @@ inline void paintSkin(Ink2D&k,float x,float y){
 struct Boy : Item {
   Part part=ALL; Expression face=calm(); bool full=false;                                 // full = legs and relaxed hands
   V SA[2],SB[2],SC[2];                                                                    // shoulder, elbow, wrist
+  V AN[2]; bool bent=false; float toe[2]={0,0}; HandKind hand[2]={PINCH,GRIP}; V skin=hex(0xf6bd8c); float soot=0;     // ankles (when bent), foot tilt, hands, skin colour
   float cY,sY,cR,sR,cP,sP;
   float stretch=1;                                                                        // head: above 1 = tall and thin, below 1 = squashed
   Boy(){ popcorn(); }
   void headTurn(float yaw,float roll,float pitch){ cY=cosf(yaw);sY=sinf(yaw);cR=cosf(roll);sR=sinf(roll);cP=cosf(pitch);sP=sinf(pitch); }
   void arms(V eL,V wL,V eR,V wR){ SA[0]={-.285f,-.335f,-.02f};SA[1]={.285f,-.335f,-.02f};SB[0]=eL;SC[0]=wL;SB[1]=eR;SC[1]=wR; }
-  void popcorn(){ full=false; headTurn(.20f,-.055f,.03f); arms({-.500f,-.80f,.16f},{-.300f,-.40f,.52f},{.575f,-.84f,.14f},{.485f,-.66f,.56f}); }
-  void standing(){ full=true; headTurn(0,0,0); arms({-.440f,-.76f,-.03f},{-.475f,-1.10f,.05f},{.440f,-.76f,-.03f},{.475f,-1.10f,.05f}); }
+  void reach(int k,V wrist){ int s=k?1:-1; SC[k]=wrist; SB[k]=bend(SA[k],SC[k],.52f,.54f,{s*.8f,-.55f,-.25f}); }          // arm to a point
+  void leg(int k,V ankle,float tilt=0){ bent=true; AN[k]=ankle; toe[k]=tilt; }
+  V gripPoint(int k) const { return SC[k]+V(k?-.10f:.10f,.04f,.205f); }                       // where a held stick goes
+  void walk(float ph,float step=.26f){ standing(); for(int k=0;k<2;k++){ float a=ph+k*3.1416f,s=k?1:-1; leg(k,{s*.15f,-1.74f+max(0.f,.14f*cosf(a)),step*sinf(a)},-.35f*cosf(a)*(cosf(a)>0)); reach(k,{s*.46f,-1.06f,.05f-.30f*sinf(a)}); } }
+  void sit(){ standing(); for(int k=0;k<2;k++) leg(k,{(k?1:-1)*.19f,-1.42f,.46f}); }                 // feet rest 1.67 below the chin
+  void popcorn(){ full=bent=false; hand[0]=PINCH; hand[1]=GRIP; headTurn(.20f,-.055f,.03f); arms({-.500f,-.80f,.16f},{-.300f,-.40f,.52f},{.575f,-.84f,.14f},{.485f,-.66f,.56f}); }
+  void standing(){ full=true; bent=false; hand[0]=hand[1]=HANG; headTurn(0,0,0); arms({-.440f,-.76f,-.03f},{-.475f,-1.10f,.05f},{.440f,-.76f,-.03f},{.475f,-1.10f,.05f}); }
   V toHead(V p) const { p.y-=.04f; p={cR*p.x+sR*p.y,-sR*p.x+cR*p.y,p.z}; p={cY*p.x-sY*p.z,p.y,sY*p.x+cY*p.z}; p={p.x,cP*p.y+sP*p.z,-sP*p.y+cP*p.z}; p.y+=.04f; if(stretch!=1){ float w=sqrtf(stretch); p={p.x*w,p.y/stretch,p.z*w}; } return p; }
   Ink2D facePiece(V q,V skin) const { Ink2D k; if(q.z<.02f) return k; bool all=part==ALL;
     if(all||part==HEAD) paintSkin(k,q.x,q.y);
@@ -36,8 +43,8 @@ struct Boy : Item {
     if(all||part==BROW_L) paintBrow(k,q.x,q.y,face.brow[0]); if(all||part==BROW_R) paintBrow(k,q.x,q.y,face.brow[1]);
     if(all||part==MOUTH_) paintMouth(k,q.x,q.y,face.mouth); return k; }
   Mat colour(const Hit&h,V p) const {
-  int id=h.id; const V skin=hex(0xf6bd8c);
-  if(id==FACE){ Ink2D k=facePiece(toHead(p),skin); if(part>=EYE_L){ Mat m{k.c,SKIN_SH,false}; m.cover=k.a; return m; } return{k.on(skin),SKIN_SH,true}; }
+  int id=h.id;
+  if(id==FACE){ V fq=toHead(p),skin=this->skin; if(soot>0){ float n=fbm(fq.x*7+3,fq.y*7+1); skin=mix(skin,hex(0x6f6a70),soot*(.80f*ss(.55f,.58f,n)+.0f)); } Ink2D k=facePiece(fq,skin); if(part>=EYE_L){ Mat m{k.c,SKIN_SH,false}; m.cover=k.a; return m; } return{k.on(skin),SKIN_SH,true}; }
   if(id==JEANSL||id==JEANSR) return{hex(0x44649a),CLOTH_SH,true}; if(id==JCUFF) return{hex(0x86a3cc),CLOTH_SH,true};
   if(id==SHOE) return{hex(0xcf3a30),CLOTH_SH,true}; if(id==TOE||id==SOLE) return{hex(0xfbeed2),{.72f,.66f,.76f},true};
   if(id==NECK||id==PALML||id==PALMR||(id>=FINGER&&id<KERNEL)) return{id==NECK?skin*V(.99f,.88f,.83f):skin,SKIN_SH,true};
@@ -79,29 +86,32 @@ struct Boy : Item {
   for(int s=0;s<2;s++){ V a=SA[s],b=SB[s],c=SC[s],d=norm(c-b),e=b+(c-b)*.30f;                       // rolled sleeve, bare forearm
     add(h,smin(cap(p,a,b,.114f,.110f),cap(p,b,e,.110f,.104f),.05f),SLEEVEL+s);
     add(h,cap(p,e-d*.015f,e+d*.040f,.118f,.116f),CUFFL+s); add(h,cap(p,b,c+d*.03f,.084f,.058f),PALML+s); }
-  if(full){ for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k];                                 // relaxed hands
+  for(int s=-1;s<=1;s+=2){ int k=s>0; V w=SC[k]; if(hand[k]!=HANG) continue;                 // relaxed hands
       if(len(p-w)>.5f) add(h,len(p-w)-.30f,PALML+k); else { add(h,smin(ell(p,w+V(0,-.085f,.005f),{.046f,.075f,.062f}),cap(p,w,w+V(0,-.05f,0),.056f,.05f),.03f),PALML+k);
         for(int i=0;i<4;i++){ V b=w+V(-s*.5f,0,.87f)*((1.5f-i)*.034f)+V(0,-.125f+.006f*fabsf(i-1.3f),.005f),c=b+V(-s*.004f,-.062f,.004f),d=c+V(-s*.022f,-.045f+.008f*fabsf(i-1.f),-.002f); add(h,smin(cap(p,b,c,.024f,.022f),cap(p,c,d,.022f,.019f),.012f),FINGER+8*k+i); }
-        add(h,smin(cap(p,w+V(-s*.022f,-.05f,.035f),w+V(-s*.040f,-.105f,.070f),.026f,.024f),cap(p,w+V(-s*.040f,-.105f,.070f),w+V(-s*.046f,-.155f,.076f),.024f,.019f),.012f),FINGER+8*k+4); }
-      add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),cap(p,{s*.145f,-1.16f,-.01f},{s*.165f,-1.74f,-.01f},.135f,.108f),.06f),JEANSL+k);
-      add(h,cap(p,{s*.165f,-1.725f,-.01f},{s*.165f,-1.755f,-.01f},.120f,.120f),JCUFF);
-      V q=rotY(p-V(s*.165f,-1.99f,-.01f),-s*.22f); float u=smin(cap(q,{0,.22f,-.01f},{0,.11f,0},.086f,.088f),ell(q,{0,.075f,.09f},{.094f,.085f,.165f}),.06f); u=max(u,.03f-q.y); add(h,u,q.z>.165f?TOE:SHOE);
+        add(h,smin(cap(p,w+V(-s*.022f,-.05f,.035f),w+V(-s*.040f,-.105f,.070f),.026f,.024f),cap(p,w+V(-s*.040f,-.105f,.070f),w+V(-s*.046f,-.155f,.076f),.024f,.019f),.012f),FINGER+8*k+4); } }
+  if(full) for(int s=-1;s<=1;s+=2){ int k=s>0; if(bent){ V hp{s*.145f,-1.16f,-.01f},an=AN[k],kn=bend(hp,an,.31f,.31f,{s*.12f,.15f,1}),sh=norm(an-kn); add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),smin(cap(p,hp,kn,.135f,.118f),cap(p,kn,an,.118f,.106f),.04f),.06f),JEANSL+k); add(h,cap(p,an-sh*.015f,an+sh*.015f,.120f,.120f),JCUFF); }
+      else { add(h,smin(ell(p,{s*.10f,-1.13f,-.01f},{.20f,.15f,.20f}),cap(p,{s*.145f,-1.16f,-.01f},{s*.165f,-1.74f,-.01f},.135f,.108f),.06f),JEANSL+k);
+      add(h,cap(p,{s*.165f,-1.725f,-.01f},{s*.165f,-1.755f,-.01f},.120f,.120f),JCUFF); }
+      V q=bent?rotX(rotY(p-AN[k],-s*.22f),toe[k])+V(0,.25f,0):rotY(p-V(s*.165f,-1.99f,-.01f),-s*.22f); float u=smin(cap(q,{0,.22f,-.01f},{0,.11f,0},.086f,.088f),ell(q,{0,.075f,.09f},{.094f,.085f,.165f}),.06f); u=max(u,.03f-q.y); add(h,u,q.z>.165f?TOE:SHOE);
       float g=max(len(V(q.x,0,q.z-clampf(q.z,-.02f,.155f)))-.105f,fabsf(q.y-.032f)-.024f); add(h,g-.008f,SOLE); }
-    return; }
+  const V at0{-.300f,-.40f,.52f},at1{.485f,-.66f,.56f},P0=p; for(int k=0;k<2;k++){ if(hand[k]==HANG) continue; int home=hand[k]==GRIP; V p=P0-SC[k]; if(k!=home) p.x=-p.x; p=p+(home?at1:at0); const int F=FINGER+8*k,PA=PALML+k;
+  if(!home){
   // raised hand pinching one popcorn
-  if(len(p-HL)>.40f) add(h,len(p-HL)-.24f,PALML); else {
-    add(h,smin(ell(p,HL+V(-.005f,-.015f,-.01f),{.068f,.080f,.050f}),cap(p,HL+V(-.03f,-.09f,-.03f),HL,.052f,.05f),.03f),PALML);
+  if(len(p-HL)>.40f) add(h,len(p-HL)-.24f,PA); else {
+    add(h,smin(ell(p,HL+V(-.005f,-.015f,-.01f),{.068f,.080f,.050f}),cap(p,HL+V(-.03f,-.09f,-.03f),HL,.052f,.05f),.03f),PA);
     V f[4][3]={{{.035f,.045f,.0f},{.055f,.115f,.045f},{.105f,.128f,.065f}},{{.005f,.060f,.0f},{.010f,.140f,.030f},{.060f,.172f,.045f}},{{-.028f,.058f,-.005f},{-.040f,.135f,.015f},{-.005f,.190f,.025f}},{{-.055f,.040f,-.01f},{-.085f,.105f,.0f},{-.075f,.158f,.01f}}};
-    for(int i=0;i<4;i++) add(h,smin(cap(p,HL+f[i][0],HL+f[i][1],.024f,.022f),cap(p,HL+f[i][1],HL+f[i][2],.022f,.019f),.012f),FINGER+i);
-    add(h,smin(cap(p,HL+V(.035f,-.03f,.03f),HL+V(.085f,.025f,.06f),.027f,.024f),cap(p,HL+V(.085f,.025f,.06f),HL+V(.120f,.075f,.07f),.024f,.020f),.012f),FINGER+4); }
-  // bucket hand
-  { V o{.455f,-.62f,.665f}; if(len(p-o)>.45f) add(h,len(p-o)-.25f,PALMR); else {
-    add(h,ell(p,o,{.062f,.078f,.060f}),PALMR);
-    for(int i=0;i<4;i++){ float y=-.565f-.047f*i,k=.012f*i; add(h,smin(cap(p,{.455f-k*.5f,y,.70f},{.405f-k,y-.004f,.835f},.026f,.025f),cap(p,{.405f-k,y-.004f,.835f},{.310f-k+.02f*(i==3),y-.012f,.878f-k*.6f},.025f,.021f),.015f),FINGER+8+i); }
-    add(h,smin(cap(p,{.440f,-.56f,.66f},{.425f,-.475f,.75f},.028f,.026f),cap(p,{.425f,-.475f,.75f},{.375f,-.425f,.81f},.026f,.021f),.012f),FINGER+12); } }
+    for(int i=0;i<4;i++) add(h,smin(cap(p,HL+f[i][0],HL+f[i][1],.024f,.022f),cap(p,HL+f[i][1],HL+f[i][2],.022f,.019f),.012f),F+i);
+    add(h,smin(cap(p,HL+V(.035f,-.03f,.03f),HL+V(.085f,.025f,.06f),.027f,.024f),cap(p,HL+V(.085f,.025f,.06f),HL+V(.120f,.075f,.07f),.024f,.020f),.012f),F+4); }
+  } else {     // gripping hand
+   V o{.455f,-.62f,.665f}; if(len(p-o)>.45f) add(h,len(p-o)-.25f,PA); else {
+    add(h,ell(p,o,{.062f,.078f,.060f}),PA);
+    for(int i=0;i<4;i++){ float y=-.565f-.047f*i,k=.012f*i; add(h,smin(cap(p,{.455f-k*.5f,y,.70f},{.405f-k,y-.004f,.835f},.026f,.025f),cap(p,{.405f-k,y-.004f,.835f},{.310f-k+.02f*(i==3),y-.012f,.878f-k*.6f},.025f,.021f),.015f),F+i); }
+    add(h,smin(cap(p,{.440f,-.56f,.66f},{.425f,-.475f,.75f},.028f,.026f),cap(p,{.425f,-.475f,.75f},{.375f,-.425f,.81f},.026f,.021f),.012f),F+4); } } }
   }
   Mat paint(const Hit&h,V p) const override { Mat m=colour(h,p); m.fine=h.id>=FINGER; m.flat=h.id==FACE; if(h.id==PALML||h.id==PALMR) m.jump=.20f; return m; }
   Frame frame() const override { return{{-.03f,-.03f,0},1.0f,true}; }
+  Frame ball() const override { return full?Frame{{0,-.52f,.1f},1.72f,true}:Frame{{0,-.3f,.1f},1.65f,true}; }
 };
 }
 using bandana_boy::Boy;

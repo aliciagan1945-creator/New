@@ -31,6 +31,8 @@ inline V rotX(V p,float a){float c=cosf(a),s=sinf(a);return{p.x,c*p.y-s*p.z,s*p.
 inline float hash(int x,int y,int z=0){unsigned h=x*374761393u+y*668265263u+z*2147483647u;h=(h^(h>>13))*1274126177u;return((h^(h>>16))&0xffffff)/16777215.f;}
 inline float noise(float x,float y){int i=floorf(x),j=floorf(y);float u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return mixf(mixf(hash(i,j),hash(i+1,j),u),mixf(hash(i,j+1),hash(i+1,j+1),u),v);}
 inline float fbm(float x,float y){float s=0,a=.5f;for(int i=0;i<4;i++){s+=a*noise(x,y);x=x*2.03f+7;y=y*2.03f+3;a*=.5f;}return s/.9375f;}
+inline V bend(V s,V&w,float a,float b,V hint){ V d=w-s; float l=len(d); if(l<1e-4f){d={0,-1,0};l=1e-4f;} V n=d*(1/l); l=clampf(l,.08f,(a+b)*.998f); w=s+n*l; float x=(a*a-b*b+l*l)/(2*l),h=sqrtf(max(0.f,a*a-x*x)); return s+n*x+norm(hint-n*dot(hint,n))*h; }   // elbow or knee; pulls w into reach
+inline float cyl(V p,V a,V b,float r,float*t=nullptr){ V ba=b-a,pa=p-a; float bb=dot(ba,ba),k=dot(pa,ba)/bb; if(t)*t=k; float l=sqrtf(bb),x=len(pa-ba*k)-r,y=(fabsf(k-.5f)-.5f)*l; return min(max(x,y),0.f)+hypotf(max(x,0.f),max(y,0.f)); }   // log with flat ends
 // ---------- distance shapes ----------
 inline float sph(V p,V c,float r){return len(p-c)-r;}
 inline float ell(V p,V c,V r){p=p-c;V a{p.x/r.x,p.y/r.y,p.z/r.z},b{a.x/r.x,a.y/r.y,a.z/r.z};float k=len(a),m=len(b);return m<1e-6f?-min(r.x,min(r.y,r.z)):k*(k-1)/m;}
@@ -40,18 +42,20 @@ struct Hit { float d=1e9f; int id=0; float u=0; };
 inline void add(Hit&h,float d,int id,float u=0){if(d<h.d){h.d=d;h.id=id;h.u=u;}}
 struct K{V c;float r;};
 // How one point of a surface is painted and inked.
-struct Mat { V c, sh; bool ink=true; bool fine=false; bool lilac=false; bool flat=false; bool ground=false; float jump=-1; float cover=1; };
+struct Mat { V c, sh; bool ink=true; bool fine=false; bool lilac=false; bool flat=false; bool ground=false; float jump=-1; float cover=1; bool glow=false; int line=0; };
 //           colour, shadow tint; ink = gets outlines; fine = thinner lines between fine parts; lilac = soft lilac ink;
-//           flat = no cast shadow (faces); ground = no line where things stand on it; jump = depth step that draws a line (-1 = default); cover = see-through amount
+//           flat = no cast shadow (faces); ground = no line where things stand on it; jump = depth step that draws a line (-1 = default); cover = see-through amount; glow = shines by itself (fire); line = own outline colour as 0xRRGGBB
 struct Frame { V c; float r; bool near; };       // preview framing: centre, half size, close-up quality
 // One character or object. Coordinates inside shape() and paint() are its own; place it with at().
 struct Item {
-  V pos; float yaw=0, roll=0, scale=1, cy=1, sy=0, cz=1, sz=0;
+  V pos; float yaw=0, roll=0, scale=1, cy=1, sy=0, cz=1, sz=0, cx=1, sx=0;
   virtual ~Item(){}
   virtual void shape(Hit&h,V q) const = 0;        // distance to each part, with a part number (0-999)
   virtual Mat paint(const Hit&h,V q) const = 0;   // colour of that part
   virtual Frame frame() const = 0;
-  void at(V p,float y=0,float r=0,float s=1){pos=p;yaw=y;roll=r;scale=s;cy=cosf(y);sy=sinf(y);cz=cosf(r);sz=sinf(r);}
-  V local(V p) const { p=p-pos; p={cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z}; p={cz*p.x-sz*p.y,sz*p.x+cz*p.y,p.z}; return p*(1/scale); }
+  virtual Frame ball() const { Frame f=frame(); f.r*=1.5f; return f; }      // a ball that holds the whole item (own coordinates); r < 0 = endless
+  void at(V p,float y=0,float r=0,float s=1,float pitch=0){pos=p;yaw=y;roll=r;scale=s;cy=cosf(y);sy=sinf(y);cz=cosf(r);sz=sinf(r);cx=cosf(pitch);sx=sinf(pitch);}
+  V world(V q) const { q=q*scale; q={cz*q.x+sz*q.y,-sz*q.x+cz*q.y,q.z}; if(sx!=0) q={q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z}; q={cy*q.x-sy*q.z,q.y,sy*q.x+cy*q.z}; return q+pos; }
+  V local(V p) const { p=p-pos; p={cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z}; if(sx!=0) p={p.x,cx*p.y+sx*p.z,-sx*p.y+cx*p.z}; p={cz*p.x-sz*p.y,sz*p.x+cz*p.y,p.z}; return p*(1/scale); }
 };
 const V CLOTH_SH{.56f,.53f,.63f}, BG_SH{.72f,.70f,.80f};      // shadow tints: near things, far things
