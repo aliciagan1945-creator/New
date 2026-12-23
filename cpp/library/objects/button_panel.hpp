@@ -1,0 +1,9 @@
+// OBJECT: the rocket's button panel, which he takes for an elevator. Origin: its middle, faces +z, 1.5 wide and 2.1 high. floorText: the counter on top; lit: 0..1 how many buttons are on; press: which button is pushed in (-1 = none).
+#pragma once
+#include "../core/letters.hpp"
+struct ButtonPanel : Item { std::string floorText="1"; float lit=0,t=0; int press=-1; enum { PLATE, BUTTON, SCREEN, BIG }; static V at_(int i){ return{-.48f+.32f*(i%4),.28f-.30f*(i/4),.10f}; }
+  void shape(Hit&h,V q) const override { add(h,box(q,{0,0,0},{.75f,1.05f,.08f},.05f),PLATE); int cx=(int)clampf(roundf((q.x+.48f)/.32f),0,3),cy=(int)clampf(roundf((.28f-q.y)/.30f),0,3),i=cy*4+cx; V c=at_(i); float z=i==press?.0f:.055f; add(h,cyl(q,c+V(0,0,-.05f),c+V(0,0,z),.098f)-.012f,BUTTON+i*4); add(h,box(q,{0,.72f,.08f},{.58f,.20f,.035f},.03f),SCREEN); }
+  Mat paint(const Hit&h,V q) const override { if(h.id==SCREEN){ V c=hex(0x2a1c22); float e=max(fabsf(q.x)-.58f,fabsf(q.y-.72f)-.20f); if(e>-.035f) c=hex(0xd9b04a); else { float z=.24f; float d=inkOf(floorText.c_str(),q.x,q.y-.72f,min(z,.98f*6/(floorText.size()*5.6f))); if(d<.022f){ Mat m{hex(0xff6a3a),V(1)}; m.glow=true; return m; } c=mix(c,hex(0xff6a3a),.35f*ss(.09f,.02f,d)); } return{c,CLOTH_SH}; }
+    if(h.id==PLATE){ V c=hex(0x8f98ac); if(max(fabsf(q.x)-.75f,fabsf(q.y)-1.05f)>-.05f) c=hex(0x6e7686); for(int s=-1;s<=1;s+=2)for(int u=-1;u<=1;u+=2) if(hypotf(q.x-s*.64f,q.y-u*.94f)<.030f) c=hex(0x4a5060); return{c,CLOTH_SH}; }
+    int i=(h.id-BUTTON)/4; const int C[4]={0xd23f34,0xf0b83a,0x3f9a6a,0x3f7fc0}; V c=hex(C[(i*5+i/4)%4]); bool on=hash(i,5)<lit; V p=q-at_(i); if(on){ Mat m{mix(hex(0xff4a2e),hex(0xffd0a0),ss(.09f,.0f,hypotf(p.x,p.y))*(.6f+.4f*sinf(t*18+i))),V(1)}; m.glow=true; return m; } if(hypotf(p.x+.03f,p.y-.035f)<.026f) c=mix(c,V(1),.6f); return{c,CLOTH_SH}; }
+  Frame frame() const override { return{{0,0,0},1.12f,true}; } Frame ball() const override { return{{0,0,.02f},1.35f,true}; } };
