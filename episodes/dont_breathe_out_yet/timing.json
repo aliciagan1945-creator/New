@@ -1,781 +1,781 @@
 {
- "duration": 42.11,
+ "duration": 34.85,
  "words": [
   {
    "i": 1,
    "word": "Don't",
    "start": 0.0,
-   "end": 0.35
+   "end": 0.27
   },
   {
    "i": 2,
    "word": "breathe",
-   "start": 0.35,
-   "end": 0.58
+   "start": 0.27,
+   "end": 0.54
   },
   {
    "i": 3,
    "word": "out",
-   "start": 0.58,
-   "end": 0.79
+   "start": 0.54,
+   "end": 0.73
   },
   {
    "i": 4,
    "word": "yet.",
-   "start": 0.79,
-   "end": 1.23
+   "start": 0.73,
+   "end": 1.06
   },
   {
    "i": 5,
    "word": "Take",
-   "start": 1.66,
-   "end": 1.88
+   "start": 1.28,
+   "end": 1.5
   },
   {
    "i": 6,
    "word": "a",
-   "start": 1.88,
-   "end": 1.95
+   "start": 1.5,
+   "end": 1.56
   },
   {
    "i": 7,
    "word": "second",
-   "start": 1.95,
-   "end": 2.48
+   "start": 1.56,
+   "end": 2.01
   },
   {
    "i": 8,
    "word": "breath",
-   "start": 2.48,
-   "end": 2.74
+   "start": 2.01,
+   "end": 2.29
   },
   {
    "i": 9,
    "word": "in",
-   "start": 2.74,
-   "end": 3.05
+   "start": 2.29,
+   "end": 2.46
   },
   {
    "i": 10,
    "word": "on",
-   "start": 3.05,
-   "end": 3.28
+   "start": 2.46,
+   "end": 2.61
   },
   {
    "i": 11,
    "word": "top",
-   "start": 3.28,
-   "end": 3.59
+   "start": 2.61,
+   "end": 2.86
   },
   {
    "i": 12,
    "word": "of",
-   "start": 3.59,
-   "end": 3.71
+   "start": 2.86,
+   "end": 2.92
   },
   {
    "i": 13,
    "word": "the",
-   "start": 3.71,
-   "end": 3.8
+   "start": 2.92,
+   "end": 2.99
   },
   {
    "i": 14,
    "word": "first,",
-   "start": 3.8,
-   "end": 4.42
+   "start": 2.99,
+   "end": 3.54
   },
   {
    "i": 15,
    "word": "then",
-   "start": 4.68,
-   "end": 5.1
+   "start": 3.76,
+   "end": 4.05
   },
   {
    "i": 16,
    "word": "sigh",
-   "start": 5.1,
-   "end": 5.58
+   "start": 4.05,
+   "end": 4.44
   },
   {
    "i": 17,
    "word": "it",
-   "start": 5.58,
-   "end": 5.72
+   "start": 4.44,
+   "end": 4.55
   },
   {
    "i": 18,
    "word": "out",
-   "start": 5.72,
-   "end": 5.94
+   "start": 4.55,
+   "end": 4.73
   },
   {
    "i": 19,
    "word": "slowly,",
-   "start": 5.94,
-   "end": 6.75
+   "start": 4.73,
+   "end": 5.36
   },
   {
    "i": 20,
    "word": "and",
-   "start": 7.11,
-   "end": 7.24
+   "start": 5.6,
+   "end": 5.74
   },
   {
    "i": 21,
    "word": "repeat",
-   "start": 7.24,
-   "end": 7.67
+   "start": 5.74,
+   "end": 6.12
   },
   {
    "i": 22,
    "word": "for",
-   "start": 7.67,
-   "end": 7.86
+   "start": 6.12,
+   "end": 6.25
   },
   {
    "i": 23,
    "word": "five",
-   "start": 7.86,
-   "end": 8.33
+   "start": 6.25,
+   "end": 6.64
   },
   {
    "i": 24,
    "word": "minutes",
-   "start": 8.33,
-   "end": 8.82
+   "start": 6.64,
+   "end": 7.02
   },
   {
    "i": 25,
    "word": "to",
-   "start": 8.82,
-   "end": 8.91
+   "start": 7.02,
+   "end": 7.12
   },
   {
    "i": 26,
    "word": "help",
-   "start": 8.91,
-   "end": 9.2
+   "start": 7.12,
+   "end": 7.34
   },
   {
    "i": 27,
    "word": "your",
-   "start": 9.2,
-   "end": 9.33
+   "start": 7.34,
+   "end": 7.46
   },
   {
    "i": 28,
    "word": "stress",
-   "start": 9.33,
-   "end": 9.78
+   "start": 7.46,
+   "end": 7.82
   },
   {
    "i": 29,
    "word": "fade.",
-   "start": 9.78,
-   "end": 10.24
+   "start": 7.82,
+   "end": 8.21
   },
   {
    "i": 30,
    "word": "That",
-   "start": 10.78,
-   "end": 11.03
+   "start": 8.56,
+   "end": 8.74
   },
   {
    "i": 31,
    "word": "second",
-   "start": 11.03,
-   "end": 11.52
+   "start": 8.74,
+   "end": 9.15
   },
   {
    "i": 32,
    "word": "breath",
-   "start": 11.52,
-   "end": 11.95
+   "start": 9.15,
+   "end": 9.44
   },
   {
    "i": 33,
    "word": "opens",
-   "start": 11.95,
-   "end": 12.38
+   "start": 9.44,
+   "end": 9.83
   },
   {
    "i": 34,
    "word": "tiny",
-   "start": 12.38,
-   "end": 12.93
+   "start": 9.83,
+   "end": 10.28
   },
   {
    "i": 35,
    "word": "air",
-   "start": 12.93,
-   "end": 13.14
+   "start": 10.28,
+   "end": 10.46
   },
   {
    "i": 36,
    "word": "sacs,",
-   "start": 13.14,
-   "end": 13.77
+   "start": 10.46,
+   "end": 10.91
   },
   {
    "i": 37,
    "word": "so",
-   "start": 13.77,
-   "end": 13.92
+   "start": 11.03,
+   "end": 11.11
   },
   {
    "i": 38,
    "word": "your",
-   "start": 13.92,
-   "end": 14.07
+   "start": 11.11,
+   "end": 11.25
   },
   {
    "i": 39,
    "word": "lungs",
-   "start": 14.07,
-   "end": 14.46
+   "start": 11.25,
+   "end": 11.58
   },
   {
    "i": 40,
    "word": "can",
-   "start": 14.46,
-   "end": 14.66
+   "start": 11.58,
+   "end": 11.74
   },
   {
    "i": 41,
    "word": "clear",
-   "start": 14.66,
-   "end": 15.02
+   "start": 11.74,
+   "end": 12.06
   },
   {
    "i": 42,
    "word": "out",
-   "start": 15.02,
-   "end": 15.19
+   "start": 12.06,
+   "end": 12.19
   },
   {
    "i": 43,
    "word": "more",
-   "start": 15.19,
-   "end": 15.51
+   "start": 12.19,
+   "end": 12.44
   },
   {
    "i": 44,
    "word": "stale",
-   "start": 15.51,
-   "end": 15.96
+   "start": 12.44,
+   "end": 12.83
   },
   {
    "i": 45,
    "word": "air.",
-   "start": 15.96,
-   "end": 16.36
+   "start": 12.83,
+   "end": 13.13
   },
   {
    "i": 46,
    "word": "The",
-   "start": 16.74,
-   "end": 16.85
+   "start": 13.43,
+   "end": 13.5
   },
   {
    "i": 47,
    "word": "long",
-   "start": 16.85,
-   "end": 17.23
+   "start": 13.5,
+   "end": 13.83
   },
   {
    "i": 48,
    "word": "exhale",
-   "start": 17.23,
-   "end": 17.81
+   "start": 13.83,
+   "end": 14.31
   },
   {
    "i": 49,
    "word": "may",
-   "start": 17.81,
-   "end": 18.04
+   "start": 14.31,
+   "end": 14.46
   },
   {
    "i": 50,
    "word": "also",
-   "start": 18.04,
-   "end": 18.47
+   "start": 14.46,
+   "end": 14.88
   },
   {
    "i": 51,
    "word": "calm",
-   "start": 18.47,
-   "end": 18.81
+   "start": 14.88,
+   "end": 15.2
   },
   {
    "i": 52,
    "word": "the",
-   "start": 18.81,
-   "end": 18.89
+   "start": 15.2,
+   "end": 15.27
   },
   {
    "i": 53,
    "word": "nerve",
-   "start": 18.89,
-   "end": 19.37
+   "start": 15.27,
+   "end": 15.7
   },
   {
    "i": 54,
    "word": "running",
-   "start": 19.37,
-   "end": 19.64
+   "start": 15.7,
+   "end": 15.94
   },
   {
    "i": 55,
    "word": "down",
-   "start": 19.64,
-   "end": 19.89
+   "start": 15.94,
+   "end": 16.16
   },
   {
    "i": 56,
    "word": "to",
-   "start": 19.89,
-   "end": 20.01
+   "start": 16.16,
+   "end": 16.22
   },
   {
    "i": 57,
    "word": "your",
-   "start": 20.01,
-   "end": 20.13
+   "start": 16.22,
+   "end": 16.35
   },
   {
    "i": 58,
    "word": "heart.",
-   "start": 20.13,
-   "end": 20.65
+   "start": 16.35,
+   "end": 16.76
   },
   {
    "i": 59,
    "word": "Scientists",
-   "start": 20.98,
-   "end": 21.61
+   "start": 17.03,
+   "end": 17.54
   },
   {
    "i": 60,
    "word": "are",
-   "start": 21.61,
-   "end": 21.74
+   "start": 17.54,
+   "end": 17.65
   },
   {
    "i": 61,
    "word": "still",
-   "start": 21.74,
-   "end": 22.14
+   "start": 17.65,
+   "end": 17.87
   },
   {
    "i": 62,
    "word": "working",
-   "start": 22.14,
-   "end": 22.48
+   "start": 17.87,
+   "end": 18.19
   },
   {
    "i": 63,
    "word": "that",
-   "start": 22.48,
-   "end": 22.65
+   "start": 18.19,
+   "end": 18.37
   },
   {
    "i": 64,
    "word": "part",
-   "start": 22.65,
-   "end": 22.89
+   "start": 18.37,
+   "end": 18.6
   },
   {
    "i": 65,
    "word": "out.",
-   "start": 22.89,
-   "end": 23.21
+   "start": 18.6,
+   "end": 18.86
   },
   {
    "i": 66,
    "word": "In",
-   "start": 23.68,
-   "end": 23.87
+   "start": 19.25,
+   "end": 19.35
   },
   {
    "i": 67,
    "word": "one",
-   "start": 23.87,
-   "end": 24.09
+   "start": 19.35,
+   "end": 19.57
   },
   {
    "i": 68,
    "word": "trial,",
-   "start": 24.09,
-   "end": 24.71
+   "start": 19.57,
+   "end": 19.97
   },
   {
    "i": 69,
    "word": "people",
-   "start": 24.71,
-   "end": 25.04
+   "start": 19.97,
+   "end": 20.34
   },
   {
    "i": 70,
    "word": "practiced",
-   "start": 25.04,
-   "end": 25.59
+   "start": 20.34,
+   "end": 20.83
   },
   {
    "i": 71,
    "word": "this",
-   "start": 25.59,
-   "end": 25.78
+   "start": 20.83,
+   "end": 20.99
   },
   {
    "i": 72,
    "word": "sigh",
-   "start": 25.78,
-   "end": 26.11
+   "start": 20.99,
+   "end": 21.3
   },
   {
    "i": 73,
    "word": "for",
-   "start": 26.11,
-   "end": 26.28
+   "start": 21.3,
+   "end": 21.43
   },
   {
    "i": 74,
    "word": "just",
-   "start": 26.28,
-   "end": 26.58
+   "start": 21.43,
+   "end": 21.64
   },
   {
    "i": 75,
    "word": "five",
-   "start": 26.58,
-   "end": 27.02
+   "start": 21.64,
+   "end": 22.03
   },
   {
    "i": 76,
    "word": "minutes",
-   "start": 27.02,
-   "end": 27.35
+   "start": 22.03,
+   "end": 22.33
   },
   {
    "i": 77,
    "word": "a",
-   "start": 27.35,
-   "end": 27.4
+   "start": 22.33,
+   "end": 22.37
   },
   {
    "i": 78,
    "word": "day",
-   "start": 27.4,
-   "end": 27.72
+   "start": 22.37,
+   "end": 22.69
   },
   {
    "i": 79,
    "word": "at",
-   "start": 27.72,
-   "end": 27.88
+   "start": 22.69,
+   "end": 22.77
   },
   {
    "i": 80,
    "word": "home.",
-   "start": 27.88,
-   "end": 28.31
+   "start": 22.77,
+   "end": 23.05
   },
   {
    "i": 81,
    "word": "Over",
-   "start": 28.67,
-   "end": 28.91
+   "start": 23.43,
+   "end": 23.62
   },
   {
    "i": 82,
    "word": "one",
-   "start": 28.91,
-   "end": 29.24
+   "start": 23.62,
+   "end": 23.89
   },
   {
    "i": 83,
    "word": "month,",
-   "start": 29.24,
-   "end": 29.72
+   "start": 23.89,
+   "end": 24.22
   },
   {
    "i": 84,
    "word": "their",
-   "start": 29.72,
-   "end": 30.04
+   "start": 24.33,
+   "end": 24.5
   },
   {
    "i": 85,
    "word": "mood",
-   "start": 30.04,
-   "end": 30.43
+   "start": 24.5,
+   "end": 24.84
   },
   {
    "i": 86,
    "word": "rose",
-   "start": 30.43,
-   "end": 30.76
+   "start": 24.84,
+   "end": 25.15
   },
   {
    "i": 87,
    "word": "more",
-   "start": 30.76,
-   "end": 31.19
+   "start": 25.15,
+   "end": 25.53
   },
   {
    "i": 88,
    "word": "than",
-   "start": 31.19,
-   "end": 31.39
+   "start": 25.53,
+   "end": 25.68
   },
   {
    "i": 89,
    "word": "with",
-   "start": 31.39,
-   "end": 31.55
+   "start": 25.68,
+   "end": 25.78
   },
   {
    "i": 90,
    "word": "meditation.",
-   "start": 31.55,
-   "end": 32.34
+   "start": 25.78,
+   "end": 26.46
   },
   {
    "i": 91,
    "word": "So",
-   "start": 32.75,
-   "end": 33.23
+   "start": 26.85,
+   "end": 27.21
   },
   {
    "i": 92,
    "word": "on",
-   "start": 33.23,
-   "end": 33.4
+   "start": 27.21,
+   "end": 27.33
   },
   {
    "i": 93,
    "word": "a",
-   "start": 33.4,
-   "end": 33.43
+   "start": 27.33,
+   "end": 27.36
   },
   {
    "i": 94,
    "word": "rough",
-   "start": 33.43,
-   "end": 33.72
+   "start": 27.36,
+   "end": 27.64
   },
   {
    "i": 95,
    "word": "day,",
-   "start": 33.72,
-   "end": 34.09
+   "start": 27.64,
+   "end": 27.98
   },
   {
    "i": 96,
    "word": "calm",
-   "start": 34.37,
-   "end": 34.9
+   "start": 28.14,
+   "end": 28.67
   },
   {
    "i": 97,
    "word": "may",
-   "start": 34.9,
-   "end": 35.06
+   "start": 28.67,
+   "end": 28.82
   },
   {
    "i": 98,
    "word": "be",
-   "start": 35.06,
-   "end": 35.22
+   "start": 28.82,
+   "end": 28.96
   },
   {
    "i": 99,
    "word": "one",
-   "start": 35.22,
-   "end": 35.62
+   "start": 28.96,
+   "end": 29.29
   },
   {
    "i": 100,
    "word": "sigh",
-   "start": 35.62,
-   "end": 35.98
+   "start": 29.29,
+   "end": 29.62
   },
   {
    "i": 101,
    "word": "away.",
-   "start": 35.98,
-   "end": 36.48
+   "start": 29.62,
+   "end": 30.08
   },
   {
    "i": 102,
    "word": "That",
-   "start": 36.92,
-   "end": 37.14
+   "start": 30.47,
+   "end": 30.64
   },
   {
    "i": 103,
    "word": "sigh",
-   "start": 37.14,
-   "end": 37.51
+   "start": 30.64,
+   "end": 31.02
   },
   {
    "i": 104,
    "word": "isn't",
-   "start": 37.51,
-   "end": 38.01
+   "start": 31.02,
+   "end": 31.32
   },
   {
    "i": 105,
    "word": "just",
-   "start": 38.01,
-   "end": 38.34
+   "start": 31.32,
+   "end": 31.6
   },
   {
    "i": 106,
    "word": "air.",
-   "start": 38.34,
-   "end": 38.75
+   "start": 31.6,
+   "end": 32.02
   },
   {
    "i": 107,
    "word": "It's",
-   "start": 39.05,
-   "end": 39.25
+   "start": 32.22,
+   "end": 32.33
   },
   {
    "i": 108,
    "word": "your",
-   "start": 39.25,
-   "end": 39.42
+   "start": 32.33,
+   "end": 32.48
   },
   {
    "i": 109,
    "word": "reset",
-   "start": 39.42,
-   "end": 39.89
+   "start": 32.48,
+   "end": 32.97
   },
   {
    "i": 110,
    "word": "button.",
-   "start": 39.89,
-   "end": 40.37
+   "start": 32.97,
+   "end": 33.39
   },
   {
    "i": 111,
    "word": "Save",
-   "start": 40.77,
-   "end": 41.02
+   "start": 33.76,
+   "end": 33.94
   },
   {
    "i": 112,
    "word": "this",
-   "start": 41.02,
-   "end": 41.25
+   "start": 33.94,
+   "end": 34.12
   },
   {
    "i": 113,
    "word": "for",
-   "start": 41.25,
-   "end": 41.4
+   "start": 34.12,
+   "end": 34.28
   },
   {
    "i": 114,
    "word": "tonight.",
-   "start": 41.4,
-   "end": 42.11
+   "start": 34.28,
+   "end": 34.85
   }
  ],
  "scenes": [
   {
    "scene": 1,
    "start": 0.0,
-   "end": 4.55,
-   "seconds": 4.55,
+   "end": 3.65,
+   "seconds": 3.65,
    "voice": "Don't breathe out yet. Take a second breath in on top of the first,"
   },
   {
    "scene": 2,
-   "start": 4.55,
-   "end": 10.51,
-   "seconds": 5.96,
+   "start": 3.65,
+   "end": 8.39,
+   "seconds": 4.74,
    "voice": "then sigh it out slowly, and repeat for five minutes to help your stress fade."
   },
   {
    "scene": 3,
-   "start": 10.51,
-   "end": 13.77,
-   "seconds": 3.26,
+   "start": 8.39,
+   "end": 10.97,
+   "seconds": 2.58,
    "voice": "That second breath opens tiny air sacs,"
   },
   {
    "scene": 4,
-   "start": 13.77,
-   "end": 16.55,
-   "seconds": 2.78,
+   "start": 10.97,
+   "end": 13.28,
+   "seconds": 2.31,
    "voice": "so your lungs can clear out more stale air."
   },
   {
    "scene": 5,
-   "start": 16.55,
-   "end": 20.81,
-   "seconds": 4.26,
+   "start": 13.28,
+   "end": 16.9,
+   "seconds": 3.62,
    "voice": "The long exhale may also calm the nerve running down to your heart."
   },
   {
    "scene": 6,
-   "start": 20.81,
-   "end": 23.45,
-   "seconds": 2.64,
+   "start": 16.9,
+   "end": 19.05,
+   "seconds": 2.15,
    "voice": "Scientists are still working that part out."
   },
   {
    "scene": 7,
-   "start": 23.45,
-   "end": 24.71,
-   "seconds": 1.26,
+   "start": 19.05,
+   "end": 19.97,
+   "seconds": 0.92,
    "voice": "In one trial,"
   },
   {
    "scene": 8,
-   "start": 24.71,
-   "end": 28.49,
-   "seconds": 3.78,
+   "start": 19.97,
+   "end": 23.24,
+   "seconds": 3.27,
    "voice": "people practiced this sigh for just five minutes a day at home."
   },
   {
    "scene": 9,
-   "start": 28.49,
-   "end": 32.55,
-   "seconds": 4.06,
+   "start": 23.24,
+   "end": 26.66,
+   "seconds": 3.42,
    "voice": "Over one month, their mood rose more than with meditation."
   },
   {
    "scene": 10,
-   "start": 32.55,
-   "end": 36.7,
-   "seconds": 4.15,
+   "start": 26.66,
+   "end": 30.27,
+   "seconds": 3.61,
    "voice": "So on a rough day, calm may be one sigh away."
   },
   {
    "scene": 11,
-   "start": 36.7,
-   "end": 37.51,
-   "seconds": 0.81,
+   "start": 30.27,
+   "end": 31.02,
+   "seconds": 0.75,
    "voice": "That sigh"
   },
   {
    "scene": 12,
-   "start": 37.51,
-   "end": 40.57,
-   "seconds": 3.06,
+   "start": 31.02,
+   "end": 33.58,
+   "seconds": 2.56,
    "voice": "isn't just air. It's your reset button."
   },
   {
    "scene": 13,
-   "start": 40.57,
-   "end": 42.11,
-   "seconds": 1.54,
+   "start": 33.58,
+   "end": 34.85,
+   "seconds": 1.27,
    "voice": "Save this for tonight."
   }
  ]

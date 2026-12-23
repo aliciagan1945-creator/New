@@ -34,11 +34,11 @@ struct Mask { int x0=0,y0=0,x1=0,y1=0; vector<float> v; float at(int x,int y)con
 using Draw=std::function<void(cairo_t*)>; using Paint=std::function<C(float,float)>;
 struct Turn{float cx=0,cy=0,a=0,dx=0;P at(float x,float y)const{float c=cosf(a),s=sinf(a);x+=dx-cx;y-=cy;return{cx+c*x-s*y,cy+s*x+c*y};}void set(cairo_t*k)const{cairo_translate(k,cx,cy);cairo_rotate(k,a);cairo_translate(k,dx-cx,-cy);}} turn;
 inline Mask shape(const Draw&d){                      // coverage of whatever d draws
-  static cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_A8,W,H); static cairo_t*c=cairo_create(s);
+  static cairo_surface_t*s=nullptr;static cairo_t*c=nullptr;static int sw=0,sh=0;if(sw!=W||sh!=H){if(s){cairo_destroy(c);cairo_surface_destroy(s);}s=cairo_image_surface_create(CAIRO_FORMAT_A8,W,H);c=cairo_create(s);sw=W;sh=H;}
   cairo_save(c);cairo_set_operator(c,CAIRO_OPERATOR_CLEAR);cairo_paint(c);cairo_restore(c);
   cairo_save(c);cairo_translate(c,-OX,-OY);cairo_scale(c,S,S);turn.set(c);cairo_new_path(c);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);d(c);cairo_restore(c);cairo_surface_flush(s);
   auto*p=cairo_image_surface_get_data(s);int st=cairo_image_surface_get_stride(s);Mask m;m.x0=W;m.y0=H;
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(p[y*st+x]){m.x0=min(m.x0,x);m.x1=max(m.x1,x+1);m.y0=min(m.y0,y);m.y1=max(m.y1,y+1);}
+  for(int y=0;y<H;y++){auto*q=p+y*st;int a=0,b=W;while(a+8<=W&&!*(unsigned long long*)(q+a))a+=8;while(a<W&&!q[a])a++;if(a==W)continue;while(!q[b-1])b--;m.x0=min(m.x0,a);m.x1=max(m.x1,b);m.y0=min(m.y0,y);m.y1=y+1;}
   if(m.x1<=m.x0){m.x0=m.y0=m.x1=m.y1=0;return m;}
   m.v.resize(size_t(m.x1-m.x0)*(m.y1-m.y0));for(int y=m.y0;y<m.y1;y++)for(int x=m.x0;x<m.x1;x++)m.v[size_t(y-m.y0)*(m.x1-m.x0)+x-m.x0]=p[y*st+x]/255.f;
   return m;
@@ -102,4 +102,5 @@ struct Font{FT_Library l;FT_Face f;Font(const char*p){if(FT_Init_FreeType(&l)||F
 };
 
 // faint mirror image of obj on a glossy table; y0 = where the object touches the table
-inline void reflect(const Mask&obj,float y0,float a,float len,const Mask&on){int Y=y0*S-OY;vector<C> src=img;for(int y=Y-int(3*S);y<min(H,Y+int(len*S));y++)for(int x=max(3,obj.x0);x<min(W-3,obj.x1);x++){if(obj.at(x,y)>.5f)continue;int m=2*Y-y;C c{0,0,0};float w=0;for(int j=-4;j<=4;j+=2)for(int i=-3;i<=3;i+=3){int yy=m+j*int(S)/2;if(yy<0||yy>=H)continue;float k=obj.at(x+i,yy);C q=src[size_t(yy)*W+x+i];c={c.r+q.r*k,c.g+q.g*k,c.b+q.b*k};w+=k;}if(w<=0)continue;c=mul(c,1/w);float k=a*w/15*(1-ss(0,len,(y-Y)/S))*on.at(x,y);C&d=img[size_t(y)*W+x];d=mix(d,c,cl(k));}}
+bool MIRROR=true;
+inline void reflect(const Mask&obj,float y0,float a,float len,const Mask&on){if(!MIRROR)return;int Y=y0*S-OY;vector<C> src=img;for(int y=Y-int(3*S);y<min(H,Y+int(len*S));y++)for(int x=max(3,obj.x0);x<min(W-3,obj.x1);x++){if(obj.at(x,y)>.5f)continue;int m=2*Y-y;C c{0,0,0};float w=0;for(int j=-4;j<=4;j+=2)for(int i=-3;i<=3;i+=3){int yy=m+j*int(S)/2;if(yy<0||yy>=H)continue;float k=obj.at(x+i,yy);C q=src[size_t(yy)*W+x+i];c={c.r+q.r*k,c.g+q.g*k,c.b+q.b*k};w+=k;}if(w<=0)continue;c=mul(c,1/w);float k=a*w/15*(1-ss(0,len,(y-Y)/S))*on.at(x,y);C&d=img[size_t(y)*W+x];d=mix(d,c,cl(k));}}
