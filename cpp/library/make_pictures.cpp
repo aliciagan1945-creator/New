@@ -27,6 +27,7 @@
 #include "objects/bone_crown.hpp"
 #include "objects/rock.hpp"
 #include "objects/hut.hpp"
+#include "objects/blast.hpp"
 #include "objects/lightning.hpp"
 #include "objects/club.hpp"
 #include "objects/leaf.hpp"
@@ -46,7 +47,7 @@ void place(const std::string&f,Set s,View v,Mood m={}){ if(!m.sky) m.sky=duskSky
 void caveman_episode(const std::string&d){      // everything made for the caveman film
   Caveman man(1); man.face=motion::forPhone(happy()); one(d+"characters/caveman",man); Caveman ch(4); ch.chief=ch.beard=true; ch.hair=hex(0x6b6470); ch.fur=hex(0xc2452f); ch.skin=hex(0xc88458); ch.face=motion::forPhone(angry()); one(d+"characters/caveman_chief",ch); Mammoth mam; one(d+"characters/mammoth",mam,-.45f);
   Logs th(throneLogs()); one(d+"objects/logs",th,.35f); Flame fl(1.3f); one(d+"objects/flame",fl); Puffs pf=smoke(1,7,2,.4f); one(d+"objects/puffs",pf); Steam st(1); one(d+"objects/steam",st); HotdogFork cold; one(d+"objects/hotdog_fork_cold",cold); HotdogFork hot; hot.cooked=1; one(d+"objects/hotdog_fork",hot);
-  BoneCrown bc; one(d+"objects/bone_crown",bc); Rock ro({1,.95f,.95f},1); one(d+"objects/rock",ro); Hut hu; one(d+"objects/hut",hu,.2f); Bolt bo; one(d+"objects/lightning",bo); Club cl; one(d+"objects/club",cl,0,.3f); Leaf le; one(d+"objects/leaf",le); CaveMouth cm; one(d+"objects/cave_mouth",cm);
+  BoneCrown bc; one(d+"objects/bone_crown",bc); Rock ro({1,.95f,.95f},1); one(d+"objects/rock",ro); Hut hu; one(d+"objects/hut",hu,.2f); Bolt bo; one(d+"objects/lightning",bo); Blast bl(1); one(d+"objects/blast",bl); Club cl; one(d+"objects/club",cl,0,.3f); Leaf le; one(d+"objects/leaf",le); CaveMouth cm; one(d+"objects/cave_mouth",cm);
   { Set s; s.add(TallyWall()).at(0); place(d+"objects/tally_wall",s,{{.1f,0,8.6f},{.1f,0,0},.27f}); } { Set s; s.add(Cave()).at(0); Mood m; m.tint={.74f,.64f,.74f}; m.fire={-2.2f,1.5f,.6f}; m.fireR=4.2f; m.h0=9;m.h1=40; place(d+"backgrounds/cave",s,{{0,2.7f,6},{0,2.2f,0},.4f},m); }
   { Set s; s.add(Ground()).at(0); place(d+"backgrounds/ground",s,{{0,2.5f,9},{0,2,0}}); } { Set s; auto&w=s.add(Flood()); w.t=1; w.at(0); place(d+"backgrounds/flood",s,{{0,2.5f,8},{0,1.6f,0}}); } { Set s; Mood m; m.sky=stormSky; place(d+"backgrounds/storm_sky",s,{{0,1.6f,10},{.1f,2.5f,0},.3f},m); } }
 int main(int,char**av){ std::string d=std::string(av[1])+"/";

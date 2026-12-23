@@ -9,7 +9,7 @@ Each character and object has two files with the same name:
 | Folder | Items |
 |---|---|
 | `characters/` | bandana_boy, flying_cow, caveman (seed 0 to 3 = four different looks, `chief = true` = the chief), mammoth |
-| `objects/` | popcorn_bucket, popcorn_piece, barn, tornado, dust_cloud, storm_cloud, hay_bale, plank, roof_sheet, tree, fence, logs (throne, torch, raft), flame, puffs (smoke, explosion, water), steam, hotdog_fork, bone_crown, rock, hut, lightning, club, leaf, tally_wall, cave_mouth |
+| `objects/` | popcorn_bucket, popcorn_piece, barn, tornado, dust_cloud, storm_cloud, hay_bale, plank, roof_sheet, tree, fence, logs (throne, torch, raft), flame, puffs (smoke, explosion, water), steam, hotdog_fork, bone_crown, rock, hut, lightning, blast, club, leaf, tally_wall, cave_mouth |
 | `backgrounds/` | hills, wheat_field, dusk_sky, cave, ground, flood, storm_sky |
 | `scenes/` | farm_tornado: the approved picture, built only from the files above |
 | `core/` | `film.hpp` = fast renderer for moving pictures (free camera, firelight, haze, flash). The rest: shared drawing code and the style numbers from `../../style.md` |
