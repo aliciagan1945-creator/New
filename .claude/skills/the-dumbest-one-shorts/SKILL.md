@@ -32,7 +32,7 @@ Copy the steps into a task list, because one episode is long and may run past th
 
 - The engine is `cpp/library/` in the project repository (read its `README.md`: every character, object and background, and how to place them). The finished example is `episodes/dumbest_man_cavemen/`. The look in numbers is `style.md`.
 - If they are missing, unpack `assets/engine.tar.gz` of this skill into the project folder (only the packaged copy of the skill has it). If that is missing too, ask for the repository.
-- Tools: g++, ffmpeg, node with playwright, python with numpy and opencv (`pip install numpy opencv-python-headless pocketsphinx` in a venv; set `PY` to its python).
+- Tools: g++, ffmpeg, node with playwright, python with numpy and opencv (`pip install numpy opencv-python-headless pocketsphinx fonttools` in a venv; set `PY` to its python).
 - Read the user's saved notes and preferences too. They hold standing wishes about videos, and they win over this file.
 
 ## 1. Story
@@ -89,6 +89,15 @@ scripts/film.sh episodes/<name> join voice.mp3 videos/<name>_draft.mp4
 
 Fix everything `check` reports before the render, since a render costs almost an hour. After joining, take pictures out of the finished MP4 at five or more punch words and compare them with the words, look at the first and last picture (they should match, for the loop), and only then call it finished. After changing one scene, delete only its clip and run `render` again.
 
+When the user sends music or asks for captions (no new render is needed for either):
+
+```bash
+$PY scripts/captions.py episodes/<name> /tmp/caps.ass                         # then join with CAPS=/tmp/caps.ass in front
+scripts/music.sh joined.mp4 voice.mp3 music.mp3 videos/<name>_draft_v2.mp4    # music 17 dB under the voice, last number changes it
+```
+
+Keep the user's music file itself out of a public repository.
+
 Work on the thumbnail while it renders. Give the user a time based on the scenes already done.
 
 ## 8. Thumbnail
@@ -103,7 +112,7 @@ Send in one message:
 - a description, written the way the user's saved notes ask, with a question for the comments and a few hashtags,
 - two or three lines on what to look at, and the one next step.
 
-Say what was checked and what was not. This engine makes no music or sound effects, so say so if there are none.
+Say what was checked and what was not. Say so if there is no music or no sound effects.
 
 ## 10. After approval
 

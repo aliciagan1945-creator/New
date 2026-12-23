@@ -6,6 +6,7 @@
 #   check                       camera never stops? any blank picture?
 #   render                      all scenes, each to its own clip; finished scenes are kept, so it can be stopped and started again
 #   join VOICE OUT.mp4          puts the clips together with the voice, then checks length and clip sizes
+#                               CAPS=file.ass draws captions on it (make the file with captions.py)
 #   clean                       forget the finished clips (after changing scenes)
 # SIZE: H=960 (draft, half size) or H=1920 (full size). Work files go to $WORK (default /tmp/film_<episode>).
 set -e
@@ -25,7 +26,7 @@ sheets) mkdir -p "$W/sheets"; T=($($PY -c "import json;d=json.load(open('$EP/tim
 check) "$W/film" camera 0 $(END) > "$W/camera.txt"; $PY "$HERE/check.py" camera "$W/camera.txt"; "$W/film" scan 0 $(END) 3 > "$W/scan.raw"; $PY "$HERE/check.py" blank "$W/scan.raw";;
 render) cp "$W/film" "$W/film_r"; FR > "$W/list"; while read n a b; do o="$W/clips$H/$n.mkv"; [ -f "$o" ] && continue; "$W/film_r" range $a $b $H </dev/null | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s $((H*9/16))x$H -r 30 -i - -c:v libx264 -preset veryfast -qp 8 -pix_fmt yuv444p "$W/clips$H/t.mkv" && mv "$W/clips$H/t.mkv" "$o"; echo "$(date +%T) scene $n ($a-$b)"; done < "$W/list";;
 join) FR > "$W/list"; : > "$W/j.txt"; while read n a b; do f="$W/clips$H/$n.mkv"; c=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$f" </dev/null || echo 0); [ "$c" = $((b-a)) ] || { echo "scene $n has $c of $((b-a)) pictures: delete $f and render again"; exit 1; }; echo "file '$f'" >> "$W/j.txt"; done < "$W/list"
-  ffmpeg -v error -y -f concat -safe 0 -i "$W/j.txt" -i "$1" -map 0:v -map 1:a -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$2"; ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration -of csv=p=0 "$2";;
+  ffmpeg -v error -y -f concat -safe 0 -i "$W/j.txt" -i "$1" -map 0:v -map 1:a -vf "scale=out_color_matrix=bt709:out_range=tv${CAPS:+,ass=$CAPS:fontsdir=$HERE/../assets}" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$2"; ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration -of csv=p=0 "$2";;
 clean) rm -f "$W/clips$H"/*.mkv; echo "clips forgotten";;
-*) sed -n 2,11p "$0";;
+*) sed -n 2,12p "$0";;
 esac
