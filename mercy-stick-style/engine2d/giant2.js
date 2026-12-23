@@ -146,7 +146,6 @@ function giant(t) {
   g.helmetOff = t >= 19.5; g.bump = sm(seg(t, 19.5, 19.7)); g.blood = sm(seg(t, 19.55, 20.4)); g.dizzy = t >= 19.62 ? 1 : 0;
   g.fall = Math.pow(seg(t, 20.0, 20.8), 2.1);
   if (t < 0.25) g.drop = -10 * (1 - t / 0.25);
-  if (t > DUR - 0.55) { const u = seg(t, DUR - 0.55, DUR); g.fall = 0; g.helmetOff = false; g.bump = 0; g.blood = 0; g.dizzy = 0; g.noClub = false; g.crack = 0; }
   return g;
 }
 
@@ -199,7 +198,6 @@ function proud(t) {
     if (t >= 23.2 && t < 24.0) { const u = seg(t, 23.2, 24.0); st.x = lerp(250, 300, sm(u)); st.walk = u * 4 * Math.PI; st.shF = lerp(2.2, 0.6, sm(u)); st.shB = lerp(2.0, -0.4, sm(u)); }
     if (t >= 24.0) { st.x = 300; st.shF = t > 24.2 && t < 24.5 ? 2.9 : 0.6 + Math.sin(t * 3) * 0.05; st.elF = 0.1; st.shB = -0.4; st.elB = 0.2; if (t > 25.6) { st.shF = 2.6 + Math.sin(t * 9) * 0.25; st.elF = 0.3; } }
   }
-  if (t > DUR - 0.55) { st.x = 150; st.y = G; st.rot = 0; st.shF = 0.55; st.shB = -0.4; st.elF = 0.4; st.elB = 1.9; st.prop = true; st.broken = false; st.sword = 1.15; st.walk = undefined; k.expr = 'smug'; }
   return { k, st };
 }
 function G2Hand(t) { return drawGiantPos(t).handL; }
@@ -243,11 +241,10 @@ function afraid(t) {
     if (t >= 23.2 && t < 24.0) { const v = seg(t, 23.2, 24.0); st.x = lerp(330, 420, sm(v)); st.face = lerp(-1, -1, v); st.walk = v * 4 * Math.PI; st.shF = lerp(2.2, 0.6, sm(v)); st.shB = lerp(2.0, 0.4, sm(v)); }
     if (t >= 24.0) { st.x = 420; st.shF = t > 24.2 && t < 24.5 ? 2.9 : 0.8 + Math.sin(t * 3 + 2) * 0.05; st.elF = t > 24.2 && t < 24.5 ? 0.1 : 1.6; st.shB = 0.6; st.elB = 1.8; if (t > 25.6) { st.shF = 2.6 + Math.sin(t * 9 + 1) * 0.25; st.elF = 0.3; } }
   }
-  if (t > DUR - 0.55) { st.x = 600; st.face = -1; st.rot = 0; st.hide = 1; st.y = G + 70; st.shF = 2.9; st.elF = 1.6; st.shB = 2.7; st.elB = 1.6; st.lean = 0.03; st.walk = undefined; k.expr = 'worried'; }
   return { k, st };
 }
 function jesus(t) {
-  const st = { x: 760, y: G, face: -1, shF: 0.6, elF: 0.3, shB: -0.6, elB: -0.3, tilt: 0.02, vis: t >= 15.9 && t < DUR - 0.55, lean: 0 };
+  const st = { x: 760, y: G, face: -1, shF: 0.6, elF: 0.3, shB: -0.6, elB: -0.3, tilt: 0.02, vis: t >= 15.9, lean: 0 };
   if (t < 16.2) { const u = seg(t, 15.9, 16.2); st.x = lerp(780, 300, easeOut(u)); st.lean = 0.25 * (1 - u); st.walk = u * 6 * Math.PI; }
   if (t >= 16.2) { st.x = 300; st.face = 1; st.shF = lerp(0.6, 2.75, easeOut(seg(t, 16.15, 16.3))); st.elF = -0.2; }
   if (t >= 16.6) { st.shF = lerp(2.75, 1.0, sm(seg(t, 16.6, 17.0))); st.elF = 0.2; }
@@ -307,7 +304,7 @@ const CAM = [ // [t, zoom, fx, fy, ease] — fx/fy = world point at screen (360,
   [13.5, 1.4, 520, 760, 'h'], [14.0, 1.4, 500, 740], [14.05, 1.15, 380, 700, 'h'], [14.9, 1.1, 340, 720],
   [15.0, 1.15, 380, 660, 'h'], [15.9, 1.32, 330, 700], [16.2, 1.2, 320, 720, 'o'], [17.2, 1.08, 340, 720],
   [17.2, 1.2, 300, 740, 'h'], [18.4, 1.2, 280, 740], [18.55, 1.35, 230, 780, 'h'], [19.28, 1.4, 240, 770], [19.4, 1.5, 420, 540, 'o'], [19.9, 1.45, 430, 560], [20.4, 1.0, 400, 700, 'o'],
-  [21.0, 1.0, 360, 700], [21.0, 1.25, 280, 760, 'h'], [23.2, 1.2, 290, 760], [24.0, 1.1, 360, 740], [27.4, 1.18, 360, 730], [28.0, 1.45, 420, 640, 'o'],
+  [21.0, 1.0, 360, 700], [21.0, 1.25, 280, 760, 'h'], [23.2, 1.2, 290, 760], [24.0, 1.1, 360, 740], [28.0, 1.16, 360, 732],
 ];
 function camAt(t) {
   let k0 = CAM[0], k1 = CAM[0];
@@ -349,7 +346,7 @@ function shockRing(c, x, y, age, s = 1, col = '255,236,170') { if (age < 0 || ag
 function swish(c, pts, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.lineCap = 'round'; c.strokeStyle = '#ffffff'; for (let i = 0; i < 3; i++) { c.lineWidth = 10 - i * 3; c.beginPath(); c.moveTo(...pts[0]); c.quadraticCurveTo(...pts[1], ...pts[2]); c.stroke(); } c.restore(); }
 function rock(c, t) { // AFRAID's boulder: smashed at 5.45
   const x = 600, y = G + 6;
-  if (t >= 5.45 && t < DUR - 0.55) return;
+  if (t >= 5.45) return;
   ink(c, P([['M', x - 70, y], ['C', x - 78, y - 60, x - 40, y - 104, x + 4, y - 102], ['C', x + 52, y - 100, x + 80, y - 60, x + 74, y], ['Q', x, y + 10, x - 70, y], ['Z']]), { fill: '#7a7680', shade: '#5a5662', shadeFn: (q) => { q.beginPath(); q.ellipse(x - 54, y - 40, 24, 50, 0, 0, Math.PI * 2); q.fill(); }, line: 3, detail: (q) => { lines(q, [[[x - 30, y - 84], [x + 10, y - 96, x + 44, y - 80]], [[x + 20, y - 40], [x + 30, y - 20]]], '#a8a4b0', 2.2); } });
 }
 function projectile(c, t, t0, t1, a, b, h, r = 7, glowy = false, spin = 0) { if (t < t0 || t > t1) return; const u = seg(t, t0, t1), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * h;
@@ -369,10 +366,10 @@ function laughText(c, t, x, y, t0, t1) { if (t < t0 || t > t1) return; const R =
 
 // ---------------------------------------------------------------- HUD — TRIES counters + K.O. payoff
 const TRIES = { p: [2.75, 9.05, 10.75, 12.5, 13.4, 14.45], a: [5.45, 10.75, 12.5, 13.95] };
-const triesAt = (t, key) => (t > DUR - 0.55 ? 0 : TRIES[key].filter((x) => t >= x).length);
+const triesAt = (t, key) => TRIES[key].filter((x) => t >= x).length;
 function hud(c, t) {
   const lanes = [{ key: 'p', label: 'PROUD', x: 178, color: '#8fe6a8' }, { key: 'a', label: 'AFRAID', x: 548, color: '#ffd46a' }];
-  if (t >= 16.4 && t < DUR - 0.55) lanes.splice(1, 0, { key: 'j', label: 'JESUS', x: 362, color: '#fdf8e0', pop: t - 16.4 });
+  if (t >= 16.4) lanes.splice(1, 0, { key: 'j', label: 'JESUS', x: 362, color: '#fdf8e0', pop: t - 16.4 });
   c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   for (const L of lanes) {
     c.save(); const lp = L.pop !== undefined ? (L.pop < 0.2 ? lerp(0.2, 1.15, easeOut(L.pop / 0.2)) : lerp(1.15, 1, sm(seg(L.pop, 0.2, 0.32)))) : 1;
@@ -399,12 +396,8 @@ function koSlam(c, t) { const age = t - 19.55; if (age < 0 || age > 1.6) return;
   c.font = '900 120px Barlow'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 16; c.strokeStyle = '#140a04'; c.strokeText('K.O.', 0, 6); c.fillStyle = '#ffffff'; c.fillText('K.O.', 0, 6);
   c.restore(); }
 function ctaOverlay(c, t) {
-  const a = sm(seg(t, 25.5, 25.8)) * (1 - sm(seg(t, 27.4, 27.6))); if (a <= 0) return;
+  const a = sm(seg(t, 25.5, 25.8)) * 1; if (a <= 0) return;
   const bounce = Math.abs(Math.sin((t - 25.5) * 6)) * 14, pulse = 1 + 0.06 * Math.sin((t - 25.5) * 12), pop = t < 25.8 ? lerp(0.3, 1.1, easeOut(seg(t, 25.5, 25.72))) : 1;
-  c.save(); c.globalAlpha = a; c.translate(360, 572); c.scale(pop * pulse, pop * pulse);
-  ink(c, P([['M', -190, -46], ['Q', -190, -66, -170, -66], ['L', 170, -66], ['Q', 190, -66, 190, -46], ['L', 190, 22], ['Q', 190, 42, 170, 42], ['L', -40, 42], ['L', -66, 70], ['L', -62, 42], ['L', -170, 42], ['Q', -190, 42, -190, 22], ['Z']]), { fill: '#ffffff', line: 5 });
-  c.font = '900 38px Barlow'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#1a0d08'; c.fillText('MY GIANT IS ...', 0, -10);
-  c.restore();
   c.save(); c.globalAlpha = a; c.translate(640, 1020 + bounce); ink(c, P([['M', -14, -70], ['L', 14, -70], ['L', 14, -20], ['L', 34, -20], ['L', 0, 16], ['L', -34, -20], ['L', -14, -20], ['Z']]), { fill: '#ffd367', line: 4 }); c.restore();
 }
 function grade(c, gold) {
@@ -417,7 +410,7 @@ function motes(c, t, gold) { const R = rng(55); c.save(); c.globalCompositeOpera
 let FRAME0 = null;
 function person(o, clipY) { const { k, st } = o; c.save(); if (clipY) { c.beginPath(); c.rect(-100, -100, W + 200, clipY + 100); c.clip(); } if (!st.rot) drawChar(c, k, st); else { c.translate(st.x, st.y); c.rotate(st.rot); drawChar(c, k, { ...st, x: 0, y: 0 }); } c.restore(); }
 function drawWorld(t) {
-  const gold = t > DUR - 0.55 ? 0 : sm(seg(t, 16.35, 17.3)), [sx, sy] = shakeAt(t), [z, fx, fy] = camAt(t);
+  const gold = sm(seg(t, 16.35, 17.3)), [sx, sy] = shakeAt(t), [z, fx, fy] = camAt(t);
   const tx = 360 - fx * z + sx, ty = 700 - fy * z + sy;
   c.setTransform(S * z, 0, 0, S * z, S * tx, S * ty);
   c.drawImage(VAL_D, -40, -40, W + 80, H + 80); if (gold > 0) { c.globalAlpha = gold; c.drawImage(VAL_G, -40, -40, W + 80, H + 80); c.globalAlpha = 1; }
@@ -478,7 +471,7 @@ function drawWorld(t) {
   if (t > 15.5 && t < 16.4) { const a = sm(seg(t, 15.5, 15.8)) * (1 - sm(seg(t, 16.3, 16.4))) * 0.55; const v = c.createRadialGradient(330, 760, 200, 330, 760, 700); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`); c.fillStyle = v; c.fillRect(-200, -200, W + 400, H + 400); }
 }
 function renderFrame(f, fmt = 'png', q = 0.95) {
-  const t = (f % (DUR * FPS)) / FPS, gold = t > DUR - 0.55 ? 0 : sm(seg(t, 16.35, 17.3));
+  const t = (f % (DUR * FPS)) / FPS, gold = sm(seg(t, 16.35, 17.3));
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W * S, H * S);
   drawWorld(t);
   c.setTransform(S, 0, 0, S, 0, 0); grade(c, gold);
@@ -488,7 +481,6 @@ function renderFrame(f, fmt = 'png', q = 0.95) {
   c.setTransform(1, 0, 0, 1, 0, 0);
   const [ci, ca, cb] = cardLayer(t, CARDS);
   if (ca > 0) { c.save(); c.globalAlpha = ca; if (cb > 0.01) c.filter = `blur(${cb * 10 * S}px)`; c.drawImage(CARD_IMG[ci], 0, 0); c.restore(); }
-  if (FRAME0 && t > DUR - 0.3) { c.globalAlpha = sm(seg(t, DUR - 0.3, DUR)); c.drawImage(FRAME0, 0, 0); c.globalAlpha = 1; }
   return fmt === 'none' ? '' : out.toDataURL(fmt === 'jpeg' ? 'image/jpeg' : 'image/png', q);
 }
 window.renderFrame = renderFrame;
