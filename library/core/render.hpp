@@ -8,12 +8,10 @@
 #include <OpenImageDenoise/oidn.hpp>
 #include <cstdio>
 #include <omp.h>
-struct Xf{V3 x{1,0,0},y{0,1,0},z{0,0,1},t{0,0,0};V3 vec(V3 a)const{return x*a.x+y*a.y+z*a.z;}V3 pt(V3 a)const{return vec(a)+t;}};
-inline Xf xf(V3 pos,float s,float yaw){return {rotY(V3(s,0,0),yaw),V3(0,s,0),rotY(V3(0,0,s),yaw),pos};}
 struct Obj{const Mesh*m;Xf x;V3 tint{1,1,1};int id;};
-struct World{ RTCDevice dev;RTCScene top;std::vector<Obj> obj;std::vector<std::pair<const Mesh*,RTCScene>> bl;Sky sky;V3 sun=norm(V3(-.40f,.52f,.80f));V3 sunC=V3(3.5f,3.2f,2.75f);float skyK=.95f;bool cutout=false; /* cutout: no sky behind the object, for transparent pictures */std::function<V3(float,float)> waterN;
+struct World{ RTCDevice dev;RTCScene top;std::vector<Obj> obj;std::vector<std::pair<const Mesh*,RTCScene>> bl;Sky sky;V3 sun=norm(V3(-.40f,.52f,.80f));V3 sunC=V3(3.5f,3.2f,2.75f);float skyK=.95f;bool fast=false,cutout=false; /* cutout: no sky behind the object, for transparent pictures */std::function<V3(float,float)> waterN;
   World(){dev=rtcNewDevice(nullptr);top=rtcNewScene(dev);}
-  RTCScene blas(const Mesh*m){for(auto&b:bl)if(b.first==m)return b.second;RTCScene s=rtcNewScene(dev);RTCGeometry g=rtcNewGeometry(dev,RTC_GEOMETRY_TYPE_TRIANGLE);float*v=(float*)rtcSetNewGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,12,m->p.size());memcpy(v,m->p.data(),m->p.size()*12);uint32_t*i=(uint32_t*)rtcSetNewGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,12,m->f.size());memcpy(i,m->f.data(),m->f.size()*12);rtcCommitGeometry(g);rtcAttachGeometry(s,g);rtcReleaseGeometry(g);rtcCommitScene(s);bl.push_back({m,s});return s;}
+  RTCScene blas(const Mesh*m){for(auto&b:bl)if(b.first==m)return b.second;RTCScene s=rtcNewScene(dev);if(fast)rtcSetSceneBuildQuality(s,RTC_BUILD_QUALITY_LOW);RTCGeometry g=rtcNewGeometry(dev,RTC_GEOMETRY_TYPE_TRIANGLE);float*v=(float*)rtcSetNewGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,12,m->p.size());memcpy(v,m->p.data(),m->p.size()*12);uint32_t*i=(uint32_t*)rtcSetNewGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,12,m->f.size());memcpy(i,m->f.data(),m->f.size()*12);rtcCommitGeometry(g);rtcAttachGeometry(s,g);rtcReleaseGeometry(g);rtcCommitScene(s);bl.push_back({m,s});return s;}
   void add(const Mesh&m,Xf x,V3 tint,int id){RTCGeometry g=rtcNewGeometry(dev,RTC_GEOMETRY_TYPE_INSTANCE);rtcSetGeometryInstancedScene(g,blas(&m));rtcSetGeometryTimeStepCount(g,1);float t[12]={x.x.x,x.x.y,x.x.z,x.y.x,x.y.y,x.y.z,x.z.x,x.z.y,x.z.z,x.t.x,x.t.y,x.t.z};rtcSetGeometryTransform(g,0,RTC_FORMAT_FLOAT3X4_COLUMN_MAJOR,t);rtcCommitGeometry(g);rtcAttachGeometryByID(top,g,obj.size());rtcReleaseGeometry(g);obj.push_back({&m,x,tint,id});}
   void commit(){rtcCommitScene(top);}
   struct Hit{float t;V3 p,n,ng,c;float r;int mat,id;};

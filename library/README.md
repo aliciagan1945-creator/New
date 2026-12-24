@@ -29,6 +29,27 @@ Everything in the approved picture `animal_shorts/croc_lake.png`, split up. One 
 | Leader line | `objects/leader_line.hpp` | no, 2D |
 | Caption | `objects/caption.hpp` | no, 2D |
 
+## Added for "What If You Actually Built A Dragon?"
+
+These have C++ files only (no clear-background picture or 3D model file yet). The film that uses them: `animal_shorts/cpp/dragon/`.
+
+| Item | C++ file |
+|---|---|
+| Komodo dragon (moves: face, walk, fly; clean or sooty) | `characters/komodo_dragon.hpp` |
+| Real dragon (horns, back blades, belly plates; clean or sooty) | `characters/real_dragon.hpp` |
+| Bombardier beetle | `characters/bombardier_beetle.hpp` |
+| Electric eel | `characters/electric_eel.hpp` |
+| Quetzalcoatlus | `characters/quetzalcoatlus.hpp` |
+| Giraffe | `characters/giraffe.hpp` |
+| T-rex | `characters/tyrannosaurus.hpp` |
+| Chicken wings and giant skin wings | `characters/dragon_wings.hpp` |
+| Classroom and blackboard, school desk, floor lamp, shoes | `objects/classroom.hpp`, `school_desk.hpp`, `floor_lamp.hpp`, `shoes.hpp` |
+| Fishbone, coconut, candle, nest, palm, volcano | `objects/fishbone.hpp`, `coconut.hpp`, `candle.hpp`, `nest.hpp`, `palm.hpp`, `volcano.hpp` |
+| Fridge, car, ruler | `objects/fridge.hpp`, `car.hpp`, `ruler.hpp` |
+| Beach, sea, plain, cliff | `objects/land.hpp` |
+
+New shared tools: `core/sculpt.hpp` (sculpt a creature and give it joints), `core/solids.hpp` (smooth building pieces), `core/film.hpp` (moving pictures: camera, x-ray look, fire, smoke).
+
 `core/` holds the shared tools: maths, building shapes, plants, renderer, 2D drawing, model export.
 
 - Redraw the library: `library/build.sh` (one 3D item: `library/build.sh windmill`).
