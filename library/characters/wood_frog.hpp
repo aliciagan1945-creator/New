@@ -1,0 +1,22 @@
+// Wood frog: tan body, dark robber mask. frost 0..1 covers it with ice. Head at -x, about 1 unit long, sits at y=0.
+#pragma once
+#include "../core/sculpt.hpp"
+namespace frog{
+inline Rig build(float frost,float cell=.0085f){Rig g;g.bone("body","",{.10f,.24f,0});g.bone("head","body",{-.16f,.34f,0});g.bones2("eye","head",{-.27f,.445f,.125f},false);g.bones2("lid","head",{-.27f,.445f,.125f},false);
+  g.cone("body",{-.05f,.30f,0},{.30f,.17f,0},.205f,.135f,.12f,0,V3(1,.86f,1.02f));g.cone("head",{-.17f,.345f,0},{-.36f,.305f,0},.170f,.085f,.10f,0,V3(1,.74f,1.12f));g.pair("head",{-.25f,.425f,.105f},{-.27f,.430f,.112f},.062f,.056f,.05f);
+  for(int s=1;s>=-1;s-=2){auto z=[&](V3 a){return V3(a.x,a.y,a.z*s);};g.cone("body",z({.30f,.17f,.10f}),z({-.02f,.15f,.31f}),.085f,.068f,.06f);g.cone("body",z({-.02f,.15f,.31f}),z({.36f,.05f,.27f}),.060f,.032f,.03f);g.cone("body",z({.36f,.045f,.27f}),z({.10f,.025f,.37f}),.030f,.022f,.02f);for(int k=-1;k<=1;k++)g.cone("body",z({.10f,.022f,.37f}),z({-.10f-.02f*(k==0),.013f,.38f+.075f*k}),.018f,.009f,.02f,1);
+    g.cone("body",z({-.12f,.22f,.15f}),z({-.10f,.10f,.27f}),.052f,.036f,.05f);g.cone("body",z({-.10f,.10f,.27f}),z({-.21f,.03f,.25f}),.034f,.024f,.03f);for(int k=-1;k<=1;k++)g.cone("body",z({-.21f,.025f,.25f}),z({-.30f+.02f*std::abs(k),.012f,.25f+.05f*k}),.017f,.009f,.015f,1);}g.soft=.04f;
+  g.disp=[=](V3 p,int){float r=std::exp(-std::pow((std::fabs(p.z)-.115f)/.012f,2.f))*sstep(-.15f,-.05f,p.x)*(p.y>.22f);Wor w=worley(p*34.f,.9f);return .008f*r+.0022f*sstep(.5f,.1f,w.f1)+frost*.004f*fbm(p*50.f,3);};
+  g.colour=[=](V3 p,V3 n,int,V3&c,float&r){float k=.5f+.5f*fbm(p*7.f,4);c=mix(hex(0x7c4e2a),hex(0xc08a54),k);c=mix(c,hex(0xefe4cc),sstep(-.15f,-.65f,n.y)+sstep(.13f,.07f,p.y)*(std::fabs(p.z)<.12f));float rg=std::exp(-std::pow((std::fabs(p.z)-.115f)/.014f,2.f))*sstep(-.15f,-.05f,p.x)*(p.y>.22f);c=mix(c,hex(0xe0b070),rg*.7f);
+    float y0=.405f+.35f*(p.x+.27f);float m=sstep(-.40f,-.36f,p.x)*sstep(-.02f,-.08f,p.x)*sstep(.050f,.030f,std::fabs(p.y-(y0-.045f)))*(std::fabs(p.z)>.055f);c=mix(c,hex(0x20120a),m*.92f);float lip=sstep(.016f,.008f,std::fabs(p.y-(y0-.112f)))*(p.x<-.10f&&p.x>-.44f&&std::fabs(p.z)>.03f);c=mix(c,hex(0xf4ead2),lip*.9f);if(std::fabs(p.z)>.20f&&p.y<.25f)c=mix(c,hex(0x4a2c18),.7f*sstep(.55f,.75f,.5f+.5f*std::sin(p.x*32)));r=.46f;
+    if(frost>0){float f=clampf(frost*(.12f+1.1f*(.5f+.5f*fbm(p*7.f,4))+.40f*n.y));c=mix(c,hex(0xdcebf6),f*.80f);r=mixf(r,.16f,f);}};
+  g.sculpt(cell);for(int s=1;s>=-1;s-=2){std::string S=s>0?"L":"R";V3 e(-.272f,.440f,.122f*s);Mesh ey=eyeball(e,.058f,norm(V3(-.45f,.12f,1.f*s)),frost>.5f?hex(0xaebccc):hex(0xd8a040),frost>.5f?hex(0x7c8c9c):hex(0x5a3010),.42f,false);for(auto&q:ey.c)if(q.x>.55f&&q.y>.5f&&q.z>.38f)q=frost>.5f?hex(0xc4d4e2):hex(0x4a2c18);g.rigid("eye"+S,ey);g.rigid("lid"+S,lid(e,.0635f,true,frost>.5f?hex(0xc4d4e2):hex(0x8a5a32),s));}
+  if(frost>0){Mesh m;Rng q(3);auto&b=g.parts[0];for(int i=0;i<520;i++){size_t v=q.u()%b.m.p.size();if(b.m.n[v].y<.05f)continue;spike(m,b.m.p[v],norm(b.m.n[v]+V3(q.r(-.6f,.6f),q.r(0,.5f),q.r(-.6f,.6f))),q.r(.010f,.034f),.0032f,hex(0xe8f4ff),hex(0xffffff),.1f);}g.rigid("body",m);}return g;}
+inline void lids(Pose&p,float o){for(int s=1;s>=-1;s-=2)p.turnOf(s>0?"lidL":"lidR").x=-s*(-.2f+o*1.7f);}
+}
+// a small beating heart, size about 1
+#include "../core/solids.hpp"
+namespace frog{
+inline Mesh heart(V3 o,float s,float beat,V3 c0,V3 c1,bool glow=false,float yaw=0){Mesh m;if(glow)m.mat=M_GLOW;float k=s*(1+.10f*beat);auto F=[&](V3 p){return o+rotY(p,yaw)*k;};solid::sheet(m,70,44,[&](float u,float v){float th=u*6.2831853f,ph=v*3.14159f;V3 n(std::sin(ph)*std::cos(th),std::cos(ph),std::sin(ph)*std::sin(th));float w=mixf(.20f,.46f,sstep(-1.f,.45f,n.y));V3 p(n.x*w,n.y*.56f,n.z*w*.82f);p.x+=.10f*(1-n.y)*.5f;p.y-=.10f*std::exp(-std::pow(p.x/.10f,2.f))*sstep(.3f,1.f,n.y);return F(p*(1+.02f*fbm(p*9.f,2)));},[&](float,float,V3 q){float v=std::pow(std::fabs(std::sin(fbm((q-o)*(3.2f/k),3)*9)),18.f);return mix(mix(c0,c1,.5f+.5f*fbm((q-o)*(4.f/k),3)),c0*.35f,v*.6f);},glow?1.6f:.22f);
+  for(int i=0;i<4;i++){V3 a[4]={V3(-.10f,.40f,.05f),V3(.10f,.42f,-.02f),V3(.02f,.40f,.12f),V3(-.02f,.38f,-.12f)},b[4]={V3(-.30f,.80f,.05f),V3(.34f,.78f,-.05f),V3(.05f,.95f,.12f),V3(-.12f,.82f,-.16f)};std::vector<V3> P;for(int j=0;j<=12;j++){float t=j/12.f;V3 p=mix(a[i],b[i],t);p.y+=.10f*std::sin(3.14f*t);P.push_back(F(p));}float r=i==2?.095f:.065f;solid::hose(m,P,[=](float){return r*k;},[&](float,V3){return i%2?mix(c1,hex(0x5a78b0),glow?0.f:.6f):c1;},glow?1.6f:.3f,14);}return m;}
+}

@@ -1,0 +1,43 @@
+// "What If A Bird Lived In Fire?" - every scene. film <out.rgb> <labels.txt> <height> <samples> <scene:seconds,scene:seconds,...>
+#include <chrono>
+#include <optional>
+#include <cstring>
+#include "library/core/film.hpp"
+#include "library/characters/fire_bird.hpp"
+#include "library/characters/silver_ant.hpp"
+#include "library/characters/elephant_seal.hpp"
+#include "library/characters/penguin.hpp"
+#include "library/characters/wood_frog.hpp"
+#include "library/characters/tiny_jellyfish.hpp"
+#include "library/characters/hunter.hpp"
+#include "library/objects/land.hpp"
+#include "library/objects/grass_tuft.hpp"
+#include "library/objects/rock.hpp"
+#include "library/core/plant.hpp"
+using std::string;static const float PI=3.14159265f;
+static float e(float a,float b,float t){return sstep(a,b,t);}
+struct Lab{char k;string s;float tx,ty,a;int slot;};static std::vector<Lab> tagsNow;
+struct Bd{V3 pos{0,0,0};float yaw=0,pitch=0,roll=0,size=1;int coat=bird::BROWN;float open=0,flap=.3f,lag=0,burn=0,beak=0,eye=.8f,spread=.18f,t=0,tailUp=0,show=0;bool fly=false,xray=false;std::function<void(Pose&)> mod;float hx=-1,hy=.4f;};
+struct Movie{ Film F;int H=960,W=540;std::optional<Rig> bd;std::optional<bird::Down> dn;Skin bones;std::vector<std::pair<string,Mesh>> pool;std::vector<std::pair<string,lake::Tree>> trees;std::vector<std::pair<string,Rig>> rigs;std::vector<Mesh> tuft,rocks;
+  Movie(){pool.reserve(64);trees.reserve(16);rigs.reserve(16);F.w.waterN=[this](float x,float z){float t=now;return norm(V3(.09f*fbm(V3(x*1.1f,t*.8f,z*1.7f),3),1,.09f*fbm(V3(x*1.1f+9,t*.8f,z*1.7f),3)));};for(int i=0;i<5;i++)tuft.push_back(lake::grass(i));for(int i=0;i<4;i++)rocks.push_back(lake::rockN(i));}
+  float now=0;
+  const Mesh&get(const string&n,const std::function<Mesh()>&f){for(auto&p:pool)if(p.first==n)return p.second;pool.push_back({n,f()});return pool.back().second;}
+  const lake::Tree&tree(const string&n,const std::function<lake::Tree()>&f){for(auto&p:trees)if(p.first==n)return p.second;trees.push_back({n,f()});return trees.back().second;}
+  const Rig&rig(const string&n,const std::function<Rig()>&f){for(auto&p:rigs)if(p.first==n)return p.second;rigs.push_back({n,f()});return rigs.back().second;}
+  void cam(V3 p,V3 a,float f,float roll=0){F.cam.pos=p;F.cam.at=a;F.cam.f=f;F.cam.roll=roll;}
+  void lab(char k,const string&s,float t,float at,bool tgt=false,V3 p=V3(0),int slot=0){if(t<at)return;float x=-1,y=-1,z;F.basis();if(tgt&&!F.project(p,x,y,z,W,H))x=y=-1;tagsNow.push_back({k,s,x<0?-1:x/W*480,y<0?-1:y/W*480,clampf((t-at)/.15f),slot});}
+  void skins(const Pose&p,bool xray=false,V3 xc=hex(0x4fc4d0)){for(auto&s:p.r->parts){Mesh m=p.skin(s);if(xray){if(s.m.mat==M_EYE)continue;m.mat=M_XRAY;for(auto&c:m.c)c=xc;}F.addD(std::move(m));}}
+  // ---- the bird
+  Pose fowl(const Bd&a){ if(!bd){bd=bird::build();dn=bird::down(*bd);}Pose p(*bd);p.pos=a.pos;p.size=a.size;p.R=rot(a.roll,a.yaw,a.pitch);float t=a.t;p.scaleOf("body")=V3(1,1+.012f*std::sin(t*3),1+.015f*std::sin(t*3));p.turnOf("jaw").z=.55f*a.beak;bird::lids(p,a.eye);
+    if(a.fly){p.turnOf("neck").z=.62f;p.turnOf("head").z=-.10f;for(string s:{"L","R"}){p.turnOf("leg"+s).z=1.25f;p.turnOf("shin"+s).z=.55f;p.turnOf("foot"+s).z=.9f;}}
+    if(a.mod)a.mod(p);p.solve();if(a.hx>=0)F.hold(p.at("head",{-.30f,.93f,0}),a.hx,a.hy);
+    for(size_t i=0;i<bd->parts.size();i++){auto&s=bd->parts[i];if(a.xray&&s.m.mat==M_EYE)continue;Mesh m=p.skin(s);if(a.xray){m.mat=M_XRAY;for(auto&c:m.c)c=hex(0x4fc4d0);}else if(i==0)for(size_t v=0;v<m.c.size();v++)if(std::fabs(m.r[v]-bird::SKIN)<1e-4f){if(a.coat!=bird::BARE)m.c[v]=bird::tint(a.coat,s.m.p[v],.2f,0,.3f)*.55f;else m.c[v]=mix(m.c[v],hex(0x15100e),clampf(.25f+1.1f*fbm(s.m.p[v]*9.f,4)));}F.addD(std::move(m));}
+    if(!a.xray){Mesh m=p.skin(dn->s);size_t Q=18;Mesh k;k.mat=M_LEAF;for(size_t v=0;v<m.p.size();v+=Q){float rn=dn->uv[v][2];float gone=a.coat==bird::BARE?.78f:a.burn*1.05f;if(h01(hsh(v))<gone)continue;uint32_t o=k.p.size();for(size_t j=0;j<Q;j++){V3 c=a.coat==bird::BARE?hex(0x1a1412):bird::tint(a.coat,dn->root[v],dn->uv[v+j][0],dn->uv[v+j][1],rn);if(a.burn>0)c=mix(c,hex(0x0c0908),clampf(a.burn*2.f*(dn->uv[v+j][0]+.1f)));V3 mid=(m.p[v]+m.p[v+2])*.5f;k.v(a.coat==bird::BARE?mid+(m.p[v+j]-mid)*.34f:m.p[v+j],m.n[v+j],c,bird::quill(a.coat).rough);}for(int j=0;j<5;j++)for(int q=0;q<2;q++){uint32_t b=o+j*3+q;k.t(b,b+1,b+4);k.t(b,b+4,b+3);}}F.addD(std::move(k));}
+    std::vector<Mesh> o;float S=.98f*a.size;V3 X=p.R*V3(1,0,0),Y=p.R*V3(0,1,0);for(int s=1;s>=-1;s-=2){auto w=bird::wingPose(p.at("body",{-.085f,.70f,.135f*s}),p.R,s,S,a.open,a.flap,a.lag,a.show);bird::wing(o,w,s,S,a.open,a.coat,a.burn,a.xray);}
+    if(!a.xray){bird::tail(o,p.at("tail",{.28f,.425f,0}),norm(p.R*V3(1,(a.fly?-.38f:-.52f)+a.tailUp,0)),norm(p.R*V3(.4f,1,0)),a.size,a.spread,a.coat,a.burn,a.coat==bird::FIRE?1.05f:0,t);M3 h=p.G[bd->id("head")];V3 hx=norm(h.x),hy=norm(h.y);if(a.coat==bird::FIRE)bird::crest(o,p.at("head",{-.235f,1.015f,0}),norm(hx+hy*.45f),hy,a.size,7,.34f,a.coat,t);else if(a.coat!=bird::BARE&&a.coat!=bird::BROWN&&a.burn<.5f)bird::crest(o,p.at("head",{-.205f,.995f,0}),norm(hx+hy*.10f),hy,a.size,5,.13f,a.coat,t);}
+    else{if(bones.m.p.empty())bones=skeleton(*bd,{"body"},1);F.addD(p.skin(bones));}(void)X;(void)Y;
+    for(auto&m:o)F.addD(std::move(m));return p;}
+#include "scenes.inc"
+};
+int main(int c,char**v){Movie M;M.H=atoi(v[3]);M.W=M.H*9/16;M.F.spp=atoi(v[4]);FILE*o=fopen(v[1],"wb"),*l=fopen(v[2],"w");char*q=v[5];int n=0;while(*q){int id=strtol(q,&q,10);float t=0;if(*q==':')t=strtof(q+1,&q);if(*q==',')q++;M.now=t;tagsNow.clear();M.F.clearStage2();M.F.cam=Shot3();M.F.lamps.clear();M.F.fx.clear();M.shot(id,t);Img I=M.F.frame(M.W,M.H,id*31+int(t*30));
+    std::vector<unsigned char> b(I.c.size()*3);for(size_t i=0;i<I.c.size();i++){V3 k=tone(I.c[i]);for(int j=0;j<3;j++)b[i*3+j]=l2s(k[j])*255+.5f;}fwrite(b.data(),1,b.size(),o);fprintf(l,"F %d %d\n",n,id);for(auto&k:tagsNow)fprintf(l,"L %c %.1f %.1f %.3f %d %s\n",k.k,k.tx,k.ty,k.a,k.slot,k.s.c_str());n++;}fclose(o);fclose(l);(void)c;}

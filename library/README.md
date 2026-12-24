@@ -40,6 +40,13 @@ These have C++ files only (no clear-background picture or 3D model file yet). Th
 | Bombardier beetle | `characters/bombardier_beetle.hpp` |
 | Electric eel | `characters/electric_eel.hpp` |
 | Quetzalcoatlus | `characters/quetzalcoatlus.hpp` |
+| Fire bird (brown, silver, fire, old and bare coats) | `characters/fire_bird.hpp` |
+| Saharan silver ant | `characters/silver_ant.hpp` |
+| Elephant seal | `characters/elephant_seal.hpp` |
+| King penguin (new coat, or losing the old one) | `characters/penguin.hpp` |
+| Wood frog (normal or frozen) and a beating heart | `characters/wood_frog.hpp` |
+| Immortal jellyfish and its young stage | `characters/tiny_jellyfish.hpp` |
+| Hunter with bow and arrow | `characters/hunter.hpp` |
 | Giraffe | `characters/giraffe.hpp` |
 | T-rex | `characters/tyrannosaurus.hpp` |
 | Chicken wings and giant skin wings | `characters/dragon_wings.hpp` |
