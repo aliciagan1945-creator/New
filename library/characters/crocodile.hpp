@@ -1,7 +1,7 @@
 // The crocodile: one signed-distance sculpture, meshed at sub-pixel size, coloured per vertex.
 // Local axes: snout points to -x, up is +y, the side we see is +z.
 #pragma once
-#include "vec.hpp"
+#include "../core/vec.hpp"
 #include <unordered_map>
 #include <thread>
 #include <atomic>
