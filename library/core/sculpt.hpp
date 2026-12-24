@@ -29,7 +29,7 @@ inline Mesh meshSDF(V3 lo,V3 hi,float cell,const std::function<float(V3)>&base,c
 struct Joint{std::string n;int par;V3 h;};
 struct Cone{int b;V3 a,c;float ra,rc,k;V3 s;int tag;};
 struct Skin{Mesh m;std::vector<std::array<int,3>> bi;std::vector<std::array<float,3>> bw;int kind=0;};
-struct Rig{ std::vector<Joint> j;std::vector<Cone> p;std::vector<Skin> parts;float soft=.045f;std::vector<V3> refH;float refK=1; /* a character built like another one: positions given for the other are carried over */std::function<float(V3,int)> disp;std::function<void(V3,V3,int,V3&,float&)> colour;
+struct Rig{ std::vector<Joint> j;std::vector<Cone> p;std::vector<Skin> parts;float soft=.045f;bool even=false; /* even: no jump where a fourth joint takes over */std::vector<V3> refH;float refK=1; /* a character built like another one: positions given for the other are carried over */std::function<float(V3,int)> disp;std::function<void(V3,V3,int,V3&,float&)> colour;
   int bone(const std::string&n,const std::string&par,V3 h){j.push_back({n,par.empty()?-1:id(par),h});return j.size()-1;}
   int id(const std::string&n)const{for(size_t i=0;i<j.size();i++)if(j[i].n==n)return i;fprintf(stderr,"no joint %s\n",n.c_str());exit(1);}
   void cone(const std::string&b,V3 a,V3 c,float ra,float rc,float k=.05f,int tag=0,V3 s=V3(1)){p.push_back({id(b),a,c,ra,rc,k,s,tag});}
@@ -40,7 +40,7 @@ struct Rig{ std::vector<Joint> j;std::vector<Cone> p;std::vector<Skin> parts;flo
   float base(V3 x,int*tag=nullptr)const{float d=9;float best=9;for(auto&q:p){float e=one(q,x);if(tag&&e<best){best=e;*tag=q.tag;}d=d>8?e:smin(d,e,q.k);}return d;}
   void weigh(Skin&s)const{size_t n=s.m.p.size();s.bi.resize(n);s.bw.resize(n);
 #pragma omp parallel for
-    for(size_t i=0;i<n;i++){std::vector<float> w(j.size(),0.f);float lo=9;for(auto&q:p)lo=std::min(lo,one(q,s.m.p[i]));for(auto&q:p)w[q.b]=std::max(w[q.b],std::exp(-(one(q,s.m.p[i])-lo)/soft));float t=0;for(int k=0;k<3;k++){int b=int(std::max_element(w.begin(),w.end())-w.begin());s.bi[i][k]=b;s.bw[i][k]=w[b];t+=w[b];w[b]=-1;}for(int k=0;k<3;k++)s.bw[i][k]=std::max(0.f,s.bw[i][k])/t;}}
+    for(size_t i=0;i<n;i++){std::vector<float> w(j.size(),0.f);float lo=9;for(auto&q:p)lo=std::min(lo,one(q,s.m.p[i]));for(auto&q:p)w[q.b]=std::max(w[q.b],std::exp(-(one(q,s.m.p[i])-lo)/soft));float t=0;for(int k=0;k<3;k++){int b=int(std::max_element(w.begin(),w.end())-w.begin());s.bi[i][k]=b;s.bw[i][k]=w[b];t+=w[b];w[b]=-1;}if(even){float q=std::max(0.f,*std::max_element(w.begin(),w.end()));t=0;for(int k=0;k<3;k++){s.bw[i][k]=std::max(0.f,s.bw[i][k]-q)+(k==0?1e-5f:0.f);t+=s.bw[i][k];}}for(int k=0;k<3;k++)s.bw[i][k]=std::max(0.f,s.bw[i][k])/t;}}
   void sculpt(float cell){V3 lo(9),hi(-9);for(auto&q:p)for(V3 e:{q.a,q.c})for(int k=0;k<3;k++){float r=std::max(q.ra,q.rc)*std::max({q.s.x,q.s.y,q.s.z})+.06f;lo[k]=std::min(lo[k],e[k]-r);hi[k]=std::max(hi[k],e[k]+r);}Skin s;
     s.m=meshSDF(lo,hi,cell,[&](V3 x){return base(x);},[&](V3 x){int t=0;float d=base(x,&t);return std::fabs(d)<.05f&&disp?d-disp(x,t):d;},[&](V3 x,V3 n,V3&c,float&r){int t=0;base(x,&t);colour(x,n,t,c,r);});weigh(s);parts.insert(parts.begin(),s);}
   // something hard fixed to one joint: tooth, eye, horn

@@ -18,8 +18,10 @@ struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;s
     if(discR>0){float a=std::acos(clampf(dot(d,disc),-1,1));c+=V3(1.0f,.55f,.18f)*(.55f*std::exp(-std::max(0.f,a-discR)*5.f));if(el>0)c=mix(c,V3(1.45f,1.02f,.50f),sstep(discR*1.02f,discR*.97f,a));}
     if(clouds&&el>-.02f){float az=std::atan2(d.x,-d.z),e=std::asin(clampf(el,-1,1));float u=(az+3.1415927f)/6.2831853f*CW-.5f,v=(e+.02f)/1.2f*CH-.5f;if(v<CH-2){int i=int(std::floor(u)),j=std::max(0,int(v));float fu=u-i,fv=clampf(v-j);auto q=[&](int a,int b,int k){return cm[((std::min(j+b,CH-1))*CW+((i+a+CW)&(CW-1)))*2+k];};float cov=mixf(mixf(q(0,0,0),q(1,0,0),fu),mixf(q(0,1,0),q(1,1,0),fu),fv);float L=mixf(mixf(q(0,0,1),q(1,0,1),fu),mixf(q(0,1,1),q(1,1,1),fu),fv);if(cov>.004f)c=mix(c,mix(hor*.62f,V3(.25f)+sunC*.26f,clampf(L)),clampf(cov));}}
     return c*sky; }
-  V3 direct(const World::Hit&h,V3 n,V3 ng,V3 v,Rng&g,bool spec)const{ V3 L(0);float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);bool leaf=h.mat==M_LEAF;
-    auto one=[&](V3 l,V3 c,float far){float nl=dot(n,l);if(leaf){V3 o=h.p+(dot(ng,l)>0?ng:-ng)*2e-3f;if(!w.occ(o,l,far))L+=(nl>0?h.c*(.62f*nl):h.c*V3(1.15f,1.1f,.8f)*(-.45f*nl))*c*.43f;return;}if(nl<=0||dot(ng,l)<=0||(!xworld&&w.occ(off,l,far)))return;V3 hh=norm(l+v);float F=World::fres(dot(hh,v),.04f),sp=0;if(spec){sp=World::D(clampf(dot(n,hh)),a)*F*World::G1(nl,a)*World::G1(nv,a)/(4*nv*nl);sp=std::min(sp,h.mat==M_EYE?40.f:4.f);}L+=c*nl*(h.c*((1-F)/3.14159f)+V3(sp));};
+  // silver: rough body feathers mirror more than the smooth wing feathers
+  static float metal(const World::Hit&h){return h.mat!=M_SILVER?.04f:h.r>.4f?.50f:.14f;}
+  V3 direct(const World::Hit&h,V3 n,V3 ng,V3 v,Rng&g,bool spec)const{ V3 L(0);float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);bool leaf=h.mat==M_LEAF;float f0=metal(h);
+    auto one=[&](V3 l,V3 c,float far){float nl=dot(n,l);if(leaf){V3 o=h.p+(dot(ng,l)>0?ng:-ng)*2e-3f;if(!w.occ(o,l,far))L+=(nl>0?h.c*(.62f*nl):h.c*V3(1.15f,1.1f,.8f)*(-.45f*nl))*c*.43f;return;}if(nl<=0||dot(ng,l)<=0||(!xworld&&w.occ(off,l,far)))return;V3 hh=norm(l+v);float F=World::fres(dot(hh,v),f0),sp=0;if(spec){sp=World::D(clampf(dot(n,hh)),a)*F*World::G1(nl,a)*World::G1(nv,a)/(4*nv*nl);sp=std::min(sp,h.mat==M_EYE?40.f:4.f);}L+=c*nl*(h.c*((1-F)/3.14159f)+V3(sp));};
     V3 u,q;World::onb(sun,u,q);float t=6.2831853f*g.f(),r=.035f*std::sqrt(g.f());if(sunC.x>0)one(norm(sun+u*(r*std::cos(t))+q*(r*std::sin(t))),sunC,1e9f);
     for(auto&k:lamps){V3 d=k.p+V3(g.r(-.05f,.05f),g.r(-.05f,.05f),g.r(-.05f,.05f))-h.p;float D2=dot(d,d),D=std::sqrt(D2);one(d/D,k.c/(D2+.05f),D-.12f);}
     return L; }
@@ -33,7 +35,7 @@ struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;s
       if(first){alb=h.c;nor=n;first=false;}
       L+=T*direct(h,n,ng,v,g,b==0);
       if(b==1){L+=T*h.c*bg(n,false)*.42f;break;}
-      float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1),F=World::fres(nv,.04f)*(1-.6f*h.r);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);float pS=h.mat==M_LEAF?0:clampf(F,.04f,.9f);
+      float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1),F=World::fres(nv,metal(h))*(1-.6f*h.r);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);float pS=h.mat==M_LEAF?0:clampf(F,.04f,.9f);
       if(g.f()<pS){V3 u1,u2;World::onb(n,u1,u2);float x=g.f(),ph=6.2831853f*g.f(),ct=std::sqrt((1-x)/(1+(a*a-1)*x)),st=std::sqrt(1-ct*ct);V3 m=u1*(st*std::cos(ph))+u2*(st*std::sin(ph))+n*ct;V3 r=d-m*(2*dot(d,m));if(dot(r,ng)<=0)break;T*=V3(F/pS);d=norm(r);}else{T*=h.c*((1-F)/(1-pS));if(h.mat==M_LEAF&&g.f()<.35f)n=-n;d=World::cosH(n,g);if(h.mat==M_LEAF)off=h.p+(dot(ng,d)>0?ng:-ng)*2e-3f;else if(dot(d,ng)<=0)break;}
       o=off;b++;}
     (void)od;return L; }
