@@ -46,6 +46,7 @@ These have C++ files only (no clear-background picture or 3D model file yet). Th
 | King penguin (new coat, or losing the old one) | `characters/penguin.hpp` |
 | Wood frog (normal or frozen) and a beating heart | `characters/wood_frog.hpp` |
 | Immortal jellyfish and its young stage | `characters/tiny_jellyfish.hpp` |
+| Real skeletons of the bird and the frog, for x-ray scenes | `characters/skeletons.hpp` |
 | Hunter with bow and arrow | `characters/hunter.hpp` |
 | Giraffe | `characters/giraffe.hpp` |
 | T-rex | `characters/tyrannosaurus.hpp` |
