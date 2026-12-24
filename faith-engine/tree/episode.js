@@ -1,0 +1,30 @@
+// Episode: "WHO GROWS THE TREE?" Times in seconds, locked to the 30.5 s grid.
+export default {
+  slug: 'who-grows-the-tree',
+  duration: 30.5,
+  title: { text: 'WHO GROWS THE TREE?', gold: 'TREE?' },
+  labels: { top: 'GROW IT ALONE', bottom: 'LET HIM GROW IT' },
+  caption: 'HE MADE IT GROW.',
+  pills: [[0, 'DAY 1'], [4.6, 'MONTH 1'], [8.4, 'MONTH 6'], [12.4, 'YEAR 1'], [16.4, 'THE DROUGHT'], [21.8, 'YEAR 7']],
+  bubbles: [
+    { t: 0.0, panel: 'top', who: 'you', text: "I'LL GROW IT MYSELF.", end: 2.25 },
+    { t: 0.0, panel: 'bottom', who: 'you', text: "IT'S IN YOUR HANDS.", end: 2.25 },
+    { t: 4.6, panel: 'bottom', who: 'jesus', text: 'WAIT AND SEE.' },
+    { t: 6.1, panel: 'bottom', who: 'you', text: "BUT IT'S SO SMALL." },
+    { t: 7.5, panel: 'bottom', who: 'jesus', text: 'NOT TO ME.', end: 8.35 },
+    { t: 8.6, panel: 'top', who: 'jesus', text: 'LET ME WATER IT.' },
+    { t: 10.0, panel: 'top', who: 'you', text: "I DON'T NEED HELP." },
+    { t: 12.6, panel: 'bottom', who: 'you', text: "IT'S TALLER THAN ME!" },
+    { t: 14.5, panel: 'top', who: 'jesus', text: "I'M STILL HERE.", end: 15.35 },
+    { t: 15.5, panel: 'top', who: 'you', text: "I'M BUSY!", end: 16.2 },
+    { t: 16.6, panel: 'top', who: 'you', text: "WHY WON'T IT GROW?!" },
+    { t: 18.8, panel: 'bottom', who: 'you', text: "WON'T THE WATER RUN OUT?" },
+    { t: 20.5, panel: 'bottom', who: 'jesus', text: 'MINE NEVER DOES.', end: 21.75 },
+    { t: 22.7, panel: 'top', who: 'you', text: "I CAN'T MAKE IT GROW.", end: 25.1 },
+    { t: 24.5, panel: 'bottom', who: 'jesus', text: 'I CAN.', end: 25.75 },
+  ],
+  beats: {
+    locust: 9.1, storm: 16.4, kneel: 22.4, lastLeaf: 23.4, collapse: 25.6, takeover: 26.0, walk: 26.5, tip: 27.2, drop: 27.45,
+    miracle: 27.93, labelDelete: 27.8, captionType: 28.2, ret: 29.1,
+  },
+};
