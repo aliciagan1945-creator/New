@@ -54,6 +54,8 @@ These have C++ files only (no clear-background picture or 3D model file yet). Th
 | Fishbone, coconut, candle, nest, palm, volcano | `objects/fishbone.hpp`, `coconut.hpp`, `candle.hpp`, `nest.hpp`, `palm.hpp`, `volcano.hpp` |
 | Fridge, car, ruler | `objects/fridge.hpp`, `car.hpp`, `ruler.hpp` |
 | Beach, sea, plain, cliff | `objects/land.hpp` |
+| Burnt tree and burnt sticks | `objects/burnt_tree.hpp` |
+| Old stone cottage with a thatched roof and lit windows | `objects/cottage.hpp` |
 
 New shared tools: `core/sculpt.hpp` (sculpt a creature and give it joints), `core/solids.hpp` (smooth building pieces), `core/film.hpp` (moving pictures: camera, x-ray look, fire, smoke).
 
