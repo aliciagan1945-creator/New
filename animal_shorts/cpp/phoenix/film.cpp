@@ -54,6 +54,6 @@ static const std::vector<float> CUT={
 // film out.rgb labels.txt height samples 0 59 [step]   = video frames 0 to 59
 int main(int c,char**v){Movie M;M.H=atoi(v[3]);M.W=M.H*9/16;M.F.spp=atoi(v[4]);FILE*o=fopen(v[1],"wb"),*l=fopen(v[2],"w");std::vector<std::array<float,3>> todo;/* scene, seconds, frame */
   if(c>6){int st=c>7?atoi(v[7]):1;for(int f=atoi(v[5]);f<=atoi(v[6]);f+=st){float T=f/30.f+1e-4f;int k=0;while(k<41&&T>=CUT[k+1])k++;todo.push_back({k+1.f,T-CUT[k],float(f)});}}else{char*q=v[5];while(*q){int id=strtol(q,&q,10);float t=0;if(*q==':')t=strtof(q+1,&q);if(*q==',')q++;todo.push_back({float(id),t,float(todo.size())});}}
-  for(auto&w:todo){int id=w[0];float t=w[1];M.now=t;tagsNow.clear();M.F.clearStage2();M.F.cam=Shot3();M.F.lamps.clear();M.F.fx.clear();bird::detail=1;M.shot(id,t,CUT[id]-CUT[id-1]);M.F.cam.focus*=M.dolly;Img I=M.F.frame(M.W,M.H,c>6?int(w[2]):id*31+int(t*30));
+  for(auto&w:todo){int id=w[0];float t=w[1];M.now=t;tagsNow.clear();M.F.clearStage2();M.F.cam=Shot3();M.F.lamps.clear();M.F.fx.clear();bird::detail=1;M.shot(id,t,id<=42?CUT[id]-CUT[id-1]:1.7f);M.F.cam.focus*=M.dolly;Img I=M.F.frame(M.W,M.H,c>6?int(w[2]):id*31+int(t*30));
     std::vector<unsigned char> b(I.c.size()*3);for(size_t i=0;i<I.c.size();i++){V3 k=tone(I.c[i]);for(int j=0;j<3;j++)b[i*3+j]=l2s(k[j])*255+.5f;}fwrite(b.data(),1,b.size(),o);fprintf(l,"F %d %d\n",int(w[2]),id);for(auto&k:tagsNow)fprintf(l,"L %c %.1f %.1f %.3f %d %s\n",k.k,k.tx,k.ty,k.a,k.slot,k.s.c_str());fflush(o);}
   fclose(o);fclose(l);}
