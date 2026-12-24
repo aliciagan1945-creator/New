@@ -2,7 +2,7 @@
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
-SR=44100; D=30.5; n=int(D*SR); out=np.zeros((n,2)); rg=np.random.default_rng(3)
+SR=44100; D=33.5; n=int(D*SR); out=np.zeros((n,2)); rg=np.random.default_rng(3)
 T=lambda d: np.arange(int(d*SR))/SR
 def put(t,x,g=1,pan=0):
     i=int(t*SR); x=x[:max(0,n-i)]; out[i:i+len(x),0]+=x*g*(1-max(pan,0)); out[i:i+len(x),1]+=x*g*(1+min(pan,0))
@@ -21,7 +21,7 @@ for k in range(3): put(k*2.83-.1+.1 if k else 0,water(.72),.5*(1,.9,.7)[k],.3)  
 for t in (12.25,14.35): put(t,water(.5),.22,.3)
 k=0
 while k*3.2<25.8: put(k*3.2+.3,water(1.95),.3,-.1); k+=1                                 # the jug never runs out
-for t in (0,4.6,6.1,7.5,8.6,10,12.6,14.5,15.5,16.6,18.8,20.5,22.7,24.5): put(t,pop(),.32)
+for t in (0,4.6,6.1,7.5,8.6,10,12.6,14.5,15.5,16.6,18.8,20.5,22.7,24.5,31.0,32.15): put(t,pop(),.32)
 for t in (4.6,8.4,12.4,16.4,21.8):
     put(t-.05,whoosh(.85),.75)
     for j in range(5): put(t+.1+j*.075,pop(420+j*130),.3,-.2+j*.1)                          # growth spurt
@@ -37,5 +37,7 @@ b=T(.14); put(28.1,np.sin(2*np.pi*(700*b+5200*b*b))*np.exp(-b*22),.8)           
 for _ in range(46): put(28.2+rg.random()*1.7,chime(1500+rg.random()*2600,.6),.07,rg.uniform(-.7,.7))
 put(28.17,whoosh(1.2,250,6000),1.0)
 for _ in range(60): put(28.25+rg.random()*.7,bp(nz(.05),900,6000)*np.exp(-T(.05)*70),.6,rg.uniform(-.6,.6))   # wood and leaves crackle
-put(30.2,pop(300),.5,.3)
+put(30.33,pop(300),.5,.3)
+for j in range(7): put(29.6+j*.055,pop(520+j*90),.28,rg.uniform(-.6,.6))                  # fruit pops out
+for _ in range(16): put(30.6+rg.random()*2.3,chime(1700+rg.random()*2200,.7),.045,rg.uniform(-.7,.7))
 wavfile.write('audio/sfx.wav',SR,(out/np.abs(out).max()*.9*32767).astype(np.int16)); print('ok')

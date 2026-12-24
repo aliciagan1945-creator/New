@@ -1,7 +1,7 @@
-// Episode: "WHO GROWS THE TREE?" Times in seconds, locked to the 30.5 s grid.
+// Episode: "WHO GROWS THE TREE?" Times in seconds, locked to the music (30.5 s track + 3 s outro).
 export default {
   slug: 'who-grows-the-tree',
-  duration: 30.5,
+  duration: 33.5,
   title: { text: 'WHO GROWS THE TREE?', gold: 'TREE?' },
   labels: { top: 'GROW IT ALONE', bottom: 'LET HIM GROW IT' },
   caption: 'HE MADE IT GROW.',
@@ -22,9 +22,11 @@ export default {
     { t: 20.5, panel: 'bottom', who: 'jesus', text: 'MINE NEVER DOES.', end: 21.75 },
     { t: 22.7, panel: 'top', who: 'you', text: "I CAN'T MAKE IT GROW.", end: 24.9 },
     { t: 24.5, panel: 'bottom', who: 'jesus', text: 'I CAN.', end: 25.75 },
+    { t: 31.0, panel: 'top', who: 'you', text: 'THANK YOU, LORD.', end: 32.05 },
+    { t: 32.15, panel: 'top', who: 'jesus', text: 'I NEVER LEFT YOU.', end: 33.3 },
   ],
   beats: {
     locust: 9.1, storm: 16.4, kneel: 22.4, lastLeaf: 23.4, collapse: 25.02, takeover: 26.0, walk: 26.55, tip: 27.36, drop: 27.62, drums: 5.45,
-    miracle: 28.167, blossom: 28.9, labelDelete: 28.03, captionType: 28.43, ret: 29.6, hat: 30.2,
+    miracle: 28.167, blossom: 28.9, labelDelete: 28.03, captionType: 28.43, fruit: 29.63, ret: 30.49, hat: 30.33,
   },
 };
