@@ -115,3 +115,4 @@ export function drawGull(x, t, o = {}) { // origin = feet
   blob(x, 42, -96 + 3 * Math.sin(t * 4), 28, 26, 0, '#ffffff', 7); x.beginPath(); x.moveTo(64, -102); x.lineTo(100, -90); x.lineTo(64, -82); x.closePath(); x.strokeStyle = INK; x.lineWidth = 12; x.stroke(); x.fillStyle = '#ffb02e'; x.fill(); blob(x, 50, -101, 5, 6, 0, INK);
   if (o.fly) { x.save(); x.translate(-10, -72); x.scale(1, f); x.beginPath(); x.moveTo(-34, 0); x.quadraticCurveTo(-60, -90, -120, -120); x.quadraticCurveTo(-20, -110, 26, 0); x.closePath(); x.stroke(); x.fillStyle = '#a9b7d0'; x.fill(); x.restore(); } else { blob(x, -18, -62, 44, 19, 0.12, '#a9b7d0', 5); }
 }
+export { inked, hull, soft, blob, box };

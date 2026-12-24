@@ -1,0 +1,26 @@
+// Episode: "THE ELEVATOR THAT ONLY GOES DOWN". One cabin, one camera, no cuts. 46 s on a 120 bpm grid.
+export default {
+  slug: 'the-elevator-that-only-goes-down', duration: 46,
+  title: [['THE ELEVATOR THAT', 'w'], ['ONLY GOES DOWN', 'g']],
+  floors: ['10', '9', '7', '5', '3', '1', 'B'],
+  arrive: [-9, 4.0, 9.25, 14.25, 19.25, 24.25, 28.1], depart: [2.5, 8.25, 13.25, 18.25, 23.25, 27.3, 39.75],
+  doors: [[-9, -8, 1.45, 1.95], [4.5, 5.0, 7.65, 8.15], [9.5, 9.95, 12.65, 13.15], [14.5, 14.95, 17.65, 18.15], [19.5, 19.95, 22.65, 23.15], [24.5, 24.85, 26.85, 27.25], [28.35, 29.2, 39.2, 39.65], [41.7, 42.1, 42.95, 43.3], [43.85, 44.25, 99, 100]],
+  beats: { press: 2.12, snap: 2.5, take: [6.0, 10.75, 16.0, 21.1], step: 30.3, catch: 31.0, rew0: 31.75, rew1: 36.25, truth: 37.5, up: 39.75, burst: 41.25, girl: 44.0 },
+  bubbles: [
+    { t: 0.0, who: 'you', text: 'ONLY UP FROM HERE!', end: 1.75 },
+    { t: 2.75, who: 'you', text: 'WRONG WAY!!', end: 3.85 },
+    { t: 5.35, who: 'other', text: 'NICE! MINE NOW!', end: 6.5 },
+    { t: 6.65, who: 'you', text: 'YOU COMING BACK?', end: 7.9 },
+    { t: 10.0, who: 'other', text: "WE'RE LETTING YOU GO.", end: 11.35 },
+    { t: 11.5, who: 'you', text: 'AFTER 12 YEARS?!', end: 12.75 },
+    { t: 14.95, who: 'you', text: 'MY HOUSE...', end: 15.9 },
+    { t: 16.25, who: 'you', text: 'NO NO NO!', end: 17.4 },
+    { t: 20.1, who: 'other', text: "I CAN'T STAY.", end: 21.3 },
+    { t: 21.7, who: 'you', text: 'PLEASE...', end: 22.8 },
+    { t: 25.25, who: 'you', text: 'IS ANYBODY THERE?!', end: 26.7 },
+    { t: 29.0, who: 'you', text: 'NOTHING LEFT.', end: 30.15 },
+    { t: 38.05, who: 'jesus', text: 'I NEVER GOT OFF.', end: 39.5 },
+    { t: 40.05, who: 'you', text: "WE'RE GOING UP?!", end: 41.1 },
+    { t: 44.5, who: 'you', text: 'WHICH FLOOR ARE YOU ON?', end: 45.95 },
+  ],
+};
