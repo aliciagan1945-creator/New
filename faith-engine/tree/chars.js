@@ -2,7 +2,7 @@
 import { lerp, clamp, sine, canvas } from './util.js';
 export const K = 400, HC = 720, CW = 1300, CH = 1200, HIPX = 650, GROUND = 1130;
 const D2R = Math.PI / 180;
-const L = { head: 0.2 * HC, gap: 0.012 * HC, torso: 0.33 * HC, tw: 0.072 * HC, limb: 0.058 * HC, arm: 0.17 * HC, leg: 0.215 * HC };
+export const L = { head: 0.2 * HC, gap: 0.012 * HC, torso: 0.33 * HC, tw: 0.072 * HC, limb: 0.058 * HC, arm: 0.17 * HC, leg: 0.215 * HC };
 export const HEADR = L.head / 2;
 const P = (lean, aF, aB, lF, lB) => ({ lean, aF, aB, lF, lB });
 export const POSE = {
@@ -44,7 +44,7 @@ export function gait(p, dist, w, run = 1) {
 }
 export const breathe = (p, t, a = 1) => ({ ...p, lean: p.lean + Math.sin(t * Math.PI) * 1.3 * a, aF: [p.aF[0] + Math.sin(t * Math.PI + 0.6) * 1.6 * a, p.aF[1] + Math.sin(t * Math.PI + 1.1) * 2.4 * a] });
 
-function skeleton(p) {
+export function skeleton(p) {
   const d = [Math.sin(p.lean * D2R), -Math.cos(p.lean * D2R)];
   const at = u => [d[0] * u, d[1] * u];
   const limb = (o, [a, b], len) => { const e = [o[0] + Math.sin(a * D2R) * len, o[1] + Math.cos(a * D2R) * len]; return [o, e, [e[0] + Math.sin(b * D2R) * len, e[1] + Math.cos(b * D2R) * len]]; };
@@ -53,8 +53,8 @@ function skeleton(p) {
   const T = q => [q[0] + HIPX, q[1] + GROUND - L.limb / 2 - maxY - (p.bob || 0)];
   return { d, n: [-d[1], d[0]], hip: T([0, 0]), top: T(at(L.torso)), sh: T(sh), head: T(at(L.torso + L.gap + L.head / 2)), aF: aF.map(T), aB: aB.map(T), lF: lF.map(T), lB: lB.map(T) };
 }
-function limb(x, pts, w, col) { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...pts[0]); pts.slice(1).forEach(q => x.lineTo(...q)); x.stroke(); }
-const vgrad = (x, y0, y1, a, b) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+export function limb(x, pts, w, col) { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...pts[0]); pts.slice(1).forEach(q => x.lineTo(...q)); x.stroke(); }
+export const vgrad = (x, y0, y1, a, b) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
 
 export function drawHat(x, r) { // origin = head centre
   x.fillStyle = '#b87f2c'; x.beginPath(); x.ellipse(0, -0.5 * r, 1.62 * r, 0.3 * r, 0, 0, 7); x.fill();

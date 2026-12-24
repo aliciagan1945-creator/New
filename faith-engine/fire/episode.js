@@ -1,0 +1,32 @@
+// Episode: "WHO KEEPS THE FIRE?" One night, two fires. Every time skip sits on a hit of the music track.
+export default {
+  slug: 'who-keeps-the-fire', duration: 33.5,
+  title: { text: 'WHO KEEPS THE FIRE?', gold: 'FIRE?' },
+  labels: { top: 'BURN ALONE', bottom: 'LET HIM KEEP IT' },
+  caption: 'HE KEPT IT BURNING.',
+  pills: [[0, '7 PM'], [5.46, '10 PM'], [8.66, 'MIDNIGHT'], [12.92, '2 AM'], [17.18, 'THE BLIZZARD'], [21.44, '5 AM']],
+  bubbles: [
+    { t: 0.0, panel: 'top', who: 'you', text: "I'LL KEEP IT LIT.", end: 2.25 },
+    { t: 0.0, panel: 'bottom', who: 'you', text: 'KEEP IT FOR ME?', end: 2.25 },
+    { t: 2.95, panel: 'bottom', who: 'jesus', text: 'ALL NIGHT.', end: 4.6 },
+    { t: 5.75, panel: 'top', who: 'jesus', text: 'LET ME KEEP IT.', end: 7.0 },
+    { t: 7.15, panel: 'top', who: 'you', text: "I'M NOT COLD.", end: 8.5 },
+    { t: 8.8, panel: 'top', who: 'you', text: 'FINE. BURN THE SLED.', end: 9.95 },
+    { t: 11.8, panel: 'bottom', who: 'you', text: 'WE HAVE GUESTS!', end: 12.95 },
+    { t: 13.15, panel: 'top', who: 'you', text: 'PLEASE... STAY LIT.', end: 14.65 },
+    { t: 14.85, panel: 'top', who: 'jesus', text: "YOU'RE FREEZING.", end: 15.95 },
+    { t: 16.1, panel: 'top', who: 'you', text: "I SAID I'M FINE!", end: 17.05 },
+    { t: 17.6, panel: 'bottom', who: 'you', text: 'IS THAT A BEAR?!', end: 18.9 },
+    { t: 19.1, panel: 'bottom', who: 'jesus', text: 'HE WAS COLD TOO.', end: 20.4 },
+    { t: 20.1, panel: 'top', who: 'you', text: "DON'T GO OUT!!", end: 21.35 },
+    { t: 21.85, panel: 'bottom', who: 'jesus', text: "SLEEP. I'LL KEEP IT.", end: 23.3 },
+    { t: 23.3, panel: 'top', who: 'you', text: "I COULDN'T KEEP IT.", end: 24.95 },
+    { t: 31.0, panel: 'top', who: 'you', text: 'YOU STAYED?', end: 32.0 },
+    { t: 32.1, panel: 'top', who: 'jesus', text: 'ALL NIGHT.', end: 33.3 },
+  ],
+  beats: {
+    logs: [1.93, 4.56, 7.86], sled: 11.5, gust: 12.4, blows: [13.44, 14.35, 15.5, 16.43], bear: 17.3,
+    die: 25.34, takeover: 26.0, walk: 26.1, kneel: 26.95, breath: 27.43, miracle: 28.167, shatter: 28.9, guests: 29.63,
+    labelDelete: 28.03, captionType: 28.43, ret: 30.49, drums: 5.46,
+  },
+};
