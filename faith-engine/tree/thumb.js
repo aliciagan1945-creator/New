@@ -1,0 +1,25 @@
+// Separately composed thumbnail: sunburst, huge cropped cast, thick outlines, one glowing drop, no text.
+import { W, H, rng, canvas } from './util.js';
+import { CW, CH, HIPX, GROUND, HEADR, POSE, drawYou, drawJesus } from './chars.js';
+const x = document.getElementById('out').getContext('2d');
+function outlined(src, px, col) { const s = canvas(CW, CH), c = s.getContext('2d'); c.drawImage(src, 0, 0); const d = c.getImageData(0, 0, CW, CH); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = col[0]; d.data[i + 1] = col[1]; d.data[i + 2] = col[2]; d.data[i + 3] = d.data[i + 3] > 128 ? 255 : 0; } c.putImageData(d, 0, 0); const o = canvas(CW, CH), q = o.getContext('2d'); for (let a = 0; a < 40; a++) q.drawImage(s, Math.cos(a / 40 * 6.283) * px, Math.sin(a / 40 * 6.283) * px); q.drawImage(src, 0, 0); return o; }
+const star = (cx, cy, r, a) => { x.save(); x.globalAlpha = a; x.fillStyle = '#fffbe0'; x.beginPath(); x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r * .7, cy); x.quadraticCurveTo(cx, cy, cx, cy + r); x.quadraticCurveTo(cx, cy, cx - r * .7, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill(); x.restore(); };
+const DX = 662, DY = 1092;
+let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffa62b'); g.addColorStop(.42, '#f0383f'); g.addColorStop(1, '#4d148c'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283 + .06; x.fillStyle = 'rgba(255,226,120,0.3)'; x.beginPath(); x.moveTo(DX, DY); x.lineTo(DX + Math.cos(a) * 3000, DY + Math.sin(a) * 3000); x.lineTo(DX + Math.cos(a + .13) * 3000, DY + Math.sin(a + .13) * 3000); x.fill(); }
+g = x.createRadialGradient(DX, DY, 0, DX, DY, 760); g.addColorStop(0, 'rgba(255,250,215,1)'); g.addColorStop(.3, 'rgba(255,226,130,0.65)'); g.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+// Jesus: huge, upper left, tipping the jug
+const jc = canvas(CW, CH); drawJesus(jc.getContext('2d'), { ...POSE.jTip, lean: 10, aF: [62, 88] }, { t: 0, jug: { tilt: 70, glow: 0 } });
+const js = 1.92; x.drawImage(outlined(jc, 9, [30, 10, 24]), 34 - HIPX * js, 1830 - GROUND * js - 60, CW * js, CH * js);
+// YOU: lower right, looking up, both hands holding the dead twig in a handful of soil
+const yc = canvas(CW, CH), yx = yc.getContext('2d'), r = drawYou(yx, { ...POSE.kneel, lean: -8, aF: [30, 112], aB: [20, 104] }, { t: .3, hat: false, wind: .7 });
+const hd = r.s.head, h = r.s.aF[2]; yx.save(); yx.translate(h[0] + 8, h[1] - 14); yx.fillStyle = '#6b3d22'; yx.beginPath(); yx.moveTo(-62, 14); yx.quadraticCurveTo(-40, -34, 0, -34); yx.quadraticCurveTo(40, -34, 62, 14); yx.quadraticCurveTo(0, 44, -62, 14); yx.fill(); yx.fillStyle = '#935a33'; yx.beginPath(); yx.ellipse(10, -14, 34, 13, 0, 0, 7); yx.fill();
+yx.strokeStyle = '#7a4a28'; yx.lineCap = 'round'; for (const [w, p] of [[17, [0, -28, 8, -84, -2, -128]], [10, [3, -80, 24, -98, 34, -122]]]) { yx.lineWidth = w; yx.beginPath(); yx.moveTo(p[0], p[1]); yx.quadraticCurveTo(...p.slice(2)); yx.stroke(); }
+yx.save(); yx.translate(-2, -112); yx.rotate(-2.6); yx.fillStyle = '#66d13c'; yx.beginPath(); yx.moveTo(0, 0); yx.bezierCurveTo(16, -32, 52, -26, 72, 0); yx.bezierCurveTo(48, 16, 16, 16, 0, 0); yx.fill(); yx.strokeStyle = '#2f8a2c'; yx.lineWidth = 4; yx.beginPath(); yx.moveTo(4, 0); yx.lineTo(60, 0); yx.stroke(); yx.restore(); yx.restore();
+// tears
+yx.fillStyle = '#48b5ff'; for (const [tx, ty, k] of [[.42, .02, 1], [.66, .42, .75]]) { const px = hd[0] + tx * HEADR, py = hd[1] + ty * HEADR, q = 13 * k; yx.beginPath(); yx.moveTo(px, py - q * 2.2); yx.quadraticCurveTo(px + q * 1.2, py - q * .3, px + q, py + q * .3); yx.arc(px, py + q * .3, q, 0, Math.PI); yx.quadraticCurveTo(px - q * 1.2, py - q * .3, px, py - q * 2.2); yx.fill(); }
+const ys = 2.0; x.save(); x.shadowColor = 'rgba(255,240,190,0.9)'; x.shadowBlur = 46; x.translate(925, 0); x.scale(-1, 1); x.drawImage(outlined(yc, 9, [30, 10, 24]), -HIPX * ys, 2235 - GROUND * ys, CW * ys, CH * ys); x.restore();
+// the drop
+x.save(); x.translate(DX, DY); const R = 50; x.shadowColor = '#fff3b0'; x.shadowBlur = 90; const drop = k => { x.beginPath(); x.moveTo(0, -R * 2.5 * k); x.quadraticCurveTo(R * 1.15 * k, -R * .6, R * k, R * .15); x.arc(0, R * .1, R * k, 0, Math.PI); x.quadraticCurveTo(-R * 1.15 * k, -R * .6, 0, -R * 2.5 * k); }; x.fillStyle = '#1e0a18'; drop(1.17); x.fill(); x.shadowBlur = 0; g = x.createRadialGradient(-18, 0, 4, 0, 0, 120); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#8fe0ff'); g.addColorStop(1, '#2a93ee'); x.fillStyle = g; drop(1); x.fill(); x.fillStyle = 'rgba(255,255,255,0.95)'; x.beginPath(); x.ellipse(-22, 2, 12, 26, .35, 0, 7); x.fill(); x.restore();
+const rr = rng(9); for (let i = 0; i < 20; i++) { const a = rr() * 6.283, d = 150 + rr() * 330; star(DX + Math.cos(a) * d, DY + Math.sin(a) * d, 16 + rr() * 38, .6 + rr() * .4); }
+g = x.createRadialGradient(W / 2, H * .47, H * .32, W / 2, H * .47, H * .66); g.addColorStop(0, 'rgba(40,0,50,0)'); g.addColorStop(1, 'rgba(40,0,50,0.5)'); x.fillStyle = g; x.fillRect(0, 0, W, H); window.ready = true;

@@ -5,7 +5,7 @@ import { W, H, FPS, clamp, lerp, sine, easeOut, easeIn, backOut, seg, bump, rng,
 import { K, CW, CH, HIPX, GROUND, HEADR, POSE, blend, gait, breathe, drawYou, drawJesus, drawHat, drawBucket, drawFruit } from './chars.js';
 import * as WD from './world.js';
 
-const N = Math.round(EP.duration * FPS), B = EP.beats, TX = WD.TREE.x, TZ = WD.TREE.z;
+const N = Math.round(EP.duration * FPS), B = EP.beats, HATLAND = EP.beats.hat, TX = WD.TREE.x, TZ = WD.TREE.z;
 const TAN = Math.tan(14 * Math.PI / 180), DIST = 1.75 / TAN, CAMY = 0.95;
 const PT = EP.pills.map(p => p[0]);
 
@@ -98,7 +98,7 @@ function youTop(t) {
   const storm = bump(t, 16.4, 21.9, 0.5); s.hat = t < B.storm + 0.95 || t >= HATLAND; s.hatLift = t >= HATLAND ? 0 : 26 * easeIn(seg(t, B.storm + 0.4, B.storm + 0.95)); s.hatTilt = Math.sin(t * 30) * 5 * seg(t, B.storm + 0.2, B.storm + 0.9) * (t < B.storm + 1 ? 1 : 0);
   s.wind = Math.max(storm * 0.95, s.moving || 0) + 0.12; s.pose = breathe(s.pose, t * 1.3, t < 21.8 ? 0.5 : 1); return s;
 }
-const HATLAND = 29.75;
+
 function jesusTop(t) {
   const talk = Math.max(0, ...BUB.filter(b => b.panel === 'top' && b.who === 'jesus').map(b => bump(t, b.t - 0.3, b.fadeEnd + 0.45, 0.35)));
   let p = blend(POSE.jIdle, POSE.jOffer, talk), x = -1.48 + 0.12 * talk + 0.025 * Math.sin(t * 0.9), tilt = 0, glow = 0.35 + 0.35 * talk;
@@ -125,7 +125,7 @@ function stateFor(id, t) {
   const heaven = t >= B.miracle, L = lookAt(id === 'top' ? LT : LB, t), sun = heaven ? { x: 0.47, y: 0.4 + lerp(0.12, 0.3, sine(seg(t, B.miracle, B.miracle + 1.4))), day: 1, L: [0.28, 0.9, -0.62] } : sunAt(t);
   if (id === 'top' || heaven) {
     const m = t - B.miracle, G = heaven ? spurt(t, B.miracle, 0.03, 1, 1.0) : 0;
-    return { L, sun, you: youTop(t), jes: jesusTop(t), sprout: sproutTop(t), G, leaf: heaven ? sine(seg(m, 0.2, 1.15)) : 0, bloom: heaven ? sine(seg(m, 0.65, 1.75)) : 0, fruit: heaven ? seg(m, 1.1, 2.0) : 0, green: heaven ? 14 * easeOut(seg(m, 0.05, 1.7)) : 0, wet: heaven ? 0 : (t < 8.4 ? 0.42 : 0), glow: heaven ? 1.3 * Math.exp(-m * 2.4) : 0.55 * seg(t, B.drop + 0.2, B.miracle), heaven };
+    return { L, sun, you: youTop(t), jes: jesusTop(t), sprout: sproutTop(t), G, leaf: heaven ? sine(seg(m, 0.12, 0.78)) : 0, bloom: heaven ? easeOut(seg(t, B.blossom - 0.03, B.blossom + 0.6)) : 0, fruit: heaven ? easeOut(seg(t, B.ret - 0.15, B.ret + 0.4)) : 0, green: heaven ? 14 * easeOut(seg(m, 0.03, 1.35)) : 0, wet: heaven ? 0 : (t < 8.4 ? 0.42 : 0), glow: heaven ? 1.3 * Math.exp(-m * 2.4) : 0.55 * seg(t, B.drop + 0.2, B.miracle), heaven };
   }
   const G = heightBottom(t), i = pillIndex(t), step = a => i ? lerp(a[i - 1], a[i], backOut(seg(t, PT[i], PT[i] + 1.0), 1.1)) : a[0];
   return { L, sun, you: youBottom(t), jes: jesusBottom(t), sprout: sproutBottom(t), G, leaf: clamp(step([0, 0, 0.62, 0.85, 0.95, 1])), bloom: clamp(step([0, 0, 0, 0.3, 0.45, 0.75])), fruit: clamp(step([0, 0, 0, 0, 0.3, 1])), green: Math.max(0, step([0.75, 1.35, 2.3, 4.0, 5.2, 8.0])), wet: 0.8, glow: 0.25 * Math.exp(-3 * Math.max(0, t - PT[i])) * (i ? 1 : 0), heaven: false };
@@ -157,11 +157,11 @@ const set = (u, k, c) => u[k].value.set(...c);
 function camFor(id, t, st) {
   let f = 1, x = 0.03 * Math.sin(t * 0.55), q = 0.13;
   if (id === 'bottom' && t < B.miracle) { f = 1 + 0.42 * sine(seg(st.G, 0.35, 0.95)); x += 0; }
-  if (id === 'top' && t < B.takeover) { f = 1 - 0.13 * sine(seg(t, 23.0, 25.5)) + 0.02 * Math.sin(t * 0.8); x += 0.12 * sine(seg(t, 23.0, 25.5)); }
+  if (id === 'top' && t < B.takeover) { f = 1 - 0.07 * sine(seg(t, 23.0, 25.2)) + 0.012 * Math.sin(t * 0.8); x -= 0.11 * sine(seg(t, 23.0, 25.2)); }
   if (id === 'top') { const u = sine(seg(t, B.takeover, B.takeover + 0.5)); f = lerp(f, 1.64, u); q = lerp(q, 0.24, u); x = lerp(x, lerp(-0.34, -0.12, sine(seg(t, B.walk, B.tip))), u); f -= 0.2 * sine(seg(t, 26.6, 27.8)) * (t < B.miracle ? 1 : 0); }
   if (t >= B.miracle) { const m = t - B.miracle; f = lerp(1.44, 1.98, easeOut(m / 0.8)); q = lerp(0.24, 0.17, easeOut(m / 0.8)); const r = easeOut(seg(t, B.ret, B.ret + 0.45)); f = lerp(f, 1.5, r); q = lerp(q, 0.09, r); x = -0.1; if (id === 'bottom') { f = 1.5; q = 0.09; } }
   let amp = 0; const hit = (t0, a, d) => { if (t >= t0 && t < t0 + d) amp += a * (1 - (t - t0) / d); };
-  hit(B.miracle, 0.06, 0.7); hit(B.collapse + 0.28, 0.025, 0.3); if (id === 'bottom') PT.slice(1).forEach(p => hit(p + 0.1, 0.016, 0.45)); if (id === 'top') amp += 0.007 * bump(t, 16.4, 21.8, 0.5);
+  hit(B.miracle, 0.06, 0.7); hit(B.blossom, 0.03, 0.35); hit(B.collapse + 0.3, 0.03, 0.35); if (t >= B.drums && t < 7) f *= 1 - 0.075 * Math.exp(-(t - B.drums) * 4.5); if (t >= B.blossom) f *= 1 - 0.05 * Math.exp(-(t - B.blossom) * 5); if (id === 'bottom') PT.slice(1).forEach(p => hit(p + 0.1, 0.016, 0.45)); if (id === 'top') amp += 0.007 * bump(t, 16.4, 21.8, 0.5);
   return { f, q, x: x + amp * Math.sin(t * 71), dy: amp * Math.cos(t * 83) };
 }
 function project(w, x, y, z) { const c = w.pc, s = c.ph / 2 / (TAN * (c.z - z)); return [W / 2 + (x - c.x) * s, c.y0 + c.ph / 2 - (y - c.y) * s + c.shift * c.ph / 2, s]; }
@@ -227,7 +227,7 @@ function drawFx(x, w, t, st, rect) {
   const storm = bump(t, 16.4, 21.9, 0.5); if (storm > 0) { for (let i = 0; i < (top ? 95 : 45); i++) { const v = 0.7 + R() * 0.9, u = (t * v + R()) % 1, y = rect.y0 + (rect.y1 - rect.y0) * (R() + 0.03 * Math.sin(t * 9 + i)), px = u * 1300 - 110, l = 18 + R() * 60; x.strokeStyle = `rgba(255,214,150,${(0.16 + R() * 0.32) * storm})`; x.lineWidth = 1.5 + R() * 3.2; x.beginPath(); x.moveTo(px, y); x.lineTo(px - l, y - l * 0.06); x.stroke(); } if (top) { const u = seg(t, 18.9, 20.7); if (u > 0 && u < 1) { const p = P(-2.6 + u * 5.4, 0.24 + Math.abs(Math.sin(u * 14)) * 0.3, 0.7), r = 0.24 * p[2]; x.save(); x.translate(p[0], p[1]); x.rotate(u * 20); x.strokeStyle = 'rgba(122,82,44,0.95)'; x.lineWidth = 3.5; for (let i = 0; i < 17; i++) { x.beginPath(); x.ellipse(0, 0, r * (0.55 + 0.45 * Math.sin(i * 7) ** 2), r * (0.35 + 0.5 * Math.cos(i * 3) ** 2), i * 0.77, 0.3, 5.4); x.stroke(); } x.restore(); } } }
   // the hat: torn off by the storm, returned at the end
   const hx = B.storm + 0.95; if (top && t >= hx && t < hx + 1.5) { const e = t - hx, h = w.hat0 || [0.4, 1.85], p = P(h[0] + 0.55 * e + 1.7 * e * e, h[1] + 0.75 * e + 0.35 * Math.sin(e * 6) * e, 0.05), s = p[2] / K; x.save(); x.translate(p[0], p[1]); x.scale(s, s); x.rotate(e * 6.5); drawHat(x, HEADR); x.restore(); }
-  if (st.heaven && t < HATLAND && t > 28.85) { const u = seg(t, 28.85, HATLAND), h = w.rYou.wx(w.rYou.s.head), p = P(h[0] + 0.5 * Math.sin((1 - u) * 7) * (1 - u), h[1] + 1.55 * (1 - u), 0.05), s = p[2] / K; x.save(); x.translate(p[0], p[1]); x.scale(s, s); x.rotate(Math.sin((1 - u) * 9) * 0.45 * (1 - u) + 0.1); drawHat(x, HEADR); x.restore(); }
+  if (st.heaven && t < HATLAND && t > 29.15) { const u = seg(t, 29.15, HATLAND), h = w.rYou.wx(w.rYou.s.head), p = P(h[0] + 0.5 * Math.sin((1 - u) * 7) * (1 - u), h[1] + 1.55 * (1 - u), 0.05), s = p[2] / K; x.save(); x.translate(p[0], p[1]); x.scale(s, s); x.rotate(Math.sin((1 - u) * 9) * 0.45 * (1 - u) + 0.1); drawHat(x, HEADR); x.restore(); }
   // the last leaf
   if (top && t >= B.lastLeaf && t < B.lastLeaf + 1.9) { const u = seg(t, B.lastLeaf, B.lastLeaf + 1.7), p = P(TX + 0.2 + 0.17 * Math.sin(u * 11) * (1 - u * 0.4), lerp(0.46, 0.025, u), 0.15); leafShape(x, p, 0.078 * p[2], 0.7 * Math.cos(u * 11), 0.55 + 0.4 * Math.cos(u * 9), css([0.72, 0.48, 0.24])); }
   if (top && t >= B.lastLeaf + 1.7 && t < B.miracle) { const p = P(TX + 0.13, 0.02, 0.15); leafShape(x, p, 0.075 * p[2], 0.1, 0.4, css([0.42, 0.29, 0.18])); }
@@ -239,7 +239,8 @@ function drawFx(x, w, t, st, rect) {
     const e = t - B.miracle; const c0 = P(TX, 0.5 + 2.2 * easeOut(e / 0.7)); glowAt(x, c0, (1.6 + e) * c0[2], 0.95 * Math.exp(-e * 1.5)); for (let i = 0; i < 3; i++) { const u = seg(e, i * 0.09, 0.75 + i * 0.09); if (u > 0 && u < 1) { const p = P(TX, 0.02, TZ), r = easeOut(u) * 3.4 * p[2]; x.strokeStyle = `rgba(255,240,180,${0.8 * (1 - u)})`; x.lineWidth = 15 * (1 - u) + 1; x.beginPath(); x.ellipse(p[0], p[1], r, r * 0.17, 0, 0, 7); x.stroke(); } }
     for (let i = 0; i < 120; i++) { const a = R() * 6.283, v = 1 + R() * 3.2, dl = R() * 0.25, u = e - dl, z = R() - 0.3; if (u < 0 || u > 1.5) continue; const p = P(TX + Math.cos(a) * v * u, 0.8 + Math.sin(a) * v * u + 1.3 * u - 1.1 * u * u, z); i % 3 ? leafShape(x, p, 0.05 * p[2], a + u * 7, Math.cos(u * 9 + i), i % 3 === 1 ? '#a5e35c' : '#ffc4d6') : star(x, p[0], p[1], 0.1 * p[2] * (1 - u / 1.5), 1 - u / 1.5); }
   }
-  const petals = st.heaven ? seg(t, B.miracle + 0.8, B.miracle + 1.6) : !top ? seg(t, 12.6, 13.6) * 0.6 : 0; if (petals > 0) for (let i = 0; i < 46 * petals; i++) { const u = (t * (0.13 + R() * 0.1) + R()) % 1, px = TX + (R() - 0.5) * 4.4 + 0.5 * u * st.L.n.wind + Math.sin(t * 1.6 + i) * 0.13, p = P(px, lerp(3.6 * st.G + 0.3, 0, u), (R() - 0.35) * 2.2), r = (0.024 + R() * 0.017) * p[2]; leafShape(x, p, r, t * 2 + i, Math.cos(t * 3 + i * 2), ['#ffd9e4', '#ffffff', '#ffb3cb'][i % 3]); }
+  if (st.heaven && t >= B.blossom && t < B.blossom + 1.1) { const u = t - B.blossom; glowAt(x, P(TX, 2.9), 3.2 * P(TX, 2.9)[2], 0.5 * Math.exp(-u * 5)); for (let i = 0; i < 90; i++) { const a = R() * 6.283, v = 0.8 + R() * 2.4, r0 = 0.6 + R() * 1.1, p = P(TX + Math.cos(a) * (r0 + v * u), 2.8 + Math.sin(a) * (r0 * 0.7 + v * u) - 0.9 * u * u, 0.6); x.globalAlpha = 1 - u / 1.1; leafShape(x, p, 0.05 * p[2], a + u * 8, Math.cos(u * 10 + i), ['#ffd0de', '#ffffff', '#ff9dbd'][i % 3]); x.globalAlpha = 1; } }
+  const petals = st.heaven ? seg(t, B.blossom + 0.1, B.blossom + 0.9) : !top ? seg(t, 12.6, 13.6) * 0.6 : 0; if (petals > 0) for (let i = 0; i < 46 * petals; i++) { const u = (t * (0.13 + R() * 0.1) + R()) % 1, px = TX + (R() - 0.5) * 4.4 + 0.5 * u * st.L.n.wind + Math.sin(t * 1.6 + i) * 0.13, p = P(px, lerp(3.6 * st.G + 0.3, 0, u), (R() - 0.35) * 2.2), r = (0.024 + R() * 0.017) * p[2]; leafShape(x, p, r, t * 2 + i, Math.cos(t * 3 + i * 2), ['#ffd9e4', '#ffffff', '#ffb3cb'][i % 3]); }
   // warm motes in the light
   const mote = st.heaven || !top ? 0.8 : 0.35 * (1 - seg(t, 12, 21)); for (let i = 0; i < 26; i++) { const p = P((R() - 0.5) * 4.6 + 0.2 * Math.sin(t * 0.5 + i), 0.1 + ((R() + t * 0.035) % 1) * 2.8, (R() - 0.4) * 2), a = mote * (0.3 + 0.7 * Math.sin(t * 2 + i * 1.9) ** 2); x.fillStyle = `rgba(255,240,190,${0.65 * a})`; x.beginPath(); x.arc(p[0], p[1], 0.0085 * p[2], 0, 7); x.fill(); }
   x.restore();

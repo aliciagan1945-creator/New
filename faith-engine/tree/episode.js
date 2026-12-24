@@ -20,11 +20,11 @@ export default {
     { t: 16.6, panel: 'top', who: 'you', text: "WHY WON'T IT GROW?!" },
     { t: 18.8, panel: 'bottom', who: 'you', text: "WON'T THE WATER RUN OUT?" },
     { t: 20.5, panel: 'bottom', who: 'jesus', text: 'MINE NEVER DOES.', end: 21.75 },
-    { t: 22.7, panel: 'top', who: 'you', text: "I CAN'T MAKE IT GROW.", end: 25.1 },
+    { t: 22.7, panel: 'top', who: 'you', text: "I CAN'T MAKE IT GROW.", end: 24.9 },
     { t: 24.5, panel: 'bottom', who: 'jesus', text: 'I CAN.', end: 25.75 },
   ],
   beats: {
-    locust: 9.1, storm: 16.4, kneel: 22.4, lastLeaf: 23.4, collapse: 25.6, takeover: 26.0, walk: 26.5, tip: 27.2, drop: 27.45,
-    miracle: 27.93, labelDelete: 27.8, captionType: 28.2, ret: 29.1,
+    locust: 9.1, storm: 16.4, kneel: 22.4, lastLeaf: 23.4, collapse: 25.02, takeover: 26.0, walk: 26.55, tip: 27.36, drop: 27.62, drums: 5.45,
+    miracle: 28.167, blossom: 28.9, labelDelete: 28.03, captionType: 28.43, ret: 29.6, hat: 30.2,
   },
 };
