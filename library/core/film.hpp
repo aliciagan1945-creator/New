@@ -23,7 +23,9 @@ struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;s
   V3 direct(const World::Hit&h,V3 n,V3 ng,V3 v,Rng&g,bool spec)const{ V3 L(0);float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);bool leaf=h.mat==M_LEAF;float f0=metal(h);
     auto one=[&](V3 l,V3 c,float far){float nl=dot(n,l);if(leaf){V3 o=h.p+(dot(ng,l)>0?ng:-ng)*2e-3f;if(!w.occ(o,l,far))L+=(nl>0?h.c*(.62f*nl):h.c*V3(1.15f,1.1f,.8f)*(-.45f*nl))*c*.43f;return;}if(nl<=0||dot(ng,l)<=0||(!xworld&&w.occ(off,l,far)))return;V3 hh=norm(l+v);float F=World::fres(dot(hh,v),f0),sp=0;if(spec){sp=World::D(clampf(dot(n,hh)),a)*F*World::G1(nl,a)*World::G1(nv,a)/(4*nv*nl);sp=std::min(sp,h.mat==M_EYE?40.f:4.f);}L+=c*nl*(h.c*((1-F)/3.14159f)+V3(sp));};
     V3 u,q;World::onb(sun,u,q);float t=6.2831853f*g.f(),r=.035f*std::sqrt(g.f());if(sunC.x>0)one(norm(sun+u*(r*std::cos(t))+q*(r*std::sin(t))),sunC,1e9f);
-    for(auto&k:lamps){V3 d=k.p+V3(g.r(-.05f,.05f),g.r(-.05f,.05f),g.r(-.05f,.05f))-h.p;float D2=dot(d,d),D=std::sqrt(D2);one(d/D,k.c/(D2+.05f),D-.12f);}
+    auto lit=[&](const auto&k,float m){V3 d=k.p+V3(g.r(-.05f,.05f),g.r(-.05f,.05f),g.r(-.05f,.05f))-h.p;float D2=dot(d,d),D=std::sqrt(D2);one(d/D,k.c*m/(D2+.05f),D-.12f);};
+    // many lamps: what the camera sees takes three of them, bounced light one, picked by strength (much faster, same light on average)
+    size_t N=std::min<size_t>(32,lamps.size()),K=spec?3:1;if(N<=K)for(auto&k:lamps)lit(k,1);else{float W[32],S=0;for(size_t i=0;i<N;i++){V3 d=lamps[i].p-h.p;S+=W[i]=lum(lamps[i].c)/(dot(d,d)+.05f)+1e-6f;}float x=g.f(),c=0;size_t i=0;for(size_t k=0;k<K;k++){float q=(k+x)/K*S;while(i+1<N&&c+W[i]<q){c+=W[i];i++;}lit(lamps[i],S/(W[i]*K));}}
     return L; }
   V3 path(V3 o,V3 d,Rng&g,V3&alb,V3&nor,float&z)const{ V3 T(1),L(0);alb=V3(1);nor=V3(0);z=1e6f;bool first=true;int layers=0;float dist=0;V3 od=d;
     for(int b=0;b<3;){World::Hit h;if(!w.trace(o,d,1e-4f,h)){V3 s=bg(d,first||b==0);if(first)alb=V3(std::min(s.x,1.f),std::min(s.y,1.f),std::min(s.z,1.f));L+=T*s;break;}
