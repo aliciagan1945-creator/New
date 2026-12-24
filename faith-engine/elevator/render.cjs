@@ -25,7 +25,13 @@ const server = http.createServer((req, res) => {
     const data = await page.evaluate(t => document.getElementById('out').toDataURL(t, 0.93), type === 'png' ? 'image/png' : 'image/jpeg');
     fs.writeFileSync(file, Buffer.from(data.split(',')[1], 'base64'));
   };
-  if (mode === 'stills') {
+  if (mode === 'probe') { // node render.cjs probe: report every jump bigger than a body can make in one frame
+    const N = await page.evaluate('window.N'), D = []; const F0 = +(process.argv[3] || 0), F1 = +(process.argv[4] || N); for (let i = F0; i < F1; i += 60) D.push(...await page.evaluate(([a, b]) => { const o = []; for (let f = a; f < b; f++) o.push(window.probe(f / 30)); return o; }, [i, Math.min(F1, i + 60)]));
+    const d = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), nm = ['head', 'hip', 'aF', 'aB', 'lF', 'lB'], out = {};
+    for (let k = 1; k < D.length; k++) { const f = F0 + k, p = D[k - 1], q = D[k]; for (const w of ['you', 'jan', 'oth']) if (p[w] && q[w]) p[w].forEach((v, i) => { const m = d(v, q[w][i]); if (m > (i < 2 ? 0.17 : 0.36)) console.log((f / 30).toFixed(2), 's=' + q.s.toFixed(2), w, nm[i], m.toFixed(2)); }); for (const k in q.items) if (p.items[k] && q.items[k]) { const m = d(p.items[k], q.items[k]); if (m > 0.3) console.log((f / 30).toFixed(2), 's=' + q.s.toFixed(2), k, m.toFixed(2)); } if (d(p.cam, q.cam) > 0.35) console.log((f / 30).toFixed(2), 'camera', d(p.cam, q.cam).toFixed(2)); }
+  } else if (mode === 'scan') { // node render.cjs scan FROM TO STEP: quick look at the whole timeline
+    fs.mkdirSync(path.join(OUT, 'scan'), { recursive: true }); for (let f = +process.argv[3]; f < +process.argv[4]; f += +process.argv[5]) await grab(f, path.join(OUT, `scan/s${String(f).padStart(4, '0')}.jpg`), 'jpg', { loop: true });
+  } else if (mode === 'stills') {
     const times = (process.argv[3] || '1,6.8,9.6,23.5,28.5,30.2').split(',').map(Number);
     fs.mkdirSync(path.join(OUT, 'stills'), { recursive: true });
     for (const t of times) { const f = Math.round(t * 30); await grab(f, path.join(OUT, `stills/still_${String(t).replace('.', '_')}.png`), 'png'); console.log('still', t); }
