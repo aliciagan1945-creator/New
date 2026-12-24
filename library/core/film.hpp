@@ -5,7 +5,7 @@ struct Puffy{V3 p;float r;V3 c;float a;int fire;uint32_t s;float age;}; // fire 
 struct Lamp{V3 p,c;};
 struct Shot3{V3 pos{0,1,4},at{0,0,0};float f=1.5f,roll=0,ap=0,focus=4,shake=0;}; // f = focal length as a part of picture height
 struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;std::vector<std::pair<const Mesh*,Xf>> st;std::vector<V3> tint;
-  V3 top=hex(0x2f7df0),hor=hex(0xa8d2ff),low=hex(0x8fae9f),sunC=V3(3.4f,3.1f,2.6f),fogC=hex(0x9cc4ea),sun=norm(V3(-.45f,.62f,.62f));float fog=.004f,sky=1,expo=1;bool clouds=true,xworld=false;std::vector<Lamp> lamps;std::vector<Puffy> fx;Sky cl;std::vector<float> cm;V3 sunset{0};int spp=6;
+  V3 top=hex(0x2f7df0),hor=hex(0xa8d2ff),low=hex(0x8fae9f),sunC=V3(3.4f,3.1f,2.6f),fogC=hex(0x9cc4ea),sun=norm(V3(-.45f,.62f,.62f));float fog=.004f,sky=1,expo=1;bool clouds=true,xworld=false;std::vector<Lamp> lamps;std::vector<Puffy> fx;Sky cl;std::vector<float> cm;V3 sunset{0},disc{0,1,0};float discR=0;int spp=6;
   Shot3 cam;V3 cx,cy,cz;
   Film(){dyn.reserve(64);Rng g(7);for(int i=0;i<30;i++)cl.add(g.r(-3.1f,3.1f),g.r(.10f,.62f),g.r(.18f,.5f),g.r(.06f,.15f),40,100+i);cm.resize(CW*CH*2);
 #pragma omp parallel for schedule(dynamic,4)
@@ -15,6 +15,7 @@ struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;s
   void clearStage(){st.clear();tint.clear();for(auto&b:w.bl)rtcReleaseScene(b.second);w.bl.clear();}
   void clearStage2(){st.clear();tint.clear();} // same objects stay loaded for the next frame
   V3 bg(V3 d,bool prim)const{ if(xworld){float g=.5f+.5f*d.y;return mix(hex(0x00121f),hex(0x07344f),g*g)*(prim?1.f:2.2f);} float el=d.y;V3 c=el>0?mix(hor,top,std::pow(clampf(el*1.5f),.6f)):mix(hor,low,clampf(-el*7));float sd=clampf(dot(d,sun));c+=sunset*(.5f*std::pow(sd,6.f)+1.2f*std::pow(sd,60.f));if(prim)c+=sunC*.8f*sstep(.9993f,.9997f,sd);
+    if(discR>0){float a=std::acos(clampf(dot(d,disc),-1,1));c+=V3(1.0f,.55f,.18f)*(.55f*std::exp(-std::max(0.f,a-discR)*5.f));if(el>0)c=mix(c,V3(1.45f,1.02f,.50f),sstep(discR*1.02f,discR*.97f,a));}
     if(clouds&&el>-.02f){float az=std::atan2(d.x,-d.z),e=std::asin(clampf(el,-1,1));float u=(az+3.1415927f)/6.2831853f*CW-.5f,v=(e+.02f)/1.2f*CH-.5f;if(v<CH-2){int i=int(std::floor(u)),j=std::max(0,int(v));float fu=u-i,fv=clampf(v-j);auto q=[&](int a,int b,int k){return cm[((std::min(j+b,CH-1))*CW+((i+a+CW)&(CW-1)))*2+k];};float cov=mixf(mixf(q(0,0,0),q(1,0,0),fu),mixf(q(0,1,0),q(1,1,0),fu),fv);float L=mixf(mixf(q(0,0,1),q(1,0,1),fu),mixf(q(0,1,1),q(1,1,1),fu),fv);if(cov>.004f)c=mix(c,mix(hor*.62f,V3(.25f)+sunC*.26f,clampf(L)),clampf(cov));}}
     return c*sky; }
   V3 direct(const World::Hit&h,V3 n,V3 ng,V3 v,Rng&g,bool spec)const{ V3 L(0);float a=std::max(h.r*h.r,.0016f),nv=clampf(dot(n,v),.02f,1);V3 off=h.p+ng*(5e-4f+h.t*2e-5f);bool leaf=h.mat==M_LEAF;
@@ -52,7 +53,7 @@ struct Film{ static constexpr int CW=2048,CH=512;World w;std::vector<Mesh> dyn;s
   void puffs(Img&I){ struct Q{float x,y,z,r;const Puffy*p;};std::vector<Q> q;for(auto&p:fx){float x,y,z;if(project(p.p,x,y,z,I.W,I.H)&&z>.15f)q.push_back({x,y,z,p.r/z*cam.f*I.H,&p});}std::sort(q.begin(),q.end(),[](const Q&a,const Q&b){return a.z>b.z;});
 #pragma omp parallel for schedule(dynamic,16)
     for(int j=0;j<I.H;j++)for(auto&s:q){if(std::fabs(j-s.y)>s.r)continue;int x0=std::max(0,int(s.x-s.r)),x1=std::min(I.W-1,int(s.x+s.r));float near=sstep(.2f,.8f,s.z);for(int i=x0;i<=x1;i++){float dx=(i-s.x)/s.r,dy=(j-s.y)/s.r,r2=dx*dx+dy*dy;if(r2>1)continue;int k=j*I.W+i;float dep=clampf((I.z[k]-s.z)/(s.p->r*.7f)+.3f);if(dep<=0)continue;V3 n3(dx*1.5f+h01(s.p->s)*50,dy*1.5f+h01(hsh(s.p->s))*50,s.p->age*1.4f);float n=fbm(n3,3);float a=sstep(.05f,.85f,(1-std::sqrt(r2))*1.25f+n*.75f)*s.p->a*dep*near;if(a<=0)continue;
-        if(s.p->fire){float hot=clampf((1-std::sqrt(r2))+n*.4f);I.c[k]=I.c[k]*(1-.85f*a)+s.p->c*mix(V3(.80f,.30f,.25f),V3(1.15f,1.12f,1.1f),hot)*(a*1.05f);}else{float lit=.62f+.38f*clampf(-dy*.7f-dx*.35f+n*.6f+.3f);I.c[k]=mix(I.c[k],s.p->c*lit,a);}}} }
+        if(s.p->fire){a*=sstep(.5f,1.7f,s.z);float lick=fbm(V3(n3.x*2.3f+n*1.2f,n3.y*1.5f+s.p->age*2.2f,n3.z),4);float hot=clampf(.42f+(.62f-std::sqrt(r2))*.75f+lick*1.25f);V3 g=hot<.45f?mix(V3(.20f,.035f,.02f),V3(.85f,.42f,.32f),hot/.45f):mix(V3(.85f,.42f,.32f),V3(1.25f,1.45f,1.9f),(hot-.45f)/.55f);a*=.55f+.45f*sstep(.12f,.5f,hot);I.c[k]=I.c[k]*(1-.80f*a)+s.p->c*g*(a*1.05f);}else{float lit=.62f+.38f*clampf(-dy*.7f-dx*.35f+n*.6f+.3f);I.c[k]=mix(I.c[k],s.p->c*lit,a);}}} }
 };
 inline V3 tone(V3 c){auto f=[](float x){x=std::max(0.f,x);return x<.55f?x:.55f+.45f*(1-std::exp(-(x-.55f)/.45f));};float l=lum(c);c=mix(V3(l),c,1.10f);return V3(f(c.x),f(c.y),f(c.z));}
 // ---- fire, smoke, steam as functions of time

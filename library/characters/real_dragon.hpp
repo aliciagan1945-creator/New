@@ -49,7 +49,7 @@ inline Rig build(float cell=.0115f,float soot=0){ Rig g;auto P=[&](const char*n,
     c=c*(.26f+.74f*cr)*(.80f+.40f*id);r=shine+.25f*(1-cr);
     V3 pink=mix(hex(0x6a1a22),hex(0xb84848),clampf(.5f+.6f*fbm(v*24.f,3)));if(t==2){V3 j=toJ(p),m=rotZ(n,-GAPE);if(m.y>.5f&&std::fabs(j.z)<.046f&&j.x<.05f&&j.x>-.345f){c=pink;r=.25f;}}else if(head>.5f&&v.x<-.70f&&v.x>-1.07f&&n.y<-.5f&&std::fabs(v.z)<.050f&&v.y<.635f){c=pink*.8f;r=.25f;}
     if(head>.5f&&len(V3(v.x+1.128f,v.y-.655f,std::fabs(v.z)-.036f))<.013f)c=hex(0x080505);
-    if(soot>0){float s=soot*clampf(.62f+1.1f*fbm(p*2.2f+V3(3),4)+.2f*id);s=clampf(s);c=mix(c,hex(0x0f0d0c)*(.6f+.8f*cr),s);r=mixf(r,.9f,s);}};
+    if(soot>0){float s=soot*clampf(.62f+.22f*head+1.1f*fbm(p*2.2f+V3(3),4)+.2f*id);s=clampf(s);c=mix(c,hex(0x0f0d0c)*(.6f+.8f*cr),s);r=mixf(r,.9f,s);}};
   g.sculpt(cell);
   V3 hb=mix(hex(0x33241e),hex(0x100d0c),soot),ht=mix(hex(0xf0dcae),hex(0x4a4038),soot*.8f),sp0=mix(hex(0x0c2c30),hex(0x100d0c),soot),sp1=mix(hex(0xf0702a),hex(0x5a3626),soot*.8f);
   auto z=[](V3 a,int s){return V3(a.x,a.y,a.z*s);};
