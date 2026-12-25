@@ -13,7 +13,7 @@ export default {
     { t: 7.35, who: 'dad', text: "I'M FINE!", end: 8.6 },
     { t: 10.4, who: 'boss', text: 'WORK SUNDAY?', end: 11.75 },
     { t: 12.3, who: 'dad', text: "I'M FINE!", end: 13.5 },
-    { t: 14.95, who: 'mech', text: 'YOUR CAR DIED!', end: 16.1 },
+    { t: 14.95, who: 'mech', text: 'YOUR CAR DIED!', end: 15.75 },
     { t: 16.55, who: 'dad', text: "I'M... FINE!", end: 17.8 },
     { t: 20.0, who: 'mom', text: 'HONEY?!', end: 21.0 },
     { t: 21.3, who: 'dad', text: 'FINE!!', end: 22.3 },
