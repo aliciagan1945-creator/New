@@ -1,0 +1,1 @@
+const fs=require('fs'),s=__dirname+'/src/';module.exports=()=>{const r=f=>fs.readFileSync(s+f,'utf8');fs.writeFileSync(s+'film.gen.js',(r('eng_a.js')+r('eng_b.js')).replace('/*LENS*/',()=>r('lens.part.js')).replace('/*PUFFS*/',()=>r('puffs.part.js')).replace('/*SHOTS*/',()=>r('shots.part.js')))};

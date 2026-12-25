@@ -1,0 +1,1 @@
+cd "$(dirname "${BASH_SOURCE[0]}")/../web" || exit 1; node -e "require('./join.cjs')()"; rm -rf ../frames/pv; for k in 0 1 2; do CAP=1 node render.cjs $k 3 240 6 ../frames/pv > ../work/pv$k.log 2>&1 & done; wait

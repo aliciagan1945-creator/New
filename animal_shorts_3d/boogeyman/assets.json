@@ -1,0 +1,128 @@
+{
+ "models": [
+  {
+   "id": "0ab14bf98e754f8d90fe1bf1c84ca66c",
+   "shard": "000-125",
+   "name": "3d modelling my cat: Fripouille",
+   "license": "by",
+   "author": "guillaume bolis"
+  },
+  {
+   "id": "3aaaf5c42dae43a1bd1ca447964f65b8",
+   "shard": "000-027",
+   "name": "Andrew - LOD Man character",
+   "license": "by",
+   "author": "Egunoff"
+  },
+  {
+   "id": "3caaaee9ef084ead827ed77f1f799d29",
+   "shard": "000-108",
+   "name": "foot",
+   "license": "by",
+   "author": "madwurmz"
+  },
+  {
+   "id": "50e17ba5c2dc4e3d9ed0effc7d2f9fd5",
+   "shard": "000-151",
+   "name": "Elephant CYCLE",
+   "license": "by",
+   "author": "exegetpro"
+  },
+  {
+   "id": "5c2e39d9b3654acd94ad2dbb329577d8",
+   "shard": "000-052",
+   "name": "BEETLE TOY CAR",
+   "license": "by",
+   "author": "les83machines"
+  },
+  {
+   "id": "5e2f4b2d2e1a4613a008b6caaf40d50c",
+   "shard": "000-036",
+   "name": "Anglerfish",
+   "license": "by",
+   "author": "Abby_Holzworth1"
+  },
+  {
+   "id": "7e6c696592ee4cb3b7fab42325420079",
+   "shard": "000-038",
+   "name": "Stylized Toy Train",
+   "license": "by",
+   "author": "Sasha.Vladyka"
+  },
+  {
+   "id": "cead55b8aa8643d48d67240bad028592",
+   "shard": "000-095",
+   "name": "Cockroach",
+   "license": "by",
+   "author": "CK"
+  },
+  {
+   "id": "e84b12b4ac20402aaf4d40f2219cd0e2",
+   "shard": "000-057",
+   "name": "Teddy bears",
+   "license": "by",
+   "author": "hectopod"
+  },
+  {
+   "id": "f37f43b23fd541df8a2926571acfce70",
+   "shard": "000-068",
+   "name": "Ghoul",
+   "license": "by",
+   "author": "DJMaesen"
+  },
+  {
+   "id": "fc5a0e9799de4eda932f2714f63f8d0c",
+   "shard": "000-120",
+   "name": "Flashlight",
+   "license": "by",
+   "author": "Brandon Baldwin"
+  }
+ ],
+ "polyhaven_models": [
+  "alarm_clock_01",
+  "book_encyclopedia_set_01",
+  "calathea_orbifolia_01",
+  "desk_lamp_arm_01",
+  "fern_02",
+  "football",
+  "grass_medium_01",
+  "hanging_picture_frame_01",
+  "hanging_picture_frame_02",
+  "nettle_plant",
+  "painted_wooden_cabinet",
+  "painted_wooden_nightstand",
+  "rubber_duck_toy",
+  "wooden_bookshelf_worn"
+ ],
+ "polyhaven_hdris": [
+  "kloppenheim_07_puresky",
+  "moonlit_golf"
+ ],
+ "textures": [
+  "aerial_ground_rock_diff",
+  "aerial_ground_rock_nor",
+  "bark_brown_02_diff",
+  "bark_brown_02_nor",
+  "cotton_jersey_diff",
+  "cotton_jersey_nor",
+  "curly_teddy_natural_diff",
+  "curly_teddy_natural_nor",
+  "dirt_floor_diff",
+  "dirt_floor_nor",
+  "laminate_floor_02_diff",
+  "laminate_floor_02_nor",
+  "laminate_floor_02_rough",
+  "oak_veneer_01_diff",
+  "oak_veneer_01_nor",
+  "painted_plaster_wall_diff",
+  "painted_plaster_wall_nor",
+  "ribbed_corduroy_diff",
+  "ribbed_corduroy_nor",
+  "rock_wall_10_diff",
+  "rock_wall_10_nor",
+  "waffle_pique_cotton_diff",
+  "waffle_pique_cotton_nor",
+  "white_planks_clean_diff",
+  "white_planks_clean_nor"
+ ]
+}

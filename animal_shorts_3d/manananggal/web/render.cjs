@@ -1,0 +1,4 @@
+// node render.cjs <worker> <workers> <width> <step> <outdir>   skips finished frames (safe to restart), coarse to fine
+const fs=require('fs');const[k,n,W,ST]=process.argv.slice(2,6).map(Number),D=process.argv[6]+'/';fs.mkdirSync(D,{recursive:true});const N=Math.round(JSON.parse(fs.readFileSync(__dirname+'/../work/film.json')).seconds*30);
+(async()=>{const o=await require('./open.cjs')(W,false);let c=0,t0=Date.now();const L=[];if(ST>1)for(let f=0;f<N;f+=ST)L.push(f);else for(const a of[0,4,2,6,1,3,5,7])for(let f=a;f<N;f+=8)L.push(f);
+for(let i=k;i<L.length;i+=n){const f=L[i],q=D+`f_${String(f).padStart(5,'0')}.jpg`;if(fs.existsSync(q))continue;const[u]=await o.p.evaluate(t=>frame(t,.96),f/30);fs.writeFileSync(q+'.tmp',Buffer.from(u.split(',')[1],'base64'));fs.renameSync(q+'.tmp',q);if(++c%20==0)console.log(k,f,((Date.now()-t0)/c/1000).toFixed(2)+' s/frame')}console.log('worker',k,'done',c);await o.close()})();

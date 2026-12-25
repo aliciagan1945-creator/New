@@ -1,0 +1,107 @@
+{
+ "models": [
+  {
+   "id": "06ef6cfe922c45bf865045c6ad04e623",
+   "shard": "000-019",
+   "name": "Farmer Worksuit FREE 3D MODEL",
+   "license": "by",
+   "author": "Free 3D Models"
+  },
+  {
+   "id": "1c77bd376c0940cab3ec72b037a6fc46",
+   "shard": "000-050",
+   "name": "Pineapple Scan",
+   "license": "by",
+   "author": "Franco Pizzani"
+  },
+  {
+   "id": "26e787f2ff2e4c0fb004c3b0210805a3",
+   "shard": "000-004",
+   "name": "Coconut Palm",
+   "license": "by",
+   "author": "evolveduk"
+  },
+  {
+   "id": "50eca44a12d84a39b500658f2f8d891e",
+   "shard": "000-158",
+   "name": "Model 58A - House gecko",
+   "license": "by",
+   "author": "DigitalLife3D"
+  },
+  {
+   "id": "5c0007c0c6ed4d298b8c80646efa09d2",
+   "shard": "000-032",
+   "name": "Suzuki Carry Minivan",
+   "license": "by",
+   "author": "ProPolyModels"
+  },
+  {
+   "id": "8311e7e4233a429ab7e70c451d9c0367",
+   "shard": "000-010",
+   "name": "Kerosene Lamp (Vintage, WW2)",
+   "license": "by",
+   "author": "Warkarma"
+  },
+  {
+   "id": "85695b82c7ba4b3497a663616cc3bf25",
+   "shard": "000-041",
+   "name": "Banana Plant",
+   "license": "by",
+   "author": "evolveduk"
+  },
+  {
+   "id": "8719886cf8f645ca9d53d766976baf9c",
+   "shard": "000-042",
+   "name": "Bat",
+   "license": "by",
+   "author": "Dzimge"
+  },
+  {
+   "id": "c24c299cd3df4b13b3bfb01b0d4120da",
+   "shard": "000-086",
+   "name": "Sea Slug — Chromodoris Annae",
+   "license": "by",
+   "author": "NestaEric"
+  },
+  {
+   "id": "ffd218c1ae864283b8d72394acdb4c45",
+   "shard": "000-015",
+   "name": "African Female Rigged with Mouth Morphs",
+   "license": "by",
+   "author": "Dale.Nolan"
+  }
+ ],
+ "polyhaven_models": [
+  "anthurium_botany_01",
+  "calathea_orbifolia_01",
+  "ceramic_pot",
+  "fern_02",
+  "grass_medium_01",
+  "nettle_plant",
+  "planter_pot_clay",
+  "rock_moss_set_01"
+ ],
+ "polyhaven_hdris": [
+  "kloppenheim_07_puresky",
+  "moonlit_golf"
+ ],
+ "textures": [
+  "aerial_ground_rock_diff",
+  "aerial_ground_rock_nor",
+  "bamboo_wall_02_diff",
+  "bamboo_wall_02_nor",
+  "bamboo_wall_diff",
+  "bamboo_wall_nor",
+  "bark_brown_02_diff",
+  "bark_brown_02_nor",
+  "brown_mud_leaves_01_diff",
+  "brown_mud_leaves_01_nor",
+  "dirt_floor_diff",
+  "forest_ground_04_diff",
+  "forest_ground_04_nor",
+  "thatch_roof_angled_diff",
+  "thatch_roof_angled_nor",
+  "wood_planks_dirt_diff",
+  "wood_planks_dirt_nor"
+ ]
+}

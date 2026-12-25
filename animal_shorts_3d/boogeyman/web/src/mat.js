@@ -1,0 +1,13 @@
+import * as THREE from 'three';import {clamp,lerp,ss,hash} from './util.js';
+const V3=THREE.Vector3,M4=THREE.Matrix4,Q=THREE.Quaternion,PI=Math.PI,v3=(x,y,z)=>new V3(x,y,z);
+export const GU={uT:{value:0},uSunV:{value:new V3(0,0,1)},uOff:{value:new THREE.Vector2()}};
+export const CUT=107;
+export const GL=`varying vec3 vW,vB;uniform float uT;uniform vec3 uSunV;uniform vec2 uOff;
+ float h1(vec3 p){return fract(sin(dot(p,vec3(12.98,78.23,37.7)))*43758.5);}
+ float vz(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ vec3 bumpN(vec3 n,vec3 vp,float h,float s,float fd){vec3 sx=dFdx(vp),sy=dFdy(vp);vec3 r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1)*fd;vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*s;return normalize(abs(det)*n-g+n*1e-9);}`;
+export const patch=(m,kind,{U={},decl='',vd='',vs='',map='',nor='',out='',vb='position',pv=''}={})=>{const old=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);Object.assign(s.uniforms,GU,U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW,vB;uniform float uT;'+decl+vd).replace('#include <begin_vertex>','#include <begin_vertex>\nvB='+vb+';'+vs).replace('#include <project_vertex>','#include <project_vertex>\n{vec4 w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;\n#endif\nvW=(modelMatrix*w).xyz;}'+pv);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+GL+decl).replace('#include <map_fragment>','#include <map_fragment>\n'+map).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+nor).replace('#include <opaque_fragment>',`${out}\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'mn'+kind;return m};
+export const boneMat=()=>new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{o:{value:0},g:{value:0}},vertexShader:'varying vec3 n,v;void main(){\n#ifdef USE_INSTANCING\nmat4 I=instanceMatrix;\n#else\nmat4 I=mat4(1.);\n#endif\nvec4 q=modelViewMatrix*I*vec4(position,1.);n=normalize(normalMatrix*mat3(I)*normal);v=-q.xyz;gl_Position=projectionMatrix*q;}',fragmentShader:'uniform float o,g;varying vec3 n,v;void main(){float f=abs(dot(normalize(n),normalize(v)));vec3 c=mix(vec3(.42,.40,.34),vec3(1.05,1.,.88),f);c=mix(c,vec3(1.3,.75,.15)*(.4+.8*f),g);gl_FragColor=vec4(c*o,o);}'});
+export const longBone=(()=>{const P=[[0,0],[.9,.005],[1.15,.03],[.95,.08],[.55,.16],[.46,.35],[.46,.65],[.55,.84],[.95,.92],[1.15,.97],[.9,.995],[0,1]];return new THREE.LatheGeometry(P.map(([r,y])=>new THREE.Vector2(r,y)),14)})();

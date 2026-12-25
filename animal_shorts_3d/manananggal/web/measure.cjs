@@ -1,0 +1,4 @@
+// node measure.cjs [t1,t2,...]   feet vs ground for the dragon, bottom vs ground for every visible guest
+(async()=>{const o=await require('./open.cjs')(270);const ts=(process.argv[2]||'0.3,3.8,5.6,7.8,9.3,21.5,28,34.4,41.6,50.6,52,59.4,60.5').split(',').map(Number);
+console.log(await o.p.evaluate(ts=>{const f=window.film,{A,THREE,groundZ}=f,V=THREE.Vector3,r=[];for(const t of ts){f.setTime(t);let s='t '+t;if(A.group.visible)s+='  dragon feet above ground '+['FL','FR','HL','HR'].map(k=>{const p=new V(k[0]=='F'?.44:-.31,k[1]=='L'?.21:-.21,0).applyMatrix4(A.B[k+'_to']);return(p.z-groundZ(p.x,p.y)).toFixed(3)}).join(' ');
+for(const k of['quetz','giraffe','croc','beetle','eel','bus','truck'])if(f[k].o.visible){const b=new THREE.Box3().setFromObject(f[k].o,true);s+=`  | ${k} bottom ${(b.min.z-groundZ((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2)).toFixed(3)} height ${(b.max.z-b.min.z).toFixed(2)}`}r.push(s)}return r.join('\n')},ts));await o.close()})();
