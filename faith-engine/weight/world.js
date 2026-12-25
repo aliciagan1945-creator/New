@@ -1,11 +1,11 @@
-// The mountain: a sheared world (y rises with x), a ridge trail, painted peaks and one real 3D stone. Sky, veil and cast sheets come from the tree episode.
+// The mountain: a sheared world (y rises with x), a ridge trail, painted peaks and one real 3D stone. The street lives in street.js. Sky, veil and cast sheets come from the tree episode.
 import * as THREE from 'three';
 import * as WD from '../tree/world.js';
 import { clamp, lerp, rng, canvas, tex } from '../tree/util.js';
 export const { makeVeil, cutout, charPlane, frontHalf, deadTree, rock, SH } = WD;
 export function makeSky() { const q = WD.makeSky(), m = q.material; m.fragmentShader = m.fragmentShader.replace('vn(vec2(ang*5.,uT*.16))*.6+vn(vec2(ang*11.+4.,-uT*.11))*.45', 'vn(vec2(cos(ang),sin(ang))*4.6+vec2(uT*.16,9.))*.6+vn(vec2(cos(ang),sin(ang))*9.8+vec2(23.,-uT*.11))*.45'); return q; } // rays without a seam
 const U = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { value: v }])), v3 = () => new THREE.Vector3(1, 1, 1);
-const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+export const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}`;
 const EDGE = `float edge(float x){return -4.7+.55*sin(x*.8)+.3*sin(x*2.1+1.);}`;
@@ -54,18 +54,19 @@ const stoneGeo = seed => {
 };
 const geos = {};
 export function makeStone(seed, order) {
+  crackT = crackT || WD.makeGround(null).material.uniforms.tC.value;
   const c = canvas(1024, 1024), t = tex(c), g = geos[seed] || (geos[seed] = stoneGeo(seed));
-  const uniforms = U({ uC: new THREE.Vector3(), uR: 1, uRot: 0, uS: 0, uSunDir: new THREE.Vector3(0.5, 0.9, -0.5), uTint: v3(), uHaze: v3(), uSnow: 0, uWet: 0, uGlow: 0, uSpread: 0, uPalm: new THREE.Vector2(-1, 0), uFlash: 0, tD: t, tC: crackT, uFade: 0 });
+  const uniforms = U({ uC: new THREE.Vector3(), uR: 1, uRot: 0, uS: 0, uSunDir: new THREE.Vector3(0.5, 0.9, -0.5), uTint: v3(), uHaze: v3(), uSnow: 0, uWet: 0, uGlow: 0, uSpread: 0, uPalm: new THREE.Vector2(-1, 0), uFlash: 0, uTilt: 0, uOp: 1, tD: t, tC: crackT });
   const pos = `uniform vec3 uC;uniform float uR,uRot,uS;vec3 place(vec3 v){float c=cos(uRot),s=sin(uRot);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}vec3 at(vec3 v){vec3 q=place(v)*uR;return uC+vec3(q.x,q.y-uS*q.x,q.z);}`;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms, vertexShader: `varying vec3 vN,vL,vQ;${pos}void main(){vN=place(normal);vL=position;vQ=place(position);gl_Position=projectionMatrix*viewMatrix*vec4(at(position),1.);}`,
-    fragmentShader: `varying vec3 vN,vL,vQ;uniform sampler2D tD,tC;uniform vec3 uSunDir,uTint,uHaze;uniform vec2 uPalm;uniform float uSnow,uWet,uGlow,uSpread,uFlash;${NOISE}void main(){
+    fragmentShader: `varying vec3 vN,vL,vQ;uniform sampler2D tD,tC;uniform vec3 uSunDir,uTint,uHaze;uniform vec2 uPalm;uniform float uSnow,uWet,uGlow,uSpread,uFlash,uTilt,uOp;${NOISE}void main(){
       vec3 n=normalize(vN);float l=dot(n,normalize(vec3(uSunDir.x*.9,uSunDir.y*.75,.42)));float g=fbm(vL.xy*5.+vL.z*3.),g2=fbm(vL.yx*17.+vL.z*9.);
       l+=(g-.5)*.3+(g2-.5)*.22;
       vec3 c=mix(vec3(.17,.155,.235),vec3(.36,.335,.41),smoothstep(-.25,.2,l));c=mix(c,vec3(.585,.55,.575),smoothstep(.18,.55,l));c=mix(c,vec3(.89,.83,.77),smoothstep(.62,1.,l));
       float ed=1.-abs(n.z);c+=vec3(.5,.42,.34)*pow(ed,3.)*smoothstep(.0,.8,n.x*sign(uSunDir.x)+n.y*.7)*.55;c*=1.-.42*smoothstep(-.1,-.95,vQ.y);
       vec3 k=texture2D(tC,vL.xy*.42+vL.z*.21+.5).rgb;c*=1.-.45*smoothstep(.07,.0,k.r);
       c=mix(c,vec3(.95,.97,1.),uSnow*smoothstep(.45,.75,n.y+(g-.5)*.5));
-      vec4 d=texture2D(tD,vL.xy*.5+.5);float f=smoothstep(.12,.3,vL.z);c=mix(c,d.rgb*(.74+.36*clamp(l,0.,1.)),d.a*f);c*=uTint;c+=uWet*vec3(.4,.5,.65)*pow(max(dot(n,normalize(vec3(-.3,.7,.6))),0.),14.)*.6;
+      float ct=cos(uTilt),st=sin(uTilt);vec2 dq=vec2(vQ.x*ct+vQ.y*st,-vQ.x*st+vQ.y*ct);vec4 d=texture2D(tD,dq*.5+.5);float f=smoothstep(.12,.3,vL.z);c=mix(c,d.rgb*(.74+.36*clamp(l,0.,1.)),d.a*f);c*=uTint;c+=uWet*vec3(.4,.5,.65)*pow(max(dot(n,normalize(vec3(-.3,.7,.6))),0.),14.)*.6;
       vec3 q=texture2D(tC,vL.xy*.31+.13).rgb;float cr=smoothstep(.11,.0,q.r)+.45*smoothstep(.07,.0,q.g);float dp=length(vQ.xy-uPalm);float a=smoothstep(uSpread,uSpread-.35,dp+(g-.5)*.35);
       c+=vec3(1.,.83,.42)*cr*a*uGlow*1.6+vec3(1.,.7,.3)*exp(-dp*2.6)*uGlow*.7;c=mix(c,vec3(1.,.97,.86),uFlash);gl_FragColor=vec4(c,1.);}` }));
   m.userData.shadow = new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, side: THREE.DoubleSide, vertexShader: `uniform vec3 uSunDir;${pos}${SHADOWPOS}void main(){vec3 q=place(position)*uR;gl_Position=shadowClip(uC+q);}`, fragmentShader: `void main(){gl_FragColor=vec4(1.);}` });
