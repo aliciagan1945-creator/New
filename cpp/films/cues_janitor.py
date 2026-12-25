@@ -32,3 +32,6 @@ for i in range(3): a(s+.05+i*.16,'step',g=.9)
 a(s+.95,'paper',g=1.2); a(s+1.16,'voice',f=290,n=1,up=.3,g=1.2); a(s+1.75,'paper',d=.4,g=1.2); a(s+2.36,'voice',f=290,n=6,up=.2,g=1.2); a(s+3.25,'sparkle',g=1.2); a(s+3.3,'flutter',d=.7,g=1.2); a(s+3.6,'flutter',d=.7,g=1.1); a(s+3.7,'laugh',f=430,g=.6,pan=-.3)
 CUES=C
 MUSIC_LUFS=-20
+# supplied track, cut on its own beat (.463 s): first drop on the rip, quiet hall, big drop on the wall of birds, last drop after "WAIT."
+_A,_B,_C=1.54,-9.92,-13.624
+TRACK_SRC='out/drive_bgm.wav'; TRACK=[(0,_A,20.95+_A,.01,.55,0),(20.96,20.96+_B,26.70+_B,.02,.004,-4),(26.697,26.697+_B,39.03+_B,.004,.03,0),(39.01,39.01+_C,48+_C,.02,.05,0)]

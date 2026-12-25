@@ -31,3 +31,6 @@ for i in range(5): a(s+.95+i*.24,'step',g=.6,pan=-.4+.05*i)
 a(s+2.1,'swish',g=.8); a(s+2.2,'voice',f=145,n=4,up=.3,g=1.3,pan=.1); a(s+2.3,'yelp',f=560,g=.5,pan=-.3); a(s+4.1,'voice',f=430,n=2,up=.8,g=.9,pan=-.3); a(s+4.4,'sparkle',g=1); a(s+5.2,'bbell',g=.4)
 CUES=C
 MUSIC_LUFS=-20
+# supplied track, cut on its own beat (.463 s): first drop on the stomp, second on "NOT TODAY", third drop on the rescue at 29.33
+_A,_B=1.56,-12.253
+TRACK_SRC='out/drive_bgm.wav'; TRACK=[(0,_A,23.79+_A,.01,.04,0),(23.76,23.76+_B,46.667+_B,.02,.05,0)]
