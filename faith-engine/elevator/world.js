@@ -6,11 +6,11 @@ import { NOISE, U, shadowTarget, makeSky } from '../house/world.js';
 export { shadowTarget, makeSky, U };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), f2 = v => v.toFixed(3);
 export const CAB = { x: 1.5, y: 4.3, z0: -1.2, z1: 0.95, dw: 0.8, dh: 2.45 }, SHZ = -1.5, STEP = 6;
-export const makeL = (o = {}) => U({ uAmb: V(0.5, 0.5, 0.5), uLampC: V(), uLampP: V(0, 4.0, 0.1), uDoorC: V(), uDoorD: V(0.2, 0.5, -1).normalize(), uPtP: V(), uPtC: V(), uFog: V(), uFogN: 1e6, uT: 0, tSh: null, uShM: new THREE.Matrix4(), uShOn: 0, uShOut: 0, uSatT: 1, ...o });
-const LIT = `uniform vec3 uAmb,uLampC,uLampP,uDoorC,uDoorD,uPtP,uPtC,uFog;uniform float uFogN,uT,uShOn,uShOut;uniform sampler2D tSh;uniform mat4 uShM;
+export const makeL = (o = {}) => U({ uAmb: V(0.5, 0.5, 0.5), uLampC: V(), uLampP: V(0, 4.0, 0.1), uDoorC: V(), uDoorD: V(0.2, 0.5, -1).normalize(), uPtP: V(), uPtC: V(), uFog: V(), uFogN: 1e6, uT: 0, tSh: null, uShM: new THREE.Matrix4(), uShOn: 0, uShOut: 0, uGray: 0, uSatT: 1, ...o });
+const LIT = `uniform vec3 uAmb,uLampC,uLampP,uDoorC,uDoorD,uPtP,uPtC,uFog;uniform float uFogN,uT,uShOn,uShOut,uGray;uniform sampler2D tSh;uniform mat4 uShM;
 float shad(vec3 w,float b){vec3 c=(uShM*vec4(w,1.)).xyz*.5+.5;if(c.x<.01||c.x>.99||c.y<.01||c.y>.99)return uShOut;float s=0.;for(int i=0;i<9;i++){float a=float(i)*2.4;s+=step(c.z-b,texture2D(tSh,c.xy+vec2(cos(a),sin(a))*sqrt(float(i)+.3)*.0022).r);}return s/9.;}
 vec3 li(vec3 w,vec3 N,float k){vec3 c=uAmb*(.82+.18*N.y);vec3 l=uLampP-w;float d=length(l);c+=uLampC*clamp((dot(N,l/d)+k)/(1.+k),0.,1.)*1.7/(1.+d*d*.11);float s=uShOn>.5?shad(w+N*.02,.004):1.;c+=uDoorC*clamp((dot(N,uDoorD)+k)/(1.+k),0.,1.)*s;l=uPtP-w;c+=uPtC*clamp(dot(N,normalize(l))*.6+.5,0.,1.)/(1.+dot(l,l)*1.3);return c;}
-vec3 fog(vec3 c,vec3 w){return mix(c,uFog,1.-exp(-max(-w.z-1.6,0.)/uFogN));}`;
+vec3 fog(vec3 c,vec3 w){c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),uGray);return mix(c,uFog,1.-exp(-max(-w.z-1.6,0.)/uFogN));}`;
 const DEPTH = `gl_FragColor=vec4(gl_FragCoord.z,0.,0.,1.);`;
 
 // ---------- cutouts ----------
