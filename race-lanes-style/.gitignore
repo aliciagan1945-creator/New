@@ -8,3 +8,4 @@ out/*.log
 out/*.json
 shipwreck/node_modules
 out/shipwreck_frames/
+disasters/node_modules
