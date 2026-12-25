@@ -6,9 +6,9 @@ import { NOISE, U, shadowTarget, makeSky } from '../house/world.js';
 export { shadowTarget, makeSky, U };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), f2 = v => v.toFixed(3);
 export const CAB = { x: 1.5, y: 4.3, z0: -1.2, z1: 0.95, dw: 0.8, dh: 2.45 }, SHZ = -1.5, STEP = 6;
-export const makeL = (o = {}) => U({ uAmb: V(0.5, 0.5, 0.5), uLampC: V(), uLampP: V(0, 4.0, 0.1), uDoorC: V(), uDoorD: V(0.2, 0.5, -1).normalize(), uPtP: V(), uPtC: V(), uFog: V(), uFogN: 1e6, uT: 0, tSh: null, uShM: new THREE.Matrix4(), uShOn: 0, uSatT: 1, ...o });
-const LIT = `uniform vec3 uAmb,uLampC,uLampP,uDoorC,uDoorD,uPtP,uPtC,uFog;uniform float uFogN,uT,uShOn;uniform sampler2D tSh;uniform mat4 uShM;
-float shad(vec3 w,float b){vec3 c=(uShM*vec4(w,1.)).xyz*.5+.5;if(c.x<.01||c.x>.99||c.y<.01||c.y>.99)return 0.;float s=0.;for(int i=0;i<9;i++){float a=float(i)*2.4;s+=step(c.z-b,texture2D(tSh,c.xy+vec2(cos(a),sin(a))*sqrt(float(i)+.3)*.0022).r);}return s/9.;}
+export const makeL = (o = {}) => U({ uAmb: V(0.5, 0.5, 0.5), uLampC: V(), uLampP: V(0, 4.0, 0.1), uDoorC: V(), uDoorD: V(0.2, 0.5, -1).normalize(), uPtP: V(), uPtC: V(), uFog: V(), uFogN: 1e6, uT: 0, tSh: null, uShM: new THREE.Matrix4(), uShOn: 0, uShOut: 0, uSatT: 1, ...o });
+const LIT = `uniform vec3 uAmb,uLampC,uLampP,uDoorC,uDoorD,uPtP,uPtC,uFog;uniform float uFogN,uT,uShOn,uShOut;uniform sampler2D tSh;uniform mat4 uShM;
+float shad(vec3 w,float b){vec3 c=(uShM*vec4(w,1.)).xyz*.5+.5;if(c.x<.01||c.x>.99||c.y<.01||c.y>.99)return uShOut;float s=0.;for(int i=0;i<9;i++){float a=float(i)*2.4;s+=step(c.z-b,texture2D(tSh,c.xy+vec2(cos(a),sin(a))*sqrt(float(i)+.3)*.0022).r);}return s/9.;}
 vec3 li(vec3 w,vec3 N,float k){vec3 c=uAmb*(.82+.18*N.y);vec3 l=uLampP-w;float d=length(l);c+=uLampC*clamp((dot(N,l/d)+k)/(1.+k),0.,1.)*1.7/(1.+d*d*.11);float s=uShOn>.5?shad(w+N*.02,.004):1.;c+=uDoorC*clamp((dot(N,uDoorD)+k)/(1.+k),0.,1.)*s;l=uPtP-w;c+=uPtC*clamp(dot(N,normalize(l))*.6+.5,0.,1.)/(1.+dot(l,l)*1.3);return c;}
 vec3 fog(vec3 c,vec3 w){return mix(c,uFog,1.-exp(-max(-w.z-1.6,0.)/uFogN));}`;
 const DEPTH = `gl_FragColor=vec4(gl_FragCoord.z,0.,0.,1.);`;
@@ -107,3 +107,4 @@ export function makeRooms(guest) { // each room stands at y=0 of its floor, door
   room('void', { amb: '#1c1c2c', key: '#000000', fog: '#000000', fn: 1.6, sun: '#000000' }, w => { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShaderMaterial({ uniforms: U({ uT: 0, uG: 0 }), vertexShader: `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `varying vec2 vUv;uniform float uT,uG;${NOISE}void main(){vec2 p=(vUv-.5)*14.;float r=length(p-vec2(0.,-1.));float a=atan(p.y+1.,p.x);float s=fbm(vec2(a*2.5+uT*.25+3./(r+.6),log(r+.3)*2.+uT*.8));vec3 c=vec3(.05,.04,.11)*smoothstep(.35,.8,s)*smoothstep(.3,2.5,r)*1.6;gl_FragColor=vec4(c,1.);}` })); m.position.set(0, 1, -6); m.renderOrder = -20; w.g.add(m); w.void = m; });
   return rooms;
 }
+export { LIT, B as boxTo, paint, flat, vg, f2, V };

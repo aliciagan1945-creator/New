@@ -78,3 +78,4 @@ export const ITEM = {
   bucket(x, o = {}) { x.strokeStyle = INK; x.lineWidth = 14; x.beginPath(); x.arc(0, -96, 62, Math.PI, 0); x.stroke(); x.strokeStyle = '#aab2c0'; x.lineWidth = 6; x.stroke(); shape(x, '#f2b705', () => { x.moveTo(-66, -100); x.lineTo(66, -100); x.lineTo(50, 0); x.lineTo(-50, 0); }); x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(-46, -90, 14, 76); blob(x, 0, -100, 64, 13, 0, '#7fc8e8', 6); if (o.glint) blob(x, 10, -101, 26, 5, 0, '#fff3b8'); },
   teddy(x) { for (const k of [-34, 34]) blob(x, k, -100, 20, 20, 0, '#c98b56', 7); blob(x, 0, 0, 52, 56, 0, '#b97a45', 7); blob(x, 0, 8, 30, 34, 0, '#eac79c'); blob(x, 0, -70, 46, 42, 0, '#c98b56', 7); blob(x, 4, -58, 20, 16, 0, '#eac79c'); blob(x, 8, -66, 7, 6, 0, INK); blob(x, -14, -78, 5, 6, 0, INK); blob(x, 26, -78, 5, 6, 0, INK); for (const k of [-46, 46]) blob(x, k, -14, 18, 26, k * 0.01, '#c98b56', 7); },
 };
+export { trueHead, shoe, trouser, sleeve, torso, ball, shape, at };
