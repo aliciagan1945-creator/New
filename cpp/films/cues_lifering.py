@@ -25,3 +25,6 @@ for i in range(4): t=s+2.35+i*.88; a(t+.05,'rope',g=1); a(t+.1,'whoosh',d=.4,g=.
 s=S[11]; a(s,'rainL',d=3.7,g=.7); a(s,'creak',d=1.2,g=1.4); a(s+.25,'voice',f=210,n=3,up=.4,g=1.2); a(s+1.0,'heartb',g=1.4); a(s+1.42,'impact',g=1.4); a(s+1.45,'gasp',g=1); a(s+1.7,'rope',g=1); a(s+1.9,'creak',d=1.0,g=1); a(s+2.2,'splash',g=1.4); a(s+2.4,'bubbles',d=1.2,g=1.6); a(s+2.5,'boom',g=.6)
 s=S[12]; a(s,'sea',d=6.7,g=.35); a(s+1.1,'voice',f=235,n=5,g=.9,pan=-.3); a(s+2.5,'gasp',g=.7); a(s+3.35,'click',g=.8); a(s+3.45,'swish',g=.6); a(s+3.7,'voice',f=205,n=6,g=.95,pan=.3); a(s+4.0,'sparkle',g=.7); a(s+4.9,'sob',f=240,g=.8,pan=-.3); a(s+5.2,'crowd',d=1.4,g=.9)
 CUES=C
+
+# the reference's own track: loud under the teacher, still while the circle is drawn, first drop on the first hammer blow, second drop as the ring is thrown
+TRACK_SRC='out/ref_bgm.wav'; TRACK=[(.06,0,34.13,.03,.01,0),(.06+34.12,34.12,49.40,.01,.05,-1.5)]; MUSIC_LUFS=-20

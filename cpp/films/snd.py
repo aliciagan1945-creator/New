@@ -168,8 +168,8 @@ def bgm(total, parts, src='out/bgm_user.wav'):  # supplied track cut to the film
         y = x[int(a0*SR):int(b0*SR)].copy(); n = len(y); i, j = max(1, int(fi*SR)), max(1, int(fo*SR)); y[:i] *= np.sin(np.linspace(0, np.pi/2, i))[:, None]; y[-j:] *= np.cos(np.linspace(0, np.pi/2, j))[:, None]
         k = int(t*SR); n = min(n, len(o)-k); o[k:k+n] += y[:n]*10**(g/20)
     return o
-def master(film, total, bpm, key, sections, cues, music_gain=1.0, track=None, ml=-22):
-    mu = bgm(total, track) if track else song(total, bpm, key, sections); mu = mu[:int(total*SR)+SR]; fx = np.zeros_like(mu)
+def master(film, total, bpm, key, sections, cues, music_gain=1.0, track=None, ml=-22, src='out/bgm_user.wav'):
+    mu = bgm(total, track, src) if track else song(total, bpm, key, sections); mu = mu[:int(total*SR)+SR]; fx = np.zeros_like(mu)
     for q in cues:
         t, name = q[0], q[1]; kw = dict(q[2]) if len(q) > 2 else {}; pan = kw.pop('pan', 0); g = kw.pop('g', 1); d = kw.pop('d', None); x = SFX[name](d, **kw) if name in ('rainL', 'wind', 'sea', 'crowd', 'bubbles', 'motor', 'jet', 'rotor', 'siren', 'sizzle', 'riser') else SFX[name](**({**kw, 'd': d} if d else kw)); k = int(t*SR)
         if k >= len(fx): continue
@@ -185,4 +185,4 @@ def master(film, total, bpm, key, sections, cues, music_gain=1.0, track=None, ml
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'out/{film}_silent.mp4', '-i', f'out/{film}_mu.wav', '-i', f'out/{film}_fx.wav', '-filter_complex', f'[1]volume={ml-a}dB[m];[2]volume={-17.5-b}dB,alimiter=limit=0.8[f];[m][f]amix=inputs=2:normalize=0,alimiter=limit=0.87:level=0[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'out/{film}.mp4'], check=True)
     print(film, 'music', a, 'fx', b, 'final LUFS', lufs(f'out/{film}.mp4'))
 if __name__ == '__main__':
-    c = importlib.import_module('cues_'+sys.argv[1]); master(sys.argv[1], c.TOTAL, c.BPM, c.KEY, c.SECTIONS, c.CUES, track=getattr(c, 'TRACK', None), ml=getattr(c, 'MUSIC_LUFS', -22))
+    c = importlib.import_module('cues_'+sys.argv[1]); master(sys.argv[1], c.TOTAL, c.BPM, c.KEY, c.SECTIONS, c.CUES, track=getattr(c, 'TRACK', None), ml=getattr(c, 'MUSIC_LUFS', -22), src=getattr(c, 'TRACK_SRC', 'out/bgm_user.wav'))
