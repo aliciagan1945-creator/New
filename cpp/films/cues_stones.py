@@ -1,0 +1,36 @@
+from songcut import *
+B=[4]*18+[8]; S=[sum(B[:i])*BT for i in range(len(B)+1)]
+TOTAL=S[-1]; BPM=84.46; KEY=53; SECTIONS=[]
+C=[]; a=lambda t,_s,**k:C.append((t,_s,k))
+a(.0,'whoosh',d=.7,g=1.2); a(BT,'impact',g=1.5); a(BT+.02,'yelp',f=420,g=.6,pan=-.3); a(1.02,'thud',g=1.1,pan=-.2)
+for t,f in ((.95,330),(1.2,400),(1.5,290)): a(t,'laugh',f=f,g=.9,pan=.4)
+a(1.45,'voice',f=300,n=3,up=.4,g=1.0,pan=.3); a(2.16,'voice',f=380,n=3,up=-.1,g=1.2,pan=-.3)
+s=S[1]
+for i in range(4): a(s+.1+i*.25,'step',g=.8,pan=-.4+.1*i)
+a(s+1.62,'thud',g=1.6); a(s+1.64,'clink',g=.5); a(s+1.7,'sparkle',g=.6)
+s=S[2]; a(s,'swish',g=.8); a(s+.1,'pop',f=300,g=.6); a(s+.85,'whoosh',d=.5,g=1.1); a(s+1.42,'thud',g=1.6); a(s+1.42,'clap',g=1.2) if False else a(s+1.42,'crack',g=.6); a(s+2.3,'thud',g=.8)
+s=S[3]; a(s,'swish',g=.8); a(s+.1,'pop',f=300,g=.6); a(s+.37,'voice',f=165,n=5,up=-.2,g=1.4,pan=-.2)
+for t,f in ((1.3,260),(1.7,340),(2.1,220)): a(s+t,'laugh',f=f,g=.9,pan=-.4)
+s=S[4]; a(s,'rainL',d=2.84,g=.6); a(s+.1,'pop',f=300,g=.6); a(s+1.0,'thud',g=.7); a(s+1.37,'voice',f=150,n=2,up=-.3,g=1.2,pan=-.2); a(s+2.0,'heartb',g=1.0)
+s=S[5]; a(s,'rainL',d=2.84,g=.7); a(s+1.05,'hammer',g=1.5); a(s+.75,'swish',g=.8); a(s+1.47,'voice',f=190,n=4,up=-.3,g=1.3,pan=.1)
+s=S[6]; a(s+.1,'thunder',g=1.1); a(s,'rainL',d=2.84,g=.7); a(s+.6,'crack',g=1.4); a(s+1.0,'crack',g=1.6); a(s+1.4,'crack',g=1.8); a(s+1.75,'boom',g=1.8); a(s+1.75,'impact',g=1.6); a(s+1.8,'sea',d=1.6,g=2.6)
+s=S[7]; a(s,'siren',d=2.8,g=.45); a(s+.37,'yelp',f=520,g=1.0); a(s+.4,'voice',f=260,n=3,up=.6,g=1.5,pan=.3); a(s,'rainL',d=2.84,g=.7)
+for i in range(16): a(s+.05+i*.17,'step',g=.8,pan=.5-.06*i)
+s=S[8]; a(s,'sea',d=2.9,g=2.4); a(s+.2,'thunder',g=1.0); a(s+1.2,'riser',d=1.6,g=1.4)
+for i in range(10): a(s+.1+i*.2,'step',g=.6)
+s=S[9]
+for i in range(4): a(s+.1+i*.22,'step',g=1.2,pan=.4-.1*i)
+a(s+.95,'thud',g=1.4); a(s+1.3,'heartb',g=1.5); a(s+1.9,'heartb',g=1.6); a(s+2.4,'heartb',g=1.7); a(s+1.2,'riser',d=1.6,g=1.2)
+s=S[10]; a(s,'boom',g=2.0); a(s,'impact',g=2.0); a(s,'splash',g=2.0); a(s+.1,'sea',d=2.7,g=2.6); a(s+1.6,'thunder',g=.9)
+s=S[11]; a(s,'sea',d=2.8,g=1.5)
+for i in range(4): a(s+i*BT,'thud',g=1.1); a(s+i*BT+.02,'sparkle',g=.5)
+s=S[12]; a(s,'sea',d=2.8,g=1.8); a(s+.72,'voice',f=155,n=4,up=.3,g=1.5)
+for i in range(3): a(s+.5+i*.8,'splash',g=.8)
+s=S[13]; a(s,'sea',d=1.4,g=1.4); a(s+.1,'sparkle',g=1.0); a(s+1.42,'boom',g=1.8); a(s+1.42,'thud',g=1.8); a(s+1.45,'sparkle',g=1.3); a(s+1.5,'powerup',g=.6)
+s=S[14]; a(s+.3,'gasp',g=1.0); a(s+1.0,'crowd',d=1.7,g=.5)
+s=S[15]; a(s+.12,'voice',f=200,n=5,up=.3,g=1.1,pan=-.3); a(s+1.45,'voice',f=150,n=5,up=-.2,g=1.3,pan=.2)
+s=S[16]; a(s+.57,'voice',f=150,n=4,up=.4,g=1.2,pan=-.2); a(s+1.3,'sparkle',g=1.0); a(s+1.5,'riser',d=1.3,g=.8)
+s=S[17]; a(s,'boom',g=1.3); a(s+.03,'sparkle',g=1.3); a(s+1.4,'thud',g=.7)
+s=S[18]; a(s,'boom',g=.8); a(s+1.2,'sparkle',g=.6); a(s+2.2,'sparkle',g=.6)
+CUES=C; MUSIC_LUFS=-17; TRACK_SRC=SRC; TRACK=track([(0,INTRO,2,0),(2,G(0),13,0),(15,Q,2,6),(17,G(8),3,0)])
+LIMIT=.62
