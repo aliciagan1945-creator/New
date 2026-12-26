@@ -1,5 +1,5 @@
 import { Composition, Still } from "remotion";
-import { DuoStill, FacesSheet, PetSheet, VillainSheet } from "./sheets/CharacterSheets";
+import { DuoStill, DuoStill2, FacesSheet, HairChoices, MortimerFaces, MortimerSheet, PetSheet, PrestonFaces, PrestonSheet, RoccoSheet, RoccoStill, SterlingFaces, SterlingSheet, VillainSheet, WafflesSheet } from "./sheets/CharacterSheets";
 import { TestCube } from "./TestCube";
 import { FPS, HEIGHT, WIDTH, seconds } from "./video";
 
@@ -11,5 +11,16 @@ export const Root = () => (
     <Still id="PetSheet" component={PetSheet} width={1920} height={1080} />
     <Still id="FacesSheet" component={FacesSheet} width={2410} height={1440} />
     <Still id="DuoStill" component={DuoStill} width={WIDTH} height={HEIGHT} />
+    <Still id="PrestonSheet" component={PrestonSheet} width={1920} height={1160} />
+    <Still id="PrestonFaces" component={PrestonFaces} width={2410} height={1440} />
+    <Still id="WafflesSheet" component={WafflesSheet} width={1920} height={1080} />
+    <Still id="DuoStill2" component={DuoStill2} width={WIDTH} height={HEIGHT} />
+    <Still id="SterlingSheet" component={SterlingSheet} width={1920} height={1160} />
+    <Still id="SterlingFaces" component={SterlingFaces} width={2410} height={1440} />
+    <Still id="MortimerSheet" component={MortimerSheet} width={1920} height={1160} />
+    <Still id="MortimerFaces" component={MortimerFaces} width={2410} height={1440} />
+    <Still id="HairChoices" component={HairChoices} width={1230} height={1890} />
+    <Still id="RoccoSheet" component={RoccoSheet} width={1920} height={1160} />
+    <Still id="RoccoStill" component={RoccoStill} width={WIDTH} height={HEIGHT} />
   </>
 );

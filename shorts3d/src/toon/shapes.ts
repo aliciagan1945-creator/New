@@ -129,6 +129,13 @@ export class Surf {
   }
 }
 
+// The same surface with its zero height moved, so a face made for one head fits a longer or shorter one.
+export const shifted = (s: Surf, dy: number) => {
+  const v = new Surf(s.h, s.w, s.d, s.cz, s.n, s.m, s.bump);
+  v.front = (x, y, off = 0) => s.front(x, y + dy, off);
+  return v;
+};
+
 // A tube with a changing thickness and round ends: arms, hair, nose, brows, drawn lines.
 export const sweep = (
   points: (THREE.Vector3 | P3)[],

@@ -1,48 +1,13 @@
 import * as THREE from "three";
 import { inkMesh, part } from "../toon/ink";
 import { P2, P3, Surf, at, ball, prof, sweep } from "../toon/shapes";
+import { FACES, Face, faceParts } from "./face";
 
 // Chadwick Plume, the villain. Original design.
 export const PLUME = {
   skin: "#f6b48f", nose: "#f58f74", hair: "#f07a22", brow: "#a8430c", robe: "#2b5cf0",
   trim: "#fff4dc", shirt: "#ffffff", cravat: "#ff4f64", eye: "#ffffff", iris: "#36a852", sweat: "#a5e4f7",
 };
-
-export type Face = {
-  name: string;
-  lid: P2; // upper lids, 0 = wide open, 1 = shut (his right eye, his left eye)
-  low: number; // lower lids
-  tilt: number; // lid slant: + sad, - angry
-  gaze: P2;
-  iris: number;
-  eye: number; // eye size
-  brow: [number, number, number][]; // height of inner, middle and outer end, per brow
-  mouth: { y: number; w: number; curve: number; skew: number; up: number; down: number; teeth: "none" | "top" | "grit" | "both"; tongue?: boolean; wobble?: number };
-  sweat: number;
-  tears: number; // 0 none, 1 wet, 2 streams
-  wrinkles: number;
-  bags: number;
-  gaunt: number; // hatching on the cheeks
-  pale: number;
-  wilt: number; // hair: 0 proud, 1 collapsed
-  lean: number;
-  nod: number;
-};
-
-const b = (r: [number, number, number], l: [number, number, number] = r) => [r, l];
-
-export const FACES: Face[] = [
-  { name: "Smug", lid: [0.52, 0.44], low: 0.16, tilt: -0.08, gaze: [0.15, -0.05], iris: 0.42, eye: 1, brow: b([0.31, 0.36, 0.33], [0.36, 0.46, 0.4]), mouth: { y: -0.27, w: 0.25, curve: 0.13, skew: 0.045, up: 0.0, down: 0.085, teeth: "top" }, sweat: 0, tears: 0, wrinkles: 0, bags: 0, gaunt: 0, pale: 0, wilt: 0, lean: 0.07, nod: -0.06 },
-  { name: "Mocking", lid: [0.62, 0.62], low: 0.42, tilt: -0.05, gaze: [0, 0], iris: 0.42, eye: 1, brow: b([0.38, 0.45, 0.38]), mouth: { y: -0.22, w: 0.27, curve: 0.12, skew: 0, up: 0.0, down: 0.27, teeth: "top", tongue: true }, sweat: 0, tears: 0, wrinkles: 0, bags: 0, gaunt: 0, pale: 0, wilt: 0, lean: -0.08, nod: -0.14 },
-  { name: "Annoyed", lid: [0.46, 0.46], low: 0.3, tilt: -0.3, gaze: [-0.35, 0], iris: 0.4, eye: 1, brow: b([0.235, 0.32, 0.38]), mouth: { y: -0.27, w: 0.17, curve: -0.015, skew: 0.05, up: 0.012, down: 0.012, teeth: "none" }, sweat: 0, tears: 0, wrinkles: 1, bags: 0, gaunt: 0, pale: 0, wilt: 0.06, lean: 0, nod: 0 },
-  { name: "Uneasy", lid: [0.3, 0.3], low: 0.12, tilt: 0.1, gaze: [0.45, 0.05], iris: 0.38, eye: 1.03, brow: b([0.39, 0.38, 0.34], [0.36, 0.4, 0.37]), mouth: { y: -0.27, w: 0.23, curve: 0.075, skew: -0.03, up: 0.0, down: 0.075, teeth: "grit" }, sweat: 2, tears: 0, wrinkles: 2, bags: 0, gaunt: 0, pale: 0.08, wilt: 0.16, lean: 0.06, nod: 0 },
-  { name: "Worried", lid: [0.2, 0.2], low: 0.1, tilt: 0.22, gaze: [0, 0.1], iris: 0.36, eye: 1.07, brow: b([0.44, 0.41, 0.34]), mouth: { y: -0.27, w: 0.2, curve: -0.03, skew: 0, up: 0.03, down: 0.045, teeth: "grit", wobble: 0.012 }, sweat: 4, tears: 0, wrinkles: 3, bags: 1, gaunt: 0, pale: 0.16, wilt: 0.3, lean: -0.06, nod: 0.03 },
-  { name: "In pain", lid: [0.7, 0.62], low: 0.52, tilt: 0.12, gaze: [0, 0], iris: 0.34, eye: 1.02, brow: b([0.27, 0.3, 0.36], [0.27, 0.32, 0.38]), mouth: { y: -0.27, w: 0.27, curve: -0.02, skew: 0, up: 0.085, down: 0.085, teeth: "grit" }, sweat: 6, tears: 1, wrinkles: 3, bags: 2, gaunt: 0.4, pale: 0.2, wilt: 0.42, lean: 0.12, nod: 0.06 },
-  { name: "Scared", lid: [0.02, 0.02], low: 0, tilt: 0.15, gaze: [0, 0], iris: 0.27, eye: 1.2, brow: b([0.455, 0.44, 0.36]), mouth: { y: -0.29, w: 0.21, curve: -0.06, skew: 0, up: 0.05, down: 0.055, teeth: "grit", wobble: 0.018 }, sweat: 8, tears: 0, wrinkles: 4, bags: 2, gaunt: 0.5, pale: 0.35, wilt: 0.55, lean: 0, nod: 0 },
-  { name: "Panicking", lid: [0, 0], low: 0, tilt: 0.1, gaze: [-0.05, 0.1], iris: 0.2, eye: 1.27, brow: b([0.47, 0.455, 0.37]), mouth: { y: -0.31, w: 0.17, curve: -0.02, skew: 0, up: 0.12, down: 0.2, teeth: "both", tongue: true }, sweat: 10, tears: 1, wrinkles: 4, bags: 3, gaunt: 0.7, pale: 0.5, wilt: 0.7, lean: 0.1, nod: -0.12 },
-  { name: "Begging", lid: [0.26, 0.26], low: 0.18, tilt: 0.42, gaze: [0, 0.35], iris: 0.36, eye: 1.15, brow: b([0.475, 0.41, 0.3]), mouth: { y: -0.31, w: 0.17, curve: -0.09, skew: 0, up: 0.09, down: 0.045, teeth: "top", wobble: 0.02 }, sweat: 6, tears: 2, wrinkles: 4, bags: 3, gaunt: 0.8, pale: 0.6, wilt: 0.85, lean: -0.13, nod: -0.05 },
-  { name: "Completely broken", lid: [0.4, 0.3], low: 0.1, tilt: 0.34, gaze: [0.12, -0.28], iris: 0.17, eye: 1.2, brow: b([0.45, 0.38, 0.27], [0.47, 0.41, 0.31]), mouth: { y: -0.33, w: 0.15, curve: -0.075, skew: -0.03, up: 0.03, down: 0.05, teeth: "none", wobble: 0.024 }, sweat: 3, tears: 2, wrinkles: 4, bags: 4, gaunt: 1, pale: 0.9, wilt: 1, lean: 0.24, nod: 0.12 },
-];
 
 const head = new Surf(
   0.68,
@@ -53,78 +18,6 @@ const head = new Surf(
   3.4,
   (x, y) => 0.13 * Math.exp(-((x / 0.17) ** 2) - ((y + 0.53) / 0.11) ** 2),
 );
-
-const mouth = (g: THREE.Group, m: Face["mouth"]) => {
-  const arc = (s: number) => Math.max(0, 1 - s * s) ** 0.55;
-  const mid = (s: number) => m.y + m.curve * s * s + m.skew * s + (m.wobble ?? 0) * Math.sin(s * 9.5);
-  const S = (x: number) => THREE.MathUtils.clamp(x / m.w, -1, 1);
-  const U = (x: number) => mid(S(x)) + m.up * arc(S(x));
-  const D = (x: number) => mid(S(x)) - m.down * arc(S(x));
-  const flat = (geo: THREE.BufferGeometry, c: string) => {
-    const k = part(geo, c, { line: 0, hatch: 0, shade: 0.55, cast: false, side: THREE.DoubleSide });
-    g.add(k);
-  };
-  const tall = m.up + m.down;
-  if (tall > 0.03) {
-    flat(head.patch(-m.w, m.w, D, U, 0.006), m.teeth === "grit" ? PLUME.shirt : "#6b1524");
-    if (m.tongue) flat(head.patch(-m.w * 0.62, m.w * 0.62, D, (x) => D(x) + tall * 0.42 * arc(x / (m.w * 0.62)), 0.01), "#ff7d86");
-    if (m.teeth === "top" || m.teeth === "both") {
-      const th = Math.min(0.075, tall * 0.8);
-      const T = (x: number) => Math.max(D(x), U(x) - th);
-      flat(head.patch(-m.w, m.w, T, U, 0.013), PLUME.shirt);
-      g.add(inkMesh(head.line(Array.from({ length: 13 }, (_, i) => { const x = m.w * 0.94 * (i / 6 - 1); return [x, T(x)] as P2; }), 0.006, 0.014, false)));
-      for (const s of [-0.6, -0.3, 0, 0.3, 0.6]) g.add(inkMesh(head.line([[s * m.w, U(s * m.w)], [s * m.w, T(s * m.w)]], 0.004, 0.014, false)));
-    }
-    if (m.teeth === "both") flat(head.patch(-m.w * 0.8, m.w * 0.8, D, (x) => D(x) + 0.04 * arc(x / (m.w * 0.8)), 0.013), PLUME.shirt);
-    if (m.teeth === "grit") {
-      g.add(inkMesh(head.line(Array.from({ length: 13 }, (_, i) => { const x = m.w * 0.96 * (i / 6 - 1); return [x, (U(x) + D(x)) / 2] as P2; }), 0.006, 0.012, false)));
-      for (const s of [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75]) g.add(inkMesh(head.line([[s * m.w, U(s * m.w)], [s * m.w, D(s * m.w)]], 0.005, 0.012, false)));
-    }
-  }
-  const edge = (f: (x: number) => number) => Array.from({ length: 25 }, (_, i) => { const x = m.w * Math.sin((Math.PI / 2) * (i / 12 - 1)); return [x, f(x)] as P2; });
-  g.add(inkMesh(head.line(edge(U), 0.014, 0.012)), inkMesh(head.line(edge(D), 0.014, 0.012)));
-  // Little creases at the corners.
-  for (const s of [-1, 1]) {
-    const x = s * (m.w + 0.012);
-    const y = mid(s);
-    g.add(inkMesh(head.line([[x - s * 0.02, y + 0.04], [x + s * 0.012, y], [x - s * 0.015, y - 0.035]], 0.01, 0.006)));
-  }
-};
-
-const eye = (f: Face, s: number, skin: THREE.Color) => {
-  const g = new THREE.Group();
-  const x = s * 0.192;
-  const y = 0.16;
-  const p = head.front(x, y);
-  at(g, p.x, p.y, p.z - 0.012, -0.04, s * 0.22, 0);
-  const e = new THREE.Group();
-  e.scale.set(0.132 * f.eye, 0.15 * f.eye, 0.085);
-  g.add(e);
-  const o = { cast: false, hatch: 0, receive: false };
-  e.add(part(ball(1), PLUME.eye, { ...o, line: 4, push: 0.03 }));
-  const look = new THREE.Group();
-  look.rotation.set(-f.gaze[1] * 0.9, f.gaze[0] * 0.9 - s * 0.08, 0);
-  const capGeo = (r: number, a: number) => new THREE.SphereGeometry(r, 36, 10, 0, Math.PI * 2, 0, a).rotateX(Math.PI / 2);
-  look.add(inkMesh(capGeo(1.015, f.iris + 0.09)), inkMesh(capGeo(1.03, f.iris), PLUME.iris), inkMesh(capGeo(1.045, f.iris * 0.55)));
-  const shine = inkMesh(capGeo(1.07, 0.1 + f.iris * 0.12), "#ffffff");
-  shine.rotation.set(-f.iris * 0.6, f.iris * 0.6, 0);
-  look.add(shine);
-  e.add(look);
-  const lid = (upper: boolean, k: number) => {
-    const slant = new THREE.Group();
-    slant.rotation.z = s * -f.tilt * (upper ? 1 : 0.25);
-    const turn = new THREE.Group();
-    turn.rotation.x = (upper ? 1 : -1) * THREE.MathUtils.degToRad(-78 + 156 * k);
-    const shell = new THREE.SphereGeometry(1.1, 40, 14, 0, Math.PI * 2, upper ? 0 : Math.PI / 2, Math.PI / 2);
-    turn.add(part(shell, skin, { cast: false, receive: false, hatch: 0, line: 3, push: 0.01, side: THREE.DoubleSide }));
-    const rim = new THREE.TorusGeometry(1.11, upper ? 0.085 : 0.05, 8, 40, Math.PI).rotateX(Math.PI / 2);
-    turn.add(inkMesh(rim));
-    slant.add(turn);
-    return slant;
-  };
-  e.add(lid(true, f.lid[s < 0 ? 0 : 1]), lid(false, f.low));
-  return g;
-};
 
 // Five locks that rise like a wave and curl over the forehead. "w" goes from 0 (proud) to 1 (collapsed).
 const PROUD: P3[] = [[0, 0.3, -0.3], [0, 0.78, -0.38], [0, 1.17, -0.14], [0, 1.25, 0.22], [0, 1.03, 0.52], [0, 0.76, 0.52], [0, 0.63, 0.4]];
@@ -161,17 +54,6 @@ const crest = (w: number) => {
   return g;
 };
 
-const DROPS: P2[] = [[0.375, 0.02], [-0.365, -0.05], [0.0, 0.42], [0.335, -0.17], [-0.33, -0.2], [-0.385, 0.13], [0.27, -0.27], [0.36, -0.32], [-0.36, -0.33], [0.39, 0.22]];
-
-const drop = (x: number, y: number, r: number) => {
-  const p = head.front(x, y, 0.012);
-  const g = new THREE.Group();
-  g.add(part(sweep([[0, r * 2.1, -r * 0.4], [0, r * 0.7, 0], [0, -r * 0.7, 0]], (t) => r * (0.12 + 0.88 * t ** 0.8), { seg: 24 }), PLUME.sweat, { line: 4, hatch: 0, shade: 0.7, cast: false }));
-  g.add(at(inkMesh(ball(r * 0.22), "#ffffff"), -r * 0.3, 0, r * 0.88));
-  g.position.copy(p);
-  return g;
-};
-
 export const plumeHead = (f: Face) => {
   const g = new THREE.Group();
   const skin = new THREE.Color(PLUME.skin).lerp(new THREE.Color("#dcd3c4"), f.pale * 0.8);
@@ -179,7 +61,6 @@ export const plumeHead = (f: Face) => {
   g.add(part(head.geometry(), skin, { hatch: 0.75, shade: 0.5 }));
   for (const s of [-1, 1]) {
     g.add(at(part(ball(0.075, 0.15, 0.1), skin, { hatch: 0.75, shade: 0.5, push: 0.06 }), s * 0.44, 0.02, -0.03, 0, s * 0.35, s * -0.14));
-    g.add(eye(f, s, skin));
   }
   // Long ski-slope nose with a sharp tip.
   const z = head.front(0, 0.05).z;
@@ -193,39 +74,10 @@ export const plumeHead = (f: Face) => {
   g.add(part(head.above(hairline, 0.035), PLUME.hair, { side: THREE.DoubleSide }));
   g.add(inkMesh(sweep(Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2; return head.at(a, hairline(a), 0.036); }), () => 0.011, { closed: true, seg: 200, rad: 6 })));
   g.add(crest(f.wilt));
-  // Brows.
-  f.brow.forEach(([i, m, o], k) => {
-    const s = k ? 1 : -1;
-    const pts = ([[0.055, i], [0.17, m], [0.32, o]] as P2[]).map(([x, y]) => head.front(s * x, y, 0.035));
-    g.add(part(sweep(pts, (t) => 0.036 * (1 - 0.62 * t), { rad: 12 }), PLUME.brow, { line: 4, cast: false, hatch: 0 }));
-  });
-  mouth(g, f.mouth);
+  g.add(faceParts(f, { head, skin, brow: PLUME.brow, iris: PLUME.iris, eyeX: 0.192, eyeY: 0.16 }));
   // Chin: outline of the big jut, and a dimple.
   for (const s of [-1, 1]) g.add(inkMesh(head.line([[s * 0.085, -0.435], [s * 0.15, -0.475], [s * 0.17, -0.54]], 0.01, 0.005)));
   g.add(inkMesh(head.line([[0, -0.5], [0.006, -0.555]], 0.011, 0.005)));
-  for (let i = 0; i < f.wrinkles; i++) {
-    const y = 0.4 + (i % 2 ? -0.034 : 0) - (i > 1 ? 0.068 : 0) + 0.03;
-    const w = 0.12 - 0.018 * i;
-    if (f.brow[0][0] < y - 0.015) g.add(inkMesh(head.line([[-w, y - 0.012], [0, y + 0.008], [w, y - 0.012]], 0.007)));
-  }
-  if (f.brow[0][0] < 0.3 || f.wrinkles > 2) for (const s of [-1, 1]) g.add(inkMesh(head.line([[s * 0.02, 0.25], [s * 0.028, 0.32]], 0.008)));
-  for (const s of [-1, 1]) {
-    for (let i = 0; i < f.bags; i++) {
-      const r = 0.15 * f.eye + 0.028 + i * 0.026;
-      g.add(inkMesh(head.line([[s * (0.185 - 0.1 + i * 0.012), 0.16 - r * 0.82], [s * 0.19, 0.16 - r], [s * (0.185 + 0.1 - i * 0.012), 0.16 - r * 0.8]], 0.007)));
-    }
-    const n = Math.round(f.gaunt * 7);
-    for (let i = 0; i < n; i++) g.add(inkMesh(head.line([[s * 0.375, -0.09 - i * 0.03], [s * (0.31 - 0.01 * (i % 2)), -0.13 - i * 0.03]], 0.0065)));
-    if (f.tears) {
-      const x = s * 0.215;
-      const top = 0.16 - 0.13 * f.eye;
-      if (f.tears > 1) {
-        const pts = [[x, top], [x + s * 0.03, top - 0.14], [x + s * 0.02, top - 0.3], [x - s * 0.02, top - 0.44]].map(([a, c]) => head.front(a, c, 0.004));
-        g.add(part(sweep(pts, (t) => 0.026 + 0.014 * t, { rad: 12 }), PLUME.sweat, { line: 4, hatch: 0, shade: 0.7, cast: false }));
-      } else g.add(drop(x + s * 0.03, top - 0.05, 0.03));
-    }
-  }
-  DROPS.slice(0, f.sweat).forEach(([x, y], i) => g.add(drop(x, y, 0.03 + 0.008 * ((i * 7) % 3))));
   g.rotation.set(f.nod, 0, f.lean, "ZXY");
   return g;
 };
