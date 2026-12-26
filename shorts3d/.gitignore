@@ -1,3 +1,6 @@
 node_modules/
 out/*
 !out/test-cube.mp4
+
+# Frames from other creators' videos stay on this computer only
+reference/
