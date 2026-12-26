@@ -9,6 +9,8 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/abril-fatface": "6.0.0",
+    "@fontsource/bangers": "6.0.0",
     "@fontsource/poppins": "6.0.0",
     "@react-three/fiber": "9.8.2",
     "@remotion/captions": "4.0.551",

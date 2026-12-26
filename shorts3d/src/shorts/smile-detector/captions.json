@@ -1,0 +1,637 @@
+[
+{
+"at": 0,
+"text": "He just sold",
+"key": false,
+"end": 13
+},
+{
+"at": 13,
+"text": "your cat's",
+"key": false,
+"end": 29
+},
+{
+"at": 29,
+"text": "SHADOW",
+"key": true,
+"end": 48
+},
+{
+"at": 48,
+"text": "One red",
+"key": false,
+"end": 58
+},
+{
+"at": 58,
+"text": "BUTTON",
+"key": true,
+"end": 77
+},
+{
+"at": 77,
+"text": "GONE",
+"key": true,
+"end": 96
+},
+{
+"at": 96,
+"text": "Your cat looks",
+"key": false,
+"end": 111
+},
+{
+"at": 111,
+"text": "down",
+"key": false,
+"end": 129
+},
+{
+"at": 129,
+"text": "NOTHING",
+"key": true,
+"end": 151
+},
+{
+"at": 156,
+"text": "Your cat looks",
+"key": false,
+"end": 175
+},
+{
+"at": 175,
+"pre": "at",
+"text": "HIM",
+"key": true,
+"end": 195
+},
+{
+"at": 216,
+"text": "He can't stop",
+"key": false,
+"end": 232
+},
+{
+"at": 232,
+"text": "SMILING",
+"key": true,
+"end": 260
+},
+{
+"at": 264,
+"text": "PERFECT",
+"key": true,
+"end": 289
+},
+{
+"at": 300,
+"text": "You build one",
+"key": false,
+"end": 314
+},
+{
+"at": 314,
+"text": "ROOM",
+"key": true,
+"end": 335
+},
+{
+"at": 335,
+"pre": "One",
+"text": "DEVICE",
+"key": true,
+"end": 368
+},
+{
+"at": 372,
+"text": "A smile",
+"key": false,
+"end": 382
+},
+{
+"at": 382,
+"text": "DETECTOR",
+"key": true,
+"end": 414
+},
+{
+"at": 420,
+"text": "Every time he",
+"key": false,
+"end": 437
+},
+{
+"at": 437,
+"text": "SMILES",
+"key": true,
+"end": 461
+},
+{
+"at": 461,
+"text": "a horn goes",
+"key": false,
+"end": 481
+},
+{
+"at": 481,
+"text": "OFF",
+"key": true,
+"end": 500
+},
+{
+"at": 540,
+"text": "He will regret",
+"key": false,
+"end": 553
+},
+{
+"at": 553,
+"text": "having",
+"key": false,
+"end": 565
+},
+{
+"at": 565,
+"text": "TEETH",
+"key": true,
+"end": 588
+},
+{
+"at": 600,
+"pre": "Hour",
+"text": "ONE",
+"key": true,
+"end": 624
+},
+{
+"at": 624,
+"text": "A bicycle",
+"key": false,
+"end": 636
+},
+{
+"at": 636,
+"text": "HORN",
+"key": true,
+"end": 664
+},
+{
+"at": 672,
+"text": "He thinks it's",
+"key": false,
+"end": 687
+},
+{
+"at": 687,
+"text": "FUNNY",
+"key": true,
+"end": 708
+},
+{
+"at": 732,
+"text": "He thinks the",
+"key": false,
+"end": 745
+},
+{
+"at": 745,
+"text": "honk is",
+"key": false,
+"end": 757
+},
+{
+"at": 757,
+"text": "FUNNY",
+"key": true,
+"end": 779
+},
+{
+"at": 804,
+"text": "You see the",
+"key": false,
+"end": 816
+},
+{
+"at": 816,
+"text": "PROBLEM",
+"key": true,
+"end": 840
+},
+{
+"at": 876,
+"text": "Hour",
+"key": false,
+"end": 886
+},
+{
+"at": 886,
+"text": "SEVENTEEN",
+"key": true,
+"end": 912
+},
+{
+"at": 912,
+"pre": "A truck",
+"text": "HORN",
+"key": true,
+"end": 946
+},
+{
+"at": 948,
+"text": "He puts on",
+"key": false,
+"end": 960
+},
+{
+"at": 960,
+"text": "a serious",
+"key": false,
+"end": 968
+},
+{
+"at": 968,
+"text": "FACE",
+"key": true,
+"end": 996
+},
+{
+"at": 996,
+"text": "He thinks about",
+"key": false,
+"end": 1010
+},
+{
+"at": 1010,
+"text": "SOUP",
+"key": true,
+"end": 1032
+},
+{
+"at": 1032,
+"pre": "Sad",
+"text": "SOUP",
+"key": true,
+"end": 1060
+},
+{
+"at": 1068,
+"text": "But try not",
+"key": false,
+"end": 1084
+},
+{
+"at": 1084,
+"text": "to think of",
+"key": false,
+"end": 1098
+},
+{
+"at": 1098,
+"text": "SOMETHING",
+"key": true,
+"end": 1109
+},
+{
+"at": 1109,
+"text": "and it keeps",
+"key": false,
+"end": 1132
+},
+{
+"at": 1132,
+"text": "coming",
+"key": false,
+"end": 1142
+},
+{
+"at": 1142,
+"text": "BACK",
+"key": true,
+"end": 1164
+},
+{
+"at": 1164,
+"text": "Scientists tested",
+"key": false,
+"end": 1188
+},
+{
+"at": 1188,
+"text": "it",
+"key": false,
+"end": 1198
+},
+{
+"at": 1198,
+"text": "With a white",
+"key": false,
+"end": 1218
+},
+{
+"at": 1218,
+"text": "BEAR",
+"key": true,
+"end": 1236
+},
+{
+"at": 1236,
+"text": "He thinks about",
+"key": false,
+"end": 1252
+},
+{
+"at": 1252,
+"text": "the bicycle",
+"key": false,
+"end": 1270
+},
+{
+"at": 1270,
+"text": "HORN",
+"key": true,
+"end": 1297
+},
+{
+"at": 1356,
+"text": "Day",
+"key": false,
+"end": 1365
+},
+{
+"at": 1365,
+"text": "THREE",
+"key": true,
+"end": 1384
+},
+{
+"at": 1392,
+"pre": "A ship",
+"text": "HORN",
+"key": true,
+"end": 1424
+},
+{
+"at": 1440,
+"text": "No smile for",
+"key": false,
+"end": 1462
+},
+{
+"at": 1462,
+"pre": "nine",
+"text": "HOURS",
+"key": true,
+"end": 1497
+},
+{
+"at": 1497,
+"pre": "A new",
+"text": "RECORD",
+"key": true,
+"end": 1521
+},
+{
+"at": 1524,
+"text": "Then he falls",
+"key": false,
+"end": 1537
+},
+{
+"at": 1537,
+"text": "ASLEEP",
+"key": true,
+"end": 1567
+},
+{
+"at": 1584,
+"text": "A lovely",
+"key": false,
+"end": 1592
+},
+{
+"at": 1592,
+"text": "DREAM",
+"key": true,
+"end": 1621
+},
+{
+"at": 1704,
+"text": "His hair gives",
+"key": false,
+"end": 1726
+},
+{
+"at": 1726,
+"text": "up",
+"key": false,
+"end": 1735
+},
+{
+"at": 1735,
+"text": "FIRST",
+"key": true,
+"end": 1750
+},
+{
+"at": 1752,
+"text": "Then his",
+"key": false,
+"end": 1773
+},
+{
+"at": 1773,
+"text": "KNEES",
+"key": true,
+"end": 1788
+},
+{
+"at": 1800,
+"text": "I'm",
+"key": false,
+"end": 1811
+},
+{
+"at": 1811,
+"text": "SORRY",
+"key": true,
+"end": 1819
+},
+{
+"at": 1819,
+"text": "he whispers",
+"key": false,
+"end": 1845
+},
+{
+"at": 1845,
+"text": "Take the shadow",
+"key": false,
+"end": 1868
+},
+{
+"at": 1868,
+"text": "BACK",
+"key": true,
+"end": 1876
+},
+{
+"at": 1884,
+"text": "He presses the",
+"key": false,
+"end": 1910
+},
+{
+"at": 1910,
+"text": "BUTTON",
+"key": true,
+"end": 1924
+},
+{
+"at": 1924,
+"text": "The shadow comes",
+"key": false,
+"end": 1952
+},
+{
+"at": 1952,
+"text": "HOME",
+"key": true,
+"end": 1963
+},
+{
+"at": 1968,
+"text": "Your cat sits",
+"key": false,
+"end": 1994
+},
+{
+"at": 1994,
+"text": "on it",
+"key": false,
+"end": 2008
+},
+{
+"at": 2008,
+"text": "Perfectly",
+"key": false,
+"end": 2026
+},
+{
+"at": 2026,
+"text": "FINE",
+"key": true,
+"end": 2037
+},
+{
+"at": 2040,
+"text": "He is so",
+"key": false,
+"end": 2057
+},
+{
+"at": 2057,
+"pre": "happy",
+"text": "he",
+"key": false,
+"end": 2077
+},
+{
+"at": 2077,
+"text": "SMILES",
+"key": true,
+"end": 2090
+},
+{
+"at": 2100,
+"text": "SILENCE",
+"key": true,
+"end": 2125
+},
+{
+"at": 2208,
+"text": "So tomorrow",
+"key": false,
+"end": 2229
+},
+{
+"at": 2229,
+"text": "you pick his",
+"key": false,
+"end": 2250
+},
+{
+"at": 2250,
+"text": "next",
+"key": false,
+"end": 2258
+},
+{
+"at": 2258,
+"text": "PUNISHMENT",
+"key": true,
+"end": 2280
+},
+{
+"at": 2280,
+"text": "Option",
+"key": false,
+"end": 2293
+},
+{
+"at": 2293,
+"text": "A",
+"key": true,
+"end": 2298
+},
+{
+"at": 2298,
+"text": "Shoes that shout",
+"key": false,
+"end": 2330
+},
+{
+"at": 2330,
+"pre": "his",
+"text": "SECRETS",
+"key": true,
+"end": 2358
+},
+{
+"at": 2364,
+"text": "Option",
+"key": false,
+"end": 2381
+},
+{
+"at": 2381,
+"text": "B",
+"key": true,
+"end": 2401
+},
+{
+"at": 2401,
+"text": "A tiny cloud",
+"key": false,
+"end": 2432
+},
+{
+"at": 2432,
+"text": "that only rains",
+"key": false,
+"end": 2460
+},
+{
+"at": 2460,
+"pre": "on his",
+"text": "PIZZA",
+"key": true,
+"end": 2484
+},
+{
+"at": 2484,
+"text": "Comment A or B",
+"key": true,
+"end": 1000000
+}
+]

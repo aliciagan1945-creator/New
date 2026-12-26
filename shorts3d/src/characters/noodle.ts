@@ -53,6 +53,7 @@ export const noodle = () => {
   g.add(tag);
 
   const h = new THREE.Group();
+  h.name = "head";
   at(h, 0, 1.2, 0.05, 0.02, 0, 0.09);
   g.add(h);
   for (const s of [-1, 1]) {
@@ -81,9 +82,30 @@ export const noodle = () => {
     const p = head.front(s * 0.225, 0.04);
     const e = at(new THREE.Group(), p.x, p.y, p.z - 0.005, -0.03, s * 0.32, s * 0.08);
     e.add(part(ball(0.135, 0.145, 0.05), NOODLE.iris, { hatch: 0, cast: false, shade: 0.75, line: 5, push: 0.02 }));
-    e.add(at(inkMesh(ball(0.09, 0.115, 0.045)), s * -0.01, 0.002, 0.018));
-    e.add(at(inkMesh(ball(0.042, 0.048, 0.014), "#ffffff"), 0.03, 0.052, 0.058));
-    e.add(at(inkMesh(ball(0.02), "#ffffff"), -0.042, -0.045, 0.05));
+    const look = new THREE.Group();
+    look.name = "look";
+    e.add(look);
+    look.add(at(inkMesh(ball(0.09, 0.115, 0.045)), s * -0.01, 0.002, 0.018));
+    const shine = at(inkMesh(ball(0.042, 0.048, 0.014), "#ffffff"), 0.03, 0.052, 0.058);
+    shine.name = "shine";
+    look.add(shine);
+    look.add(at(inkMesh(ball(0.02), "#ffffff"), -0.042, -0.045, 0.05));
+    // Eyelid, hidden until it is used (see setCat).
+    const lid = new THREE.Group();
+    lid.name = "lid";
+    lid.visible = false;
+    lid.scale.set(0.146, 0.156, 0.1);
+    lid.add(part(new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), NOODLE.fur, { cast: false, receive: false, hatch: 0, line: 3, side: THREE.DoubleSide }));
+    lid.add(inkMesh(new THREE.TorusGeometry(1.01, 0.07, 8, 40, Math.PI).rotateX(Math.PI / 2)));
+    e.add(lid);
+    // The happy closed eye.
+    const shut = new THREE.Group();
+    shut.name = "shut";
+    shut.visible = false;
+    const cover = part(new THREE.SphereGeometry(1, 40, 24), NOODLE.fur, { cast: false, receive: false, hatch: 0, line: 0 });
+    cover.scale.set(0.15, 0.16, 0.088);
+    shut.add(cover, inkMesh(sweep([[-0.11, -0.045, 0.075], [-0.045, 0.035, 0.1], [0.045, 0.035, 0.1], [0.11, -0.045, 0.075]], () => 0.017, { rad: 10 })));
+    e.add(shut);
     h.add(e);
     // Whiskers, brows and smile.
     for (const [y, dy] of [[-0.13, 0.05], [-0.175, 0.0], [-0.22, -0.055]] as P2[]) {
@@ -100,4 +122,24 @@ export const noodle = () => {
   h.add(at(part(ball(0.052, 0.036, 0.036), NOODLE.nose, { line: 4, hatch: 0, cast: false, push: 0.04 }), 0, -0.115, z + 0.012));
   h.add(at(inkMesh(ball(0.014, 0.009, 0.007), "#ffffff"), 0.015, -0.1, z + 0.046));
   return g;
+};
+
+export type CatLook = { yaw?: number; pitch?: number; roll?: number; gaze?: P2; lid?: number; shadow?: boolean };
+
+// Turns the head, moves the eyes and closes the lids of a cat made by noodle().
+export const setCat = (cat: THREE.Group, { yaw = 0, pitch = 0.02, roll = 0.09, gaze = [0, 0], lid = 0, shadow = true }: CatLook) => {
+  cat.getObjectByName("head")!.rotation.set(pitch, yaw, roll, "YXZ");
+  cat.traverse((o) => {
+    if (o.name === "look") o.position.set(gaze[0] * 0.035, (lid > 0.25 ? Math.min(gaze[1], 0) : gaze[1]) * 0.03, 0);
+    if (o.name === "lid") {
+      o.visible = lid > 0.02 && lid <= 0.85;
+      o.rotation.x = THREE.MathUtils.degToRad(-78 + 156 * lid);
+    }
+    if (o.name === "shine") o.visible = lid < 0.25; // it sits where the lid comes down
+    if (o.name === "shut") o.visible = lid > 0.85;
+    if (o instanceof THREE.Mesh) {
+      o.userData.cast ??= o.castShadow;
+      o.castShadow = shadow && o.userData.cast;
+    }
+  });
 };

@@ -1,0 +1,327 @@
+{
+ "frames": 2544,
+ "items": [
+  {
+   "kind": "say",
+   "id": "sold",
+   "text": "He just sold your cat's shadow.",
+   "at": 0,
+   "len": 44
+  },
+  {
+   "kind": "say",
+   "id": "gone",
+   "text": "One red button. Gone.",
+   "at": 48,
+   "len": 43
+  },
+  {
+   "kind": "say",
+   "id": "down",
+   "text": "Your cat looks down. Nothing.",
+   "at": 96,
+   "len": 50
+  },
+  {
+   "kind": "say",
+   "id": "athim",
+   "text": "Your cat looks at him.",
+   "at": 156,
+   "len": 34
+  },
+  {
+   "kind": "say",
+   "id": "cant",
+   "text": "He can't stop smiling.",
+   "at": 216,
+   "len": 39
+  },
+  {
+   "kind": "say",
+   "id": "perfect",
+   "text": "Perfect.",
+   "at": 264,
+   "len": 20
+  },
+  {
+   "kind": "say",
+   "id": "room",
+   "text": "You build one room. One device.",
+   "at": 300,
+   "len": 63
+  },
+  {
+   "kind": "say",
+   "id": "detector",
+   "text": "A smile detector.",
+   "at": 372,
+   "len": 37
+  },
+  {
+   "kind": "say",
+   "id": "every",
+   "text": "Every time he smiles, a horn goes off.",
+   "at": 420,
+   "len": 75
+  },
+  {
+   "kind": "honk",
+   "id": "h1",
+   "size": "bike",
+   "at": 504,
+   "len": 36
+  },
+  {
+   "kind": "say",
+   "id": "regret",
+   "text": "He will regret having teeth.",
+   "at": 540,
+   "len": 43
+  },
+  {
+   "kind": "say",
+   "id": "hour1",
+   "text": "Hour one.",
+   "at": 600,
+   "len": 22
+  },
+  {
+   "kind": "say",
+   "id": "bike",
+   "text": "A bicycle horn.",
+   "at": 624,
+   "len": 35
+  },
+  {
+   "kind": "say",
+   "id": "funny",
+   "text": "He thinks it's funny.",
+   "at": 672,
+   "len": 31
+  },
+  {
+   "kind": "honk",
+   "id": "h2",
+   "size": "bike",
+   "at": 708,
+   "len": 24
+  },
+  {
+   "kind": "say",
+   "id": "funny2",
+   "text": "He thinks the honk is funny.",
+   "at": 732,
+   "len": 42
+  },
+  {
+   "kind": "honk",
+   "id": "h3",
+   "size": "bike",
+   "at": 780,
+   "len": 24
+  },
+  {
+   "kind": "say",
+   "id": "problem",
+   "text": "You see the problem.",
+   "at": 804,
+   "len": 31
+  },
+  {
+   "kind": "honk",
+   "id": "h4",
+   "size": "bike",
+   "at": 840,
+   "len": 36
+  },
+  {
+   "kind": "say",
+   "id": "hour17",
+   "text": "Hour seventeen.",
+   "at": 876,
+   "len": 31
+  },
+  {
+   "kind": "say",
+   "id": "truck",
+   "text": "A truck horn.",
+   "at": 912,
+   "len": 29
+  },
+  {
+   "kind": "say",
+   "id": "serious",
+   "text": "He puts on a serious face.",
+   "at": 948,
+   "len": 45
+  },
+  {
+   "kind": "say",
+   "id": "soup",
+   "text": "He thinks about soup.",
+   "at": 996,
+   "len": 34
+  },
+  {
+   "kind": "say",
+   "id": "sad",
+   "text": "Sad soup.",
+   "at": 1032,
+   "len": 23
+  },
+  {
+   "kind": "say",
+   "id": "trynot",
+   "text": "But try not to think of something, and it keeps coming back.",
+   "at": 1068,
+   "len": 91
+  },
+  {
+   "kind": "say",
+   "id": "bear",
+   "text": "Scientists tested it. With a white bear.",
+   "at": 1164,
+   "len": 69
+  },
+  {
+   "kind": "say",
+   "id": "thinks",
+   "text": "He thinks about the bicycle horn.",
+   "at": 1236,
+   "len": 56
+  },
+  {
+   "kind": "honk",
+   "id": "h5",
+   "size": "truck",
+   "at": 1308,
+   "len": 48
+  },
+  {
+   "kind": "say",
+   "id": "day3",
+   "text": "Day three.",
+   "at": 1356,
+   "len": 23
+  },
+  {
+   "kind": "say",
+   "id": "ship",
+   "text": "A ship horn.",
+   "at": 1392,
+   "len": 27
+  },
+  {
+   "kind": "say",
+   "id": "nine",
+   "text": "No smile for nine hours. A new record.",
+   "at": 1440,
+   "len": 76
+  },
+  {
+   "kind": "say",
+   "id": "asleep",
+   "text": "Then he falls asleep.",
+   "at": 1524,
+   "len": 38
+  },
+  {
+   "kind": "say",
+   "id": "dream",
+   "text": "A lovely dream.",
+   "at": 1584,
+   "len": 32
+  },
+  {
+   "kind": "honk",
+   "id": "h6",
+   "size": "ship",
+   "at": 1632,
+   "len": 72
+  },
+  {
+   "kind": "say",
+   "id": "hair",
+   "text": "His hair gives up first.",
+   "at": 1704,
+   "len": 41
+  },
+  {
+   "kind": "say",
+   "id": "knees",
+   "text": "Then his knees.",
+   "at": 1752,
+   "len": 31
+  },
+  {
+   "kind": "say",
+   "id": "sorry",
+   "text": "I'm sorry, he whispers. Take the shadow back.",
+   "at": 1800,
+   "len": 71
+  },
+  {
+   "kind": "say",
+   "id": "presses",
+   "text": "He presses the button. The shadow comes home.",
+   "at": 1884,
+   "len": 74
+  },
+  {
+   "kind": "say",
+   "id": "sits",
+   "text": "Your cat sits on it. Perfectly fine.",
+   "at": 1968,
+   "len": 64
+  },
+  {
+   "kind": "say",
+   "id": "happy",
+   "text": "He is so happy, he smiles.",
+   "at": 2040,
+   "len": 45
+  },
+  {
+   "kind": "say",
+   "id": "silence",
+   "text": "Silence.",
+   "at": 2100,
+   "len": 20
+  },
+  {
+   "kind": "honk",
+   "id": "h7",
+   "size": "ship",
+   "at": 2148,
+   "len": 60
+  },
+  {
+   "kind": "say",
+   "id": "pick",
+   "text": "So tomorrow, you pick his next punishment.",
+   "at": 2208,
+   "len": 69
+  },
+  {
+   "kind": "say",
+   "id": "a",
+   "text": "Option A. Shoes that shout his secrets.",
+   "at": 2280,
+   "len": 73
+  },
+  {
+   "kind": "say",
+   "id": "b",
+   "text": "Option B. A tiny cloud that only rains on his pizza.",
+   "at": 2364,
+   "len": 115
+  },
+  {
+   "kind": "say",
+   "id": "comment",
+   "text": "Comment A or B.",
+   "at": 2484,
+   "len": 36
+  }
+ ]
+}

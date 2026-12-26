@@ -36,6 +36,7 @@ export type Face = {
   gaunt: number; // hatching on the cheeks
   pale: number;
   wilt: number; // hair: 0 proud, 1 collapsed
+  blow?: number; // hair blown to one side by a loud noise
   lean: number;
   nod: number;
 };
