@@ -5,9 +5,10 @@ for tok in raw.split():
     sh="|" in tok;ev="^" in tok;hi="*" in tok;w=re.sub(r"[|^*]","",tok);W.append(dict(w=w,sh=sh,ev=ev,hi=hi))
 norm=lambda s:re.sub(r"[^a-z0-9]","",s.lower())
 if len(sys.argv)>2:
+    NUM={"20":"dalawampung","000":"libong"}
     J=json.load(open(sys.argv[2]));D=float(sys.argv[3])+.35;A="".join(norm(w["w"]) for w in W);B="";tm=[]
     for t,a,b in J:
-        n=norm(t)
+        n=norm(t);n=NUM.get(n,n)
         for i,c in enumerate(n):B+=c;tm.append(a+(b-a)*i/len(n))
     m={};
     for x,y,n in difflib.SequenceMatcher(None,A,B,False).get_matching_blocks():
@@ -41,5 +42,10 @@ for w in W:
     g.append(w)
     if w["w"][-1] in ".,!?":fl()
 fl();st=lambda s:s.strip(".,")
+M=[]  # a tiny leftover word joins the caption before it, else it only flashes
+for c in C:
+    if M and len(c[2])<=3 and c[1]-c[0]<.4 and M[-1][2][-1] not in ".,!?" and len(M[-1][2]+c[2])<17:p=M[-1];M[-1]=(p[0],c[1],p[2]+" "+c[2],p[3] or c[3])
+    else:M.append(c)
+C=M;C[-1]=(C[-1][0],D,*C[-1][2:])
 open(f"vo/caps_{k}.txt","w").write("".join(f"{round(a*30)}\t{round(min(b,a+2)*30)}\t{st(t)}\t{st(h)}\n" for a,b,t,h in C))
 print(k,"D %.2f shots %d caps %d"%(D,len(S),len(C)))
