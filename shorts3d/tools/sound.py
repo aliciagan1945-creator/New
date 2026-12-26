@@ -115,6 +115,8 @@ put(button(), T["presses"] + f(14), 0.8); put(slurp(True), T["presses"] + f(37),
 put(whoosh(0.25), T["sits"] + f(5), 0.3); put(hit(150, 0.2), T["sits"] + f(20), 0.4); put(purr(), T["sits"] + f(28), 0.4)
 put(chime([1318, 1568, 2093], 0.07), T["happy"] + f(20), 0.28); put(alarm(), T["happy"] + f(40), 0.5)
 put(click(900), T["silence"] + f(36), 0.2)
+d = 0.62; x = tt(d) / d; breath = filt(noise(d), "bandpass", [500, 2600]) * x**1.6 * np.minimum(1, (1 - x) / 0.08)
+put(norm(breath), T["silence"] + f(39), 0.3)  # Noodle breathes in
 put(pop(), T["pick"], 0.4); put(whoosh(0.2), T["a"], 0.35); put(babble(1.5), T["a"] + 0.75, 0.28); put(whoosh(0.2), T["b"], 0.35); put(rainy(2.6), T["b"] + 0.8, 0.13)
 put(slide(420, 260, 0.6), T["b"] + 2.2, 0.16); put(chime([1046, 1568], 0.08), T["comment"], 0.35)
 last = info["items"][-1]; put(meow(0.4, 720), last["at"] / FPS + 0.85, 0.22)

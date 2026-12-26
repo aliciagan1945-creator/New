@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { FACES, Face } from "../../characters/face";
-import { CatLook, noodle, setCat } from "../../characters/noodle";
+import { CatLook, catArms, noodle, setCat } from "../../characters/noodle";
 import { Colors, SKY, room } from "../../characters/room";
 import { GRIN, Pose, ROCCO, ROCCO_HEAD_Y, rocco, roccoBody, roccoHead, shoe } from "../../characters/rocco";
 import { part, inkMesh, sun } from "../../toon/ink";
@@ -68,8 +68,12 @@ const PINK: Colors = { wall: "#ff8fb8", floor: "#5a78f0", board: "#fff6e3", sky:
 const MINT: Colors = { wall: "#4fd3a8", floor: "#ff9a4d", board: "#fff6e3", sky: "#8fdcff", rug: "#ff8fa0" };
 
 type Man = Pose & { pos?: P3; turn?: number; face: Face; look?: number; hop?: number; press?: number; scale?: number };
-type Cat = { pos?: P3; turn?: number; look?: CatLook; hop?: number; scale?: number };
+type Cat = { pos?: P3; turn?: number; look?: CatLook; hop?: number; scale?: number; hold?: string };
 const STAGE = 0.12;
+export const INHALE = 12; // how long we see Noodle blow before we see what it does to him
+// Noodle's place at the horn: on a stool, with the mouthpiece in her mouth.
+const SEAT: P3 = [-1.12, 0.95, 0.95];
+const AT_HORN = { turn: 0.32, look: { yaw: 0.3, pitch: -0.04, roll: 0 } };
 
 export class World {
   root = new THREE.Group();
@@ -103,7 +107,7 @@ export class World {
     add("shadow", catShadow());
     add("sold", sign(["SOLD!"], 1.5, 0.62, { color: "#ffffff", back: "#e8304a", border: "#ffffff", size: 0.72 }));
     add("detector", detector());
-    add("bike", bikeHorn()).add(part(sweep([[-0.7, 0, 0], [-0.75, 0, -1], [-0.8, 0, -3.5]], () => 0.05), "#39415e", { line: 4 }));
+    add("bike", bikeHorn(false)).add(part(sweep([[-0.7, 0, 0], [-0.75, 0, -1], [-0.8, 0, -3.5]], () => 0.05), "#39415e", { line: 4 }));
     add("truck", truckHorn()).add(part(sweep([[-0.66, 0, 0], [-0.7, 0, -1], [-0.8, 0, -3.5]], () => 0.07), "#39415e", { line: 4 }));
     add("ship", shipHorn());
     add("bubble", bubble(1, 0.86));
@@ -131,6 +135,34 @@ export class World {
     add("table", part(new THREE.CylinderGeometry(1.1, 1.0, 0.16, 50), "#fff6e3")).add(at(part(new THREE.CylinderGeometry(0.16, 0.24, 1.1, 30), "#e8304a"), 0, -0.6, 0));
     add("cloud", cloud());
     add("rain", rain());
+    const stool = add("stool", part(new THREE.CylinderGeometry(0.52, 0.48, 0.16, 44), "#ff2f3f"));
+    stool.children[0].position.y = 0.87;
+    for (const a of [0.6, 2.2, 3.8, 5.4]) stool.add(part(sweep([[Math.sin(a) * 0.32, 0.82, Math.cos(a) * 0.32], [Math.sin(a) * 0.5, 0.02, Math.cos(a) * 0.5]], () => 0.05, { rad: 12 }), "#fff6e3", { line: 5 }));
+    // The pipes that run from her mouth to each horn.
+    this.kitty({ pos: SEAT, ...AT_HORN });
+    this.things.cat.updateMatrixWorld(true);
+    const head = this.things.cat.getObjectByName("head")!;
+    const m = head.localToWorld(new THREE.Vector3(0, -0.2, 0.5));
+    const d = head.localToWorld(new THREE.Vector3(0, -0.2, 1.5)).sub(m).normalize();
+    const go = (k: number, x = 0, y = 0, z = 0): P3 => [m.x + d.x * k + x, m.y + d.y * k + y, m.z + d.z * k + z];
+    for (const [name, color, r, path] of [
+      ["bikePipe", "#ffc21f", 0.05, [[-0.98, 2.62, 0.55], [-1.5, 2.72, 0.3], [-1.66, 3.1, 0], [-1.52, 3.32, -0.09], [-1.32, 3.32, -0.01]]],
+      ["truckPipe", "#dfe8fb", 0.075, [[-0.95, 2.62, 0.55], [-1.45, 2.7, 0.3], [-1.6, 3.0, 0], [-1.5, 3.3, -0.08]]],
+      ["shipPipe", "#ff6a2b", 0.12, [[-0.98, 2.55, 0.6], [-1.6, 2.5, 0.2], [-2.0, 2.7, -0.5], [-2.0, 3.1, -0.78]]],
+    ] as [string, string, number, P3[]][]) {
+      const p = add(name, part(sweep([go(0.02), go(0.2), go(0.34, 0.1, -0.05), go(0.4, 0.28, 0.12), go(0.3, 0.32, 0.45), ...path], (t) => lerp(0.04, r, Math.min(1, t * 3)), { seg: 120, rad: 18 }), color, { line: 5 }));
+      const cup = part(new THREE.CylinderGeometry(0.1, 0.055, 0.12, 30).rotateX(-Math.PI / 2), "#fff6e3", { line: 5 });
+      cup.position.set(...go(0.04));
+      cup.lookAt(...go(1));
+      p.add(cup);
+      // Her paws hold the pipe: one by the mouthpiece, one higher up.
+      const cat = this.things.cat;
+      const near = (q: P3) => cat.worldToLocal(new THREE.Vector3(...q)).toArray() as P3;
+      const arms = catArms([near(go(0.3, 0.06, -0.04)), near(go(0.3, 0.32, 0.45))], name === "shipPipe" ? 1.2 : 1);
+      arms.name = `${name}Arms`;
+      cat.children[0].add(arms);
+      arms.visible = false;
+    }
     this.manRoot.add(this.neck);
     this.root.add(this.manRoot, this.light);
   }
@@ -175,9 +207,16 @@ export class World {
     body.getObjectByName("press")?.position.set(0, -0.035 * press, -0.055 * press);
   }
 
-  kitty({ pos = [0, 0, 0], turn = 0, look = {}, hop = 0, scale = 0.76 }: Cat) {
+  kitty({ pos = [0, 0, 0], turn = 0, look = {}, hop = 0, scale = 0.76, hold = "" }: Cat) {
     const g = this.show("cat", pos, [0, turn, 0], [scale * (1 + hop * 0.5), scale * (1 - hop), scale * (1 + hop * 0.5)]);
-    setCat(g.children[0] as THREE.Group, look);
+    // The front legs stand on the floor unless she is holding a horn.
+    const cat = g.children[0];
+    for (const h of ["bike", "truck", "ship"]) {
+      const arms = cat.getObjectByName(`${h}PipeArms`);
+      if (arms) arms.visible = h === hold;
+    }
+    cat.getObjectByName("legs")!.visible = !hold;
+    setCat(cat as THREE.Group, look);
   }
 
   box(pos: P3, mood: Mood, turn = -0.25, hop = 0, scale = 1) {
@@ -205,10 +244,9 @@ export class World {
   cover(): Cam {
     for (const g of Object.values(this.things)) g.visible = false;
     this.show("lair");
-    this.show("ship", [-0.95, 2.75, -0.1], [0, -0.75, 0], 0.95);
+    this.player("ship", 4, 1);
     this.man({ pos: [0.28, STAGE, 0], arms: "down", face: with_(BLAST, { blow: 1.1, bags: 3, eye: 1.36, wilt: 0, lean: -0.1 }), scale: 1.12 });
-    this.kitty({ pos: [-0.55, 0.95, 1.6], turn: 0.1, look: { shadow: false, gaze: [0, 0], roll: 0, lid: 0.45 }, scale: 0.86 });
-    const cam = view([0.02, 3.3, 0], 5.0, 0.1, 0.02, -0.03);
+    const cam = view([-0.36, 3.15, 0], 5.9, 0.1, 0.02, -0.03);
     const [l, target] = this.light.children as [THREE.DirectionalLight, THREE.Object3D];
     target.position.set(0, 2.6, 0);
     l.position.set(4.2, 7.8, 7.5);
@@ -219,17 +257,24 @@ export class World {
   blink(f: Face, frame: number): Face {
     return frame % 104 < 4 ? { ...f, lid: [0.96, 0.96] } : f;
   }
-  lair(mood: Mood, cat: CatLook = {}, frame = 0, horn: "bike" | "truck" | "ship" | "" = "", honk = 0) {
+  lair(mood: Mood, cat: CatLook = {}, frame = 0, horn: "bike" | "truck" | "ship" | "" = "", honk = 0, move: P3 = [0, 0, 0]) {
     this.show("lair");
     const shake = honk ? Math.sin(frame * 2.7) * 0.03 : 0;
     this.box([1.28, 0, 0.7], mood, -0.42, Math.abs(shake));
-    this.kitty({ pos: [-1.2, 0, 1.1], turn: 0.42, look: { shadow: false, ...cat }, hop: 0.012 * Math.sin((frame / 24) * Math.PI) });
-    if (horn === "bike") {
-      const h = this.show("bike", [-0.84 + shake, 3.32, 0.2], [0, -0.42, 0], 1 + honk * 0.1);
-      h.children[0].getObjectByName("bulb")!.scale.set(1, 1 - honk * 0.45, 1);
-    }
-    if (horn === "truck") this.show("truck", [-0.86 + shake, 3.3, 0.2], [0, -0.42, 0], 1.12 + honk * 0.12);
-    if (horn === "ship") this.show("ship", [-1.05 + shake * 2, 3.2, -0.1], [0, -0.62, 0], 1 + honk * 0.07);
+    if (!horn) return this.kitty({ pos: [-1.2, 0, 1.1], turn: 0.42, look: { shadow: false, ...cat }, hop: 0.012 * Math.sin((frame / 24) * Math.PI) });
+    this.player(horn, frame, honk, cat, [0, 0, 0], move);
+  }
+  // Noodle on her stool, playing one of the three horns.
+  player(horn: "bike" | "truck" | "ship", frame: number, honk = 0, cat: CatLook = {}, off: P3 = [0, 0, 0], move: P3 = [0, 0, 0]) {
+    const shake = honk ? Math.sin(frame * 2.7) * 0.03 : 0;
+    const to = (p: P3, m: P3 = [0, 0, 0]): P3 => [p[0] + off[0] + m[0], p[1] + off[1] + m[1], p[2] + off[2] + m[2]];
+    this.show("stool", to([SEAT[0], 0, SEAT[2]]));
+    const blowing = honk > 0;
+    this.kitty({ pos: to(SEAT), hold: horn, turn: AT_HORN.turn, look: { shadow: false, ...cat, ...AT_HORN.look, blow: blowing ? 0.85 + 0.15 * Math.sin(frame * 2.1) : (cat.blow ?? 0), lid: blowing ? 1 : cat.lid }, hop: 0.006 * Math.sin((frame / 24) * Math.PI) });
+    this.show(`${horn}Pipe`, to([shake * 0.3, 0, 0], move));
+    if (horn === "bike") this.show("bike", to([-0.84 + shake, 3.32, 0.2], move), [0, -0.42, 0], 1 + honk * 0.1);
+    if (horn === "truck") this.show("truck", to([-0.86 + shake, 3.3, 0.2], move), [0, -0.42, 0], 1.12 + honk * 0.12);
+    if (horn === "ship") this.show("ship", to([-1.05 + shake * 2, 3.2, -0.1], move), [0, -0.62, 0], 1 + honk * 0.07);
   }
 }
 
@@ -248,6 +293,17 @@ const honkShot = (horn: "bike" | "truck" | "ship", tall: number, x: number, y: n
     const j = n % 4 < 2 ? 1 : -1;
     this.man({ pos: [0.05 * k + 0.012 * j * on, STAGE, 0], arms: "down", look: 0.12, face: face(before, with_(hurt, { mouth: { ...hurt.mouth, wobble: 0.018 * j }, lean: hurt.lean + 0.03 * j }), k), hop: 0.03 * settle(n) });
     return view([x, y, 0], tall * (1 - 0.05 * ease(n, 40)), yaw, 0.02, -0.03 + 0.03 * j * on);
+  };
+
+// Close on Noodle as she blows, then the honk shot itself.
+const catClose = (w: W, horn: "bike" | "truck" | "ship", n: number, f: number, look: CatLook, honk: number): Cam => {
+  w.show("lair");
+  w.player(horn, f, honk, look);
+  return view([-0.98, 2.0, 1.0], lerp(2.5, 2.1, ease(n, 12)), 0.3, 0.03, honk ? 0.03 * (n % 4 < 2 ? 1 : -1) : 0);
+};
+const closeHonk = (horn: "bike" | "truck" | "ship", first: number, ...rest: Parameters<typeof honkShot>): Shot["run"] =>
+  function (n, u, f) {
+    return n < first ? catClose(this, horn, n, f, {}, 1) : honkShot(...rest).call(this, n - first, u, f);
   };
 
 export const SHOTS: Shot[] = ([
@@ -319,13 +375,15 @@ export const SHOTS: Shot[] = ([
   } },
   { at: T.every, run(n, _u, f) {
     const k = bounce(n - 38, 9);
-    this.lair("smile", { gaze: [0.4, 0.4] }, f);
-    if (n > 34) this.show("bike", [lerp(-3.4, -0.84, k), 3.32, 0.2], [0, -0.42, 0]);
+    this.show("lair");
+    this.box([1.28, 0, 0.7], "smile", -0.42);
+    // Noodle rises into the picture with her horn.
+    if (n > 34) this.player("bike", f, 0, { gaze: [0.6, 0.5], lid: 0.4 }, [0, lerp(-4.2, 0, k), 0]);
     const g = ease(n - 44, 5);
     this.man({ pos: ON, arms: "down", look: -0.25 * ease(n - 52, 8), face: this.blink(tidy(with_(SMUG, { gaze: [-0.9 * g, 0.1 * g] })), f), hop: 0.012 * Math.sin((n / 12) * Math.PI) });
-    return blend(view([0.35, 2.5, 0], 4.4, 0.06, 0.02, 0.02), view([-0.3, 2.65, 0], 4.2, 0.12, 0.02, -0.02), ease(n - 34, 10));
+    return blend(view([0.35, 2.5, 0], 4.4, 0.06, 0.02, 0.02), view([-0.42, 2.8, 0], 5.3, 0.1, 0.02, -0.02), ease(n - 34, 10));
   } },
-  { at: T.h1, run: honkShot("bike", 4.0, -0.3, 2.7, SMUG, with_(SCARED, { blow: 0.45, wilt: 0, sweat: 2, bags: 0, gaunt: 0, pale: 0, lean: -0.14 })) },
+  { at: T.h1, run: honkShot("bike", 5.2, -0.45, 2.85, SMUG, with_(SCARED, { blow: 0.45, wilt: 0, sweat: 2, bags: 0, gaunt: 0, pale: 0, lean: -0.14 }), 0.08) },
   { at: T.regret, run(n, _u, f) {
     const late = n >= 42;
     this.lair("smile", {}, f, "bike");
@@ -336,39 +394,37 @@ export const SHOTS: Shot[] = ([
   { at: T.hour1, run() { this.show("lair"); return view([0, 2, 0], 6); } },
   { at: T.bike, run(n, _u, f) {
     this.show("lair");
-    const q = n > 22 ? 0.4 * Math.max(0, settle(n - 22)) : 0;
-    this.show("bike", [0.55, 2.95, 0.2], [0, -0.7, 0.05 * Math.sin(n / 6)], 1.35 * bounce(n + 3, 8)).children[0].getObjectByName("bulb")!.scale.set(1, 1 - q, 1);
-    return view([-0.1, 2.75, 0], 4.0, 0.1, 0.02, 0.04);
+    this.player("bike", f, n >= 22 && n < 30 ? 0.6 : 0, { gaze: [0, 0.1], lid: 0.42, blow: n > 14 && n < 22 ? (n - 14) / 10 : 0 });
+    return view([-0.86, 2.5, 0.4], lerp(4.2, 3.9, ease(n, 40)), 0.12, 0.02, 0.03);
   } },
   { at: T.funny, run(n, _u, f) {
     const a = Math.sin((n / 4) * Math.PI);
     this.lair("smile", { gaze: [0.7, 0.4], lid: 0.3 }, f, "bike");
     this.man({ pos: ON, arms: "down", face: face(SMUG, tidy(with_(LAUGH, { nod: -0.1 + 0.05 * a, lean: -0.08 + 0.03 * a })), bounce(n, 8)), hop: 0.02 * a });
-    return view([0.1, 2.55, 0], lerp(4.0, 3.7, ease(n, 36)), -0.08, 0.02, 0.03);
+    return view([-0.35, 2.75, 0], lerp(5.2, 4.9, ease(n, 36)), 0.02, 0.02, 0.03);
   } },
-  { at: T.h2, run: honkShot("bike", 3.5, -0.32, 2.85, LAUGH, with_(SCARED, { blow: 0.5, wilt: 0, sweat: 3, bags: 0, gaunt: 0, pale: 0, lean: -0.16 }), 0.24) },
+  { at: T.h2, run: honkShot("bike", 4.9, -0.42, 2.85, LAUGH, with_(SCARED, { blow: 0.5, wilt: 0, sweat: 3, bags: 0, gaunt: 0, pale: 0, lean: -0.16 }), 0.24) },
   { at: T.funny2, run(n, _u, f) {
     const a = Math.sin((n / 3) * Math.PI);
     this.lair("smile", { gaze: [0.7, 0.4], lid: 0.45 }, f, "bike");
     this.man({ pos: ON, arms: "down", face: face(UNEASY, tidy(with_(LAUGH, { nod: -0.14 + 0.06 * a, lean: 0.06 - 0.03 * a, sweat: 2, tears: 1 })), bounce(n - 4, 8)), hop: 0.025 * a });
     return view([0.02, 2.95, 0], lerp(2.7, 2.3, ease(n, 48)), 0.12, 0, -0.04);
   } },
-  { at: T.h3, run: honkShot("bike", 3.0, -0.22, 2.98, LAUGH, with_(SCARED, { blow: 0.6, wilt: 0.05, sweat: 4, bags: 1, gaunt: 0, pale: 0.05, lean: -0.18 }), 0.1) },
+  { at: T.h3, run: closeHonk("bike", 10, "bike", 4.7, -0.4, 2.9, LAUGH, with_(SCARED, { blow: 0.6, wilt: 0.05, sweat: 4, bags: 1, gaunt: 0, pale: 0.05, lean: -0.18 }), 0.1) },
   { at: T.problem, run(n, _u, f) {
     this.lair("smile", { gaze: [0.6, 0.5], lid: 0.5 }, f, "bike");
     const k = bounce(n - 12, 9);
     this.man({ pos: ON, arms: "down", look: 0.3 * (1 - k), face: face(with_(UNEASY, { gaze: [0.7, -0.2], wilt: 0 }), with_(UNEASY, { gaze: [-0.8, 0], wilt: 0.05, mouth: SMUG.mouth }), clamp(k, 0, 1)) });
-    return view([0.25, 2.3, 0], lerp(4.9, 4.6, ease(n, 36)), 0.05, 0.03, 0.02);
+    return view([-0.12, 2.55, 0], lerp(6.0, 5.7, ease(n, 36)), 0.05, 0.03, 0.02);
   } },
-  { at: T.h4, run: honkShot("bike", 5.4, -0.02, 2.15, UNEASY, with_(PANIC, { blow: 0.7, wilt: 0.1, sweat: 5, bags: 1, gaunt: 0, pale: 0.08, lean: -0.2, tears: 0 }), 0.04) },
+  { at: T.h4, run: honkShot("bike", 6.3, -0.15, 2.5, UNEASY, with_(PANIC, { blow: 0.7, wilt: 0.1, sweat: 5, bags: 1, gaunt: 0, pale: 0.08, lean: -0.2, tears: 0 }), 0.04) },
   // ---------- Hour seventeen ----------
   { at: T.hour17, run() { this.show("lair"); return view([0, 2, 0], 6); } },
   { at: T.truck, run(n, _u, f) {
     const k = bounce(n - 2, 9);
-    this.lair("flat", { gaze: [0.3, 0.8], pitch: -0.12 }, f);
-    this.show("truck", [lerp(-4, -0.86, k), 3.3, 0.2], [0, -0.42, 0], 1.12);
+    this.lair("flat", { gaze: [0.4, 0.5], lid: 0.4 }, f, "truck", 0, [lerp(-3.2, 0, k), 0, 0]);
     this.man({ pos: ON, arms: "down", look: -0.3 * ease(n - 10, 8), face: with_(WORRIED, { gaze: [tidy(-0.9 * ease(n - 4, 5)), 0], wilt: 0.12 }) });
-    return view([-0.4, 2.7, 0], 4.4, 0.18, -0.05, -0.05);
+    return view([-0.48, 2.75, 0], 5.2, 0.14, -0.02, -0.04);
   } },
   { at: T.serious, run(n, _u, f) {
     this.lair("flat", {}, f, "truck");
@@ -414,13 +470,12 @@ export const SHOTS: Shot[] = ([
     this.man({ pos: ON, arms: "down", face: face(strain, with_(SMUG, { sweat: 4, gaze: [0.4, 0.5], wilt: 0.14 }), crack) });
     return n < 40 ? view([0.62, 3.2, 0], 5.3, 0.04, 0, 0.02) : view([0.02, 3.0, 0], lerp(2.4, 2.0, ease(n - 40, 30)), 0.08, 0, -0.04);
   } },
-  { at: T.h5, run: honkShot("truck", 4.6, -0.22, 2.75, SMUG, with_(BLAST, { blow: 1.0, bags: 2 }), 0.14) },
+  { at: T.h5, run: honkShot("truck", 5.4, -0.45, 2.85, SMUG, with_(BLAST, { blow: 1.0, bags: 2 }), 0.14) },
   // ---------- Day three ----------
   { at: T.day3, run() { this.show("lair"); return view([0, 2, 0], 6); } },
   { at: T.ship, run(n, _u, f) {
     const y = 6 * (1 - thud(n - 2, 10));
-    this.lair("flat", { gaze: [0.2, 1], pitch: -0.2, lid: 0 }, f);
-    this.show("ship", [-1.05, 3.2 + y, -0.1], [0, -0.62, 0]);
+    this.lair("flat", { gaze: [0.2, n < 14 ? 1 : 0.2], lid: n < 14 ? 0 : 0.42 }, f, "ship", 0, [0, y, 0]);
     const g = ease(n - 16, 6);
     this.man({ pos: ON, arms: "down", look: -0.35 * ease(n - 22, 9), face: tidy(with_(TIRED, { gaze: [-1 * g, 0.1], lid: [0.55 - 0.5 * g, 0.45 - 0.42 * g], eye: 1.07 + 0.12 * g })), hop: 0.1 * settle(n - 12) });
     const s = settle(n - 12);
@@ -448,15 +503,7 @@ export const SHOTS: Shot[] = ([
     this.man({ pos: ON, arms: "down", face: face(ASLEEP, DREAMY, s), hop: 0.01 * Math.sin(n / 12) });
     return n < 34 ? view([0.62, 3.2, 0], 5.3, 0.03, 0, 0.02) : view([0.05, 2.95, 0], 2.3, 0.1, 0, -0.04);
   } },
-  { at: T.h6, run(n, u, f) {
-    // First the horn itself, then what it does to him.
-    if (n < 8) {
-      this.show("lair");
-      this.show("ship", [0, 3, 0], [0, -1.25, 0], 1 + 0.05 * (n % 2));
-      return view([0, 2.9, 0], 4.2 - n * 0.09, 0.1, 0, 0.05 * (n % 2 ? 1 : -1));
-    }
-    return honkShot("ship", 5.9, -0.4, 2.65, DREAMY, with_(BLAST, { blow: 1.5, bags: 4, gaunt: 0.5, sweat: 0, eye: 1.32, wilt: 0 }), 0.12).call(this, n - 8, u, f);
-  } },
+  { at: T.h6, run: closeHonk("ship", INHALE, "ship", 6.3, -0.55, 2.8, DREAMY, with_(BLAST, { blow: 1.5, bags: 4, gaunt: 0.5, sweat: 0, eye: 1.32, wilt: 0 }), 0.1) },
   // ---------- He gives up ----------
   { at: T.hair, run(n, _u, f) {
     this.lair("flat", {}, f, "ship");
@@ -512,14 +559,13 @@ export const SHOTS: Shot[] = ([
   } },
   { at: T.silence, run(n, _u, f) {
     // Nobody moves. Only the eyes.
-    this.lair("smile", { gaze: [0.2, 0.6] }, 0, "ship");
+    this.lair("smile", { gaze: [0.6, 0.5], lid: 0.42 }, 0, "ship");
     this.man({ pos: ON, legs: "kneel", arms: "down", face: with_(HAPPY, { gaze: [tidy(-0.95 * ease(n - 8, 6)), 0.35], mouth: { ...HAPPY.mouth } }) });
-    return view([-0.35, 2.55, 0], 6.2, 0.1, 0.02, 0);
+    return view([-0.45, 2.5, 0], 6.2, 0.1, 0.02, 0);
   } },
-  { at: T.silence + 30, run(n) {
-    this.show("lair");
-    this.kitty({ pos: [-1.2, 0, 1.1], turn: 0.1, look: { shadow: true, gaze: [0, 0.2 + 0.7 * ease(n - 6, 6)], pitch: -0.12 * ease(n - 12, 8), roll: 0, lid: 0.45 } });
-    return view([-1.2, 1.0, 1.1], lerp(2.2, 1.9, ease(n, 30)), 0, 0, 0);
+  { at: T.silence + 30, run(n, _u, f) {
+    // She looks at us, then takes a very deep breath.
+    return catClose(this, "ship", n, f, { gaze: [0.1 - 0.9 * ease(n, 5), 0], lid: 0.5, blow: ease(n - 11, 16) }, 0);
   } },
   { at: T.h7, run(n, _u, f) {
     const on = Math.max(0, 1 - n / 60);
@@ -527,18 +573,20 @@ export const SHOTS: Shot[] = ([
     this.lair("smile", { gaze: [0, 0], lid: 1, shadow: true, roll: 0.09 }, f, "ship", on);
     const k = bounce(n - 1, 4);
     this.man({ pos: [0.12 * k + 0.02 * j * on, STAGE, 0], legs: "kneel", arms: "down", face: face(HAPPY, with_(BLAST, { blow: 1.6, wilt: 0, eye: 1.34, bags: 4, mouth: { ...BLAST.mouth, wobble: 0.02 * j }, lean: -0.24 + 0.03 * j }), k) });
-    return view([-0.4, 2.45, 0], lerp(5.9, 5.5, ease(n, 50)), 0.1, 0.02, 0.035 * j * on);
+    return view([-0.5, 2.5, 0], lerp(6.2, 5.8, ease(n, 50)), 0.1, 0.02, 0.035 * j * on);
   } },
   // ---------- Your turn ----------
   { at: T.pick, run(n, _u, f) {
     this.lair("flat", { gaze: [0, 0], lid: 0.45, shadow: true, roll: 0.02 }, f, "ship");
     this.man({ pos: ON, arms: "down", face: this.blink(face(BROKEN, with_(WORRIED, { wilt: 0.9, sweat: 6, bags: 4, gaze: [0, 0] }), bounce(n - 8, 9)), f), hop: breathe(f) });
-    return view([-0.02, 2.2, 0], lerp(5.8, 5.2, ease(n, 70)), 0, 0.03, 0.01);
+    return view([-0.22, 2.45, 0], lerp(6.4, 6.0, ease(n, 70)), 0, 0.03, 0.01);
   } },
   { at: T.a, run(n, _u, f) { return shoes.call(this, n, f, 0); } },
   { at: T.b, run(n, _u, f) { return drizzle.call(this, n, f, 0); } },
   { at: T.comment, run(n, _u, f) {
-    this.lair("flat", { gaze: [0, 0.1], lid: 0, shadow: true }, f, "ship");
+    this.show("lair");
+    this.box([1.28, 0, 0.7], "flat", -0.42);
+    this.show("ship", [-1.05, 3.2, -0.1], [0, -0.62, 0]);
     this.kitty({ pos: [0, 0, 1.7], turn: 0, look: { shadow: true, roll: 0.09 + 0.05 * Math.sin((n / 12) * Math.PI) }, hop: 0.02 * Math.sin((n / 12) * Math.PI), scale: 0.84 });
     this.man({ pos: [0, STAGE, -0.4], arms: "beg", legs: "stand", face: with_(BEG, { gaze: [0, 0] }) });
     return view([0, 2.0, 0], 5.9, 0, 0.03, 0);

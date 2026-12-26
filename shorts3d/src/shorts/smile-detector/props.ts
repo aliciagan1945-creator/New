@@ -50,9 +50,14 @@ const bell = (r: number, len: number, neck: number, color: string, inside: strin
   return turn;
 };
 
-export const bikeHorn = () => {
+export const bikeHorn = (whole = true) => {
   const g = new THREE.Group();
   g.add(bell(0.3, 0.62, 0.05, "#ffc21f", "#7a4a00"));
+  if (!whole) {
+    // Noodle blows this one, so the rubber bulb hangs under it.
+    g.add(at(part(ball(0.17, 0.14, 0.14), "#ff2f3f", { hatch: 0.8, shade: 0.5 }), -0.36, -0.24, 0), at(part(ball(0.06, 0.09, 0.06), "#c9d2e6"), -0.36, -0.09, 0));
+    return g;
+  }
   g.add(part(sweep([[-0.55, 0, 0], [-0.78, 0, 0], [-0.88, -0.13, 0], [-0.78, -0.27, 0], [-0.62, -0.18, 0], [-0.72, -0.02, 0.09], [-0.95, 0.02, 0.05], [-1.06, 0.02, 0]], () => 0.045, { seg: 70, rad: 14 }), "#ffc21f"));
   const bulb = at(part(ball(0.27, 0.2, 0.2), "#ff2f3f", { hatch: 0.8, shade: 0.5 }), -1.28, 0.02, 0);
   bulb.name = "bulb";

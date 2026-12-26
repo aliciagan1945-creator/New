@@ -27,13 +27,16 @@ export const noodle = () => {
   b.add(part(body.disc(0, 0.1, 0.2, 0.27, 0.006), NOODLE.light, flat));
   for (const y of [0.16, 0.0, -0.16])
     for (const s of [-1, 1]) b.add(part(sweep([1.35, 1.7, 2.1, 2.5].map((a) => body.at(s * a, y, -0.012)), (t) => 0.034 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.8)), { rad: 10 }), NOODLE.stripe, flat));
+  const legs = new THREE.Group();
+  legs.name = "legs";
+  g.add(legs);
   for (const s of [-1, 1]) {
     // Sitting: round back legs, straight front legs, white socks.
     g.add(at(part(ball(0.19, 0.23, 0.27), NOODLE.fur, soft), s * 0.31, 0.24, 0.04, 0, s * 0.2));
     g.add(at(part(ball(0.11, 0.075, 0.17), NOODLE.light, soft), s * 0.36, 0.075, 0.27, 0, s * 0.35));
-    g.add(part(sweep([[s * 0.15, 0.66, 0.2], [s * 0.145, 0.4, 0.34], [s * 0.125, 0.1, 0.38]], () => 0.088), NOODLE.fur, soft));
-    g.add(at(part(ball(0.112, 0.088, 0.14), NOODLE.light, soft), s * 0.125, 0.088, 0.43));
-    for (const k of [-1, 1]) g.add(inkMesh(sweep([[s * 0.125 + k * 0.035, 0.12, 0.553], [s * 0.125 + k * 0.037, 0.065, 0.562]], () => 0.008, { rad: 6 })));
+    legs.add(part(sweep([[s * 0.15, 0.66, 0.2], [s * 0.145, 0.4, 0.34], [s * 0.125, 0.1, 0.38]], () => 0.088), NOODLE.fur, soft));
+    legs.add(at(part(ball(0.112, 0.088, 0.14), NOODLE.light, soft), s * 0.125, 0.088, 0.43));
+    for (const k of [-1, 1]) legs.add(inkMesh(sweep([[s * 0.125 + k * 0.035, 0.12, 0.553], [s * 0.125 + k * 0.037, 0.065, 0.562]], () => 0.008, { rad: 6 })));
   }
 
   // Collar and fish tag.
@@ -121,13 +124,39 @@ export const noodle = () => {
   h.add(inkMesh(head.line([[0, -0.13], [0, -0.175]], 0.009, 0.01, false)));
   h.add(at(part(ball(0.052, 0.036, 0.036), NOODLE.nose, { line: 4, hatch: 0, cast: false, push: 0.04 }), 0, -0.115, z + 0.012));
   h.add(at(inkMesh(ball(0.014, 0.009, 0.007), "#ffffff"), 0.015, -0.1, z + 0.046));
+  // Puffed cheeks for blowing a horn, hidden until they are used (see setCat).
+  for (const s of [-1, 1]) {
+    const puff = at(new THREE.Group(), s * 0.17, -0.215, z - 0.05);
+    puff.name = "puff";
+    puff.visible = false;
+    puff.add(part(ball(0.19, 0.155, 0.15), NOODLE.light, { ...soft, cast: false, line: 5 }), at(part(ball(0.075, 0.05, 0.02), NOODLE.pink, { line: 0, hatch: 0, cast: false }), s * 0.06, 0.02, 0.137, 0, s * 0.35));
+    h.add(puff);
+  }
   return g;
 };
 
-export type CatLook = { yaw?: number; pitch?: number; roll?: number; gaze?: P2; lid?: number; shadow?: boolean };
+// Two arms that reach out and hold something. Each grip is a point next to the cat; use it with the front legs hidden.
+export const catArms = (grips: [P3, P3], paw = 1) => {
+  const g = new THREE.Group();
+  const soft = { hatch: 0.8, shade: 0.55 };
+  grips.forEach((to, i) => {
+    const s = i ? 1 : -1;
+    const from: P3 = [s * 0.2, 0.7, 0.17];
+    const elbow: P3 = [(from[0] + to[0]) / 2 + s * 0.13, (from[1] + to[1]) / 2 - 0.13, (from[2] + to[2]) / 2 + 0.08];
+    g.add(part(sweep([from, elbow, to], () => 0.09, { rad: 26 }), NOODLE.fur, soft));
+    const hand = at(new THREE.Group(), ...to, 0, 0, s * -0.25);
+    hand.scale.setScalar(paw);
+    hand.add(part(ball(0.15, 0.125, 0.14), NOODLE.light, soft));
+    for (const k of [-1, 1]) hand.add(inkMesh(sweep([[k * 0.045, 0.06, 0.128], [k * 0.05, 0, 0.142], [k * 0.045, -0.05, 0.132]], () => 0.009, { rad: 6 })));
+    g.add(hand);
+  });
+  return g;
+};
+
+export type CatLook = { yaw?: number; pitch?: number; roll?: number; gaze?: P2; lid?: number; blow?: number; shadow?: boolean };
 
 // Turns the head, moves the eyes and closes the lids of a cat made by noodle().
-export const setCat = (cat: THREE.Group, { yaw = 0, pitch = 0.02, roll = 0.09, gaze = [0, 0], lid = 0, shadow = true }: CatLook) => {
+export const setCat = (cat: THREE.Group, { yaw = 0, pitch = 0.02, roll = 0.09, gaze = [0, 0], lid = 0, blow = 0, shadow = true }: CatLook) => {
   cat.getObjectByName("head")!.rotation.set(pitch, yaw, roll, "YXZ");
   cat.traverse((o) => {
     if (o.name === "look") o.position.set(gaze[0] * 0.035, (lid > 0.25 ? Math.min(gaze[1], 0) : gaze[1]) * 0.03, 0);
@@ -136,6 +165,10 @@ export const setCat = (cat: THREE.Group, { yaw = 0, pitch = 0.02, roll = 0.09, g
       o.rotation.x = THREE.MathUtils.degToRad(-78 + 156 * lid);
     }
     if (o.name === "shine") o.visible = lid < 0.25; // it sits where the lid comes down
+    if (o.name === "puff") {
+      o.visible = blow > 0.05;
+      o.scale.setScalar(Math.max(0.01, 0.45 + 0.75 * blow));
+    }
     if (o.name === "shut") o.visible = lid > 0.85;
     if (o instanceof THREE.Mesh) {
       o.userData.cast ??= o.castShadow;

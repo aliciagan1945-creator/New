@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { HEIGHT, WIDTH } from "../../video";
 import captions from "./captions.json";
 import timing from "./timing.json";
-import { BEAT, FOV, SHOTS, T, World, bounce, shotAt } from "./world";
+import { BEAT, FOV, INHALE, SHOTS, T, World, bounce, shotAt } from "./world";
 
 const fontReady = delayRender("Loading the fonts");
 Promise.all(["800 90px Poppins", "400 90px 'Abril Fatface'", "400 90px Bangers"].map((f) => document.fonts.load(f))).then(() => continueRender(fontReady));
@@ -46,13 +46,17 @@ const Film = () => {
 
 const text = (size: number, stroke: number): React.CSSProperties => ({ fontFamily: "Poppins", fontWeight: 800, fontSize: size, WebkitTextStroke: `${stroke}px ${OUTLINE}`, paintOrder: "stroke fill", whiteSpace: "nowrap" });
 
+// Where Noodle is on screen with her horn, the words move down so they don't cover her.
+const LOW: [number, number][] = [[T.every + 34, T.regret], [T.bike, T.funny2], [T.problem, T.hour17], [T.truck, T.serious], [T.ship, T.nine], [T.knees, T.sorry], [T.silence, T.a]];
+const low = (f: number) => LOW.some(([a, b]) => f >= a && f < b);
+
 const Captions = ({ frame }: { frame: number }) => {
   const c = captions.find((x) => frame >= x.at && frame < x.end) as { at: number; text: string; key: boolean; pre?: string } | undefined;
   if (!c || cardAt(frame)) return null;
   const s = 1 + 0.12 * Math.max(0, 1 - (frame - c.at) / 3);
   const key = { color: "#f8cc4a" };
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: HEIGHT * (frame >= T.comment ? 0.505 : 0.68), textAlign: "center", color: "#fff", transform: `scale(${s})`, filter: "drop-shadow(0 6px 0 rgba(20,22,31,.45))", ...text(frame >= T.comment ? 104 : c.key && !c.pre ? 94 : 80, 21) }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: HEIGHT * (frame >= T.comment ? 0.505 : low(frame) ? 0.795 : 0.68), textAlign: "center", color: "#fff", transform: `scale(${s})`, filter: "drop-shadow(0 6px 0 rgba(20,22,31,.45))", ...text(frame >= T.comment ? 104 : c.key && !c.pre ? 94 : 80, 21) }}>
       {c.pre ? <span>{c.pre} </span> : null}
       <span style={c.key ? key : {}}>{c.text}</span>
     </div>
@@ -90,13 +94,13 @@ const HonkWord = ({ frame }: { frame: number }) => {
   if (!h) return null;
   const n = frame - h.at;
   const size = h.size === "bike" ? { h1: 210, h2: 230, h3: 250, h4: 290 }[h.id]! : h.size === "truck" ? 380 : 420;
-  if (h.id === "h6" && n < 8) return null;
+  // The word sits above his hair, so Noodle and her horn stay in view.
   const word = h.size === "bike" ? "HONK!" : h.size === "truck" ? "HOOONK!" : "HOOOONK!";
-  const s = clamp(bounce(n - (h.id === "h6" ? 8 : 0) + 2, 7), 0.45, 1.3) + 0.04 * Math.sin(n * 2.4) * Math.max(0, 1 - n / 40);
+  const s = clamp(bounce(n + 2, 7), 0.45, 1.3) + 0.04 * Math.sin(n * 2.4) * Math.max(0, 1 - n / 40);
   const width = size * (h.size === "bike" ? 2.05 : h.size === "truck" ? 3.3 : 3.75);
   const fit = Math.min(1, 1000 / width);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: h.size === "bike" ? 1180 : 1210, textAlign: "center", transform: `rotate(${-6 + 1.5 * Math.sin(n * 1.7)}deg) scale(${s * fit})`, fontFamily: "Bangers", fontSize: size, lineHeight: 1, letterSpacing: 4, whiteSpace: "nowrap", marginInline: -400, color: h.size === "bike" ? "#ffe03a" : h.size === "truck" ? "#ff9a2e" : "#ff4438", WebkitTextStroke: `${size * 0.13}px ${OUTLINE}`, paintOrder: "stroke fill", filter: "drop-shadow(0 12px 0 rgba(20,22,31,.55))" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 105, textAlign: "center", transform: `rotate(${-6 + 1.5 * Math.sin(n * 1.7)}deg) scale(${s * fit})`, fontFamily: "Bangers", fontSize: size, lineHeight: 1, letterSpacing: 4, whiteSpace: "nowrap", marginInline: -400, color: h.size === "bike" ? "#ffe03a" : h.size === "truck" ? "#ff9a2e" : "#ff4438", WebkitTextStroke: `${size * 0.13}px ${OUTLINE}`, paintOrder: "stroke fill", filter: "drop-shadow(0 12px 0 rgba(20,22,31,.55))" }}>
       {word}
     </div>
   );
@@ -105,7 +109,7 @@ const HonkWord = ({ frame }: { frame: number }) => {
 // Curved sound lines that fly out of the horn.
 const SoundLines = ({ frame }: { frame: number }) => {
   const h = honkAt(frame);
-  if (!h || (h.id === "h6" && frame - h.at < 8)) return null;
+  if (!h || frame - h.at < ({ h6: INHALE, h3: 10 } as Record<string, number>)[h.id]) return null;
   const n = frame - h.at;
   const p = loudest(h);
   return (
@@ -113,7 +117,7 @@ const SoundLines = ({ frame }: { frame: number }) => {
       {Array.from({ length: 4 }, (_, i) => {
         const t = ((n * 0.09 + i / 4) % 1);
         const r = 90 + t * (420 + 480 * p);
-        return <path key={i} d={`M ${250 + r * 0.86} ${700 - r * 0.5} A ${r} ${r} 0 0 1 ${250 + r * 0.86} ${700 + r * 0.5}`} fill="none" stroke="#fff" strokeWidth={(10 + 16 * p) * (1 - t)} strokeLinecap="round" opacity={(1 - t) * Math.max(0, 1 - n / (h.len * 0.95))} />;
+        return <path key={i} d={`M ${390 + r * 0.86} ${740 - r * 0.5} A ${r} ${r} 0 0 1 ${390 + r * 0.86} ${740 + r * 0.5}`} fill="none" stroke="#fff" strokeWidth={(10 + 16 * p) * (1 - t)} strokeLinecap="round" opacity={(1 - t) * Math.max(0, 1 - n / (h.len * 0.95))} />;
       })}
     </svg>
   );
@@ -168,7 +172,7 @@ export const SmileDetector = () => {
   const h = honkAt(frame);
   // The first two frames after some cuts are smeared, like a fast camera turn.
   const smear = i > 0 && i % 2 === 0 && !PLAIN.has(shot.at) && n < 3 ? 1 - n / 3 : 0;
-  const hitAt = h && h.size === "ship" ? frame - h.at - (h.id === "h6" ? 8 : 0) : 99;
+  const hitAt = h && h.size === "ship" ? frame - h.at - (h.id === "h6" ? INHALE : 0) : 99;
   const broken = frame - (T.regret + 42);
   const flash = hitAt === 0 || hitAt === 1 || broken === 0;
   const grey = !flash && ((hitAt > 1 && hitAt < 5) || (broken > 0 && broken < 4));
