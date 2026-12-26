@@ -1,0 +1,7071 @@
+{
+ "camel": {
+  "fps": 30,
+  "width": 360,
+  "height": 640,
+  "frames": 1945,
+  "palette": [
+   [
+    "#cea481",
+    24.7
+   ],
+   [
+    "#a6adba",
+    13.9
+   ],
+   [
+    "#d0c3bb",
+    11.6
+   ],
+   [
+    "#b9875b",
+    8.8
+   ],
+   [
+    "#943a2e",
+    7.8
+   ],
+   [
+    "#a59181",
+    6.2
+   ],
+   [
+    "#b96b61",
+    6.0
+   ],
+   [
+    "#6a3022",
+    5.7
+   ],
+   [
+    "#3a1c16",
+    5.5
+   ],
+   [
+    "#6a86a8",
+    5.0
+   ],
+   [
+    "#5c5138",
+    3.6
+   ],
+   [
+    "#c96531",
+    1.3
+   ]
+  ],
+  "overall": {
+   "luma": 0.551,
+   "p5": 0.165,
+   "p50": 0.625,
+   "p95": 0.777,
+   "contrast": 0.193,
+   "sat": 0.381,
+   "lab_a": 11.753,
+   "lab_b": 14.227,
+   "red_blue": 1.41
+  },
+  "audio": {
+   "lufs": -14.1,
+   "lra": 2.8,
+   "true_peak_db": -0.1
+  },
+  "shots": [
+   {
+    "n": 1,
+    "start_frame": 0,
+    "transition_in": "start",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 32,
+    "subject_h_end": 41.5,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, tracking the walk right",
+    "light_from": "1h high front",
+    "content": "muscle camel walks across the desert",
+    "end_frame": 78,
+    "frames": 78,
+    "start_s": 0.0,
+    "end_s": 2.6,
+    "length_s": 2.6,
+    "colour": {
+     "luma": 0.601,
+     "p5": 0.255,
+     "p50": 0.656,
+     "p95": 0.727,
+     "contrast": 0.138,
+     "sat": 0.321,
+     "lab_a": 6.407,
+     "lab_b": 6.708,
+     "red_blue": 1.139
+    },
+    "palette": [
+     [
+      "#cba382",
+      41.9
+     ],
+     [
+      "#acb3bb",
+      23.4
+     ],
+     [
+      "#7b96ba",
+      20.2
+     ],
+     [
+      "#7d3b31",
+      8.6
+     ],
+     [
+      "#5c5138",
+      5.9
+     ]
+    ],
+    "motion": {
+     "scale": 1.4,
+     "roll": 0.0,
+     "pan_x": -10.0,
+     "pan_y": 0.395,
+     "speed_med": 10.323,
+     "speed_peak": 13.401,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 2,
+    "start_frame": 78,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "EWS",
+    "size_end": "EWS",
+    "subject_h_start": 22,
+    "subject_h_end": 25,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "pan (tracks walk), no zoom",
+    "light_from": "moving (time-lapse sun)",
+    "content": "a week without water, days race past",
+    "end_frame": 163,
+    "frames": 85,
+    "start_s": 2.6,
+    "end_s": 5.433,
+    "length_s": 2.833,
+    "colour": {
+     "luma": 0.536,
+     "p5": 0.145,
+     "p50": 0.599,
+     "p95": 0.729,
+     "contrast": 0.184,
+     "sat": 0.369,
+     "lab_a": 5.201,
+     "lab_b": 0.725,
+     "red_blue": 1.017
+    },
+    "palette": [
+     [
+      "#a5aeb9",
+      31.4
+     ],
+     [
+      "#c29574",
+      30.9
+     ],
+     [
+      "#5984b8",
+      17.0
+     ],
+     [
+      "#4b3021",
+      13.7
+     ],
+     [
+      "#374860",
+      7.0
+     ]
+    ],
+    "motion": {
+     "scale": 1.018,
+     "roll": 0.846,
+     "pan_x": 8.703,
+     "pan_y": 0.353,
+     "speed_med": 8.112,
+     "speed_peak": 24.633,
+     "coverage": 0.9
+    }
+   },
+   {
+    "n": 3,
+    "start_frame": 163,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 38,
+    "subject_h_end": 46,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front",
+    "content": "fat coat wraps the whole body",
+    "end_frame": 272,
+    "frames": 109,
+    "start_s": 5.433,
+    "end_s": 9.067,
+    "length_s": 3.633,
+    "colour": {
+     "luma": 0.625,
+     "p5": 0.276,
+     "p50": 0.672,
+     "p95": 0.738,
+     "contrast": 0.133,
+     "sat": 0.31,
+     "lab_a": 7.955,
+     "lab_b": 11.717,
+     "red_blue": 1.266
+    },
+    "palette": [
+     [
+      "#cda582",
+      51.2
+     ],
+     [
+      "#b4b7bb",
+      18.9
+     ],
+     [
+      "#91a2ba",
+      16.8
+     ],
+     [
+      "#8b4237",
+      9.0
+     ],
+     [
+      "#5a4831",
+      4.0
+     ]
+    ],
+    "motion": {
+     "scale": 1.129,
+     "roll": 1.622,
+     "pan_x": -2.486,
+     "pan_y": -0.18,
+     "speed_med": 2.424,
+     "speed_peak": 4.036,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 4,
+    "start_frame": 272,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 39,
+    "subject_h_end": 41,
+    "pitch_start": 0,
+    "pitch_end": 2,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front; visible sun 1h back",
+    "content": "overheats under the sun in fat",
+    "end_frame": 399,
+    "frames": 127,
+    "start_s": 9.067,
+    "end_s": 13.3,
+    "length_s": 4.233,
+    "colour": {
+     "luma": 0.674,
+     "p5": 0.383,
+     "p50": 0.687,
+     "p95": 0.86,
+     "contrast": 0.138,
+     "sat": 0.323,
+     "lab_a": 9.087,
+     "lab_b": 19.306,
+     "red_blue": 1.507
+    },
+    "palette": [
+     [
+      "#d2a782",
+      42.3
+     ],
+     [
+      "#d9cabd",
+      29.1
+     ],
+     [
+      "#afa8aa",
+      12.7
+     ],
+     [
+      "#be7031",
+      11.6
+     ],
+     [
+      "#5e4226",
+      4.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.206,
+     "roll": 0.0,
+     "pan_x": 0.634,
+     "pan_y": -2.004,
+     "speed_med": 2.378,
+     "speed_peak": 3.2,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 5,
+    "start_frame": 399,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "MS",
+    "subject_h_start": 42,
+    "subject_h_end": 55,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in + pan right",
+    "light_from": "1h high front",
+    "content": "fat gathers into one hump",
+    "end_frame": 512,
+    "frames": 113,
+    "start_s": 13.3,
+    "end_s": 17.067,
+    "length_s": 3.767,
+    "colour": {
+     "luma": 0.634,
+     "p5": 0.29,
+     "p50": 0.676,
+     "p95": 0.741,
+     "contrast": 0.129,
+     "sat": 0.309,
+     "lab_a": 7.699,
+     "lab_b": 13.201,
+     "red_blue": 1.296
+    },
+    "palette": [
+     [
+      "#cfa887",
+      47.5
+     ],
+     [
+      "#a6afbb",
+      33.9
+     ],
+     [
+      "#8a4134",
+      7.4
+     ],
+     [
+      "#c18f58",
+      6.8
+     ],
+     [
+      "#5e4b35",
+      4.4
+     ]
+    ],
+    "motion": {
+     "scale": 1.52,
+     "roll": -0.263,
+     "pan_x": -12.0,
+     "pan_y": 7.025,
+     "speed_med": 4.181,
+     "speed_peak": 17.019,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 6,
+    "start_frame": 512,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "ECU",
+    "subject_h_start": 64,
+    "subject_h_end": 68,
+    "pitch_start": 0,
+    "pitch_end": -5,
+    "view": "side",
+    "move": "push in, strong",
+    "light_from": "1h high front",
+    "content": "hump holds fat, not water",
+    "end_frame": 621,
+    "frames": 109,
+    "start_s": 17.067,
+    "end_s": 20.7,
+    "length_s": 3.633,
+    "colour": {
+     "luma": 0.543,
+     "p5": 0.212,
+     "p50": 0.643,
+     "p95": 0.75,
+     "contrast": 0.192,
+     "sat": 0.349,
+     "lab_a": 12.229,
+     "lab_b": 12.267,
+     "red_blue": 1.348
+    },
+    "palette": [
+     [
+      "#acb3ba",
+      29.7
+     ],
+     [
+      "#cca789",
+      29.5
+     ],
+     [
+      "#aa574e",
+      17.6
+     ],
+     [
+      "#723329",
+      14.7
+     ],
+     [
+      "#584d39",
+      8.4
+     ]
+    ],
+    "motion": {
+     "scale": 1.851,
+     "roll": 0.0,
+     "pan_x": 14.484,
+     "pan_y": 4.188,
+     "speed_med": 9.885,
+     "speed_peak": 17.9,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 7,
+    "start_frame": 621,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 62,
+    "subject_h_end": 76,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in + drift down",
+    "light_from": "1h high front",
+    "content": "sweating wastes water",
+    "end_frame": 695,
+    "frames": 74,
+    "start_s": 20.7,
+    "end_s": 23.167,
+    "length_s": 2.467,
+    "colour": {
+     "luma": 0.527,
+     "p5": 0.185,
+     "p50": 0.622,
+     "p95": 0.712,
+     "contrast": 0.191,
+     "sat": 0.384,
+     "lab_a": 12.492,
+     "lab_b": 10.971,
+     "red_blue": 1.325
+    },
+    "palette": [
+     [
+      "#cda485",
+      37.0
+     ],
+     [
+      "#96a5ba",
+      27.4
+     ],
+     [
+      "#713026",
+      14.5
+     ],
+     [
+      "#a3544c",
+      12.8
+     ],
+     [
+      "#483328",
+      8.3
+     ]
+    ],
+    "motion": {
+     "scale": 1.273,
+     "roll": 0.472,
+     "pan_x": 8.665,
+     "pan_y": -11.784,
+     "speed_med": 10.7,
+     "speed_peak": 12.945,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 8,
+    "start_frame": 695,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 36,
+    "subject_h_end": 51,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front; visible sun 11h back",
+    "content": "body heats up to 41 degrees",
+    "end_frame": 859,
+    "frames": 164,
+    "start_s": 23.167,
+    "end_s": 28.633,
+    "length_s": 5.467,
+    "colour": {
+     "luma": 0.661,
+     "p5": 0.291,
+     "p50": 0.672,
+     "p95": 0.845,
+     "contrast": 0.149,
+     "sat": 0.298,
+     "lab_a": 8.875,
+     "lab_b": 16.302,
+     "red_blue": 1.484
+    },
+    "palette": [
+     [
+      "#cca27e",
+      43.1
+     ],
+     [
+      "#d4cac1",
+      29.7
+     ],
+     [
+      "#aeadb6",
+      11.6
+     ],
+     [
+      "#67412d",
+      8.1
+     ],
+     [
+      "#cd6c39",
+      7.5
+     ]
+    ],
+    "motion": {
+     "scale": 1.43,
+     "roll": 1.629,
+     "pan_x": -1.975,
+     "pan_y": -2.149,
+     "speed_med": 1.965,
+     "speed_peak": 8.312,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 9,
+    "start_frame": 859,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "INS",
+    "size_end": "INS",
+    "subject_h_start": 65,
+    "subject_h_end": 84,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in + pan",
+    "light_from": "1h high front",
+    "content": "thermometer: fever for a human",
+    "end_frame": 925,
+    "frames": 66,
+    "start_s": 28.633,
+    "end_s": 30.833,
+    "length_s": 2.2,
+    "colour": {
+     "luma": 0.63,
+     "p5": 0.306,
+     "p50": 0.654,
+     "p95": 0.726,
+     "contrast": 0.118,
+     "sat": 0.298,
+     "lab_a": 10.19,
+     "lab_b": 15.835,
+     "red_blue": 1.387
+    },
+    "palette": [
+     [
+      "#cba07c",
+      46.3
+     ],
+     [
+      "#c4b4aa",
+      21.0
+     ],
+     [
+      "#a7a5aa",
+      18.7
+     ],
+     [
+      "#7a4129",
+      8.8
+     ],
+     [
+      "#dd7567",
+      5.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.202,
+     "roll": 1.678,
+     "pan_x": -6.787,
+     "pan_y": 3.547,
+     "speed_med": 6.094,
+     "speed_peak": 11.1,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 10,
+    "start_frame": 925,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "INS",
+    "size_end": "INS",
+    "subject_h_start": null,
+    "subject_h_end": null,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front",
+    "content": "neck cutaway, blood thickens",
+    "end_frame": 1025,
+    "frames": 100,
+    "start_s": 30.833,
+    "end_s": 34.167,
+    "length_s": 3.333,
+    "colour": {
+     "luma": 0.507,
+     "p5": 0.127,
+     "p50": 0.572,
+     "p95": 0.78,
+     "contrast": 0.203,
+     "sat": 0.437,
+     "lab_a": 19.823,
+     "lab_b": 15.894,
+     "red_blue": 1.59
+    },
+    "palette": [
+     [
+      "#cc9a80",
+      35.4
+     ],
+     [
+      "#a34b42",
+      33.7
+     ],
+     [
+      "#d4bfb5",
+      11.6
+     ],
+     [
+      "#45201c",
+      11.3
+     ],
+     [
+      "#95a4bb",
+      8.0
+     ]
+    ],
+    "motion": {
+     "scale": 1.283,
+     "roll": -1.459,
+     "pan_x": -2.859,
+     "pan_y": 0.474,
+     "speed_med": 6.044,
+     "speed_peak": 13.851,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 11,
+    "start_frame": 1025,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "INS",
+    "size_end": "INS",
+    "subject_h_start": null,
+    "subject_h_end": null,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "drift, slight pull out",
+    "light_from": "1h high front",
+    "content": "oval cells pass a narrow vessel",
+    "end_frame": 1149,
+    "frames": 124,
+    "start_s": 34.167,
+    "end_s": 38.3,
+    "length_s": 4.133,
+    "colour": {
+     "luma": 0.493,
+     "p5": 0.14,
+     "p50": 0.52,
+     "p95": 0.794,
+     "contrast": 0.206,
+     "sat": 0.441,
+     "lab_a": 20.443,
+     "lab_b": 16.737,
+     "red_blue": 1.661
+    },
+    "palette": [
+     [
+      "#a1473e",
+      25.3
+     ],
+     [
+      "#cda280",
+      22.9
+     ],
+     [
+      "#c67a71",
+      18.3
+     ],
+     [
+      "#4c2722",
+      17.0
+     ],
+     [
+      "#c6bbb9",
+      16.5
+     ]
+    ],
+    "motion": {
+     "scale": 0.964,
+     "roll": 0.422,
+     "pan_x": -4.655,
+     "pan_y": 2.232,
+     "speed_med": 2.994,
+     "speed_peak": 6.891,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 12,
+    "start_frame": 1149,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "EWS",
+    "size_end": "WS",
+    "subject_h_start": 27,
+    "subject_h_end": 30,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "pan right with walk",
+    "light_from": "1h high front",
+    "content": "camel arrives at the oasis",
+    "end_frame": 1215,
+    "frames": 66,
+    "start_s": 38.3,
+    "end_s": 40.5,
+    "length_s": 2.2,
+    "colour": {
+     "luma": 0.606,
+     "p5": 0.288,
+     "p50": 0.656,
+     "p95": 0.737,
+     "contrast": 0.133,
+     "sat": 0.292,
+     "lab_a": 4.68,
+     "lab_b": 6.205,
+     "red_blue": 1.117
+    },
+    "palette": [
+     [
+      "#cba382",
+      40.9
+     ],
+     [
+      "#7c93b0",
+      24.2
+     ],
+     [
+      "#b1b5b9",
+      22.2
+     ],
+     [
+      "#56513c",
+      8.3
+     ],
+     [
+      "#834134",
+      4.4
+     ]
+    ],
+    "motion": {
+     "scale": 0.953,
+     "roll": 0.0,
+     "pan_x": -22.946,
+     "pan_y": -3.298,
+     "speed_med": 12.635,
+     "speed_peak": 16.019,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 13,
+    "start_frame": 1215,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "MS",
+    "subject_h_start": 32,
+    "subject_h_end": 48,
+    "pitch_start": 0,
+    "pitch_end": -5,
+    "view": "side",
+    "move": "push in + pan",
+    "light_from": "1h high front",
+    "content": "drinks 100 litres in 15 minutes",
+    "end_frame": 1311,
+    "frames": 96,
+    "start_s": 40.5,
+    "end_s": 43.7,
+    "length_s": 3.2,
+    "colour": {
+     "luma": 0.555,
+     "p5": 0.265,
+     "p50": 0.637,
+     "p95": 0.737,
+     "contrast": 0.163,
+     "sat": 0.308,
+     "lab_a": 3.945,
+     "lab_b": 3.316,
+     "red_blue": 1.057
+    },
+    "palette": [
+     [
+      "#a3acb9",
+      36.1
+     ],
+     [
+      "#caa282",
+      28.1
+     ],
+     [
+      "#496678",
+      20.2
+     ],
+     [
+      "#594b36",
+      8.1
+     ],
+     [
+      "#8a463c",
+      7.5
+     ]
+    ],
+    "motion": {
+     "scale": 1.354,
+     "roll": 0.0,
+     "pan_x": -10.239,
+     "pan_y": -4.109,
+     "speed_med": 4.987,
+     "speed_peak": 16.69,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 14,
+    "start_frame": 1311,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "INS",
+    "size_end": "INS",
+    "subject_h_start": null,
+    "subject_h_end": null,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front",
+    "content": "other animals: cells swell and burst",
+    "end_frame": 1394,
+    "frames": 83,
+    "start_s": 43.7,
+    "end_s": 46.467,
+    "length_s": 2.767,
+    "colour": {
+     "luma": 0.422,
+     "p5": 0.099,
+     "p50": 0.392,
+     "p95": 0.771,
+     "contrast": 0.209,
+     "sat": 0.497,
+     "lab_a": 21.958,
+     "lab_b": 17.429,
+     "red_blue": 1.78
+    },
+    "palette": [
+     [
+      "#9d4439",
+      39.3
+     ],
+     [
+      "#c9977c",
+      18.2
+     ],
+     [
+      "#3b1c18",
+      15.6
+     ],
+     [
+      "#c4b9b6",
+      14.8
+     ],
+     [
+      "#865b4d",
+      12.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.155,
+     "roll": 0.683,
+     "pan_x": -0.474,
+     "pan_y": -0.692,
+     "speed_med": 5.244,
+     "speed_peak": 5.7,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 15,
+    "start_frame": 1394,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "INS",
+    "size_end": "INS",
+    "subject_h_start": null,
+    "subject_h_end": null,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front",
+    "content": "camel cell swells over double",
+    "end_frame": 1485,
+    "frames": 91,
+    "start_s": 46.467,
+    "end_s": 49.5,
+    "length_s": 3.033,
+    "colour": {
+     "luma": 0.412,
+     "p5": 0.089,
+     "p50": 0.382,
+     "p95": 0.791,
+     "contrast": 0.216,
+     "sat": 0.512,
+     "lab_a": 23.305,
+     "lab_b": 17.912,
+     "red_blue": 1.841
+    },
+    "palette": [
+     [
+      "#a5544b",
+      31.6
+     ],
+     [
+      "#bd9278",
+      19.5
+     ],
+     [
+      "#3c1b18",
+      18.8
+     ],
+     [
+      "#912d22",
+      16.7
+     ],
+     [
+      "#cfbdb6",
+      13.4
+     ]
+    ],
+    "motion": {
+     "scale": 1.093,
+     "roll": 0.52,
+     "pan_x": -0.446,
+     "pan_y": -0.222,
+     "speed_med": 2.745,
+     "speed_peak": 5.854,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 16,
+    "start_frame": 1485,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 31,
+    "subject_h_end": 34,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, slow",
+    "light_from": "1h high front (dust-softened)",
+    "content": "sandstorm rolls in",
+    "end_frame": 1542,
+    "frames": 57,
+    "start_s": 49.5,
+    "end_s": 51.4,
+    "length_s": 1.9,
+    "colour": {
+     "luma": 0.51,
+     "p5": 0.228,
+     "p50": 0.539,
+     "p95": 0.611,
+     "contrast": 0.105,
+     "sat": 0.451,
+     "lab_a": 11.615,
+     "lab_b": 25.677,
+     "red_blue": 1.86
+    },
+    "palette": [
+     [
+      "#bf8752",
+      46.5
+     ],
+     [
+      "#86817e",
+      23.2
+     ],
+     [
+      "#af8661",
+      18.6
+     ],
+     [
+      "#7b3218",
+      7.2
+     ],
+     [
+      "#493d17",
+      4.5
+     ]
+    ],
+    "motion": {
+     "scale": 1.089,
+     "roll": 0.394,
+     "pan_x": -1.559,
+     "pan_y": -1.12,
+     "speed_med": 4.036,
+     "speed_peak": 15.8,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 17,
+    "start_frame": 1542,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "ECU",
+    "subject_h_start": 67,
+    "subject_h_end": 89,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in, strong + pan",
+    "light_from": "1h high front",
+    "content": "lashes grow, third eyelid wipes",
+    "end_frame": 1684,
+    "frames": 142,
+    "start_s": 51.4,
+    "end_s": 56.133,
+    "length_s": 4.733,
+    "colour": {
+     "luma": 0.342,
+     "p5": 0.069,
+     "p50": 0.293,
+     "p95": 0.626,
+     "contrast": 0.204,
+     "sat": 0.607,
+     "lab_a": 17.106,
+     "lab_b": 20.181,
+     "red_blue": 2.096
+    },
+    "palette": [
+     [
+      "#a89481",
+      32.4
+     ],
+     [
+      "#88341f",
+      22.8
+     ],
+     [
+      "#53200f",
+      19.2
+     ],
+     [
+      "#2c1206",
+      15.1
+     ],
+     [
+      "#9d6a4a",
+      10.4
+     ]
+    ],
+    "motion": {
+     "scale": 2.326,
+     "roll": 3.879,
+     "pan_x": 22.686,
+     "pan_y": 4.328,
+     "speed_med": 21.594,
+     "speed_peak": 37.364,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 18,
+    "start_frame": 1684,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "ECU",
+    "size_end": "ECU",
+    "subject_h_start": 56,
+    "subject_h_end": 69,
+    "pitch_start": -15,
+    "pitch_end": -15,
+    "view": "3q-front",
+    "move": "push in",
+    "light_from": "1h high front",
+    "content": "nostril closes",
+    "end_frame": 1734,
+    "frames": 50,
+    "start_s": 56.133,
+    "end_s": 57.8,
+    "length_s": 1.667,
+    "colour": {
+     "luma": 0.469,
+     "p5": 0.148,
+     "p50": 0.585,
+     "p95": 0.652,
+     "contrast": 0.187,
+     "sat": 0.595,
+     "lab_a": 18.476,
+     "lab_b": 29.832,
+     "red_blue": 2.231
+    },
+    "palette": [
+     [
+      "#c7905e",
+      45.6
+     ],
+     [
+      "#903c28",
+      18.9
+     ],
+     [
+      "#be9978",
+      16.3
+     ],
+     [
+      "#551d0d",
+      14.3
+     ],
+     [
+      "#58491f",
+      4.9
+     ]
+    ],
+    "motion": {
+     "scale": 1.49,
+     "roll": 0.0,
+     "pan_x": -4.109,
+     "pan_y": 1.11,
+     "speed_med": 8.269,
+     "speed_peak": 10.7,
+     "coverage": 0.98
+    }
+   },
+   {
+    "n": 19,
+    "start_frame": 1734,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 36,
+    "subject_h_end": 40,
+    "pitch_start": 0,
+    "pitch_end": 3,
+    "view": "side",
+    "move": "slow tilt up, slight pan",
+    "light_from": "1h high front; visible sun 1h back",
+    "content": "fur grows, finished camel, CTA",
+    "end_frame": 1945,
+    "frames": 211,
+    "start_s": 57.8,
+    "end_s": 64.833,
+    "length_s": 7.033,
+    "colour": {
+     "luma": 0.613,
+     "p5": 0.321,
+     "p50": 0.607,
+     "p95": 0.809,
+     "contrast": 0.137,
+     "sat": 0.285,
+     "lab_a": 5.94,
+     "lab_b": 11.986,
+     "red_blue": 1.224
+    },
+    "palette": [
+     [
+      "#ba8e68",
+      43.7
+     ],
+     [
+      "#c3bfbe",
+      30.7
+     ],
+     [
+      "#96a0b7",
+      13.6
+     ],
+     [
+      "#53523d",
+      7.7
+     ],
+     [
+      "#855436",
+      4.3
+     ]
+    ],
+    "motion": {
+     "scale": 0.984,
+     "roll": 0.525,
+     "pan_x": 3.657,
+     "pan_y": 8.069,
+     "speed_med": 2.52,
+     "speed_peak": 7.777,
+     "coverage": 1.0
+    }
+   }
+  ],
+  "events": [
+   {
+    "frame": 81,
+    "end_frame": 107,
+    "what": "sun disc arcs right to left across the sky, day 1"
+   },
+   {
+    "frame": 105,
+    "end_frame": 113,
+    "what": "time-lapse night 1: mean luma 0.52 -> 0.11 (f109) -> 0.55"
+   },
+   {
+    "frame": 117,
+    "end_frame": 143,
+    "what": "day 2 sun arc"
+   },
+   {
+    "frame": 141,
+    "end_frame": 150,
+    "what": "time-lapse night 2: mean luma 0.42 -> 0.12 (f145) -> 0.52"
+   },
+   {
+    "frame": 153,
+    "end_frame": 162,
+    "what": "day 3 sun arc"
+   },
+   {
+    "frame": 236,
+    "end_frame": 262,
+    "what": "fat-cell layer grows tail to head with glowing cream dissolve edge"
+   },
+   {
+    "frame": 273,
+    "end_frame": 292,
+    "what": "sun disc and light rays fade in"
+   },
+   {
+    "frame": 335,
+    "end_frame": 385,
+    "what": "fat heats from yellow to orange"
+   },
+   {
+    "frame": 382,
+    "end_frame": 398,
+    "what": "burnt brown patches spread, haze rises, head droops"
+   },
+   {
+    "frame": 440,
+    "end_frame": 480,
+    "what": "fat dissolves off from neck and legs, chunks fly to the back and build the hump"
+   },
+   {
+    "frame": 498,
+    "end_frame": 511,
+    "what": "expanding pulse ring on hump, 12-14 frames"
+   },
+   {
+    "frame": 551,
+    "end_frame": 554,
+    "what": "wipe right to left: hump turns to blue water cells (4 frames)"
+   },
+   {
+    "frame": 580,
+    "end_frame": 587,
+    "what": "water level drops, empty brown cells left"
+   },
+   {
+    "frame": 584,
+    "end_frame": 615,
+    "what": "blue drops spill over the body"
+   },
+   {
+    "frame": 594,
+    "end_frame": 605,
+    "what": "hump back to fat + pulse ring"
+   },
+   {
+    "frame": 626,
+    "end_frame": 694,
+    "what": "sweat drops fall, wet spots collect on sand"
+   },
+   {
+    "frame": 696,
+    "end_frame": 706,
+    "what": "sun disc and rays fade in"
+   },
+   {
+    "frame": 753,
+    "end_frame": 782,
+    "what": "orange heat colour climbs from feet to head"
+   },
+   {
+    "frame": 859,
+    "end_frame": 872,
+    "what": "thermometer mercury rises"
+   },
+   {
+    "frame": 888,
+    "end_frame": 899,
+    "what": "pulse ring at thermometer top"
+   },
+   {
+    "frame": 1025,
+    "end_frame": 1148,
+    "what": "cells turn round to oval and queue through the narrow vessel"
+   },
+   {
+    "frame": 1063,
+    "end_frame": 1072,
+    "what": "small ring marks one cell"
+   },
+   {
+    "frame": 1216,
+    "end_frame": 1230,
+    "what": "head swings down to water with motion blur"
+   },
+   {
+    "frame": 1237,
+    "end_frame": 1310,
+    "what": "blue-white glow pulses travel up the neck"
+   },
+   {
+    "frame": 1345,
+    "end_frame": 1392,
+    "what": "cells swell and burst; none left by f1392"
+   },
+   {
+    "frame": 1400,
+    "end_frame": 1484,
+    "what": "one cell grows, white ring outline on it"
+   },
+   {
+    "frame": 1485,
+    "end_frame": 1541,
+    "what": "dust wall climbs and covers the sky"
+   },
+   {
+    "frame": 1588,
+    "end_frame": 1625,
+    "what": "two rows of lashes grow"
+   },
+   {
+    "frame": 1625,
+    "end_frame": 1648,
+    "what": "sand grains collect on the eye"
+   },
+   {
+    "frame": 1645,
+    "end_frame": 1658,
+    "what": "third eyelid sweeps once"
+   },
+   {
+    "frame": 1667,
+    "end_frame": 1679,
+    "what": "third eyelid sweeps again"
+   },
+   {
+    "frame": 1698,
+    "end_frame": 1707,
+    "what": "nostril slit closes"
+   },
+   {
+    "frame": 1710,
+    "end_frame": 1722,
+    "what": "pulse ring on nostril"
+   },
+   {
+    "frame": 1735,
+    "end_frame": 1742,
+    "what": "sun fades in"
+   },
+   {
+    "frame": 1747,
+    "end_frame": 1770,
+    "what": "fur grows legs to head with white dissolve edge"
+   },
+   {
+    "frame": 1845,
+    "end_frame": 1880,
+    "what": "sun rays strengthen"
+   }
+  ],
+  "strokes": [
+   {
+    "item": "caption stroke, letter side",
+    "sample_frames": [
+     11,
+     68,
+     92,
+     125,
+     156,
+     270
+    ],
+    "widths_360": [
+     3.47,
+     4.34,
+     3.77,
+     3.43,
+     3.34,
+     3.42
+    ],
+    "median_360": 3.47,
+    "colour_hex": "#000000",
+    "note": "median 33 settled captions on light ground, p10-p90 3.31-4.50; first 6 samples listed; median_360 below is the 33-sample value"
+   },
+   {
+    "item": "caption stroke, below letter",
+    "sample_frames": [
+     11,
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "widths_360": [
+     4.07,
+     3.75,
+     3.27,
+     3.39,
+     3.31,
+     3.77
+    ],
+    "median_360": 3.41,
+    "colour_hex": "#000000",
+    "note": "270 samples, p10-p90 3.23-5.53; first 6 from f11 listed; median_360 is the 270-sample value"
+   },
+   {
+    "item": "caption letter height",
+    "sample_frames": "all 103 captions",
+    "widths_360": [
+     14.68,
+     18.57,
+     18.81
+    ],
+    "median_360": 18.57,
+    "colour_hex": "#fffcfc",
+    "note": "p10/p50/p90 of 2954 stem columns across 103 captions, constant for all settled captions"
+   },
+   {
+    "item": "counter digit height",
+    "sample_frames": [
+     130,
+     355,
+     800,
+     1290,
+     1470
+    ],
+    "widths_360": [
+     24.0,
+     24.0,
+     24.0,
+     24.0,
+     24.0
+    ],
+    "median_360": 24.0,
+    "colour_hex": "#ffffff",
+    "note": "white fill rows, integer px"
+   },
+   {
+    "item": "counter unit label letter height",
+    "sample_frames": [
+     130,
+     1290,
+     1470
+    ],
+    "widths_360": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "median_360": 10.0,
+    "colour_hex": "#ffffff",
+    "note": "white fill rows, integer px"
+   },
+   {
+    "item": "counter underline",
+    "sample_frames": [
+     130,
+     130,
+     1290,
+     1290,
+     800,
+     1470
+    ],
+    "widths_360": [
+     1.9,
+     1.9,
+     1.9,
+     1.8,
+     1.8,
+     2.0
+    ],
+    "median_360": 1.9,
+    "colour_hex": "#f6d042",
+    "note": "thin dark edge around it; runs the full label width"
+   },
+   {
+    "item": "counter label stroke",
+    "sample_frames": [
+     1290,
+     1290,
+     800,
+     130
+    ],
+    "widths_360": [
+     2.0,
+     2.5,
+     1.8,
+     2.0
+    ],
+    "median_360": 2.0,
+    "colour_hex": "#000000",
+    "note": ""
+   },
+   {
+    "item": "subject silhouette edge transition (no ink outline)",
+    "sample_frames": [
+     200,
+     200,
+     1920,
+     1920,
+     300,
+     1530
+    ],
+    "widths_360": [
+     1.54,
+     1.43,
+     1.94,
+     1.41,
+     1.54,
+     1.6
+    ],
+    "median_360": 1.54,
+    "colour_hex": null,
+    "note": "10-90 pct luma transition. No drawn outline: luma dip beside the edge only [11.0, 24.0, 4.0, 16.0, 17.0, 6.0] of 255, no dark line visible"
+   },
+   {
+    "item": "muscle fibre stripe spacing",
+    "sample_frames": [
+     1010,
+     1010,
+     1470,
+     1470,
+     560,
+     560,
+     200
+    ],
+    "widths_360": [
+     10.9,
+     10.9,
+     7.1,
+     8.0,
+     4.6,
+     5.7,
+     4.45
+    ],
+    "median_360": 7.1,
+    "colour_hex": null,
+    "note": "peak-to-peak; scales with zoom: about 10.9 in f1010, 7-8 in f1470, 5 in f560 and f200"
+   },
+   {
+    "item": "muscle fibre bright stripe width",
+    "sample_frames": [
+     1010,
+     1010,
+     1470,
+     1470,
+     560,
+     560,
+     200
+    ],
+    "widths_360": [
+     4.31,
+     3.93,
+     3.81,
+     3.07,
+     1.99,
+     1.94,
+     2.03
+    ],
+    "median_360": 3.07,
+    "colour_hex": "#c6a08f",
+    "note": "half-maximum"
+   },
+   {
+    "item": "tendon / rib strip width, close shot",
+    "sample_frames": [
+     560,
+     560,
+     560
+    ],
+    "widths_360": [
+     13.4,
+     9.0,
+     8.5
+    ],
+    "median_360": 9.0,
+    "colour_hex": "#cbbcab",
+    "note": ""
+   },
+   {
+    "item": "tendon / rib strip width, whole-body shot",
+    "sample_frames": [
+     200,
+     200,
+     200
+    ],
+    "widths_360": [
+     3.6,
+     3.4,
+     6.2
+    ],
+    "median_360": 3.6,
+    "colour_hex": "#cbbcab",
+    "note": ""
+   },
+   {
+    "item": "cutaway rim width",
+    "sample_frames": [
+     1010,
+     1010,
+     1010,
+     1470,
+     1470
+    ],
+    "widths_360": [
+     17.2,
+     24.9,
+     19.0,
+     19.6,
+     22.0
+    ],
+    "median_360": 19.6,
+    "colour_hex": "#e0d2c6",
+    "note": "outer side is soft/feathered, inner side is sharp and slightly ragged"
+   },
+   {
+    "item": "blood vessel wall width",
+    "sample_frames": [
+     1010,
+     1010,
+     1470,
+     1470,
+     1010
+    ],
+    "widths_360": [
+     11.6,
+     7.0,
+     10.4,
+     8.7,
+     12.1
+    ],
+    "median_360": 10.4,
+    "colour_hex": "#cc8684",
+    "note": ""
+   },
+   {
+    "item": "eyelash width",
+    "sample_frames": [
+     1660,
+     1660,
+     1660,
+     1660,
+     1660,
+     1660,
+     1660,
+     1660
+    ],
+    "widths_360": [
+     3.1,
+     3.0,
+     2.9,
+     2.9,
+     3.1,
+     3.0,
+     2.7,
+     2.7
+    ],
+    "median_360": 2.95,
+    "colour_hex": null,
+    "note": "dark strands near the tip, extreme close-up"
+   },
+   {
+    "item": "ring drawn on blood cell",
+    "sample_frames": [
+     1470,
+     1470,
+     1470,
+     1470
+    ],
+    "widths_360": [
+     1.34,
+     1.41,
+     1.58,
+     1.86
+    ],
+    "median_360": 1.5,
+    "colour_hex": null,
+    "note": "thin cream ellipse"
+   },
+   {
+    "item": "pulse ring",
+    "sample_frames": [
+     890,
+     890,
+     505,
+     505
+    ],
+    "widths_360": [
+     9.0,
+     8.7,
+     11.3,
+     12.5
+    ],
+    "median_360": 10.15,
+    "colour_hex": null,
+    "note": "soft white ring, expands and fades"
+   },
+   {
+    "item": "dissolve glow edge",
+    "sample_frames": [
+     1756,
+     1765,
+     246
+    ],
+    "widths_360": [
+     5.3,
+     5.8,
+     10.1
+    ],
+    "median_360": 5.8,
+    "colour_hex": null,
+    "note": "cream-white glowing seam while fur or fat grows"
+   },
+   {
+    "item": "fat cell spacing",
+    "sample_frames": [
+     300,
+     300,
+     560,
+     620
+    ],
+    "widths_360": [
+     5.0,
+     5.0,
+     13.0,
+     15.6
+    ],
+    "median_360": null,
+    "colour_hex": null,
+    "note": "crack-to-crack highlights; scales with zoom"
+   },
+   {
+    "item": "sun disc diameter",
+    "sample_frames": [
+     1920,
+     300,
+     800
+    ],
+    "widths_360": [
+     67.4,
+     71.7,
+     70.0
+    ],
+    "median_360": 70.0,
+    "colour_hex": "#fffff8",
+    "note": "half-maximum along a horizontal line; rays may widen it slightly"
+   }
+  ],
+  "captions": {
+   "centre_y_pct": 72.2,
+   "letter_h_360": 18.6,
+   "max_width_pct": 72.2,
+   "font_guess": "Arial Black / Archivo Black style heavy sans, all capitals (est)",
+   "fill_hex": "#fffcfc",
+   "highlight_hex": "#f6d042",
+   "stroke_hex": "#000000",
+   "pop_in": {
+    "frames": 3,
+    "scales": [
+     0.84,
+     0.92,
+     1.0
+    ]
+   },
+   "list": [
+    {
+     "start_frame": 0,
+     "end_frame": 12,
+     "text": "GUSTO MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 13,
+     "end_frame": 28,
+     "text": "NG HAYOP",
+     "highlight": "HAYOP"
+    },
+    {
+     "start_frame": 29,
+     "end_frame": 44,
+     "text": "NA TATAWID",
+     "highlight": null
+    },
+    {
+     "start_frame": 45,
+     "end_frame": 69,
+     "text": "SA DISYERTO.",
+     "highlight": "DISYERTO."
+    },
+    {
+     "start_frame": 81,
+     "end_frame": 93,
+     "text": "MAHIGIT",
+     "highlight": null
+    },
+    {
+     "start_frame": 94,
+     "end_frame": 126,
+     "text": "ISANG LINGGO,",
+     "highlight": "LINGGO,"
+    },
+    {
+     "start_frame": 127,
+     "end_frame": 139,
+     "text": "WALANG",
+     "highlight": "WALANG"
+    },
+    {
+     "start_frame": 140,
+     "end_frame": 157,
+     "text": "INOM!",
+     "highlight": "INOM!"
+    },
+    {
+     "start_frame": 166,
+     "end_frame": 177,
+     "text": "KAILANGAN",
+     "highlight": null
+    },
+    {
+     "start_frame": 178,
+     "end_frame": 184,
+     "text": "NIYA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 185,
+     "end_frame": 208,
+     "text": "BAON.",
+     "highlight": "BAON."
+    },
+    {
+     "start_frame": 209,
+     "end_frame": 224,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 225,
+     "end_frame": 241,
+     "text": "BABALUTIN",
+     "highlight": "BABALUTIN"
+    },
+    {
+     "start_frame": 242,
+     "end_frame": 248,
+     "text": "MO SIYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 249,
+     "end_frame": 271,
+     "text": "NG TABA.",
+     "highlight": "TABA."
+    },
+    {
+     "start_frame": 275,
+     "end_frame": 296,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 297,
+     "end_frame": 309,
+     "text": "PARA SIYANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 310,
+     "end_frame": 327,
+     "text": "NAKA-JACKET",
+     "highlight": "NAKA-JACKET"
+    },
+    {
+     "start_frame": 328,
+     "end_frame": 351,
+     "text": "SA 50",
+     "highlight": "50"
+    },
+    {
+     "start_frame": 352,
+     "end_frame": 366,
+     "text": "DEGREES.",
+     "highlight": "DEGREES."
+    },
+    {
+     "start_frame": 375,
+     "end_frame": 394,
+     "text": "LUTO!",
+     "highlight": "LUTO!"
+    },
+    {
+     "start_frame": 401,
+     "end_frame": 409,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 410,
+     "end_frame": 428,
+     "text": "IIPUNIN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 429,
+     "end_frame": 444,
+     "text": "ANG TABA",
+     "highlight": "TABA"
+    },
+    {
+     "start_frame": 445,
+     "end_frame": 463,
+     "text": "SA IISANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 464,
+     "end_frame": 488,
+     "text": "LUGAR.",
+     "highlight": "LUGAR."
+    },
+    {
+     "start_frame": 489,
+     "end_frame": 511,
+     "text": "SA LIKOD.",
+     "highlight": "LIKOD."
+    },
+    {
+     "start_frame": 515,
+     "end_frame": 529,
+     "text": "AYAN ANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 530,
+     "end_frame": 553,
+     "text": "UMBOK.",
+     "highlight": "UMBOK."
+    },
+    {
+     "start_frame": 554,
+     "end_frame": 573,
+     "text": "HINDI TUBIG",
+     "highlight": "TUBIG"
+    },
+    {
+     "start_frame": 574,
+     "end_frame": 597,
+     "text": "ANG LAMAN.",
+     "highlight": null
+    },
+    {
+     "start_frame": 598,
+     "end_frame": 615,
+     "text": "TABA.",
+     "highlight": "TABA."
+    },
+    {
+     "start_frame": 624,
+     "end_frame": 645,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 646,
+     "end_frame": 655,
+     "text": "SAYANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 656,
+     "end_frame": 669,
+     "text": "ANG TUBIG",
+     "highlight": "TUBIG"
+    },
+    {
+     "start_frame": 670,
+     "end_frame": 694,
+     "text": "SA PAWIS.",
+     "highlight": "PAWIS."
+    },
+    {
+     "start_frame": 698,
+     "end_frame": 706,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 707,
+     "end_frame": 728,
+     "text": "HAHAYAAN MONG",
+     "highlight": null
+    },
+    {
+     "start_frame": 729,
+     "end_frame": 740,
+     "text": "UMINIT",
+     "highlight": "UMINIT"
+    },
+    {
+     "start_frame": 741,
+     "end_frame": 753,
+     "text": "ANG KATAWAN",
+     "highlight": "KATAWAN"
+    },
+    {
+     "start_frame": 754,
+     "end_frame": 763,
+     "text": "NIYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 764,
+     "end_frame": 776,
+     "text": "HANGGANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 777,
+     "end_frame": 819,
+     "text": "41 DEGREES",
+     "highlight": "41"
+    },
+    {
+     "start_frame": 820,
+     "end_frame": 830,
+     "text": "BAGO SIYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 831,
+     "end_frame": 858,
+     "text": "PAGPAWISAN.",
+     "highlight": "PAGPAWISAN."
+    },
+    {
+     "start_frame": 862,
+     "end_frame": 880,
+     "text": "SA 'YO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 881,
+     "end_frame": 895,
+     "text": "DELIKADONG",
+     "highlight": "DELIKADONG"
+    },
+    {
+     "start_frame": 896,
+     "end_frame": 904,
+     "text": "LAGNAT",
+     "highlight": "LAGNAT"
+    },
+    {
+     "start_frame": 905,
+     "end_frame": 924,
+     "text": "NA 'YON.",
+     "highlight": null
+    },
+    {
+     "start_frame": 927,
+     "end_frame": 946,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 947,
+     "end_frame": 955,
+     "text": "HABANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 956,
+     "end_frame": 983,
+     "text": "NATUTUYO SIYA,",
+     "highlight": "NATUTUYO"
+    },
+    {
+     "start_frame": 984,
+     "end_frame": 1004,
+     "text": "LUMALAPOT",
+     "highlight": "LUMALAPOT"
+    },
+    {
+     "start_frame": 1005,
+     "end_frame": 1024,
+     "text": "ANG DUGO.",
+     "highlight": "DUGO."
+    },
+    {
+     "start_frame": 1028,
+     "end_frame": 1033,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1034,
+     "end_frame": 1053,
+     "text": "GAGAWIN MONG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1054,
+     "end_frame": 1075,
+     "text": "HUGIS-ITLOG",
+     "highlight": "HUGIS-ITLOG"
+    },
+    {
+     "start_frame": 1076,
+     "end_frame": 1086,
+     "text": "ANG RED",
+     "highlight": "RED"
+    },
+    {
+     "start_frame": 1087,
+     "end_frame": 1110,
+     "text": "BLOOD CELLS,",
+     "highlight": "BLOOD"
+    },
+    {
+     "start_frame": 1111,
+     "end_frame": 1117,
+     "text": "PARA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1118,
+     "end_frame": 1129,
+     "text": "MAKALUSOT",
+     "highlight": "MAKALUSOT"
+    },
+    {
+     "start_frame": 1130,
+     "end_frame": 1148,
+     "text": "PA RIN.",
+     "highlight": null
+    },
+    {
+     "start_frame": 1152,
+     "end_frame": 1171,
+     "text": "TAPOS,",
+     "highlight": null
+    },
+    {
+     "start_frame": 1172,
+     "end_frame": 1184,
+     "text": "NAKAKITA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1185,
+     "end_frame": 1192,
+     "text": "SIYA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1193,
+     "end_frame": 1214,
+     "text": "TUBIG.",
+     "highlight": "TUBIG."
+    },
+    {
+     "start_frame": 1217,
+     "end_frame": 1236,
+     "text": "ISANDAANG",
+     "highlight": "ISANDAANG"
+    },
+    {
+     "start_frame": 1237,
+     "end_frame": 1258,
+     "text": "LITRO,",
+     "highlight": "LITRO,"
+    },
+    {
+     "start_frame": 1259,
+     "end_frame": 1270,
+     "text": "WALA PANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1271,
+     "end_frame": 1286,
+     "text": "LABINLIMANG",
+     "highlight": "LABINLIMANG"
+    },
+    {
+     "start_frame": 1287,
+     "end_frame": 1310,
+     "text": "MINUTO!",
+     "highlight": "MINUTO!"
+    },
+    {
+     "start_frame": 1313,
+     "end_frame": 1327,
+     "text": "SA IBANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1328,
+     "end_frame": 1343,
+     "text": "HAYOP,",
+     "highlight": "HAYOP,"
+    },
+    {
+     "start_frame": 1344,
+     "end_frame": 1358,
+     "text": "PUPUTOK",
+     "highlight": "PUPUTOK"
+    },
+    {
+     "start_frame": 1359,
+     "end_frame": 1367,
+     "text": "ANG RED",
+     "highlight": null
+    },
+    {
+     "start_frame": 1368,
+     "end_frame": 1393,
+     "text": "BLOOD CELLS.",
+     "highlight": null
+    },
+    {
+     "start_frame": 1396,
+     "end_frame": 1419,
+     "text": "SA KANYA,",
+     "highlight": "KANYA,"
+    },
+    {
+     "start_frame": 1420,
+     "end_frame": 1440,
+     "text": "LOLOBO LANG",
+     "highlight": "LOLOBO"
+    },
+    {
+     "start_frame": 1441,
+     "end_frame": 1459,
+     "text": "NANG MAHIGIT",
+     "highlight": null
+    },
+    {
+     "start_frame": 1460,
+     "end_frame": 1484,
+     "text": "DOBLE.",
+     "highlight": "DOBLE."
+    },
+    {
+     "start_frame": 1488,
+     "end_frame": 1509,
+     "text": "HULI.",
+     "highlight": null
+    },
+    {
+     "start_frame": 1510,
+     "end_frame": 1515,
+     "text": "MAY",
+     "highlight": null
+    },
+    {
+     "start_frame": 1516,
+     "end_frame": 1541,
+     "text": "SANDSTORM.",
+     "highlight": "SANDSTORM."
+    },
+    {
+     "start_frame": 1545,
+     "end_frame": 1552,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1553,
+     "end_frame": 1567,
+     "text": "BIBIGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 1568,
+     "end_frame": 1576,
+     "text": "SIYA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1577,
+     "end_frame": 1587,
+     "text": "DALAWANG",
+     "highlight": "DALAWANG"
+    },
+    {
+     "start_frame": 1588,
+     "end_frame": 1599,
+     "text": "HANAY NG",
+     "highlight": "HANAY"
+    },
+    {
+     "start_frame": 1600,
+     "end_frame": 1624,
+     "text": "PILIKMATA,",
+     "highlight": "PILIKMATA,"
+    },
+    {
+     "start_frame": 1625,
+     "end_frame": 1641,
+     "text": "IKATLONG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1642,
+     "end_frame": 1653,
+     "text": "TALUKAP",
+     "highlight": "TALUKAP"
+    },
+    {
+     "start_frame": 1654,
+     "end_frame": 1665,
+     "text": "NA PARANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1666,
+     "end_frame": 1683,
+     "text": "WIPER,",
+     "highlight": "WIPER,"
+    },
+    {
+     "start_frame": 1687,
+     "end_frame": 1702,
+     "text": "AT ILONG",
+     "highlight": "ILONG"
+    },
+    {
+     "start_frame": 1703,
+     "end_frame": 1704,
+     "text": "NA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1705,
+     "end_frame": 1733,
+     "text": "NAISASARA.",
+     "highlight": "NAISASARA."
+    },
+    {
+     "start_frame": 1737,
+     "end_frame": 1752,
+     "text": "NAKAGAWA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1753,
+     "end_frame": 1762,
+     "text": "KA NA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1763,
+     "end_frame": 1786,
+     "text": "CAMEL!",
+     "highlight": "CAMEL!"
+    },
+    {
+     "start_frame": 1795,
+     "end_frame": 1843,
+     "text": "HINDI.",
+     "highlight": "HINDI."
+    },
+    {
+     "start_frame": 1844,
+     "end_frame": 1854,
+     "text": "DIOS",
+     "highlight": "DIOS"
+    },
+    {
+     "start_frame": 1855,
+     "end_frame": 1862,
+     "text": "ANG MAY",
+     "highlight": null
+    },
+    {
+     "start_frame": 1863,
+     "end_frame": 1904,
+     "text": "GAWA NITO.",
+     "highlight": null
+    }
+   ]
+  },
+  "counters": [
+   {
+    "start_frame": 93,
+    "end_frame": 159,
+    "text": "7+ ARAW",
+    "x_pct": 26.9,
+    "y_pct": 20.2
+   },
+   {
+    "start_frame": 331,
+    "end_frame": 372,
+    "text": "50 °C",
+    "x_pct": 24.8,
+    "y_pct": 29.7
+   },
+   {
+    "start_frame": 777,
+    "end_frame": 825,
+    "text": "41 °C",
+    "x_pct": 24.8,
+    "y_pct": 29.7
+   },
+   {
+    "start_frame": 1217,
+    "end_frame": 1301,
+    "text": "100 LITRO",
+    "x_pct": 30.1,
+    "y_pct": 20.2
+   },
+   {
+    "start_frame": 1447,
+    "end_frame": 1479,
+    "text": "2X+ LAKI",
+    "x_pct": 26.9,
+    "y_pct": 20.2
+   }
+  ],
+  "materials": [
+   {
+    "name": "muscle",
+    "frame": 560,
+    "lit_hex": "#a24b3d",
+    "shadow_hex": "#752b21",
+    "highlight_hex_or_null": "#c6a08f"
+   },
+   {
+    "name": "muscle_far",
+    "frame": 200,
+    "lit_hex": "#b45c52",
+    "shadow_hex": "#7f3022",
+    "highlight_hex_or_null": "#cfa797"
+   },
+   {
+    "name": "muscle_storm",
+    "frame": 1530,
+    "lit_hex": "#a05947",
+    "shadow_hex": "#762b16",
+    "highlight_hex_or_null": "#d2a48c"
+   },
+   {
+    "name": "bone_leg",
+    "frame": 680,
+    "lit_hex": "#c2ae9d",
+    "shadow_hex": "#856f59",
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "tendon",
+    "frame": 560,
+    "lit_hex": "#cbbcab",
+    "shadow_hex": "#a55f55",
+    "highlight_hex_or_null": "#d8c0ae"
+   },
+   {
+    "name": "fat",
+    "frame": 620,
+    "lit_hex": "#e1b88a",
+    "shadow_hex": "#c39964",
+    "highlight_hex_or_null": "#fbdcc0"
+   },
+   {
+    "name": "fat_suit",
+    "frame": 300,
+    "lit_hex": "#c78f4d",
+    "shadow_hex": "#ac6615",
+    "highlight_hex_or_null": "#deb286"
+   },
+   {
+    "name": "fat_hot",
+    "frame": 385,
+    "lit_hex": "#d37337",
+    "shadow_hex": "#ba510c",
+    "highlight_hex_or_null": "#eaa278"
+   },
+   {
+    "name": "fur",
+    "frame": 1920,
+    "lit_hex": "#bf9169",
+    "shadow_hex": "#a77342",
+    "highlight_hex_or_null": "#d0a884"
+   },
+   {
+    "name": "sand",
+    "frame": 200,
+    "lit_hex": "#cea382",
+    "shadow_hex": "#cb9f7c",
+    "highlight_hex_or_null": "#cfa583"
+   },
+   {
+    "name": "sand_near",
+    "frame": 200,
+    "lit_hex": "#cfa581",
+    "shadow_hex": "#c99f7b",
+    "highlight_hex_or_null": "#d3aa88"
+   },
+   {
+    "name": "sand_storm",
+    "frame": 1530,
+    "lit_hex": "#c98d59",
+    "shadow_hex": "#c18248",
+    "highlight_hex_or_null": "#ce945f"
+   },
+   {
+    "name": "sky_top",
+    "frame": 60,
+    "lit_hex": "#648bb9",
+    "shadow_hex": "#6188b8",
+    "highlight_hex_or_null": "#668cbd"
+   },
+   {
+    "name": "sky_mid",
+    "frame": 200,
+    "lit_hex": "#a9b1bd",
+    "shadow_hex": "#a4adbc",
+    "highlight_hex_or_null": "#abb3bd"
+   },
+   {
+    "name": "sky_horizon",
+    "frame": 200,
+    "lit_hex": "#b9babd",
+    "shadow_hex": "#b2b8be",
+    "highlight_hex_or_null": "#bbbbbd"
+   },
+   {
+    "name": "storm_dust",
+    "frame": 1530,
+    "lit_hex": "#b28456",
+    "shadow_hex": "#b3824e",
+    "highlight_hex_or_null": "#ae8865"
+   },
+   {
+    "name": "storm_cloud",
+    "frame": 1530,
+    "lit_hex": "#7c7c7c",
+    "shadow_hex": "#7c7c7c",
+    "highlight_hex_or_null": "#818181"
+   },
+   {
+    "name": "cactus",
+    "frame": 560,
+    "lit_hex": "#505f3a",
+    "shadow_hex": "#444925",
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "pyramid_lit",
+    "frame": 560,
+    "lit_hex": "#c1a792",
+    "shadow_hex": "#bda38e",
+    "highlight_hex_or_null": "#c2a893"
+   },
+   {
+    "name": "pyramid_shade",
+    "frame": 560,
+    "lit_hex": "#896e58",
+    "shadow_hex": "#7c624d",
+    "highlight_hex_or_null": "#907662"
+   },
+   {
+    "name": "water",
+    "frame": 1290,
+    "lit_hex": "#416b80",
+    "shadow_hex": "#2c5d75",
+    "highlight_hex_or_null": "#7c879d"
+   },
+   {
+    "name": "heat_orange",
+    "frame": 800,
+    "lit_hex": "#df8861",
+    "shadow_hex": "#ca673a",
+    "highlight_hex_or_null": "#ecae98"
+   },
+   {
+    "name": "blood_vessel",
+    "frame": 1470,
+    "lit_hex": "#993425",
+    "shadow_hex": "#851f1a",
+    "highlight_hex_or_null": "#d0a197"
+   },
+   {
+    "name": "blood_cell",
+    "frame": 1470,
+    "lit_hex": "#b82818",
+    "shadow_hex": "#891511",
+    "highlight_hex_or_null": "#c65b4e"
+   },
+   {
+    "name": "vessel_wall",
+    "frame": 1010,
+    "lit_hex": "#cc8684",
+    "shadow_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "cutaway_hole",
+    "frame": 1470,
+    "lit_hex": "#3f1a19",
+    "shadow_hex": "#2d100b",
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "cutaway_rim",
+    "frame": 1470,
+    "lit_hex": "#e0d2c6",
+    "shadow_hex": "#cfa097",
+    "highlight_hex_or_null": "#ead3cb"
+   },
+   {
+    "name": "water_hump",
+    "frame": 560,
+    "lit_hex": "#5092b6",
+    "shadow_hex": "#2d7395",
+    "highlight_hex_or_null": "#9ac1e2"
+   },
+   {
+    "name": "thermometer_red",
+    "frame": 890,
+    "lit_hex": "#f8877f",
+    "shadow_hex": "#f07562",
+    "highlight_hex_or_null": "#f8cabc"
+   },
+   {
+    "name": "eyelid_muscle",
+    "frame": 1660,
+    "lit_hex": "#a54a30",
+    "shadow_hex": "#5b1f08",
+    "highlight_hex_or_null": "#5a352a"
+   },
+   {
+    "name": "eyeball",
+    "frame": 1600,
+    "lit_hex": "#2b150a",
+    "shadow_hex": "#1c0600",
+    "highlight_hex_or_null": "#3e2517"
+   },
+   {
+    "name": "sun_disc",
+    "frame": 1920,
+    "lit_hex": "#fffff8",
+    "shadow_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "sand cast shadow",
+    "frame": 200,
+    "lit_hex": "#cda37f",
+    "shadow_hex": "#3b2f2d",
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "empty brown hump cells",
+    "frame": 590,
+    "lit_hex": "#7a3e2e",
+    "shadow_hex": null,
+    "highlight_hex_or_null": null
+   }
+  ],
+  "light": [
+   {
+    "frame": 200,
+    "what": "clear day, no visible sun",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": 0.45,
+    "shadow_edge_blur_px": 2.28,
+    "shadow_to_lit_luma": 0.291,
+    "colour_temp_note": "neutral-warm key, blue-grey sky; sand #cda37f; head tip cropped so ratio is a minimum",
+    "vignette_corner_to_centre": 1.0
+   },
+   {
+    "frame": 300,
+    "what": "day with visible sun and rays: fake back sun, key still from right front",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.301,
+    "colour_temp_note": "hazier, warmer sky",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 800,
+    "what": "day with visible sun top left: shadows do not follow it",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.381,
+    "colour_temp_note": "warm haze",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 109,
+    "what": "time-lapse night, darkest frame",
+    "key_azimuth_deg_screen": null,
+    "key_elevation_deg_est": null,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "mean frame luma 0.114 against 0.585 by day",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 130,
+    "what": "time-lapse day: head shadow falls to the right, so the key moves here",
+    "key_azimuth_deg_screen": -70,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": 0.22,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.719,
+    "colour_temp_note": "thin shadow, ratio is an upper bound",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 680,
+    "what": "close body shot",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 1.6,
+    "shadow_to_lit_luma": 0.281,
+    "colour_temp_note": "neutral-warm",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 890,
+    "what": "thermometer shot, prop shadow goes up-left",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 2.07,
+    "shadow_to_lit_luma": 0.354,
+    "colour_temp_note": "neutral-warm, greyer sky",
+    "vignette_corner_to_centre": 1.099
+   },
+   {
+    "frame": 1200,
+    "what": "oasis",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 58,
+    "shadow_length_over_height": 0.375,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.294,
+    "colour_temp_note": "neutral-warm, blue sky",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 1530,
+    "what": "sandstorm",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 58,
+    "shadow_length_over_height": 0.34,
+    "shadow_edge_blur_px": 1.59,
+    "shadow_to_lit_luma": 0.357,
+    "colour_temp_note": "strong orange grade: sand #c98d59, dust #b28456, grey cloud #7c7c7c",
+    "vignette_corner_to_centre": 1.027
+   },
+   {
+    "frame": 1700,
+    "what": "sandstorm close-up",
+    "key_azimuth_deg_screen": null,
+    "key_elevation_deg_est": null,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "orange grade, blurred ground shadows",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 1920,
+    "what": "finale: visible sun top right with rays",
+    "key_azimuth_deg_screen": 40,
+    "key_elevation_deg_est": 50,
+    "shadow_length_over_height": 0.61,
+    "shadow_edge_blur_px": 1.67,
+    "shadow_to_lit_luma": 0.392,
+    "colour_temp_note": "warm sand, blue sky, front of camel still fully lit",
+    "vignette_corner_to_centre": null
+   }
+  ],
+  "dof": [
+   {
+    "frame": 200,
+    "subject_edge_px": 1.54,
+    "background_edge_px": 1.58,
+    "note": "mid cactus: sharp"
+   },
+   {
+    "frame": 200,
+    "subject_edge_px": 1.43,
+    "background_edge_px": 3.61,
+    "note": "far pyramid"
+   },
+   {
+    "frame": 560,
+    "subject_edge_px": null,
+    "background_edge_px": 1.74,
+    "note": "cactus behind close body"
+   },
+   {
+    "frame": 890,
+    "subject_edge_px": 1.74,
+    "background_edge_px": 3.13,
+    "note": "thermometer sharp, cactus soft"
+   },
+   {
+    "frame": 1010,
+    "subject_edge_px": null,
+    "background_edge_px": 2.4,
+    "note": "cactus behind neck close-up"
+   },
+   {
+    "frame": 1700,
+    "subject_edge_px": null,
+    "background_edge_px": 4.2,
+    "note": "cactus behind nose"
+   },
+   {
+    "frame": 1700,
+    "subject_edge_px": null,
+    "background_edge_px": 4.3,
+    "note": "far cactus behind nose"
+   },
+   {
+    "frame": 1920,
+    "subject_edge_px": 1.41,
+    "background_edge_px": 0.9,
+    "note": "finale: background sharp"
+   }
+  ]
+ },
+ "dog": {
+  "fps": 30,
+  "width": 360,
+  "height": 640,
+  "frames": 2194,
+  "palette": [
+   [
+    "#121018",
+    17.3
+   ],
+   [
+    "#2a3336",
+    12.9
+   ],
+   [
+    "#c5b9af",
+    11.1
+   ],
+   [
+    "#908985",
+    11.1
+   ],
+   [
+    "#58585b",
+    9.9
+   ],
+   [
+    "#32171a",
+    9.1
+   ],
+   [
+    "#614c43",
+    8.2
+   ],
+   [
+    "#652a27",
+    6.7
+   ],
+   [
+    "#b27f67",
+    3.8
+   ],
+   [
+    "#a33f37",
+    3.8
+   ],
+   [
+    "#3e6093",
+    3.7
+   ],
+   [
+    "#396446",
+    2.5
+   ]
+  ],
+  "overall": {
+   "luma": 0.317,
+   "p5": 0.032,
+   "p50": 0.28,
+   "p95": 0.733,
+   "contrast": 0.22,
+   "sat": 0.39,
+   "lab_a": 5.983,
+   "lab_b": 2.822,
+   "red_blue": 1.159
+  },
+  "audio": {
+   "lufs": -14.2,
+   "lra": 2.2,
+   "true_peak_db": -0.2
+  },
+  "shots": [
+   {
+    "n": 1,
+    "start_frame": 0,
+    "transition_in": "start",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 73.0,
+    "subject_h_end": 82.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "push in + slight pan right",
+    "light_from": "2h high front",
+    "content": "muscle dog patrols past green gate",
+    "end_frame": 53,
+    "frames": 53,
+    "start_s": 0.0,
+    "end_s": 1.767,
+    "length_s": 1.767,
+    "colour": {
+     "luma": 0.351,
+     "p5": 0.082,
+     "p50": 0.305,
+     "p95": 0.711,
+     "contrast": 0.218,
+     "sat": 0.411,
+     "lab_a": 5.331,
+     "lab_b": 3.71,
+     "red_blue": 1.135
+    },
+    "palette": [
+     [
+      "#a79d95",
+      33.5
+     ],
+     [
+      "#263b34",
+      28.5
+     ],
+     [
+      "#361a1d",
+      19.4
+     ],
+     [
+      "#873535",
+      13.0
+     ],
+     [
+      "#406493",
+      5.7
+     ]
+    ],
+    "motion": {
+     "scale": 1.238,
+     "roll": 1.869,
+     "pan_x": -7.597,
+     "pan_y": 0.354,
+     "speed_med": 23.392,
+     "speed_peak": 59.731,
+     "coverage": 0.9
+    }
+   },
+   {
+    "n": 2,
+    "start_frame": 53,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 56,
+    "subject_h_end": 60,
+    "pitch_start": -10,
+    "pitch_end": -8,
+    "view": "3q-front",
+    "move": "slow push in",
+    "light_from": "10h high front",
+    "content": "dog eats empty bowl, day-night time lapse",
+    "end_frame": 124,
+    "frames": 71,
+    "start_s": 1.767,
+    "end_s": 4.133,
+    "length_s": 2.367,
+    "colour": {
+     "luma": 0.335,
+     "p5": 0.043,
+     "p50": 0.33,
+     "p95": 0.741,
+     "contrast": 0.223,
+     "sat": 0.452,
+     "lab_a": -3.407,
+     "lab_b": 1.461,
+     "red_blue": 0.913
+    },
+    "palette": [
+     [
+      "#14181c",
+      29.1
+     ],
+     [
+      "#b3aba4",
+      23.1
+     ],
+     [
+      "#266048",
+      22.9
+     ],
+     [
+      "#565d6c",
+      16.8
+     ],
+     [
+      "#723331",
+      8.1
+     ]
+    ],
+    "motion": {
+     "scale": 1.08,
+     "roll": 0.011,
+     "pan_x": 0.046,
+     "pan_y": 12.697,
+     "speed_med": 15.641,
+     "speed_peak": 28.961,
+     "coverage": 0.86
+    }
+   },
+   {
+    "n": 3,
+    "start_frame": 124,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 38.5,
+    "subject_h_end": 17.0,
+    "pitch_start": 0,
+    "pitch_end": 3,
+    "view": "3q-front",
+    "move": "push in, tilt up",
+    "light_from": "1h soft, dim night",
+    "content": "night wall, thief climbs over cardboard",
+    "end_frame": 209,
+    "frames": 85,
+    "start_s": 4.133,
+    "end_s": 6.967,
+    "length_s": 2.833,
+    "colour": {
+     "luma": 0.22,
+     "p5": 0.043,
+     "p50": 0.248,
+     "p95": 0.396,
+     "contrast": 0.137,
+     "sat": 0.359,
+     "lab_a": 2.87,
+     "lab_b": -4.145,
+     "red_blue": 0.906
+    },
+    "palette": [
+     [
+      "#585962",
+      37.2
+     ],
+     [
+      "#091120",
+      24.6
+     ],
+     [
+      "#1e1417",
+      17.4
+     ],
+     [
+      "#39383e",
+      11.3
+     ],
+     [
+      "#6e574a",
+      9.4
+     ]
+    ],
+    "motion": {
+     "scale": 1.231,
+     "roll": -0.781,
+     "pan_x": 2.813,
+     "pan_y": 8.619,
+     "speed_med": 7.467,
+     "speed_peak": 14.56,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 4,
+    "start_frame": 209,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "INS",
+    "subject_h_start": 68,
+    "subject_h_end": 100.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "fast push in through skin",
+    "light_from": "12h warm window behind",
+    "content": "dog head, zoom into cut-open eye",
+    "end_frame": 303,
+    "frames": 94,
+    "start_s": 6.967,
+    "end_s": 10.1,
+    "length_s": 3.133,
+    "colour": {
+     "luma": 0.212,
+     "p5": 0.008,
+     "p50": 0.114,
+     "p95": 0.757,
+     "contrast": 0.23,
+     "sat": 0.532,
+     "lab_a": 9.162,
+     "lab_b": 4.851,
+     "red_blue": 1.438
+    },
+    "palette": [
+     [
+      "#1a0d11",
+      51.6
+     ],
+     [
+      "#8f7c72",
+      15.4
+     ],
+     [
+      "#5b1a16",
+      14.4
+     ],
+     [
+      "#433a41",
+      11.0
+     ],
+     [
+      "#d9c6b0",
+      7.6
+     ]
+    ],
+    "motion": {
+     "scale": 5.059,
+     "roll": -5.288,
+     "pan_x": -2.978,
+     "pan_y": 10.397,
+     "speed_med": 16.105,
+     "speed_peak": 111.698,
+     "coverage": 0.97
+    }
+   },
+   {
+    "n": 5,
+    "start_frame": 303,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 72.0,
+    "subject_h_end": 85,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "slow push in, slight pan",
+    "light_from": "12h very dim",
+    "content": "dark view, green flash reveals thief",
+    "end_frame": 373,
+    "frames": 70,
+    "start_s": 10.1,
+    "end_s": 12.433,
+    "length_s": 2.333,
+    "colour": {
+     "luma": 0.096,
+     "p5": 0.007,
+     "p50": 0.064,
+     "p95": 0.337,
+     "contrast": 0.112,
+     "sat": 0.647,
+     "lab_a": -2.296,
+     "lab_b": -4.052,
+     "red_blue": 0.516
+    },
+    "palette": [
+     [
+      "#03050d",
+      51.2
+     ],
+     [
+      "#131b23",
+      28.7
+     ],
+     [
+      "#21423c",
+      8.2
+     ],
+     [
+      "#323b46",
+      7.6
+     ],
+     [
+      "#4c8772",
+      4.3
+     ]
+    ],
+    "motion": {
+     "scale": null,
+     "roll": null,
+     "pan_x": null,
+     "pan_y": null,
+     "speed_med": null,
+     "speed_peak": null,
+     "coverage": 0.57
+    }
+   },
+   {
+    "n": 6,
+    "start_frame": 373,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "CU",
+    "subject_h_start": 68,
+    "subject_h_end": 85,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "slow push in",
+    "light_from": "2h high rim",
+    "content": "dog in dark, eyes start to glow",
+    "end_frame": 450,
+    "frames": 77,
+    "start_s": 12.433,
+    "end_s": 15.0,
+    "length_s": 2.567,
+    "colour": {
+     "luma": 0.063,
+     "p5": 0.009,
+     "p50": 0.041,
+     "p95": 0.137,
+     "contrast": 0.072,
+     "sat": 0.684,
+     "lab_a": 3.021,
+     "lab_b": -5.765,
+     "red_blue": 0.628
+    },
+    "palette": [
+     [
+      "#09060e",
+      56.6
+     ],
+     [
+      "#131d30",
+      29.5
+     ],
+     [
+      "#1f0c12",
+      11.6
+     ],
+     [
+      "#4c3f41",
+      1.8
+     ],
+     [
+      "#b4b9bd",
+      0.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.903,
+     "roll": 4.2,
+     "pan_x": 0.196,
+     "pan_y": -1.769,
+     "speed_med": 11.744,
+     "speed_peak": 25.082,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 7,
+    "start_frame": 450,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 49.5,
+    "subject_h_end": 55.5,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "locked, slow push in",
+    "light_from": "1h high moon",
+    "content": "thief hides behind blue barrel",
+    "end_frame": 533,
+    "frames": 83,
+    "start_s": 15.0,
+    "end_s": 17.767,
+    "length_s": 2.767,
+    "colour": {
+     "luma": 0.167,
+     "p5": 0.032,
+     "p50": 0.131,
+     "p95": 0.376,
+     "contrast": 0.115,
+     "sat": 0.485,
+     "lab_a": 3.269,
+     "lab_b": -11.246,
+     "red_blue": 0.589
+    },
+    "palette": [
+     [
+      "#111c2f",
+      35.9
+     ],
+     [
+      "#595861",
+      24.9
+     ],
+     [
+      "#0f0e13",
+      18.1
+     ],
+     [
+      "#082b61",
+      11.8
+     ],
+     [
+      "#2a272b",
+      9.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.127,
+     "roll": -2.947,
+     "pan_x": 1.181,
+     "pan_y": 1.77,
+     "speed_med": 3.484,
+     "speed_peak": 5.951,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 8,
+    "start_frame": 533,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "ECU",
+    "subject_h_start": 69,
+    "subject_h_end": 70,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in",
+    "light_from": "12h warm window behind",
+    "content": "head without nose, nose pops on",
+    "end_frame": 590,
+    "frames": 57,
+    "start_s": 17.767,
+    "end_s": 19.667,
+    "length_s": 1.9,
+    "colour": {
+     "luma": 0.22,
+     "p5": 0.019,
+     "p50": 0.111,
+     "p95": 0.821,
+     "contrast": 0.251,
+     "sat": 0.462,
+     "lab_a": 4.441,
+     "lab_b": -1.967,
+     "red_blue": 1.031
+    },
+    "palette": [
+     [
+      "#0f1017",
+      39.8
+     ],
+     [
+      "#303343",
+      27.5
+     ],
+     [
+      "#2d1118",
+      15.5
+     ],
+     [
+      "#dbc4ae",
+      14.7
+     ],
+     [
+      "#75625c",
+      2.6
+     ]
+    ],
+    "motion": {
+     "scale": 2.279,
+     "roll": 4.002,
+     "pan_x": 33.0,
+     "pan_y": 2.672,
+     "speed_med": 24.716,
+     "speed_peak": 108.213,
+     "coverage": 0.96
+    }
+   },
+   {
+    "n": 9,
+    "start_frame": 590,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "ECU",
+    "size_end": "INS",
+    "subject_h_start": 62.5,
+    "subject_h_end": 100.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "fast push in through snout",
+    "light_from": "11h soft, dim night",
+    "content": "snout opens, scent scrolls light up",
+    "end_frame": 667,
+    "frames": 77,
+    "start_s": 19.667,
+    "end_s": 22.233,
+    "length_s": 2.567,
+    "colour": {
+     "luma": 0.215,
+     "p5": 0.018,
+     "p50": 0.137,
+     "p95": 0.749,
+     "contrast": 0.217,
+     "sat": 0.561,
+     "lab_a": 12.18,
+     "lab_b": 8.237,
+     "red_blue": 1.748
+    },
+    "palette": [
+     [
+      "#171014",
+      38.1
+     ],
+     [
+      "#3d1918",
+      22.0
+     ],
+     [
+      "#682c24",
+      17.7
+     ],
+     [
+      "#8b6c5d",
+      14.9
+     ],
+     [
+      "#e8c5a7",
+      7.3
+     ]
+    ],
+    "motion": {
+     "scale": 3.053,
+     "roll": -1.415,
+     "pan_x": 25.577,
+     "pan_y": -5.127,
+     "speed_med": 30.222,
+     "speed_peak": 65.114,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 10,
+    "start_frame": 667,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "CU",
+    "subject_h_start": 80.0,
+    "subject_h_end": 88.5,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "slow push in",
+    "light_from": "2h warm front",
+    "content": "boy face, few dots on nose",
+    "end_frame": 719,
+    "frames": 52,
+    "start_s": 22.233,
+    "end_s": 23.967,
+    "length_s": 1.733,
+    "colour": {
+     "luma": 0.322,
+     "p5": 0.103,
+     "p50": 0.289,
+     "p95": 0.603,
+     "contrast": 0.164,
+     "sat": 0.512,
+     "lab_a": 19.021,
+     "lab_b": 19.79,
+     "red_blue": 2.192
+    },
+    "palette": [
+     [
+      "#342925",
+      32.0
+     ],
+     [
+      "#bc754d",
+      20.0
+     ],
+     [
+      "#733725",
+      19.5
+     ],
+     [
+      "#ae3020",
+      14.6
+     ],
+     [
+      "#968576",
+      13.9
+     ]
+    ],
+    "motion": {
+     "scale": 1.376,
+     "roll": -0.522,
+     "pan_x": 2.575,
+     "pan_y": 1.93,
+     "speed_med": 14.166,
+     "speed_peak": 24.0,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 11,
+    "start_frame": 719,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 92.0,
+    "subject_h_end": 98.0,
+    "pitch_start": 8,
+    "pitch_end": 8,
+    "view": "3q-front",
+    "move": "slow push in, follows walk",
+    "light_from": "1h high front",
+    "content": "boy walks with roast chicken",
+    "end_frame": 777,
+    "frames": 58,
+    "start_s": 23.967,
+    "end_s": 25.9,
+    "length_s": 1.933,
+    "colour": {
+     "luma": 0.332,
+     "p5": 0.116,
+     "p50": 0.318,
+     "p95": 0.596,
+     "contrast": 0.141,
+     "sat": 0.353,
+     "lab_a": 6.969,
+     "lab_b": 2.129,
+     "red_blue": 1.13
+    },
+    "palette": [
+     [
+      "#5d4e4b",
+      38.9
+     ],
+     [
+      "#282725",
+      21.3
+     ],
+     [
+      "#998d87",
+      15.2
+     ],
+     [
+      "#385b8f",
+      13.0
+     ],
+     [
+      "#a9593b",
+      11.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.15,
+     "roll": 0.0,
+     "pan_x": -56.031,
+     "pan_y": -0.574,
+     "speed_med": 50.357,
+     "speed_peak": 55.509,
+     "coverage": 0.72
+    }
+   },
+   {
+    "n": 12,
+    "start_frame": 777,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 45.5,
+    "subject_h_end": 49,
+    "pitch_start": -3,
+    "pitch_end": -3,
+    "view": "3q-back",
+    "move": "slow push in",
+    "light_from": "2h high front",
+    "content": "dog smells chicken through gate",
+    "end_frame": 841,
+    "frames": 64,
+    "start_s": 25.9,
+    "end_s": 28.033,
+    "length_s": 2.133,
+    "colour": {
+     "luma": 0.398,
+     "p5": 0.109,
+     "p50": 0.361,
+     "p95": 0.664,
+     "contrast": 0.165,
+     "sat": 0.356,
+     "lab_a": -4.056,
+     "lab_b": 5.878,
+     "red_blue": 1.021
+    },
+    "palette": [
+     [
+      "#38643d",
+      29.6
+     ],
+     [
+      "#3c3938",
+      26.6
+     ],
+     [
+      "#a6968a",
+      23.1
+     ],
+     [
+      "#6e8aa9",
+      14.4
+     ],
+     [
+      "#934339",
+      6.3
+     ]
+    ],
+    "motion": {
+     "scale": 1.167,
+     "roll": -1.75,
+     "pan_x": 3.722,
+     "pan_y": 5.432,
+     "speed_med": 4.145,
+     "speed_peak": 5.095,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 13,
+    "start_frame": 841,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "ECU",
+    "subject_h_start": 78,
+    "subject_h_end": 48,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "tilt up and drift right while the head shoves forward",
+    "light_from": "1h high front",
+    "content": "scent dots blown away by breath",
+    "end_frame": 934,
+    "frames": 93,
+    "start_s": 28.033,
+    "end_s": 31.133,
+    "length_s": 3.1,
+    "colour": {
+     "luma": 0.317,
+     "p5": 0.111,
+     "p50": 0.295,
+     "p95": 0.575,
+     "contrast": 0.141,
+     "sat": 0.303,
+     "lab_a": 8.429,
+     "lab_b": 6.851,
+     "red_blue": 1.372
+    },
+    "palette": [
+     [
+      "#645045",
+      30.9
+     ],
+     [
+      "#4a3c3a",
+      26.4
+     ],
+     [
+      "#95857d",
+      21.9
+     ],
+     [
+      "#251b21",
+      11.2
+     ],
+     [
+      "#722728",
+      9.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.115,
+     "roll": 0.739,
+     "pan_x": -10.0,
+     "pan_y": 17.5,
+     "speed_med": 6.951,
+     "speed_peak": 58.055,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 14,
+    "start_frame": 934,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "ECU",
+    "size_end": "ECU",
+    "subject_h_start": 51,
+    "subject_h_end": 77,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "push in",
+    "light_from": "2h high front",
+    "content": "nose close-up, side slit",
+    "end_frame": 1016,
+    "frames": 82,
+    "start_s": 31.133,
+    "end_s": 33.867,
+    "length_s": 2.733,
+    "colour": {
+     "luma": 0.282,
+     "p5": 0.059,
+     "p50": 0.224,
+     "p95": 0.607,
+     "contrast": 0.173,
+     "sat": 0.328,
+     "lab_a": 6.592,
+     "lab_b": 2.035,
+     "red_blue": 1.159
+    },
+    "palette": [
+     [
+      "#2b353e",
+      31.7
+     ],
+     [
+      "#978c86",
+      22.4
+     ],
+     [
+      "#1d1519",
+      17.6
+     ],
+     [
+      "#5b514b",
+      14.2
+     ],
+     [
+      "#792928",
+      14.2
+     ]
+    ],
+    "motion": {
+     "scale": 3.502,
+     "roll": 0.369,
+     "pan_x": -17.075,
+     "pan_y": -0.681,
+     "speed_med": 29.85,
+     "speed_peak": 63.45,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 15,
+    "start_frame": 1016,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "ECU",
+    "size_end": "ECU",
+    "subject_h_start": 55,
+    "subject_h_end": 53.5,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "near locked, very slow pull out",
+    "light_from": "1h soft, shade",
+    "content": "blue breath exits slit, orange scent enters",
+    "end_frame": 1110,
+    "frames": 94,
+    "start_s": 33.867,
+    "end_s": 37.0,
+    "length_s": 3.133,
+    "colour": {
+     "luma": 0.334,
+     "p5": 0.058,
+     "p50": 0.284,
+     "p95": 0.645,
+     "contrast": 0.191,
+     "sat": 0.27,
+     "lab_a": 2.782,
+     "lab_b": 2.342,
+     "red_blue": 1.095
+    },
+    "palette": [
+     [
+      "#3e433b",
+      28.5
+     ],
+     [
+      "#7d7b7b",
+      23.5
+     ],
+     [
+      "#a39a94",
+      17.7
+     ],
+     [
+      "#1c181f",
+      17.3
+     ],
+     [
+      "#4c2125",
+      13.1
+     ]
+    ],
+    "motion": {
+     "scale": 0.842,
+     "roll": 1.383,
+     "pan_x": -0.941,
+     "pan_y": -0.071,
+     "speed_med": 4.156,
+     "speed_peak": 8.148,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 16,
+    "start_frame": 1110,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "EWS",
+    "size_end": "WS",
+    "subject_h_start": 23.5,
+    "subject_h_end": 68,
+    "pitch_start": 22,
+    "pitch_end": 5,
+    "view": "3q-front",
+    "move": "tilt down from sun, push in",
+    "light_from": "1h high",
+    "content": "giant sun, tilt down to hot dog",
+    "end_frame": 1164,
+    "frames": 54,
+    "start_s": 37.0,
+    "end_s": 38.8,
+    "length_s": 1.8,
+    "colour": {
+     "luma": 0.511,
+     "p5": 0.139,
+     "p50": 0.516,
+     "p95": 0.844,
+     "contrast": 0.226,
+     "sat": 0.24,
+     "lab_a": 4.609,
+     "lab_b": -1.506,
+     "red_blue": 1.009
+    },
+    "palette": [
+     [
+      "#c7beba",
+      36.4
+     ],
+     [
+      "#8c817e",
+      21.5
+     ],
+     [
+      "#532a2d",
+      15.2
+     ],
+     [
+      "#38434a",
+      14.2
+     ],
+     [
+      "#5e7ba8",
+      12.7
+     ]
+    ],
+    "motion": {
+     "scale": 1.177,
+     "roll": -0.764,
+     "pan_x": 20.701,
+     "pan_y": -47.984,
+     "speed_med": 35.466,
+     "speed_peak": 161.084,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 17,
+    "start_frame": 1164,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 70.5,
+    "subject_h_end": 72.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "slow push in",
+    "light_from": "1h high",
+    "content": "round fur patch pops on body",
+    "end_frame": 1212,
+    "frames": 48,
+    "start_s": 38.8,
+    "end_s": 40.4,
+    "length_s": 1.6,
+    "colour": {
+     "luma": 0.385,
+     "p5": 0.075,
+     "p50": 0.347,
+     "p95": 0.812,
+     "contrast": 0.233,
+     "sat": 0.347,
+     "lab_a": 9.014,
+     "lab_b": 6.188,
+     "red_blue": 1.284
+    },
+    "palette": [
+     [
+      "#28272d",
+      30.4
+     ],
+     [
+      "#c3bab3",
+      23.1
+     ],
+     [
+      "#635d5b",
+      17.3
+     ],
+     [
+      "#75322f",
+      16.0
+     ],
+     [
+      "#b17256",
+      13.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.676,
+     "roll": -0.493,
+     "pan_x": 7.583,
+     "pan_y": -0.484,
+     "speed_med": 12.35,
+     "speed_peak": 19.751,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 18,
+    "start_frame": 1212,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "ECU",
+    "subject_h_start": 82,
+    "subject_h_end": 60.0,
+    "pitch_start": -8,
+    "pitch_end": 12,
+    "view": "side → front, underside",
+    "move": "whip down and round to paw",
+    "light_from": "1h high",
+    "content": "leg to underside of paw, sweat",
+    "end_frame": 1293,
+    "frames": 81,
+    "start_s": 40.4,
+    "end_s": 43.1,
+    "length_s": 2.7,
+    "colour": {
+     "luma": 0.512,
+     "p5": 0.111,
+     "p50": 0.599,
+     "p95": 0.83,
+     "contrast": 0.244,
+     "sat": 0.213,
+     "lab_a": 3.998,
+     "lab_b": 2.685,
+     "red_blue": 1.091
+    },
+    "palette": [
+     [
+      "#bfb6b0",
+      51.5
+     ],
+     [
+      "#302b2f",
+      23.1
+     ],
+     [
+      "#7e7466",
+      13.1
+     ],
+     [
+      "#743a3c",
+      7.8
+     ],
+     [
+      "#526f92",
+      4.5
+     ]
+    ],
+    "motion": {
+     "scale": null,
+     "roll": null,
+     "pan_x": null,
+     "pan_y": null,
+     "speed_med": null,
+     "speed_peak": null,
+     "coverage": 0.72
+    }
+   },
+   {
+    "n": 19,
+    "start_frame": 1293,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "CU",
+    "subject_h_start": 68.5,
+    "subject_h_end": 92,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "push in",
+    "light_from": "1h high",
+    "content": "jaw drops, tongue rolls out",
+    "end_frame": 1371,
+    "frames": 78,
+    "start_s": 43.1,
+    "end_s": 45.7,
+    "length_s": 2.6,
+    "colour": {
+     "luma": 0.408,
+     "p5": 0.082,
+     "p50": 0.37,
+     "p95": 0.796,
+     "contrast": 0.226,
+     "sat": 0.288,
+     "lab_a": 7.196,
+     "lab_b": 3.094,
+     "red_blue": 1.164
+    },
+    "palette": [
+     [
+      "#3a464d",
+      26.4
+     ],
+     [
+      "#c4b7ad",
+      25.6
+     ],
+     [
+      "#746c68",
+      18.7
+     ],
+     [
+      "#34181e",
+      17.0
+     ],
+     [
+      "#aa5657",
+      12.3
+     ]
+    ],
+    "motion": {
+     "scale": 1.866,
+     "roll": 0.326,
+     "pan_x": -20.466,
+     "pan_y": -8.044,
+     "speed_med": 21.849,
+     "speed_peak": 151.954,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 20,
+    "start_frame": 1371,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 51,
+    "subject_h_end": 60.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "front",
+    "move": "slow push in",
+    "light_from": "1h high front",
+    "content": "dog next to big electric fan",
+    "end_frame": 1431,
+    "frames": 60,
+    "start_s": 45.7,
+    "end_s": 47.7,
+    "length_s": 2.0,
+    "colour": {
+     "luma": 0.431,
+     "p5": 0.084,
+     "p50": 0.343,
+     "p95": 0.841,
+     "contrast": 0.261,
+     "sat": 0.224,
+     "lab_a": 2.721,
+     "lab_b": -2.004,
+     "red_blue": 0.98
+    },
+    "palette": [
+     [
+      "#ccc6c0",
+      27.6
+     ],
+     [
+      "#544d4e",
+      25.2
+     ],
+     [
+      "#241c21",
+      23.3
+     ],
+     [
+      "#949095",
+      13.9
+     ],
+     [
+      "#39597e",
+      10.0
+     ]
+    ],
+    "motion": {
+     "scale": 1.193,
+     "roll": 1.889,
+     "pan_x": -3.194,
+     "pan_y": 1.259,
+     "speed_med": 8.299,
+     "speed_peak": 11.603,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 21,
+    "start_frame": 1431,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 77,
+    "subject_h_end": 97,
+    "pitch_start": -10,
+    "pitch_end": -10,
+    "view": "3q-front",
+    "move": "tilt up, no net size change",
+    "light_from": "1h high front",
+    "content": "dog eats leftover rice",
+    "end_frame": 1493,
+    "frames": 62,
+    "start_s": 47.7,
+    "end_s": 49.767,
+    "length_s": 2.067,
+    "colour": {
+     "luma": 0.332,
+     "p5": 0.066,
+     "p50": 0.294,
+     "p95": 0.667,
+     "contrast": 0.211,
+     "sat": 0.342,
+     "lab_a": 9.439,
+     "lab_b": 5.436,
+     "red_blue": 1.298
+    },
+    "palette": [
+     [
+      "#311518",
+      28.8
+     ],
+     [
+      "#837c78",
+      26.3
+     ],
+     [
+      "#3f3d3d",
+      17.5
+     ],
+     [
+      "#b3a59d",
+      15.7
+     ],
+     [
+      "#782b27",
+      11.7
+     ]
+    ],
+    "motion": {
+     "scale": 0.964,
+     "roll": 0.823,
+     "pan_x": -5.951,
+     "pan_y": 25.357,
+     "speed_med": 24.952,
+     "speed_peak": 52.053,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 22,
+    "start_frame": 1493,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "MS",
+    "subject_h_start": 54,
+    "subject_h_end": 76,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "slow push in, tilt up",
+    "light_from": "12h soft forest shade",
+    "content": "wolf refuses rice in forest",
+    "end_frame": 1565,
+    "frames": 72,
+    "start_s": 49.767,
+    "end_s": 52.167,
+    "length_s": 2.4,
+    "colour": {
+     "luma": 0.318,
+     "p5": 0.146,
+     "p50": 0.291,
+     "p95": 0.614,
+     "contrast": 0.142,
+     "sat": 0.234,
+     "lab_a": 1.593,
+     "lab_b": 7.236,
+     "red_blue": 1.255
+    },
+    "palette": [
+     [
+      "#4a4a3e",
+      29.9
+     ],
+     [
+      "#2e2d28",
+      24.9
+     ],
+     [
+      "#644737",
+      18.9
+     ],
+     [
+      "#776d62",
+      18.7
+     ],
+     [
+      "#b5aba5",
+      7.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.205,
+     "roll": 0.0,
+     "pan_x": 1.642,
+     "pan_y": 26.151,
+     "speed_med": 25.386,
+     "speed_peak": 37.187,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 23,
+    "start_frame": 1565,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "INS",
+    "subject_h_start": 71,
+    "subject_h_end": 100.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "fast push in through belly",
+    "light_from": "12h high",
+    "content": "belly opens, stomach digests rice",
+    "end_frame": 1658,
+    "frames": 93,
+    "start_s": 52.167,
+    "end_s": 55.267,
+    "length_s": 3.1,
+    "colour": {
+     "luma": 0.269,
+     "p5": 0.034,
+     "p50": 0.231,
+     "p95": 0.594,
+     "contrast": 0.193,
+     "sat": 0.451,
+     "lab_a": 11.505,
+     "lab_b": 6.89,
+     "red_blue": 1.516
+    },
+    "palette": [
+     [
+      "#1f0f13",
+      30.5
+     ],
+     [
+      "#4a2325",
+      22.7
+     ],
+     [
+      "#746d68",
+      20.8
+     ],
+     [
+      "#844942",
+      13.2
+     ],
+     [
+      "#af8f77",
+      12.7
+     ]
+    ],
+    "motion": {
+     "scale": 3.14,
+     "roll": -2.69,
+     "pan_x": -0.472,
+     "pan_y": -6.268,
+     "speed_med": 14.794,
+     "speed_peak": 33.938,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 24,
+    "start_frame": 1658,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MCU",
+    "size_end": "MCU",
+    "subject_h_start": 74,
+    "subject_h_end": 72,
+    "pitch_start": 10,
+    "pitch_end": 10,
+    "view": "3q-front",
+    "move": "slow push in, bounce",
+    "light_from": "12h high",
+    "content": "dog chews slipper",
+    "end_frame": 1732,
+    "frames": 74,
+    "start_s": 55.267,
+    "end_s": 57.733,
+    "length_s": 2.467,
+    "colour": {
+     "luma": 0.317,
+     "p5": 0.084,
+     "p50": 0.3,
+     "p95": 0.784,
+     "contrast": 0.18,
+     "sat": 0.424,
+     "lab_a": 6.116,
+     "lab_b": -8.329,
+     "red_blue": 0.809
+    },
+    "palette": [
+     [
+      "#40474b",
+      37.3
+     ],
+     [
+      "#315a95",
+      25.1
+     ],
+     [
+      "#2d171d",
+      15.8
+     ],
+     [
+      "#813f3e",
+      11.4
+     ],
+     [
+      "#cbbebb",
+      10.5
+     ]
+    ],
+    "motion": {
+     "scale": 1.272,
+     "roll": 6.186,
+     "pan_x": 1.193,
+     "pan_y": -4.062,
+     "speed_med": 22.65,
+     "speed_peak": 49.634,
+     "coverage": 0.93
+    }
+   },
+   {
+    "n": 25,
+    "start_frame": 1732,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 82.0,
+    "subject_h_end": 84.0,
+    "pitch_start": 18,
+    "pitch_end": 18,
+    "view": "front",
+    "move": "slow push in",
+    "light_from": "2h high front",
+    "content": "angry boy holds slipper, low angle",
+    "end_frame": 1760,
+    "frames": 28,
+    "start_s": 57.733,
+    "end_s": 58.667,
+    "length_s": 0.933,
+    "colour": {
+     "luma": 0.396,
+     "p5": 0.066,
+     "p50": 0.397,
+     "p95": 0.797,
+     "contrast": 0.211,
+     "sat": 0.428,
+     "lab_a": 8.677,
+     "lab_b": -3.299,
+     "red_blue": 0.967
+    },
+    "palette": [
+     [
+      "#5c84b0",
+      28.7
+     ],
+     [
+      "#4d5053",
+      19.6
+     ],
+     [
+      "#271b23",
+      18.6
+     ],
+     [
+      "#c2b5af",
+      17.0
+     ],
+     [
+      "#a6382e",
+      16.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.194,
+     "roll": 1.853,
+     "pan_x": -1.951,
+     "pan_y": 6.573,
+     "speed_med": 24.07,
+     "speed_peak": 30.415,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 26,
+    "start_frame": 1760,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "ECU",
+    "subject_h_start": 71,
+    "subject_h_end": 78.5,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "push in",
+    "light_from": "11h high front",
+    "content": "head, brow muscles light up",
+    "end_frame": 1838,
+    "frames": 78,
+    "start_s": 58.667,
+    "end_s": 61.267,
+    "length_s": 2.6,
+    "colour": {
+     "luma": 0.348,
+     "p5": 0.093,
+     "p50": 0.311,
+     "p95": 0.723,
+     "contrast": 0.183,
+     "sat": 0.446,
+     "lab_a": 17.971,
+     "lab_b": 7.782,
+     "red_blue": 1.477
+    },
+    "palette": [
+     [
+      "#9a3d3b",
+      29.1
+     ],
+     [
+      "#6a5954",
+      23.5
+     ],
+     [
+      "#3c1a1e",
+      18.5
+     ],
+     [
+      "#bfa094",
+      18.2
+     ],
+     [
+      "#32476d",
+      10.7
+     ]
+    ],
+    "motion": {
+     "scale": 3.321,
+     "roll": 2.542,
+     "pan_x": 10.219,
+     "pan_y": 19.637,
+     "speed_med": 21.309,
+     "speed_peak": 44.575,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 27,
+    "start_frame": 1838,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "CU",
+    "subject_h_start": 66.0,
+    "subject_h_end": 73,
+    "pitch_start": 0,
+    "pitch_end": 5,
+    "view": "3q-front",
+    "move": "slow push in, orbit",
+    "light_from": "11h high front",
+    "content": "raised brows, sad-eye face",
+    "end_frame": 1903,
+    "frames": 65,
+    "start_s": 61.267,
+    "end_s": 63.433,
+    "length_s": 2.167,
+    "colour": {
+     "luma": 0.339,
+     "p5": 0.089,
+     "p50": 0.313,
+     "p95": 0.685,
+     "contrast": 0.184,
+     "sat": 0.432,
+     "lab_a": 15.478,
+     "lab_b": 8.201,
+     "red_blue": 1.465
+    },
+    "palette": [
+     [
+      "#993e3c",
+      28.8
+     ],
+     [
+      "#371e20",
+      26.0
+     ],
+     [
+      "#6b6050",
+      22.1
+     ],
+     [
+      "#b4a3a1",
+      15.9
+     ],
+     [
+      "#3e5374",
+      7.3
+     ]
+    ],
+    "motion": {
+     "scale": 1.169,
+     "roll": 0.0,
+     "pan_x": -2.065,
+     "pan_y": 1.428,
+     "speed_med": 8.479,
+     "speed_peak": 19.555,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 28,
+    "start_frame": 1903,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "MCU",
+    "subject_h_start": 82.0,
+    "subject_h_end": 84,
+    "pitch_start": -20,
+    "pitch_end": -25,
+    "view": "front",
+    "move": "push in, tilt down, orbit (background slides left 27%)",
+    "light_from": "12h soft shade",
+    "content": "dog looks up with puppy eyes",
+    "end_frame": 1962,
+    "frames": 59,
+    "start_s": 63.433,
+    "end_s": 65.4,
+    "length_s": 1.967,
+    "colour": {
+     "luma": 0.378,
+     "p5": 0.063,
+     "p50": 0.416,
+     "p95": 0.703,
+     "contrast": 0.219,
+     "sat": 0.29,
+     "lab_a": 6.174,
+     "lab_b": 3.643,
+     "red_blue": 1.179
+    },
+    "palette": [
+     [
+      "#2a161c",
+      26.1
+     ],
+     [
+      "#8d827e",
+      22.7
+     ],
+     [
+      "#b0a79f",
+      22.0
+     ],
+     [
+      "#5c3534",
+      15.6
+     ],
+     [
+      "#5b675e",
+      13.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.645,
+     "roll": -0.166,
+     "pan_x": -27.0,
+     "pan_y": -8.0,
+     "speed_med": 10.28,
+     "speed_peak": 23.943,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 29,
+    "start_frame": 1962,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "MS",
+    "size_end": "MS",
+    "subject_h_start": 48,
+    "subject_h_end": 45,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "side",
+    "move": "slow push in",
+    "light_from": "2h high",
+    "content": "boy pets dog, no longer angry",
+    "end_frame": 1995,
+    "frames": 33,
+    "start_s": 65.4,
+    "end_s": 66.5,
+    "length_s": 1.1,
+    "colour": {
+     "luma": 0.374,
+     "p5": 0.076,
+     "p50": 0.292,
+     "p95": 0.73,
+     "contrast": 0.22,
+     "sat": 0.322,
+     "lab_a": 7.184,
+     "lab_b": 7.473,
+     "red_blue": 1.302
+    },
+    "palette": [
+     [
+      "#bdad9e",
+      23.3
+     ],
+     [
+      "#764431",
+      21.6
+     ],
+     [
+      "#2d191a",
+      21.4
+     ],
+     [
+      "#3e3b3d",
+      17.1
+     ],
+     [
+      "#7f837e",
+      16.6
+     ]
+    ],
+    "motion": {
+     "scale": 1.184,
+     "roll": 1.67,
+     "pan_x": 1.158,
+     "pan_y": -0.307,
+     "speed_med": 11.483,
+     "speed_peak": 17.013,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 30,
+    "start_frame": 1995,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 66.0,
+    "subject_h_end": 70.0,
+    "pitch_start": -5,
+    "pitch_end": -5,
+    "view": "3q-front",
+    "move": "orbit (background slides left 33%), slow push in",
+    "light_from": "2h high front",
+    "content": "fur grows over whole body",
+    "end_frame": 2052,
+    "frames": 57,
+    "start_s": 66.5,
+    "end_s": 68.4,
+    "length_s": 1.9,
+    "colour": {
+     "luma": 0.421,
+     "p5": 0.158,
+     "p50": 0.364,
+     "p95": 0.739,
+     "contrast": 0.204,
+     "sat": 0.261,
+     "lab_a": 4.225,
+     "lab_b": 5.36,
+     "red_blue": 1.173
+    },
+    "palette": [
+     [
+      "#b3a79e",
+      35.2
+     ],
+     [
+      "#5d5854",
+      25.7
+     ],
+     [
+      "#293741",
+      17.1
+     ],
+     [
+      "#472721",
+      11.8
+     ],
+     [
+      "#915d3f",
+      10.2
+     ]
+    ],
+    "motion": {
+     "scale": 1.048,
+     "roll": 1.91,
+     "pan_x": -33.0,
+     "pan_y": -0.687,
+     "speed_med": 6.653,
+     "speed_peak": 19.037,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 31,
+    "start_frame": 2052,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "CU",
+    "size_end": "CU",
+    "subject_h_start": 69.5,
+    "subject_h_end": 72.0,
+    "pitch_start": 0,
+    "pitch_end": 0,
+    "view": "3q-front",
+    "move": "orbit (background slides right 32%), slow push in",
+    "light_from": "2h high front",
+    "content": "finished dog head",
+    "end_frame": 2099,
+    "frames": 47,
+    "start_s": 68.4,
+    "end_s": 69.967,
+    "length_s": 1.567,
+    "colour": {
+     "luma": 0.453,
+     "p5": 0.064,
+     "p50": 0.49,
+     "p95": 0.75,
+     "contrast": 0.236,
+     "sat": 0.302,
+     "lab_a": 5.686,
+     "lab_b": 10.709,
+     "red_blue": 1.332
+    },
+    "palette": [
+     [
+      "#beaf9e",
+      40.4
+     ],
+     [
+      "#282122",
+      24.3
+     ],
+     [
+      "#787a70",
+      12.7
+     ],
+     [
+      "#683e2a",
+      11.6
+     ],
+     [
+      "#a26943",
+      11.0
+     ]
+    ],
+    "motion": {
+     "scale": 1.259,
+     "roll": 0.0,
+     "pan_x": 32.0,
+     "pan_y": 1.358,
+     "speed_med": 4.965,
+     "speed_peak": 18.113,
+     "coverage": 1.0
+    }
+   },
+   {
+    "n": 32,
+    "start_frame": 2099,
+    "transition_in": "hard",
+    "trans_frames": 0,
+    "size_start": "WS",
+    "size_end": "WS",
+    "subject_h_start": 77,
+    "subject_h_end": 57.5,
+    "pitch_start": -3,
+    "pitch_end": -3,
+    "view": "3q-front",
+    "move": "slow pull out",
+    "light_from": "2h high front",
+    "content": "finished dog at gate, tongue out",
+    "end_frame": 2194,
+    "frames": 95,
+    "start_s": 69.967,
+    "end_s": 73.133,
+    "length_s": 3.167,
+    "colour": {
+     "luma": 0.406,
+     "p5": 0.123,
+     "p50": 0.367,
+     "p95": 0.751,
+     "contrast": 0.221,
+     "sat": 0.367,
+     "lab_a": -1.311,
+     "lab_b": 5.463,
+     "red_blue": 1.08
+    },
+    "palette": [
+     [
+      "#b3a9a1",
+      31.8
+     ],
+     [
+      "#16332c",
+      31.2
+     ],
+     [
+      "#5f686a",
+      18.3
+     ],
+     [
+      "#573627",
+      12.2
+     ],
+     [
+      "#bd8762",
+      6.5
+     ]
+    ],
+    "motion": {
+     "scale": 0.812,
+     "roll": -1.407,
+     "pan_x": -3.557,
+     "pan_y": -10.657,
+     "speed_med": 10.175,
+     "speed_peak": 27.625,
+     "coverage": 1.0
+    }
+   }
+  ],
+  "events": [
+   {
+    "frame": 92,
+    "end_frame": 94,
+    "what": "time lapse: day to night in 3 frames"
+   },
+   {
+    "frame": 94,
+    "end_frame": 102,
+    "what": "night hold, 9 frames"
+   },
+   {
+    "frame": 102,
+    "end_frame": 104,
+    "what": "night to day in 3 frames, dog shadow sweeps the gate"
+   },
+   {
+    "frame": 110,
+    "end_frame": 112,
+    "what": "day to night in 3 frames"
+   },
+   {
+    "frame": 112,
+    "end_frame": 122,
+    "what": "night hold, 11 frames"
+   },
+   {
+    "frame": 123,
+    "end_frame": 123,
+    "what": "one day frame right before the cut"
+   },
+   {
+    "frame": 152,
+    "end_frame": 200,
+    "what": "thief hands, eyes, then shoulders rise over cardboard"
+   },
+   {
+    "frame": 222,
+    "end_frame": 234,
+    "what": "eye cutaway opens in the skull"
+   },
+   {
+    "frame": 256,
+    "end_frame": 275,
+    "what": "mirror layer wipes round the back of the eye, white then teal"
+   },
+   {
+    "frame": 288,
+    "end_frame": 292,
+    "what": "three light beams shoot into the eye"
+   },
+   {
+    "frame": 292,
+    "end_frame": 302,
+    "what": "beams cross and turn teal after the mirror"
+   },
+   {
+    "frame": 303,
+    "end_frame": 320,
+    "what": "almost black screen, 18 frames"
+   },
+   {
+    "frame": 320,
+    "end_frame": 340,
+    "what": "scene fades up very slightly"
+   },
+   {
+    "frame": 341,
+    "end_frame": 350,
+    "what": "green eye-shine flash: up 5 frames, peak f345, down 5"
+   },
+   {
+    "frame": 379,
+    "end_frame": 384,
+    "what": "eye glow switches on over about 5 frames"
+   },
+   {
+    "frame": 571,
+    "end_frame": 576,
+    "what": "nose pops on"
+   },
+   {
+    "frame": 594,
+    "end_frame": 604,
+    "what": "cutaway opens in the snout"
+   },
+   {
+    "frame": 608,
+    "end_frame": 640,
+    "what": "receptor dots light up from right to left"
+   },
+   {
+    "frame": 692,
+    "end_frame": 698,
+    "what": "small dots appear on boy nose"
+   },
+   {
+    "frame": 785,
+    "end_frame": 803,
+    "what": "scent threads travel from chicken to dog"
+   },
+   {
+    "frame": 841,
+    "end_frame": 876,
+    "what": "orange scent dots drift out"
+   },
+   {
+    "frame": 876,
+    "end_frame": 900,
+    "what": "breath smoke pushes scent away"
+   },
+   {
+    "frame": 907,
+    "end_frame": 933,
+    "what": "scent dots return and drift off"
+   },
+   {
+    "frame": 965,
+    "end_frame": 977,
+    "what": "dark slit opens on side of nose"
+   },
+   {
+    "frame": 1018,
+    "end_frame": 1032,
+    "what": "blue breath lines come out of the slit, orange dots go in the front"
+   },
+   {
+    "frame": 1110,
+    "end_frame": 1130,
+    "what": "sun fills frame then camera tilts down"
+   },
+   {
+    "frame": 1128,
+    "end_frame": 1160,
+    "what": "heat steam rises from the dog"
+   },
+   {
+    "frame": 1177,
+    "end_frame": 1183,
+    "what": "round fur patch grows in 7 frames"
+   },
+   {
+    "frame": 1215,
+    "end_frame": 1230,
+    "what": "whip move from leg to underside of paw, 16 frames"
+   },
+   {
+    "frame": 1253,
+    "end_frame": 1290,
+    "what": "sweat drops on black pads"
+   },
+   {
+    "frame": 1319,
+    "end_frame": 1328,
+    "what": "jaw drops open"
+   },
+   {
+    "frame": 1329,
+    "end_frame": 1336,
+    "what": "tongue rolls out in 8 frames"
+   },
+   {
+    "frame": 1578,
+    "end_frame": 1590,
+    "what": "belly cutaway opens in 13 frames"
+   },
+   {
+    "frame": 1603,
+    "end_frame": 1608,
+    "what": "stomach pops in with rice"
+   },
+   {
+    "frame": 1635,
+    "end_frame": 1655,
+    "what": "rice glows gold and floats off as energy, pile shrinks"
+   },
+   {
+    "frame": 1808,
+    "end_frame": 1818,
+    "what": "brow muscles heat to orange then settle"
+   },
+   {
+    "frame": 1824,
+    "end_frame": 1834,
+    "what": "brow muscles contract and lift"
+   },
+   {
+    "frame": 1912,
+    "end_frame": 1926,
+    "what": "head tilts, eyes grow into puppy eyes"
+   },
+   {
+    "frame": 2003,
+    "end_frame": 2022,
+    "what": "fur grows nose to tail in 20 frames with a glowing cream edge"
+   }
+  ],
+  "strokes": [
+   {
+    "item": "caption stroke, top edge",
+    "sample_frames": [
+     1268,
+     1390,
+     58,
+     1440,
+     2120,
+     2140,
+     1230,
+     1250,
+     8
+    ],
+    "widths_360": [
+     2.62,
+     2.5,
+     2.38,
+     2.88,
+     2.75,
+     2.75,
+     2.62,
+     2.88,
+     2.75
+    ],
+    "median_360": 2.75,
+    "colour_hex": "#060205",
+    "note": "median over letter columns, half-maximum"
+   },
+   {
+    "item": "caption stroke, bottom edge",
+    "sample_frames": [
+     1268,
+     1390,
+     58,
+     1440,
+     2120,
+     2140,
+     1230,
+     1250,
+     8
+    ],
+    "widths_360": [
+     2.62,
+     2.5,
+     2.62,
+     2.62,
+     2.56,
+     2.5,
+     2.5,
+     2.5,
+     2.31
+    ],
+    "median_360": 2.5,
+    "colour_hex": "#060205",
+    "note": "ring is even, any soft shadow is too weak to measure"
+   },
+   {
+    "item": "caption letter height",
+    "sample_frames": [
+     310,
+     330,
+     395,
+     410,
+     440,
+     360,
+     1610
+    ],
+    "widths_360": [
+     18.56,
+     18.25,
+     18.38,
+     18.19,
+     18.38,
+     18.38,
+     18.12
+    ],
+    "median_360": 18.38,
+    "colour_hex": "#ffffff",
+    "note": "full-size capitals on dark frames"
+   },
+   {
+    "item": "counter big number height",
+    "sample_frames": [
+     630,
+     706
+    ],
+    "widths_360": [
+     24.4,
+     24.5
+    ],
+    "median_360": 24.45,
+    "colour_hex": "#ffffff",
+    "note": "only two counters exist; 90th percentile of columns"
+   },
+   {
+    "item": "counter unit word height",
+    "sample_frames": [
+     630,
+     706
+    ],
+    "widths_360": [
+     10.1,
+     10.0
+    ],
+    "median_360": 10.05,
+    "colour_hex": "#ffffff",
+    "note": "only two counters exist"
+   },
+   {
+    "item": "counter underline thickness",
+    "sample_frames": [
+     630,
+     706
+    ],
+    "widths_360": [
+     2.0,
+     2.0
+    ],
+    "median_360": 2.0,
+    "colour_hex": "#f9e364",
+    "note": "2 px bar 5 px under the number, full label width"
+   },
+   {
+    "item": "ink outline: none (silhouette 10-90% edge)",
+    "sample_frames": [
+     1745,
+     1745,
+     30,
+     1820,
+     470,
+     1780,
+     860,
+     1552
+    ],
+    "widths_360": [
+     1.3,
+     1.95,
+     0.95,
+     2.45,
+     1.65,
+     2.15,
+     2.3,
+     2.35
+    ],
+    "median_360": 2.05,
+    "colour_hex": null,
+    "note": "no ink line: extra dark dip at the edge is 27, 4, 4, 0, 3, 0, 0, 0 of 255; the 27 is the boy's own dark hair rim"
+   },
+   {
+    "item": "muscle fibre spacing, whole-body and half-body shots",
+    "sample_frames": [
+     30,
+     30,
+     1200,
+     1200
+    ],
+    "widths_360": [
+     8.9,
+     4.05,
+     3.85,
+     3.9
+    ],
+    "median_360": 3.97,
+    "colour_hex": null,
+    "note": "light stripe to light stripe, across the fibres"
+   },
+   {
+    "item": "muscle fibre spacing, head and close shots",
+    "sample_frames": [
+     1780,
+     1700,
+     75,
+     1150
+    ],
+    "widths_360": [
+     6.55,
+     11.35,
+     12.5,
+     10.3
+    ],
+    "median_360": 10.82,
+    "colour_hex": null,
+    "note": "few stripes per profile (4 to 10), wide spread"
+   },
+   {
+    "item": "muscle fibre light stripe width",
+    "sample_frames": [
+     30,
+     30,
+     1200,
+     1200,
+     1150,
+     1780
+    ],
+    "widths_360": [
+     2.59,
+     1.57,
+     2.28,
+     1.88,
+     5.19,
+     3.53
+    ],
+    "median_360": 2.43,
+    "colour_hex": "#c46158",
+    "note": "light stripe luma 0.29-0.70, groove 0.14-0.47"
+   },
+   {
+    "item": "tendon / white seam",
+    "sample_frames": [
+     1820,
+     1820,
+     1820,
+     1060,
+     1060,
+     860
+    ],
+    "widths_360": [
+     6.7,
+     12.45,
+     6.9,
+     6.7,
+     3.7,
+     5.8
+    ],
+    "median_360": 6.7,
+    "colour_hex": "#e8d0c5",
+    "note": "close shots; irregular torn edge"
+   },
+   {
+    "item": "eye cutaway shell rim",
+    "sample_frames": [
+     240,
+     240,
+     245,
+     262
+    ],
+    "widths_360": [
+     8.5,
+     8.25,
+     9.4,
+     7.85
+    ],
+    "median_360": 8.38,
+    "colour_hex": "#a49693",
+    "note": "about 3.4% of the eye diameter"
+   },
+   {
+    "item": "belly cutaway rim",
+    "sample_frames": [
+     1590,
+     1600,
+     1610,
+     1625,
+     1640
+    ],
+    "widths_360": [
+     11.1,
+     12.8,
+     16.05,
+     15.6,
+     15.55
+    ],
+    "median_360": 15.55,
+    "colour_hex": "#c2a79f",
+    "note": "grows with the zoom; inner edge sharp, outer edge soft"
+   },
+   {
+    "item": "breath line, blue",
+    "sample_frames": [
+     1060,
+     1060,
+     1060
+    ],
+    "widths_360": [
+     3.9,
+     4.05,
+     4.0
+    ],
+    "median_360": 4.0,
+    "colour_hex": "#0963a6",
+    "note": "flat colour, with pale blue beads"
+   },
+   {
+    "item": "scent thread, gold",
+    "sample_frames": [
+     815,
+     815,
+     815
+    ],
+    "widths_360": [
+     2.05,
+     1.75,
+     3.6
+    ],
+    "median_360": 2.05,
+    "colour_hex": "#e1c398",
+    "note": "3.6 sample is where two threads touch"
+   },
+   {
+    "item": "light beam in the eye",
+    "sample_frames": [
+     298,
+     298,
+     298
+    ],
+    "widths_360": [
+     12.3,
+     12.05,
+     12.15
+    ],
+    "median_360": 12.15,
+    "colour_hex": "#f5d8bc",
+    "note": "cream before the mirror, mint after it"
+   },
+   {
+    "item": "boy eyebrow",
+    "sample_frames": [
+     1745,
+     1745
+    ],
+    "widths_360": [
+     3.1,
+     4.1
+    ],
+    "median_360": 3.6,
+    "colour_hex": "#130100",
+    "note": "solid mesh, not a drawn line; two samples only"
+   },
+   {
+    "item": "ground crack",
+    "sample_frames": [
+     1200,
+     1150
+    ],
+    "widths_360": [
+     4.45,
+     6.75
+    ],
+    "median_360": 5.6,
+    "colour_hex": null,
+    "note": "baked in texture; two clean samples only"
+   },
+   {
+    "item": "gate bar",
+    "sample_frames": [
+     815,
+     815,
+     2140
+    ],
+    "widths_360": [
+     5.0,
+     5.0,
+     5.6
+    ],
+    "median_360": 5.0,
+    "colour_hex": "#314325",
+    "note": "mid-distance bars"
+   }
+  ],
+  "captions": {
+   "centre_y_pct": 68.98,
+   "letter_h_360": 18.4,
+   "max_width_pct": 80.3,
+   "font_guess": "Montserrat ExtraBold, all capitals (est)",
+   "fill_hex": "#ffffff",
+   "highlight_hex": "#f9d448",
+   "stroke_hex": "#060205",
+   "pop_in": {
+    "frames": 3,
+    "scales": [
+     0.83,
+     0.91,
+     1.0
+    ]
+   },
+   "list": [
+    {
+     "start_frame": 0,
+     "end_frame": 13,
+     "text": "GUSTO MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 14,
+     "end_frame": 26,
+     "text": "NG BANTAY",
+     "highlight": "BANTAY"
+    },
+    {
+     "start_frame": 27,
+     "end_frame": 46,
+     "text": "SA GATE.",
+     "highlight": "GATE."
+    },
+    {
+     "start_frame": 54,
+     "end_frame": 59,
+     "text": "WALANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 60,
+     "end_frame": 83,
+     "text": "SUWELDO,",
+     "highlight": "SUWELDO,"
+    },
+    {
+     "start_frame": 84,
+     "end_frame": 89,
+     "text": "WALANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 90,
+     "end_frame": 123,
+     "text": "DAY OFF!",
+     "highlight": "DAY"
+    },
+    {
+     "start_frame": 125,
+     "end_frame": 148,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 149,
+     "end_frame": 159,
+     "text": "GABI KUNG",
+     "highlight": "GABI"
+    },
+    {
+     "start_frame": 160,
+     "end_frame": 174,
+     "text": "UMATAKE",
+     "highlight": "UMATAKE"
+    },
+    {
+     "start_frame": 175,
+     "end_frame": 208,
+     "text": "ANG MAGNANAKAW.",
+     "highlight": "MAGNANAKAW."
+    },
+    {
+     "start_frame": 211,
+     "end_frame": 214,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 215,
+     "end_frame": 234,
+     "text": "LALAGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 235,
+     "end_frame": 249,
+     "text": "NG PARANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 250,
+     "end_frame": 261,
+     "text": "SALAMIN",
+     "highlight": "SALAMIN"
+    },
+    {
+     "start_frame": 262,
+     "end_frame": 278,
+     "text": "ANG LIKOD",
+     "highlight": "LIKOD"
+    },
+    {
+     "start_frame": 279,
+     "end_frame": 302,
+     "text": "NG MATA NIYA.",
+     "highlight": "MATA"
+    },
+    {
+     "start_frame": 303,
+     "end_frame": 318,
+     "text": "KAUNTING",
+     "highlight": null
+    },
+    {
+     "start_frame": 319,
+     "end_frame": 343,
+     "text": "ILAW LANG,",
+     "highlight": "ILAW"
+    },
+    {
+     "start_frame": 344,
+     "end_frame": 364,
+     "text": "KITA NA NIYA.",
+     "highlight": "KITA"
+    },
+    {
+     "start_frame": 374,
+     "end_frame": 389,
+     "text": "KAYA PALA",
+     "highlight": null
+    },
+    {
+     "start_frame": 390,
+     "end_frame": 403,
+     "text": "KUMIKINANG",
+     "highlight": "KUMIKINANG"
+    },
+    {
+     "start_frame": 404,
+     "end_frame": 416,
+     "text": "ANG MATA NIYA",
+     "highlight": "MATA"
+    },
+    {
+     "start_frame": 417,
+     "end_frame": 449,
+     "text": "SA DILIM!",
+     "highlight": "DILIM!"
+    },
+    {
+     "start_frame": 452,
+     "end_frame": 476,
+     "text": "KASO, PAANO",
+     "highlight": null
+    },
+    {
+     "start_frame": 477,
+     "end_frame": 480,
+     "text": "KUNG",
+     "highlight": null
+    },
+    {
+     "start_frame": 481,
+     "end_frame": 498,
+     "text": "NAGTATAGO",
+     "highlight": "NAGTATAGO"
+    },
+    {
+     "start_frame": 499,
+     "end_frame": 532,
+     "text": "ANG MAGNANAKAW?",
+     "highlight": "MAGNANAKAW?"
+    },
+    {
+     "start_frame": 535,
+     "end_frame": 541,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 542,
+     "end_frame": 557,
+     "text": "BIBIGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 558,
+     "end_frame": 568,
+     "text": "SIYA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 569,
+     "end_frame": 582,
+     "text": "ILONG",
+     "highlight": "ILONG"
+    },
+    {
+     "start_frame": 583,
+     "end_frame": 589,
+     "text": "NA MAY",
+     "highlight": null
+    },
+    {
+     "start_frame": 591,
+     "end_frame": 602,
+     "text": "HANGGANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 603,
+     "end_frame": 634,
+     "text": "300 MILYONG",
+     "highlight": "300"
+    },
+    {
+     "start_frame": 635,
+     "end_frame": 666,
+     "text": "PANG-AMOY.",
+     "highlight": "PANG-AMOY."
+    },
+    {
+     "start_frame": 669,
+     "end_frame": 685,
+     "text": "IKAW,",
+     "highlight": null
+    },
+    {
+     "start_frame": 686,
+     "end_frame": 699,
+     "text": "MGA ANIM",
+     "highlight": "ANIM"
+    },
+    {
+     "start_frame": 700,
+     "end_frame": 718,
+     "text": "NA MILYON LANG.",
+     "highlight": "MILYON"
+    },
+    {
+     "start_frame": 719,
+     "end_frame": 745,
+     "text": "NASA LABAS",
+     "highlight": null
+    },
+    {
+     "start_frame": 746,
+     "end_frame": 754,
+     "text": "KA PA LANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 755,
+     "end_frame": 776,
+     "text": "NG GATE,",
+     "highlight": "GATE,"
+    },
+    {
+     "start_frame": 779,
+     "end_frame": 792,
+     "text": "AMOY NA NIYA",
+     "highlight": "AMOY"
+    },
+    {
+     "start_frame": 793,
+     "end_frame": 805,
+     "text": "ANG DALA MONG",
+     "highlight": null
+    },
+    {
+     "start_frame": 806,
+     "end_frame": 840,
+     "text": "LECHON MANOK!",
+     "highlight": "LECHON"
+    },
+    {
+     "start_frame": 843,
+     "end_frame": 863,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 864,
+     "end_frame": 878,
+     "text": "KAPAG BUMUGA",
+     "highlight": "BUMUGA"
+    },
+    {
+     "start_frame": 879,
+     "end_frame": 895,
+     "text": "SIYA,",
+     "highlight": null
+    },
+    {
+     "start_frame": 896,
+     "end_frame": 908,
+     "text": "TATANGAYIN",
+     "highlight": "TATANGAYIN"
+    },
+    {
+     "start_frame": 909,
+     "end_frame": 933,
+     "text": "ANG AMOY.",
+     "highlight": "AMOY."
+    },
+    {
+     "start_frame": 935,
+     "end_frame": 939,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 940,
+     "end_frame": 957,
+     "text": "LALAGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 958,
+     "end_frame": 973,
+     "text": "NG HIWA",
+     "highlight": "HIWA"
+    },
+    {
+     "start_frame": 974,
+     "end_frame": 990,
+     "text": "ANG GILID",
+     "highlight": "GILID"
+    },
+    {
+     "start_frame": 991,
+     "end_frame": 1015,
+     "text": "NG ILONG.",
+     "highlight": "ILONG."
+    },
+    {
+     "start_frame": 1017,
+     "end_frame": 1023,
+     "text": "DOON",
+     "highlight": null
+    },
+    {
+     "start_frame": 1024,
+     "end_frame": 1036,
+     "text": "LALABAS",
+     "highlight": "LALABAS"
+    },
+    {
+     "start_frame": 1037,
+     "end_frame": 1055,
+     "text": "ANG HININGA,",
+     "highlight": "HININGA,"
+    },
+    {
+     "start_frame": 1056,
+     "end_frame": 1078,
+     "text": "HABANG TULOY",
+     "highlight": "TULOY"
+    },
+    {
+     "start_frame": 1079,
+     "end_frame": 1101,
+     "text": "ANG SINGHOT.",
+     "highlight": "SINGHOT."
+    },
+    {
+     "start_frame": 1112,
+     "end_frame": 1129,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 1130,
+     "end_frame": 1143,
+     "text": "TANGHALING",
+     "highlight": "TANGHALING"
+    },
+    {
+     "start_frame": 1144,
+     "end_frame": 1155,
+     "text": "TAPAT,",
+     "highlight": "TAPAT,"
+    },
+    {
+     "start_frame": 1156,
+     "end_frame": 1180,
+     "text": "AT BALOT SIYA",
+     "highlight": "BALOT"
+    },
+    {
+     "start_frame": 1181,
+     "end_frame": 1211,
+     "text": "NG BALAHIBO.",
+     "highlight": "BALAHIBO."
+    },
+    {
+     "start_frame": 1214,
+     "end_frame": 1223,
+     "text": "HALOS",
+     "highlight": null
+    },
+    {
+     "start_frame": 1224,
+     "end_frame": 1242,
+     "text": "TALAMPAKAN",
+     "highlight": "TALAMPAKAN"
+    },
+    {
+     "start_frame": 1243,
+     "end_frame": 1252,
+     "text": "LANG NIYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1253,
+     "end_frame": 1255,
+     "text": "ANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1256,
+     "end_frame": 1286,
+     "text": "PINAGPAPAWISAN!",
+     "highlight": "PINAGPAPAWISAN!"
+    },
+    {
+     "start_frame": 1295,
+     "end_frame": 1299,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1300,
+     "end_frame": 1320,
+     "text": "ILALABAS NIYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1321,
+     "end_frame": 1338,
+     "text": "ANG DILA,",
+     "highlight": "DILA,"
+    },
+    {
+     "start_frame": 1339,
+     "end_frame": 1354,
+     "text": "SAKA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1355,
+     "end_frame": 1370,
+     "text": "HIHINGAL.",
+     "highlight": "HIHINGAL."
+    },
+    {
+     "start_frame": 1371,
+     "end_frame": 1392,
+     "text": "'YON ANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1393,
+     "end_frame": 1410,
+     "text": "ELECTRIC FAN",
+     "highlight": "ELECTRIC"
+    },
+    {
+     "start_frame": 1411,
+     "end_frame": 1430,
+     "text": "NIYA.",
+     "highlight": null
+    },
+    {
+     "start_frame": 1433,
+     "end_frame": 1450,
+     "text": "KASO,",
+     "highlight": null
+    },
+    {
+     "start_frame": 1451,
+     "end_frame": 1464,
+     "text": "TIRANG KANIN",
+     "highlight": "TIRANG"
+    },
+    {
+     "start_frame": 1465,
+     "end_frame": 1492,
+     "text": "ANG HAPUNAN.",
+     "highlight": "HAPUNAN."
+    },
+    {
+     "start_frame": 1494,
+     "end_frame": 1528,
+     "text": "ANG LOBO,",
+     "highlight": "LOBO,"
+    },
+    {
+     "start_frame": 1529,
+     "end_frame": 1534,
+     "text": "HIRAP",
+     "highlight": null
+    },
+    {
+     "start_frame": 1535,
+     "end_frame": 1564,
+     "text": "TUMUNAW NIYAN.",
+     "highlight": "TUMUNAW"
+    },
+    {
+     "start_frame": 1567,
+     "end_frame": 1573,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1574,
+     "end_frame": 1591,
+     "text": "BIBIGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 1592,
+     "end_frame": 1603,
+     "text": "SIYA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1604,
+     "end_frame": 1616,
+     "text": "TIYANG",
+     "highlight": "TIYANG"
+    },
+    {
+     "start_frame": 1617,
+     "end_frame": 1628,
+     "text": "SANAY",
+     "highlight": "SANAY"
+    },
+    {
+     "start_frame": 1629,
+     "end_frame": 1657,
+     "text": "SA KANIN.",
+     "highlight": "KANIN."
+    },
+    {
+     "start_frame": 1660,
+     "end_frame": 1673,
+     "text": "HULI.",
+     "highlight": "HULI."
+    },
+    {
+     "start_frame": 1681,
+     "end_frame": 1689,
+     "text": "NGINATNGAT",
+     "highlight": "NGINATNGAT"
+    },
+    {
+     "start_frame": 1690,
+     "end_frame": 1705,
+     "text": "NIYA ANG",
+     "highlight": null
+    },
+    {
+     "start_frame": 1706,
+     "end_frame": 1731,
+     "text": "TSINELAS MO.",
+     "highlight": "TSINELAS"
+    },
+    {
+     "start_frame": 1734,
+     "end_frame": 1754,
+     "text": "GALIT KA!",
+     "highlight": "GALIT"
+    },
+    {
+     "start_frame": 1762,
+     "end_frame": 1766,
+     "text": "KAYA",
+     "highlight": null
+    },
+    {
+     "start_frame": 1767,
+     "end_frame": 1786,
+     "text": "LALAGYAN MO",
+     "highlight": null
+    },
+    {
+     "start_frame": 1787,
+     "end_frame": 1803,
+     "text": "NG MALIIT",
+     "highlight": "MALIIT"
+    },
+    {
+     "start_frame": 1804,
+     "end_frame": 1816,
+     "text": "NA MUSCLE",
+     "highlight": "MUSCLE"
+    },
+    {
+     "start_frame": 1817,
+     "end_frame": 1834,
+     "text": "ANG IBABAW",
+     "highlight": null
+    },
+    {
+     "start_frame": 1835,
+     "end_frame": 1861,
+     "text": "NG MATA NIYA,",
+     "highlight": "MATA"
+    },
+    {
+     "start_frame": 1862,
+     "end_frame": 1872,
+     "text": "PANG-ANGAT",
+     "highlight": null
+    },
+    {
+     "start_frame": 1873,
+     "end_frame": 1902,
+     "text": "NG KILAY.",
+     "highlight": "KILAY."
+    },
+    {
+     "start_frame": 1904,
+     "end_frame": 1922,
+     "text": "AYAN,",
+     "highlight": null
+    },
+    {
+     "start_frame": 1923,
+     "end_frame": 1957,
+     "text": "NAGPAPAAWA NA.",
+     "highlight": "NAGPAPAAWA"
+    },
+    {
+     "start_frame": 1964,
+     "end_frame": 1968,
+     "text": "HINDI",
+     "highlight": "HINDI"
+    },
+    {
+     "start_frame": 1969,
+     "end_frame": 1994,
+     "text": "KA NA GALIT.",
+     "highlight": "GALIT."
+    },
+    {
+     "start_frame": 1996,
+     "end_frame": 2010,
+     "text": "NAKAGAWA",
+     "highlight": null
+    },
+    {
+     "start_frame": 2011,
+     "end_frame": 2020,
+     "text": "KA NA NG",
+     "highlight": null
+    },
+    {
+     "start_frame": 2021,
+     "end_frame": 2040,
+     "text": "ASO!",
+     "highlight": "ASO!"
+    },
+    {
+     "start_frame": 2056,
+     "end_frame": 2071,
+     "text": "HINDI.",
+     "highlight": "HINDI."
+    },
+    {
+     "start_frame": 2103,
+     "end_frame": 2114,
+     "text": "DIOS",
+     "highlight": "DIOS"
+    },
+    {
+     "start_frame": 2115,
+     "end_frame": 2123,
+     "text": "ANG MAY",
+     "highlight": null
+    },
+    {
+     "start_frame": 2124,
+     "end_frame": 2153,
+     "text": "GAWA NITO.",
+     "highlight": null
+    }
+   ]
+  },
+  "counters": [
+   {
+    "start_frame": 603,
+    "end_frame": 663,
+    "text": "300 MILYON",
+    "x_pct": 26.9,
+    "y_pct": 20.8
+   },
+   {
+    "start_frame": 693,
+    "end_frame": 717,
+    "text": "6 MILYON",
+    "x_pct": 26.9,
+    "y_pct": 20.8
+   }
+  ],
+  "materials": [
+   {
+    "name": "muscle, day sun (close)",
+    "frame": 1820,
+    "lit_hex": "#c46158",
+    "mid_hex": "#a03936",
+    "shadow_hex": "#601b1d",
+    "highlight_hex": "#e88a79",
+    "highlight_hex_or_null": "#e88a79"
+   },
+   {
+    "name": "muscle, day sun (whole animal)",
+    "frame": 1150,
+    "lit_hex": "#7f373d",
+    "mid_hex": "#512128",
+    "shadow_hex": "#311319",
+    "highlight_hex": "#b66766",
+    "highlight_hex_or_null": "#b66766"
+   },
+   {
+    "name": "muscle, open shade",
+    "frame": 1935,
+    "lit_hex": "#67333c",
+    "mid_hex": "#3d1b22",
+    "shadow_hex": "#220c13",
+    "highlight_hex": "#a25f63",
+    "highlight_hex_or_null": "#a25f63"
+   },
+   {
+    "name": "muscle, night",
+    "frame": 436,
+    "lit_hex": "#2a0f13",
+    "mid_hex": "#1e080d",
+    "shadow_hex": "#14040b",
+    "highlight_hex": "#3d2325",
+    "highlight_hex_or_null": "#3d2325"
+   },
+   {
+    "name": "muscle, night near warm window",
+    "frame": 240,
+    "lit_hex": "#602125",
+    "mid_hex": "#301016",
+    "shadow_hex": "#1e0911",
+    "highlight_hex": "#663c38",
+    "highlight_hex_or_null": "#663c38"
+   },
+   {
+    "name": "muscle, gate shot (cooler pink)",
+    "frame": 75,
+    "lit_hex": "#af5855",
+    "mid_hex": "#833130",
+    "shadow_hex": "#4c1c1d",
+    "highlight_hex": "#cd7c7a",
+    "highlight_hex_or_null": "#cd7c7a"
+   },
+   {
+    "name": "cheek bone, day",
+    "frame": 1820,
+    "lit_hex": "#dcccbc",
+    "mid_hex": "#cfbdad",
+    "shadow_hex": "#93796e",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "cheek bone, night",
+    "frame": 240,
+    "lit_hex": "#baa69d",
+    "mid_hex": "#af9487",
+    "shadow_hex": "#92796d",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "leg bone, day",
+    "frame": 1455,
+    "lit_hex": "#a9968e",
+    "mid_hex": "#90796f",
+    "shadow_hex": "#715853",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "nose, day",
+    "frame": 1000,
+    "lit_hex": "#372f36",
+    "mid_hex": "#1c171d",
+    "shadow_hex": "#0c0a12",
+    "highlight_hex": "#696163",
+    "highlight_hex_or_null": "#696163"
+   },
+   {
+    "name": "nose, night",
+    "frame": 588,
+    "lit_hex": "#08070d",
+    "mid_hex": "#05040b",
+    "shadow_hex": "#010207",
+    "highlight_hex": "#939bb0",
+    "highlight_hex_or_null": "#939bb0"
+   },
+   {
+    "name": "fur tan, final dog",
+    "frame": 2140,
+    "lit_hex": "#b87a4a",
+    "mid_hex": "#764729",
+    "shadow_hex": "#5c3621",
+    "highlight_hex": "#d5ab8d",
+    "highlight_hex_or_null": "#d5ab8d"
+   },
+   {
+    "name": "fur tan, close-up",
+    "frame": 2080,
+    "lit_hex": "#ab6c3f",
+    "mid_hex": "#844a29",
+    "shadow_hex": "#37221b",
+    "highlight_hex": "#c58856",
+    "highlight_hex_or_null": "#c58856"
+   },
+   {
+    "name": "fur white chest",
+    "frame": 2140,
+    "lit_hex": "#e2d3c6",
+    "mid_hex": "#e0d0c2",
+    "shadow_hex": "#d2b8a5",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "fur patch (balahibo)",
+    "frame": 1200,
+    "lit_hex": "#bd885f",
+    "mid_hex": "#a66d43",
+    "shadow_hex": "#6b4026",
+    "highlight_hex": "#dba591",
+    "highlight_hex_or_null": "#dba591"
+   },
+   {
+    "name": "wolf fur",
+    "frame": 1552,
+    "lit_hex": "#938a81",
+    "mid_hex": "#786e67",
+    "shadow_hex": "#544e4c",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "gate green, sun",
+    "frame": 75,
+    "lit_hex": "#267051",
+    "mid_hex": "#256f51",
+    "shadow_hex": "#246b4d",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "gate green, open shade (last shot)",
+    "frame": 2140,
+    "lit_hex": "#10372c",
+    "mid_hex": "#10372c",
+    "shadow_hex": "#10352c",
+    "highlight_hex": "#264d41",
+    "highlight_hex_or_null": "#264d41"
+   },
+   {
+    "name": "gate green, night time-lapse",
+    "frame": 116,
+    "lit_hex": "#011415",
+    "mid_hex": "#011415",
+    "shadow_hex": "#030e0c",
+    "highlight_hex": "#0c1f20",
+    "highlight_hex_or_null": "#0c1f20"
+   },
+   {
+    "name": "wall grey plaster",
+    "frame": 2035,
+    "lit_hex": "#625d58",
+    "mid_hex": "#5d5854",
+    "shadow_hex": "#55504d",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "wall teal band",
+    "frame": 1200,
+    "lit_hex": "#203745",
+    "mid_hex": "#203745",
+    "shadow_hex": "#1f3643",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "wall cream",
+    "frame": 2080,
+    "lit_hex": "#d3bfa9",
+    "mid_hex": "#ccb9a3",
+    "shadow_hex": "#baa894",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "wall pink",
+    "frame": 860,
+    "lit_hex": "#5c4141",
+    "mid_hex": "#513c3a",
+    "shadow_hex": "#302a2a",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "block wall, day",
+    "frame": 740,
+    "lit_hex": "#69564f",
+    "mid_hex": "#5f4d48",
+    "shadow_hex": "#554540",
+    "highlight_hex": "#b57d5f",
+    "highlight_hex_or_null": "#b57d5f"
+   },
+   {
+    "name": "block wall, night",
+    "frame": 200,
+    "lit_hex": "#5e616c",
+    "mid_hex": "#565863",
+    "shadow_hex": "#4e5059",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "cardboard on wall, night",
+    "frame": 200,
+    "lit_hex": "#766050",
+    "mid_hex": "#715b4c",
+    "shadow_hex": "#6b5547",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "ground concrete, day",
+    "frame": 2140,
+    "lit_hex": "#aba29b",
+    "mid_hex": "#a19a93",
+    "shadow_hex": "#89837e",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "ground concrete, gate shot",
+    "frame": 75,
+    "lit_hex": "#c7c0b9",
+    "mid_hex": "#bfb8b1",
+    "shadow_hex": "#b3aca4",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "ground concrete, night",
+    "frame": 470,
+    "lit_hex": "#61616a",
+    "mid_hex": "#5c5c66",
+    "shadow_hex": "#504f59",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "forest floor",
+    "frame": 1520,
+    "lit_hex": "#6f5142",
+    "mid_hex": "#614639",
+    "shadow_hex": "#453229",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "soil / dirt yard",
+    "frame": 860,
+    "lit_hex": "#695346",
+    "mid_hex": "#675145",
+    "shadow_hex": "#52473b",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "sky top, day",
+    "frame": 1745,
+    "lit_hex": "#5984b0",
+    "mid_hex": "#5881ad",
+    "shadow_hex": "#4872a1",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "sky middle, day (lower than sky top)",
+    "frame": 1700,
+    "lit_hex": "#3665a8",
+    "mid_hex": "#315fa1",
+    "shadow_hex": "#2a5590",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "night sky",
+    "frame": 470,
+    "lit_hex": "#1a2437",
+    "mid_hex": "#121e32",
+    "shadow_hex": "#0d182b",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "night sky behind head",
+    "frame": 436,
+    "lit_hex": "#0b1322",
+    "mid_hex": "#060c15",
+    "shadow_hex": "#010507",
+    "highlight_hex": "#111a2c",
+    "highlight_hex_or_null": "#111a2c"
+   },
+   {
+    "name": "thief clothes",
+    "frame": 470,
+    "lit_hex": "#14151d",
+    "mid_hex": "#0b0b12",
+    "shadow_hex": "#020209",
+    "highlight_hex": "#17181e",
+    "highlight_hex_or_null": "#17181e"
+   },
+   {
+    "name": "boy skin, sun",
+    "frame": 700,
+    "lit_hex": "#cc8a60",
+    "mid_hex": "#b76b3e",
+    "shadow_hex": "#4e2d23",
+    "highlight_hex": "#e0af86",
+    "highlight_hex_or_null": "#e0af86"
+   },
+   {
+    "name": "boy shirt",
+    "frame": 1745,
+    "lit_hex": "#ca4438",
+    "mid_hex": "#9d2621",
+    "shadow_hex": "#31080e",
+    "highlight_hex": "#e06254",
+    "highlight_hex_or_null": "#e06254"
+   },
+   {
+    "name": "boy shirt close",
+    "frame": 700,
+    "lit_hex": "#bd3c2a",
+    "mid_hex": "#b32f1e",
+    "shadow_hex": "#941d15",
+    "highlight_hex": "#c13b28",
+    "highlight_hex_or_null": "#c13b28"
+   },
+   {
+    "name": "boy jeans",
+    "frame": 1745,
+    "lit_hex": "#373f55",
+    "mid_hex": "#232b3c",
+    "shadow_hex": "#091020",
+    "highlight_hex": "#4d5268",
+    "highlight_hex_or_null": "#4d5268"
+   },
+   {
+    "name": "boy hair",
+    "frame": 700,
+    "lit_hex": "#352725",
+    "mid_hex": "#281c1a",
+    "shadow_hex": "#171113",
+    "highlight_hex": "#665a4e",
+    "highlight_hex_or_null": "#665a4e"
+   },
+   {
+    "name": "blue barrel, night",
+    "frame": 470,
+    "lit_hex": "#053270",
+    "mid_hex": "#022658",
+    "shadow_hex": "#01102b",
+    "highlight_hex": "#5870a5",
+    "highlight_hex_or_null": "#5870a5"
+   },
+   {
+    "name": "steel bowl",
+    "frame": 75,
+    "lit_hex": "#c8c6c7",
+    "mid_hex": "#959393",
+    "shadow_hex": "#726f70",
+    "highlight_hex": "#fefdf9",
+    "highlight_hex_or_null": "#fefdf9"
+   },
+   {
+    "name": "roast chicken",
+    "frame": 740,
+    "lit_hex": "#d87f52",
+    "mid_hex": "#b45528",
+    "shadow_hex": "#5c2510",
+    "highlight_hex": "#f1be9d",
+    "highlight_hex_or_null": "#f1be9d"
+   },
+   {
+    "name": "tongue",
+    "frame": 1360,
+    "lit_hex": "#dd9b9b",
+    "mid_hex": "#d38c8d",
+    "shadow_hex": "#c07378",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "slipper sole",
+    "frame": 1700,
+    "lit_hex": "#dfd8d2",
+    "mid_hex": "#d3cbc6",
+    "shadow_hex": "#b9b6b6",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "slipper strap",
+    "frame": 1700,
+    "lit_hex": "#75a0c6",
+    "mid_hex": "#376c9b",
+    "shadow_hex": "#1a4979",
+    "highlight_hex": "#bfc5d1",
+    "highlight_hex_or_null": "#bfc5d1"
+   },
+   {
+    "name": "fan blades",
+    "frame": 1385,
+    "lit_hex": "#5184b1",
+    "mid_hex": "#48688a",
+    "shadow_hex": "#1d4f7d",
+    "highlight_hex": "#88b5e0",
+    "highlight_hex_or_null": "#88b5e0"
+   },
+   {
+    "name": "intestine",
+    "frame": 1640,
+    "lit_hex": "#793c3a",
+    "mid_hex": "#4c2425",
+    "shadow_hex": "#170409",
+    "highlight_hex": "#ad5c53",
+    "highlight_hex_or_null": "#ad5c53"
+   },
+   {
+    "name": "stomach lining",
+    "frame": 1640,
+    "lit_hex": "#92503f",
+    "mid_hex": "#814338",
+    "shadow_hex": "#2b1115",
+    "highlight_hex": "#b16b4f",
+    "highlight_hex_or_null": "#b16b4f"
+   },
+   {
+    "name": "cavity dark",
+    "frame": 1640,
+    "lit_hex": "#220d11",
+    "mid_hex": "#13030a",
+    "shadow_hex": "#100107",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "eye retina",
+    "frame": 240,
+    "lit_hex": "#84180f",
+    "mid_hex": "#5d1009",
+    "shadow_hex": "#20050a",
+    "highlight_hex": "#7c453c",
+    "highlight_hex_or_null": "#7c453c"
+   },
+   {
+    "name": "eye shell (sclera rim)",
+    "frame": 240,
+    "lit_hex": "#9f9093",
+    "mid_hex": "#9b8a8d",
+    "shadow_hex": "#4a393f",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "eye lens",
+    "frame": 240,
+    "lit_hex": "#898e99",
+    "mid_hex": "#838791",
+    "shadow_hex": "#707481",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "tapetum mirror teal (shadow_hex is the retina beside it)",
+    "frame": 298,
+    "lit_hex": "#569785",
+    "mid_hex": "#569785",
+    "shadow_hex": "#391617",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "warm lit window",
+    "frame": 240,
+    "lit_hex": "#e4ceb7",
+    "mid_hex": "#d8c1aa",
+    "shadow_hex": "#b8a48c",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "steel window blind day",
+    "frame": 2035,
+    "lit_hex": "#525962",
+    "mid_hex": "#2f3740",
+    "shadow_hex": "#2d353f",
+    "highlight_hex": "#827d86",
+    "highlight_hex_or_null": "#827d86"
+   },
+   {
+    "name": "rice",
+    "frame": 1455,
+    "lit_hex": "#c2bcb9",
+    "mid_hex": "#b3aeab",
+    "shadow_hex": "#97908e",
+    "highlight_hex": null,
+    "highlight_hex_or_null": null
+   },
+   {
+    "name": "leaves, forest",
+    "frame": 1520,
+    "lit_hex": "#414d3e",
+    "mid_hex": "#303d2f",
+    "shadow_hex": "#222c22",
+    "highlight_hex": "#606e56",
+    "highlight_hex_or_null": "#606e56"
+   }
+  ],
+  "light": [
+   {
+    "frame": 20,
+    "what": "day, gate, shot 1",
+    "key_azimuth_deg_screen": 50,
+    "key_elevation_deg_est": 35,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.81,
+    "colour_temp_note": "Warm white sun, cool blue sky fill.",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 58,
+    "what": "day, gate and bowl",
+    "key_azimuth_deg_screen": -45,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 2.05,
+    "shadow_to_lit_luma": 0.84,
+    "colour_temp_note": "neutral-warm sun, bowl shadow falls to the right",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 103,
+    "what": "time-lapse sunrise frame on gate",
+    "key_azimuth_deg_screen": -60,
+    "key_elevation_deg_est": 15,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": 0.23,
+    "colour_temp_note": "sun low from the left, dog shadow lands on the gate",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 116,
+    "what": "time-lapse night",
+    "key_azimuth_deg_screen": null,
+    "key_elevation_deg_est": null,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "blue-black, frame luma 0.13 against 0.38 by day",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 200,
+    "what": "night, block wall",
+    "key_azimuth_deg_screen": 30,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 7.75,
+    "shadow_to_lit_luma": 0.45,
+    "colour_temp_note": "cool grey-blue; shadow measured under the cardboard",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 240,
+    "what": "night, warm window behind the head",
+    "key_azimuth_deg_screen": 160,
+    "key_elevation_deg_est": 30,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "warm window #d8c1aa behind, near-black navy elsewhere",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 345,
+    "what": "green eye-shine flash",
+    "key_azimuth_deg_screen": null,
+    "key_elevation_deg_est": null,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "flat green overlay, peak frame luma 0.47",
+    "vignette_corner_to_centre": 0.78
+   },
+   {
+    "frame": 436,
+    "what": "night, dog with glowing eyes",
+    "key_azimuth_deg_screen": 60,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "cool rim on top of the head, eyes are the brightest point",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 470,
+    "what": "night, barrel",
+    "key_azimuth_deg_screen": 40,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "cool moonlight on navy sky #121e32",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 700,
+    "what": "day, boy face",
+    "key_azimuth_deg_screen": 45,
+    "key_elevation_deg_est": 30,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "warm sun; lit skin #cc8a60, shadow #4e2d23",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 815,
+    "what": "day, dog behind gate",
+    "key_azimuth_deg_screen": 60,
+    "key_elevation_deg_est": 45,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 3.05,
+    "shadow_to_lit_luma": 0.24,
+    "colour_temp_note": "warm sun from the right, in front; dog shadow falls on the gate at the left",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 1140,
+    "what": "noon yard",
+    "key_azimuth_deg_screen": 35,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 4.2,
+    "shadow_to_lit_luma": 0.85,
+    "colour_temp_note": "hard white ground, slightly warm; steam above",
+    "vignette_corner_to_centre": 0.76
+   },
+   {
+    "frame": 1213,
+    "what": "noon yard, leg",
+    "key_azimuth_deg_screen": 35,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 2.7,
+    "shadow_to_lit_luma": 0.85,
+    "colour_temp_note": "same setup as f1140",
+    "vignette_corner_to_centre": 0.82
+   },
+   {
+    "frame": 1385,
+    "what": "noon yard, fan",
+    "key_azimuth_deg_screen": 40,
+    "key_elevation_deg_est": 55,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 7.2,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "white sun, ground close to clipping",
+    "vignette_corner_to_centre": 0.82
+   },
+   {
+    "frame": 1520,
+    "what": "forest, wolf",
+    "key_azimuth_deg_screen": 0,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "soft green-brown shade, no hard shadow",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 1935,
+    "what": "open shade, front view",
+    "key_azimuth_deg_screen": 0,
+    "key_elevation_deg_est": 60,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "cooler, muscle turns purple-red",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 2035,
+    "what": "late sun, finished dog",
+    "key_azimuth_deg_screen": 55,
+    "key_elevation_deg_est": 30,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": null,
+    "shadow_to_lit_luma": null,
+    "colour_temp_note": "warm sun from the right, long shadows to the left",
+    "vignette_corner_to_centre": null
+   },
+   {
+    "frame": 2140,
+    "what": "late sun, last shot",
+    "key_azimuth_deg_screen": 55,
+    "key_elevation_deg_est": 30,
+    "shadow_length_over_height": null,
+    "shadow_edge_blur_px": 3.0,
+    "shadow_to_lit_luma": 0.8,
+    "colour_temp_note": "warm sun on fur, gate in shade is 0.49 of its sunny luma",
+    "vignette_corner_to_centre": 0.77
+   }
+  ],
+  "dof": [
+   {
+    "frame": 860,
+    "subject_edge_px": 2.3,
+    "background_edge_px": 10.9
+   },
+   {
+    "frame": 1000,
+    "subject_edge_px": 5.3,
+    "background_edge_px": 24.0
+   },
+   {
+    "frame": 1270,
+    "subject_edge_px": 2.1,
+    "background_edge_px": 16.5
+   },
+   {
+    "frame": 1780,
+    "subject_edge_px": 2.15,
+    "background_edge_px": 6.85
+   },
+   {
+    "frame": 1820,
+    "subject_edge_px": 2.45,
+    "background_edge_px": 11.95
+   },
+   {
+    "frame": 1552,
+    "subject_edge_px": 1.8,
+    "background_edge_px": 3.8
+   },
+   {
+    "frame": 1150,
+    "subject_edge_px": 2.85,
+    "background_edge_px": 2.1
+   },
+   {
+    "frame": 2035,
+    "subject_edge_px": 4.2,
+    "background_edge_px": 2.55
+   }
+  ]
+ }
+}
