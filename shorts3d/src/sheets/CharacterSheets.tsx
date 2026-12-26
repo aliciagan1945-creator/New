@@ -8,7 +8,7 @@ import { FACES, Face } from "../characters/face";
 import { noodle } from "../characters/noodle";
 import { HEAD_Y, plume } from "../characters/plume";
 import { PRESTON_HEAD_Y, preston } from "../characters/preston";
-import { rocco } from "../characters/rocco";
+import { GRIN, ROCCO_HEAD_Y, rocco } from "../characters/rocco";
 import { PEACH, SKY, VIOLET, room } from "../characters/room";
 import { HairColor, Look, MORTIMER, STERLING, suited } from "../characters/sterling";
 import { waffles } from "../characters/waffles";
@@ -141,7 +141,7 @@ export const HairChoices = () => (
 
 export const RoccoSheet = () => (
   <AbsoluteFill>
-    <Scene width={1920} height={1160} fov={12.6} from={[0, 2.2, 19.5]} to={[0, 1.6, 0]} build={() => [room({ colors: SKY }), ...VIEWS.map(([, r], i) => put(rocco(), (i - 1) * 2.25, 0, 0, r))]} />
+    <Scene width={1920} height={1160} fov={15.8} from={[0, 2.7, 19.5]} to={[0, 2.16, 0]} build={() => [room({ colors: SKY }), ...VIEWS.map(([, r], i) => put(rocco(), (i - 1) * 2.75, 0, 0, r))]} />
     <Label x={960} y={62} size={62}>ROCCO SPRATT</Label>
     {VIEWS.map(([n], i) => <Label key={n} x={960 + (i - 1) * 620} y={1110}>{n}</Label>)}
   </AbsoluteFill>
@@ -149,7 +149,7 @@ export const RoccoSheet = () => (
 
 export const RoccoStill = () => (
   <AbsoluteFill>
-    <Scene width={1080} height={1920} fov={17} from={[0.9, 2.3, 16.5]} to={[0.02, 1.85, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), 0, 0.05, 0.3, 0.06)]} />
+    <Scene width={1080} height={1920} fov={19} from={[0.9, 2.8, 16.5]} to={[0.02, 2.3, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), 0, 0.05, 0.3, 0.06)]} />
   </AbsoluteFill>
 );
 
@@ -163,6 +163,8 @@ export const NoodleSheet = () => (
 
 export const DuoStill3 = () => (
   <AbsoluteFill>
-    <Scene width={1080} height={1920} fov={20} from={[0.5, 2.3, 16.5]} to={[0.13, 1.7, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), -0.6, 0.05, 0.1, 0.12), put(noodle(), 0.7, 0.05, 0.85, -0.12, 0.8)]} />
+    <Scene width={1080} height={1920} fov={21.5} from={[0.5, 2.6, 16.5]} to={[0.2, 2.1, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), -0.6, 0.05, 0.1, 0.12), put(noodle(), 0.85, 0.05, 0.9, -0.12, 0.76)]} />
   </AbsoluteFill>
 );
+
+export const RoccoFaces = () => <TenFaces headY={ROCCO_HEAD_Y - 0.05} fov={10.6} build={(f) => [room({ colors: SKY }), rocco(f === FACES[0] ? { ...GRIN, wilt: 0 } : f)]} />;

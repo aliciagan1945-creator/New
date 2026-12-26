@@ -3,10 +3,10 @@ import { inkMesh, part } from "../toon/ink";
 import { P2, P3, Surf, at, ball, prof, sweep } from "../toon/shapes";
 import { FACES, Face, faceParts } from "./face";
 
-// Rocco Spratt, the troublemaker kid next door. Original design.
+// Rocco Spratt, a grown man who never grew up. Original design.
 export const ROCCO = {
   skin: "#ffc49c", nose: "#ff9a7d", hair: "#ffd92e", stubble: "#e0a012", brow: "#c98a08", hoodie: "#383a46", bolt: "#ffe03a",
-  shorts: "#2c2e39", shoe: "#ffffff", sole: "#383a46", sock: "#ffffff", iris: "#f0a500", plaster: "#ffe6c4", gadget: "#aeb9d6", button: "#ff2f3f",
+  jeans: "#2c2e39", shoe: "#ffffff", sole: "#383a46", iris: "#f0a500", plaster: "#ffe6c4", gadget: "#aeb9d6", button: "#ff2f3f",
 };
 
 export const GRIN: Face = {
@@ -46,6 +46,9 @@ export const roccoHead = (f: Face) => {
   const skin = new THREE.Color(ROCCO.skin).lerp(new THREE.Color("#dcd3c4"), f.pale * 0.8);
   const o = { hatch: 0.75, shade: 0.55 };
   g.add(part(head.geometry(), skin, o));
+  // A few days without shaving.
+  const beard = skin.clone().lerp(new THREE.Color("#8d6a5a"), 0.42);
+  g.add(part(head.patch(-0.565, 0.565, (x) => -0.545 + 1.35 * x * x, (x) => -0.165 + 0.62 * x * x, 0.0025, 80, 24), beard, { ...o, line: 0, cast: false, side: THREE.DoubleSide }));
   for (const s of [-1, 1]) {
     g.add(at(part(ball(0.13, 0.17, 0.07), skin, { ...o, push: 0.03 }), s * 0.63, 0.04, -0.03, 0, s * 0.45, s * -0.2));
     g.add(at(inkMesh(sweep([[-0.045 * s, 0.07, 0], [0.04 * s, 0.06, 0], [0.045 * s, -0.04, 0]], () => 0.009, { rad: 8 })), s * 0.645, 0.04, 0.045, 0, s * 0.45, s * -0.2));
@@ -79,66 +82,74 @@ export const roccoHead = (f: Face) => {
   return g;
 };
 
-const torso = new Surf(0.5, prof([[-0.5, 0.42], [-0.1, 0.45], [0.5, 0.34]]), prof([[-0.5, 0.34], [-0.1, 0.36], [0.5, 0.27]]), () => 0, 2.2, 4);
+const torso = new Surf(0.74, prof([[-0.74, 0.46], [-0.3, 0.55], [0.3, 0.5], [0.74, 0.36]]), prof([[-0.74, 0.38], [-0.3, 0.47], [0.3, 0.37], [0.74, 0.28]]), prof([[-0.74, 0.02], [-0.3, 0.06], [0.4, 0]]), 2.2, 4);
 
-export const ROCCO_HEAD_Y = 2.06;
+export const ROCCO_HEAD_Y = 3.17;
 
 export const rocco = (f: Face = GRIN) => {
   const g = new THREE.Group();
   const skin = new THREE.Color(ROCCO.skin);
   const sk = { hatch: 0.75, shade: 0.55 };
   for (const s of [-1, 1]) {
-    // Skinny legs, falling socks, big sneakers.
-    g.add(part(sweep([[s * 0.2, 0.55, 0], [s * 0.21, 0.15, 0.01]], () => 0.08), skin, sk));
-    g.add(part(sweep([[s * 0.205, s > 0 ? 0.3 : 0.24, 0.005], [s * 0.21, 0.12, 0.01]], () => 0.105), ROCCO.sock));
-    const shoe = at(new THREE.Group(), s * 0.23, 0, 0.1, 0, s * 0.25);
+    // Long black jeans and big sneakers.
+    const shoe = at(new THREE.Group(), s * 0.29, 0, 0.1, 0, s * 0.25);
+    shoe.scale.setScalar(1.28);
     shoe.add(at(part(ball(0.135, 0.06, 0.27), ROCCO.shoe), 0, 0.055, 0));
     shoe.add(at(part(ball(0.12, 0.115, 0.235), ROCCO.sole, { push: 0.01 }), 0, 0.12, -0.02));
     shoe.add(at(part(ball(0.095, 0.06, 0.08), ROCCO.shoe, { line: 4 }), 0, 0.105, 0.17));
     for (const z of [0.0, 0.055]) shoe.add(part(sweep([[-0.06, 0.222 - z * 0.45, z], [0, 0.24 - z * 0.45, z + 0.01], [0.06, 0.222 - z * 0.45, z]], () => 0.014, { rad: 8 }), ROCCO.shoe, { line: 3 }));
     g.add(shoe);
-    g.add(part(sweep([[s * 0.17, 0.72, 0], [s * 0.21, 0.46, 0.01]], (t) => 0.2 + 0.015 * t, { rad: 24 }), ROCCO.shorts));
+    g.add(part(sweep([[s * 0.22, 1.48, 0], [s * 0.26, 0.85, 0.03], [s * 0.27, 0.28, -0.01]], (t) => 0.225 - 0.045 * t, { rad: 26 }), ROCCO.jeans));
+    g.add(part(sweep([[s * 0.27, 0.36, -0.01], [s * 0.27, 0.24, -0.01]], () => 0.2, { rad: 26 }), ROCCO.jeans));
   }
+  const up = at(new THREE.Group(), 0, 0.24, 0);
+  g.add(up);
   const body = new THREE.Group();
-  body.position.y = 1.08;
-  g.add(body);
+  body.position.y = 1.72;
+  up.add(body);
   body.add(part(torso.geometry(), ROCCO.hoodie));
-  body.add(part(torso.ring(-0.42, 0.055, 0.0), ROCCO.hoodie));
+  body.add(part(torso.ring(-0.62, 0.065, 0.0), ROCCO.hoodie));
   // Lightning bolt.
-  const bolt: P2[] = [[0.05, 0.36], [-0.13, 0.12], [-0.02, 0.13], [-0.08, -0.08], [0.14, 0.19], [0.03, 0.18], [0.12, 0.36]];
-  const shape = new THREE.Shape(bolt.map((p) => new THREE.Vector2(...p)));
-  const flat = new THREE.ShapeGeometry(shape);
+  const bolt = ([[0.05, 0.36], [-0.13, 0.12], [-0.02, 0.13], [-0.08, -0.08], [0.14, 0.19], [0.03, 0.18], [0.12, 0.36]] as P2[]).map(([x, y]): P2 => [x * 1.35, y * 1.35 - 0.0]);
+  const flat = new THREE.ShapeGeometry(new THREE.Shape(bolt.map((p) => new THREE.Vector2(...p))));
   const p = flat.attributes.position;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, ...(torso.front(p.getX(i), p.getY(i), 0.02).toArray() as P3));
   flat.computeVertexNormals();
   body.add(part(flat, ROCCO.bolt, { line: 0, cast: false, side: THREE.DoubleSide }));
-  bolt.forEach((a, i) => body.add(inkMesh(torso.line([a, bolt[(i + 1) % bolt.length]], 0.011, 0.024, false))));
-  // Hood and strings.
-  g.add(part(sweep([[-0.3, 1.52, 0.12], [-0.36, 1.58, -0.12], [-0.2, 1.52, -0.34], [0, 1.46, -0.4], [0.2, 1.52, -0.34], [0.36, 1.58, -0.12], [0.3, 1.52, 0.12]], (t) => 0.1 + 0.08 * Math.sin(Math.PI * t), { seg: 70, rad: 24 }), ROCCO.hoodie));
-  g.add(part(sweep([[-0.3, 1.52, 0.14], [-0.14, 1.46, 0.28], [0, 1.44, 0.31], [0.14, 1.46, 0.28], [0.3, 1.52, 0.14]], () => 0.075, { seg: 50 }), ROCCO.hoodie));
-  g.add(part(sweep([[0, 1.45, 0], [0, 1.65, 0.02]], () => 0.15), skin, sk));
+  bolt.forEach((a, i) => body.add(inkMesh(torso.line([a, bolt[(i + 1) % bolt.length]], 0.012, 0.024, false))));
+  // Hood.
+  const hood = at(new THREE.Group(), 0, 0.68, 0);
+  hood.scale.setScalar(1.14);
+  hood.add(part(sweep([[-0.3, 1.52, 0.12], [-0.36, 1.58, -0.12], [-0.2, 1.52, -0.34], [0, 1.46, -0.4], [0.2, 1.52, -0.34], [0.36, 1.58, -0.12], [0.3, 1.52, 0.12]], (t) => 0.1 + 0.08 * Math.sin(Math.PI * t), { seg: 70, rad: 24 }), ROCCO.hoodie));
+  hood.add(part(sweep([[-0.3, 1.52, 0.14], [-0.14, 1.46, 0.28], [0, 1.44, 0.31], [0.14, 1.46, 0.28], [0.3, 1.52, 0.14]], () => 0.075, { seg: 50 }), ROCCO.hoodie));
+  up.add(hood);
+  up.add(part(sweep([[0, 2.3, 0], [0, 2.6, 0.02]], () => 0.18), skin, sk));
 
-  // A remote control with one big red button. Nobody knows what it does.
+  // Arms, and a remote control with one big red button. Nobody knows what it does.
+  const arms = at(new THREE.Group(), 0, 0.47, 0.02);
+  arms.scale.setScalar(1.26);
+  up.add(arms);
   const r = at(new THREE.Group(), -0.03, 0.88, 0.66, -0.45, 0.1, 0.08);
   r.add(part(new THREE.BoxGeometry(0.36, 0.44, 0.1), ROCCO.gadget, { line: 5, receive: false }));
   r.add(at(part(new THREE.CylinderGeometry(0.115, 0.125, 0.07, 40).rotateX(Math.PI / 2), ROCCO.button, { line: 5, receive: false }), 0, 0.04, 0.075));
   for (const x of [-0.09, 0, 0.09]) r.add(at(inkMesh(ball(0.026, 0.026, 0.012), ["#35d95b", "#ffe03a", "#58c7f2"][Math.round((x + 0.09) / 0.09)]), x, -0.14, 0.055));
   r.add(part(sweep([[-0.13, 0.2, 0], [-0.17, 0.52, -0.02]], () => 0.014, { rad: 8 }), "#c9d2e6", { line: 4 }));
   r.add(at(part(ball(0.035), ROCCO.button, { line: 4 }), -0.172, 0.54, -0.02));
-  g.add(r);
-  const finger = (pts: P3[]) => g.add(part(sweep(pts, () => 0.036, { rad: 12, seg: 24 }), skin, { ...sk, line: 4 }));
-  const sleeve = (pts: P3[]) => g.add(part(sweep(pts, (t) => 0.135 - 0.015 * t, { seg: 50, rad: 20 }), ROCCO.hoodie));
-  sleeve([[-0.34, 1.4, 0], [-0.56, 1.22, 0.05], [-0.56, 0.98, 0.28]]);
-  g.add(part(sweep([[-0.55, 0.97, 0.3], [-0.42, 0.88, 0.5], [-0.28, 0.84, 0.6]], () => 0.07), skin, sk));
-  g.add(at(part(ball(0.1, 0.1, 0.085), skin, sk), -0.25, 0.82, 0.62));
+  arms.add(r);
+  const finger = (pts: P3[]) => arms.add(part(sweep(pts, () => 0.036, { rad: 12, seg: 24 }), skin, { ...sk, line: 4 }));
+  const sleeve = (pts: P3[]) => arms.add(part(sweep(pts, (t) => 0.135 - 0.015 * t, { seg: 50, rad: 20 }), ROCCO.hoodie));
+  sleeve([[-0.36, 1.4, 0], [-0.58, 1.18, 0.05], [-0.55, 0.95, 0.32]]);
+  arms.add(part(sweep([[-0.55, 0.95, 0.32], [-0.42, 0.87, 0.5], [-0.28, 0.84, 0.6]], () => 0.074), skin, sk));
+  arms.add(at(part(ball(0.1, 0.1, 0.085), skin, sk), -0.25, 0.82, 0.62));
   for (let i = 0; i < 3; i++) finger([[-0.27, 0.88 - i * 0.065, 0.7], [-0.17, 0.89 - i * 0.065, 0.735 + i * 0.03], [-0.12, 0.885 - i * 0.065, 0.735 + i * 0.03]]);
-  sleeve([[0.34, 1.4, 0], [0.6, 1.3, 0.06], [0.64, 1.14, 0.32]]);
-  g.add(part(sweep([[0.63, 1.13, 0.34], [0.52, 1.12, 0.6], [0.4, 1.13, 0.8]], () => 0.07), skin, sk));
-  g.add(at(part(ball(0.105, 0.09, 0.095), skin, sk), 0.33, 1.13, 0.87));
+  sleeve([[0.36, 1.4, 0], [0.62, 1.26, 0.06], [0.64, 1.13, 0.36]]);
+  arms.add(part(sweep([[0.63, 1.13, 0.36], [0.52, 1.12, 0.6], [0.4, 1.13, 0.8]], () => 0.074), skin, sk));
+  arms.add(at(part(ball(0.105, 0.09, 0.095), skin, sk), 0.33, 1.13, 0.87));
   finger([[0.27, 1.13, 0.93], [0.14, 1.11, 0.95], [0.03, 1.02, 0.86]]);
   for (let i = 0; i < 3; i++) finger([[0.3, 1.09 - i * 0.02, 0.95 - i * 0.05], [0.22, 1.05 - i * 0.02, 0.96 - i * 0.05], [0.25, 1.01 - i * 0.02, 0.92 - i * 0.05]]);
   const h = roccoHead(f);
-  h.position.set(0, ROCCO_HEAD_Y, 0.03);
-  g.add(h);
+  h.position.set(0, ROCCO_HEAD_Y - 0.24, 0.03);
+  h.scale.setScalar(0.84);
+  up.add(h);
   return g;
 };
