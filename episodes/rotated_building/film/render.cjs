@@ -1,0 +1,2 @@
+// node render.cjs outdir w h fps workers : renders every frame, resumable
+const {spawn}=require('child_process'),fs=require('fs');const [,,o,w,h,fps,n]=process.argv;const E=JSON.parse(fs.readFileSync('cues.json')).at(-1).e,N=Math.round(E*fps);fs.mkdirSync(o,{recursive:true});const T=[];for(let i=0;i<N;i++)if(!fs.existsSync(`${o}/${(i/fps).toFixed(3).padStart(7,'0')}.jpg`))T.push((i/fps).toFixed(5));console.log('frames',N,'todo',T.length);if(!T.length)process.exit(0);const c=spawn('node',['shots.cjs',o,w,h,T.join(','),n],{stdio:'inherit'});c.on('exit',x=>process.exit(x))

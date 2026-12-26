@@ -1,6 +1,6 @@
 # They Rotated a Building With 600 People Inside
 
-Status: script approved; cast choice pending; no voiceover yet.
+Status: script approved; full film made with estimated timing and sound effects; waiting for the voiceover to retime it.
 
 ## Narration (approved)
 This building is moving. And there are six hundred people working inside.
