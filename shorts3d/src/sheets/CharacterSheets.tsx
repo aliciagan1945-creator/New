@@ -5,6 +5,7 @@ import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import * as THREE from "three";
 import { button } from "../characters/button";
 import { FACES, Face } from "../characters/face";
+import { noodle } from "../characters/noodle";
 import { HEAD_Y, plume } from "../characters/plume";
 import { PRESTON_HEAD_Y, preston } from "../characters/preston";
 import { rocco } from "../characters/rocco";
@@ -149,5 +150,19 @@ export const RoccoSheet = () => (
 export const RoccoStill = () => (
   <AbsoluteFill>
     <Scene width={1080} height={1920} fov={17} from={[0.9, 2.3, 16.5]} to={[0.02, 1.85, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), 0, 0.05, 0.3, 0.06)]} />
+  </AbsoluteFill>
+);
+
+export const NoodleSheet = () => (
+  <AbsoluteFill>
+    <Scene width={1920} height={1080} fov={13.4} from={[0, 1.65, 12.4]} to={[0, 0.98, 0]} build={() => [room({ wallZ: -1.1, colors: SKY }), ...VIEWS.map(([, r], i) => put(noodle(), (i - 1) * 1.68, 0, 0, r))]} />
+    <Label x={960} y={62} size={62}>NOODLE</Label>
+    {VIEWS.map(([n], i) => <Label key={n} x={960 + (i - 1) * 610} y={1028}>{n}</Label>)}
+  </AbsoluteFill>
+);
+
+export const DuoStill3 = () => (
+  <AbsoluteFill>
+    <Scene width={1080} height={1920} fov={20} from={[0.5, 2.3, 16.5]} to={[0.13, 1.7, 0]} build={() => [room({ rug: true, colors: SKY }), put(rocco(), -0.6, 0.05, 0.1, 0.12), put(noodle(), 0.7, 0.05, 0.85, -0.12, 0.8)]} />
   </AbsoluteFill>
 );
