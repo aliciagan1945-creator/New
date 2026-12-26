@@ -8,7 +8,7 @@ const C = { sky:'#FFB21F', sun:'#FFD25C', far:'#F79A1B', near:'#E87A14',
 let uid = 0;
 
 // Pigeon in side view facing right. Origin = feet, y up is negative, about 316 tall.
-function pigeon({ x, y, s = 1, flip = false, hero = false, look = [0, 0], lid = 0.45, tilt = 0, duck = 0, tone = 0, wide = false }) {
+function pigeon({ x, y, s = 1, flip = false, hero = false, look = [0, 0], lid = 0.45, tilt = 0, duck = 0, tone = 0, wide = false, crown = false }) {
   const id = 'p' + uid++;
   const body = hero
     ? 'M62,-316 C100,-316 114,-288 110,-262 C107,-240 106,-226 114,-205 C142,-150 132,-84 72,-50 C40,-32 -20,-32 -56,-54 C-104,-84 -84,-150 -30,-198 C0,-225 8,-240 8,-268 C8,-300 30,-316 62,-316 Z'
@@ -44,7 +44,19 @@ function pigeon({ x, y, s = 1, flip = false, hero = false, look = [0, 0], lid = 
   ${lid ? `<g clip-path="url(#${id}e)"><rect x="${ex - 30}" y="${ey - 30}" width="60" height="${30 - er + 2 * er * lid}" fill="${C.lid}"/><path d="M${ex - 30},${ey - er + 2 * er * lid} h60" stroke="${INK}" stroke-width="6"/></g>` : ''}
   <circle cx="${ex}" cy="${ey}" r="${er}" fill="none" stroke="${INK}" stroke-width="7"/>
   <g stroke="${INK}" stroke-width="19" stroke-linecap="round"><path d="M0,-3 H30 M42,-3 H72"/></g>
-  <g stroke="#F0705E" stroke-width="9" stroke-linecap="round"><path d="M0,-3 H30 M42,-3 H72"/></g></g>`;
+  <g stroke="#F0705E" stroke-width="9" stroke-linecap="round"><path d="M0,-3 H30 M42,-3 H72"/></g>${crown ? crownArt() : ''}</g>`;
+}
+
+// Gold crown sitting on the head, tipped back a little. Origin = middle of the band.
+function crownArt() {
+  const ball = (x, y, k) => `<circle cx="${x}" cy="${y}" r="${k}" fill="#FFF1B8" stroke="${INK}" stroke-width="7"/>`;
+  return `<g transform="translate(55,-318) rotate(-9)" stroke-linejoin="round">
+  <path d="M-46,-10 C-56,-66 56,-66 46,-10 Z" fill="#B3202E" stroke="${INK}" stroke-width="8"/>
+  <path d="M-50,10 L-62,-52 L-31,-26 L0,-72 L31,-26 L62,-52 L50,10 C22,20 -22,20 -50,10 Z" fill="#FFCB2E" stroke="${INK}" stroke-width="10"/>
+  <path d="M38,-26 L56,-44 L46,7 C38,9 30,11 24,12 Z" fill="#F09A12"/>
+  <path d="M-52,-8 C-22,2 22,2 52,-8" fill="none" stroke="${INK}" stroke-width="6"/>
+  <path d="M0,-44 L11,-28 L0,-12 L-11,-28 Z" fill="#E02B3C" stroke="${INK}" stroke-width="6"/>
+  ${ball(-62, -56, 9)}${ball(0, -78, 11)}${ball(62, -56, 9)}</g>`;
 }
 
 // One peacock feather pointing up from the origin.
@@ -77,7 +89,7 @@ const css = `@font-face{font-family:Disp;src:url(file://${__dirname}/fonts/Bowlb
 function profile() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="${C.sky}"/>
   ${fan(512, 548, 478, 128, 8)}
-  ${pigeon({ x: 392, y: 1196, s: 2.75, hero: true, look: [4, 5], lid: .42 })}</svg>`;
+  ${pigeon({ x: 392, y: 1228, s: 2.75, hero: true, crown: true, look: [4, 5], lid: .42 })}</svg>`;
 }
 
 function skyline(col, base, items) {
