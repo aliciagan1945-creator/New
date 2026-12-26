@@ -4,6 +4,7 @@
 #include <cstring>
 #include <map>
 typedef cairo_surface_t* Tex;
+static void(*POST)(Tex,float)=nullptr;               // optional colour grade, run on every finished shot
 static float gT=0;                                   // seconds inside the current shot
 // ---------- timing ----------
 static float E(float t,float a,float b){return ss(a,b,t);}
@@ -61,7 +62,7 @@ static void boxRow(const unsigned char*p,unsigned char*q,int n,int step,int off,
   for(int x=0;x<n;x++){for(int c=0;c<3;c++)q[x*step+c]=s[c]/N;q[x*step+3]=255;const unsigned char*a=p+m(x+h+1-off)*step,*b=p+m(x-h-off)*step;for(int c=0;c<3;c++)s[c]+=a[c]-b[c];}}
 static void smear(Tex src,Tex dst,float ox,float oy,float bx_,float by_){cairo_surface_flush(src);unsigned char*p=cairo_image_surface_get_data(src),*q=cairo_image_surface_get_data(dst);int st=cairo_image_surface_get_stride(src);bool v=oy!=0||by_!=0;static vector<unsigned char> t(st*H);
   for(int k=0;k<2;k++){const unsigned char*a=k?t.data():p;unsigned char*b=k?q:t.data();float w=(v?by_:bx_)*.6f;if(!v)for(int y=0;y<H;y++)boxRow(a+y*st,b+y*st,W,4,k?0:(int)ox,(int)w);else for(int x=0;x<W;x++)boxRow(a+x*4,b+x*4,H,st,k?0:(int)oy,(int)w);}cairo_surface_mark_dirty(dst);}
-static void frame(Tex out,float t){ static Tex tmp=newS();size_t i=0;while(i+1<film.size()&&t>=film[i+1].start-1e-4f)i++;Shot&s=film[i];float u=t-s.start;gT=u;T c=cairo_create(tmp);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);col(c,0);cairo_paint(c);s.draw(c,u);cairo_destroy(c);
+static void frame(Tex out,float t){ static Tex tmp=newS();size_t i=0;while(i+1<film.size()&&t>=film[i+1].start-1e-4f)i++;Shot&s=film[i];float u=t-s.start;gT=u;T c=cairo_create(tmp);cairo_set_line_cap(c,CAIRO_LINE_CAP_ROUND);cairo_set_line_join(c,CAIRO_LINE_JOIN_ROUND);col(c,0);cairo_paint(c);s.draw(c,u);cairo_destroy(c);if(POST){cairo_surface_flush(tmp);POST(tmp,t);cairo_surface_mark_dirty(tmp);}
   const float F=1/30.f;float ox=0,oy=0,bx_=0,by_=0;auto whip=[](int k){return k>=WHIPR&&k<=WHIPU;};auto mv=[&](int k,float q,float v){if(k==WHIPR){ox=-q*W;bx_=v*W;}if(k==WHIPL){ox=q*W;bx_=v*W;}if(k==WHIPU){oy=q*H*.6f;by_=v*H*.6f;}};
   float left=s.len-u;if(i+1<film.size()&&whip(film[i+1].in)&&left<=4.5f*F){float a=1-left/(4.5f*F);a=cl(a+.1f);mv(film[i+1].in,.62f*a*a*a,.42f*a*a);}
   if(whip(s.in)&&u<5*F){float a=1-u/(5*F);mv(s.in,-.62f*a*a*a,.40f*a*a);}

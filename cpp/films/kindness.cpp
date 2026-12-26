@@ -1,5 +1,6 @@
 // "Kindness Comes Back": the animated film. Build and render: ./render.sh kindness
 #include "sets0.hpp"
+#include "school.hpp"
 static Tex setT(void(*f)(Img&),float bl=.16f){return bake([&](Img&I){f(I);bloomI(I,bl);});}
 static Tex titleT(float y){static std::map<int,Tex> m;int k=(int)y;if(!m[k])m[k]=bake([&](Img&I){title(I,y);});return m[k];}
 static void titlePop(T c,float t,float a,float b,float y){float k=popIn(t,a,.32f)*(1-E(t,b-.15f,b));if(k<=.01f)return;cairo_save(c);cairo_translate(c,540,y+60);cairo_scale(c,k,k);cairo_translate(c,-540,-y-60);cairo_set_source_surface(c,titleT(y),0,0);cairo_pattern_set_filter(cairo_get_source(c),CAIRO_FILTER_BILINEAR);cairo_paint(c);cairo_restore(c);}

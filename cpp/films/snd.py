@@ -169,7 +169,7 @@ def bgm(total, parts, src='out/bgm_user.wav'):  # supplied track cut to the film
         k = int(t*SR); n = min(n, len(o)-k); o[k:k+n] += y[:n]*10**(g/20)
     return o
 def master(film, total, bpm, key, sections, cues, music_gain=1.0, track=None, ml=-22, src='out/bgm_user.wav'):
-    mu = bgm(total, track, src) if track else song(total, bpm, key, sections); mu = mu[:int(total*SR)+SR]; fx = np.zeros_like(mu)
+    mu = sections() if callable(sections) else bgm(total, track, src) if track else song(total, bpm, key, sections); mu = mu[:int(total*SR)+SR]; fx = np.zeros_like(mu)
     for q in cues:
         t, name = q[0], q[1]; kw = dict(q[2]) if len(q) > 2 else {}; pan = kw.pop('pan', 0); g = kw.pop('g', 1); d = kw.pop('d', None); x = SFX[name](d, **kw) if name in ('rainL', 'wind', 'sea', 'crowd', 'bubbles', 'motor', 'jet', 'rotor', 'siren', 'sizzle', 'riser') else SFX[name](**({**kw, 'd': d} if d else kw)); k = int(t*SR)
         if k >= len(fx): continue
