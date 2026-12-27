@@ -34,7 +34,7 @@ export const sign = (text: string[], w: number, h: number, { color = "#ffffff", 
 };
 
 // ---------- Horns. The open end is at the origin and points to +x. ----------
-const bell = (r: number, len: number, neck: number, color: string, inside: string) => {
+export const bell = (r: number, len: number, neck: number, color: string, inside: string) => {
   const g = new THREE.Group();
   const f = (t: number) => neck + (r - neck) * t ** 2.6;
   const out: P2[] = Array.from({ length: 26 }, (_, i) => [f(i / 25), -len + (len * i) / 25]);

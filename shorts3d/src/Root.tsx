@@ -1,3 +1,5 @@
+import { FourDollars } from "./shorts/four-dollars/FourDollars";
+import { FRAMES as FOUR } from "./shorts/four-dollars/shots";
 import { Composition, Still } from "remotion";
 import { DuoStill, DuoStill2, DuoStill3, FacesSheet, HairChoices, MortimerFaces, MortimerSheet, NoodleSheet, PetSheet, PrestonFaces, PrestonSheet, RoccoFaces, RoccoSheet, RoccoStill, SterlingFaces, SterlingSheet, VillainSheet, WafflesSheet } from "./sheets/CharacterSheets";
 import { SmileDetector, SmileDetectorCover } from "./shorts/smile-detector/SmileDetector";
@@ -9,6 +11,7 @@ import { FPS, HEIGHT, WIDTH, seconds } from "./video";
 export const Root = () => (
   <>
     <Composition id="SmileDetector" component={SmileDetector} durationInFrames={FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="FourDollars" component={FourDollars} durationInFrames={FOUR} fps={30} width={WIDTH} height={HEIGHT} />
     <Still id="SmileDetectorCover" component={SmileDetectorCover} width={WIDTH} height={HEIGHT} />
     <Composition id="TestCube" component={TestCube} durationInFrames={seconds(3)} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Still id="VillainSheet" component={VillainSheet} width={1920} height={1240} />

@@ -159,7 +159,15 @@ The sound names come from a sound map and a recognition tool, not from listening
 - **The room gets darker and less colourful** with every time card. Full colour comes back when the cat is happy.
 - **Real horn recordings, not beeps.** Only sounds that are free to use, written down in `CREDITS.md`.
 
-## 13. Checklist before I show a video
+## 13. Serious, not childish
+
+- **The room, the light and the voice are serious. Only the situation is funny.** No smiley signs, no HA HA or giant HONK letters, no objects with faces, no toy gadgets, no candy colours.
+- **One true story or fact stands behind every punishment** (a trial, an experiment, an old invention), with a source in the script file. If it may be a legend, the narrator says so.
+- **Colours:** iron grey-green, dark wood, leather and dull brass. The cat's orange and the yellow key word are the only bright things.
+- **Rocco:** same face and hair, smaller head on a bigger body, dark work clothes, smaller expressions. Big faces only for a honk.
+- **Movement** (`src/toon/motion.ts`): eyes first, then head, chest, hair and lock, each a little later. Springs that go too far and settle, slow drift without rhythm, breathing, uneven blinks, bending bodies. Never a sine sway, never a whole body that turns as one piece.
+
+## 14. Checklist before I show a video
 
 1. Is every character, set, line and joke original?
 2. Can I tell who the villain is with the sound off, in 1 second?

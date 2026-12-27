@@ -80,9 +80,7 @@ export const cell = () => {
 };
 
 // ---------- The chair. He sits at the origin and looks to +z. ----------
-const RED = "#e5483d";
-const STEEL = "#cdd6ea";
-export const chair = () => {
+export const chair = ({ RED, STEEL, BRASS, CUFF, arm }: { RED: string; STEEL: string; BRASS: string; CUFF: string; arm: number } = { RED: "#e5483d", STEEL: "#cdd6ea", BRASS: "#ffd21f", CUFF: "#8e9bbd", arm: 1.6 }) => {
   const g = new THREE.Group();
   const pad = (w: number, h: number, d: number) => {
     const s = new THREE.Shape();
@@ -99,19 +97,19 @@ export const chair = () => {
   g.add(at(part(pad(1.55, 2.1, 0.3), RED), 0, 1.95, -0.72));
   g.add(at(part(pad(1.68, 2.24, 0.12), STEEL), 0, 1.95, -0.86));
   g.add(at(part(pad(0.95, 0.62, 0.24), RED), 0, 3.05, -0.72));
-  for (const x of [-0.45, 0, 0.45]) for (const y of [1.55, 2.15, 2.7]) g.add(at(part(ball(0.045, 0.045, 0.03), "#ffd21f", { line: 3 }), x, y, -0.56));
+  for (const x of [-0.45, 0, 0.45]) for (const y of [1.55, 2.15, 2.7]) g.add(at(part(ball(0.045, 0.045, 0.03), BRASS, { line: 3 }), x, y, -0.56));
   for (const s of [-1, 1]) {
-    g.add(at(part(box(0.32, 0.15, 1.6), RED), s * 0.87, 1.525, 0.22));
-    g.add(part(tube([[s * 0.87, 1.48, 0.8], [s * 0.87, 1.1, 0.7], [s * 0.72, 0.8, 0.5]], 0.06), STEEL, { line: 5 }));
+    g.add(at(part(box(0.32, 0.15, arm), RED), s * 0.87, 1.525, -0.58 + arm / 2));
+    g.add(part(tube([[s * 0.87, 1.48, arm - 0.8], [s * 0.87, 1.1, 0.7], [s * 0.72, 0.8, 0.5]], 0.06), STEEL, { line: 5 }));
     g.add(part(tube([[s * 0.87, 1.48, -0.45], [s * 0.8, 1.0, -0.5]], 0.06), STEEL, { line: 5 }));
     // Wrist and ankle cuffs with rivets.
-    const cuff = at(part(new THREE.CylinderGeometry(0.155, 0.155, 0.17, 36, 1, true).rotateX(Math.PI / 2), "#8e9bbd", { side: THREE.DoubleSide, line: 6 }), s * 0.87, 1.71, 0.62);
+    const cuff = at(part(new THREE.CylinderGeometry(0.155, 0.155, 0.17, 36, 1, true).rotateX(Math.PI / 2), CUFF, { side: THREE.DoubleSide, line: 6 }), s * 0.87, 1.71, 0.62);
     cuff.name = "cuff";
-    const lip = part(new THREE.TorusGeometry(0.155, 0.032, 10, 36), "#8e9bbd", { line: 4 });
+    const lip = part(new THREE.TorusGeometry(0.155, 0.032, 10, 36), CUFF, { line: 4 });
     const l2 = lip.clone();
-    cuff.add(at(lip, 0, 0, 0.085), at(l2, 0, 0, -0.085), at(part(ball(0.035), "#ffd21f", { line: 3 }), 0, 0.17, 0));
+    cuff.add(at(lip, 0, 0, 0.085), at(l2, 0, 0, -0.085), at(part(ball(0.035), BRASS, { line: 3 }), 0, 0.17, 0));
     g.add(cuff);
-    const ank = at(part(new THREE.TorusGeometry(0.215, 0.05, 14, 44).rotateX(Math.PI / 2), "#8e9bbd", { line: 5 }), s * 0.33, 0.53, 0.95);
+    const ank = at(part(new THREE.TorusGeometry(0.215, 0.05, 14, 44).rotateX(Math.PI / 2), CUFF, { line: 5 }), s * 0.33, 0.53, 0.95);
     ank.name = "ankle";
     g.add(ank);
   }
