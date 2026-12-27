@@ -1,6 +1,6 @@
 # They Rotated a Building With 600 People Inside
 
-Status: script approved; full film made with estimated timing and sound effects; waiting for the voiceover to retime it.
+Status: full film finished with estimated timing and sound effects, no voiceover yet (`videos/rotated_building_captioned.mp4`). When a voiceover arrives, put its times in `film/cues.json` and render again.
 
 ## Narration (approved)
 This building is moving. And there are six hundred people working inside.
