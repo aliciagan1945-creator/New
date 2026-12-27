@@ -1,4 +1,6 @@
 """Makes every sound, the music, and the final mix for the smile detector short.
+The horns, chains and locks are real recordings that anyone may use (CC0, see CREDITS.md):
+put them in shorts3d/reference/horns/<id>.wav.
 Usage: python tools/sound.py   (needs numpy, scipy, soundfile)"""
 import json
 import numpy as np, soundfile as sf
@@ -33,16 +35,33 @@ def honk(d, f):
     t = tt(d); fr = f * (1 + 0.05 * np.exp(-t * 40) - 0.05 * np.maximum(0, (t - d + 0.08) / 0.08))
     x = np.tanh(1.6 * saw(fr, t, 30)); x = filt(x, "bandpass", [450, 3600]) + 0.4 * filt(x, "bandpass", [900, 1500])
     return norm(x * env(d, 0.008, 0.04) + 0.03 * filt(noise(d), "highpass", 2500) * env(d, 0.005, 0.05))
-bike = room(fold(honk(0.13, 330), honk(0.26, 262), 0.17), 0.35, 0.18)
-def truck_():
-    d = 1.25; t = tt(d); x = sum(np.tanh(1.3 * saw(f * (1 + 0.02 * np.exp(-t * 18)), t, 28)) for f in (233, 277, 349, 415))
-    x = filt(x, "lowpass", 4200) + 0.6 * sum(np.sin(2 * np.pi * f * t) for f in (116.5, 138.6)); return room(norm(x * env(d, 0.02, 0.12)), 0.8, 0.25)
-def ship_(d):
-    t = tt(d); w = 1 + 0.004 * np.sin(2 * np.pi * 5 * t) + 0.015 * np.exp(-t * 8)
-    x = sum(np.tanh(1.5 * saw(f * w, t, 36)) * a for f, a in ((73.4, 1), (110, 0.8), (146.8, 0.7), (185, 0.35)))
-    x = filt(x, "lowpass", 2200) + 0.7 * np.sin(2 * np.pi * 55 * t); x += 0.25 * filt(noise(d), "bandpass", [200, 1200])
-    return room(norm(x * env(d, 0.05, 0.35)), 2.2, 0.45)
-truck, ship = truck_(), ship_(1.7)
+def real(name, a=0.0, b=None, speed=1.0, loud=True, fade=0.03):
+    """A piece of a recording, played faster or slower, evened out so that it sounds big."""
+    x, sr = sf.read(f"reference/horns/{name}.wav"); x = x if x.ndim == 1 else x.mean(1)
+    x = x[int(a * sr) : None if b is None else int(b * sr)]
+    x = np.interp(np.arange(0, len(x) - 1, speed * sr / SR), np.arange(len(x)), x)
+    x = filt(x, "highpass", 45); n = int(fade * SR); x[-n:] *= np.linspace(1, 0, n) ** 0.7; x[:120] *= np.linspace(0, 1, 120)
+    x = norm(x); return norm(np.tanh(2.2 * x)) if loud else x
+def mixed(*xs):
+    y = np.zeros(max(len(x) for x, _ in xs))
+    for x, v in xs: y[: len(x)] += x * v
+    return norm(y)
+# A rubber bulb horn: a squeezed "ah" and then the big "OOOGA" of an air horn, over a goose.
+def squeeze(d, f0, f1, f2):
+    t = tt(d); k = t / d; f = np.where(k < 0.25, f0 + (f1 - f0) * (k / 0.25), f1 + (f2 - f1) * ((k - 0.25) / 0.75) ** 2)
+    x = saw(f, t, 40); a = filt(x, "bandpass", [420, 900]) + 0.9 * filt(x, "bandpass", [1000, 1700]) + 0.35 * filt(x, "bandpass", [2300, 3400])
+    return norm(np.tanh(2.5 * norm(a)) * env(d, 0.006, 0.05) + 0.05 * filt(noise(d), "highpass", 2500) * env(d, 0.01, 0.1))
+def goose_at(p): return real("233099", 0.62, 0.98, p)
+def bike_(p):
+    x = mixed((goose_at(p), 1.0), (squeeze(0.36, 380 * p, 503 * p, 430 * p), 0.55)); y = fold(norm(x[: int(0.12 * SR)] * env(0.12, 0.004, 0.03)[: int(0.12 * SR)]), x, 0.15)
+    return room(filt(y, "lowpass", 5200, 1), 0.4, 0.16)
+bikes = {"h1": bike_(1.12), "h2": bike_(1.0), "h3": bike_(0.92), "h4": bike_(0.8)}
+bike = bikes["h2"]
+truck = room(mixed((real("68999", 0.36, 1.85, 0.94, fade=0.15), 1.0), (real("68999", 0.36, 1.85, 0.75, fade=0.2), 0.8), (real("349922", 0.0, 0.2, 0.8), 0.5)), 1.0, 0.28)
+ship = room(mixed((real("420716", 0.12, 2.5, 0.97, fade=0.6), 1.0), (real("252866", 1.0, 3.2, 0.9, fade=0.7), 0.6), (real("352374", 0.4, 2.5, 0.62, fade=0.8), 0.7)), 2.4, 0.4)
+# Chains, locks and metal.
+rattle = real("189224", 2.0, 2.85, 1.0, False); chain = real("386173", 0.1, 0.7, 1.0, False); drop = real("386213", 0.0, 0.6, 0.85, False); cuff = real("193058", 0.05, 0.5, 1.0, False)
+lock_ = mixed((real("164649", 0.08, 0.5, 0.8, False), 1.0), (real("340534", 0.1, 0.35, 0.8, False), 0.8)); smash = real("104003", 0.2, 2.6, 0.9, True, 0.6); clank = real("147589", 0.28, 0.9, 0.6, False)
 
 # ---------- Small sounds ----------
 def whoosh(d=0.32, lo=400, hi=2600):
@@ -91,9 +110,14 @@ g = T["gone"]; put(button(), g + f(9), 0.8); put(slurp(), g + f(26), 0.5); put(p
 put(slide(520, 330, 0.35), T["down"] + 0.05, 0.16); put(hit(90), T["down"] + f(38), 0.35)
 put(click(900), T["athim"] + f(7), 0.35); put(whoosh(0.3), T["athim"] + f(12), 0.18); put(meow(0.55, 480), T["athim"] + f(36), 0.2)
 put(giggle(5), T["cant"] + 0.75, 0.22); put(chime([1568, 2093], 0.05), T["perfect"] + 0.05, 0.25)
-r = T["room"]; put(whoosh(0.3), r, 0.4); put(hit(95, 0.5), r + f(12), 0.95); put(whoosh(0.25), r + f(33), 0.35); put(hit(130), r + f(41), 0.85)
-put(button(), T["detector"] + 0.1, 0.5); put(alarm(), T["detector"] + f(22), 0.4)
-put(alarm(), T["every"] + 0.45, 0.22); put(whoosh(), T["every"] + f(34), 0.4); put(hit(210, 0.2), T["every"] + f(43), 0.4)
+c = T["chair"]; put(whoosh(0.2), c - 0.05, 0.4); put(hit(80, 0.5), c + f(5), 1.0); put(smash[: SR], c + f(5), 0.35)
+put(cuff, c + f(10), 0.8); put(cuff, c + f(20), 0.85); put(hit(220, 0.15), c + f(12), 0.5); put(hit(240, 0.15), c + f(21), 0.5)
+put(chain, c + f(25), 0.9); put(rattle, c + f(27), 0.8); put(lock_, c + f(39), 1.1); put(hit(140, 0.3), c + f(40), 0.9)
+r = T["room"]; put(rattle, r, 0.6); put(whoosh(0.25), r, 0.35)
+put(chime([2093, 1760, 1318, 988], 0.06), r + f(17), 0.25); put(clank, r + f(28), 0.3); put(whoosh(0.2), r + f(30), 0.35); put(hit(120), r + f(36), 0.9)
+put(button(), T["detector"] + f(9), 0.5); put(beep(1700, 0.05), T["detector"] + f(28), 0.2); put(beep(1700, 0.05), T["detector"] + f(31), 0.2); put(beep(1900, 0.05), T["detector"] + f(34), 0.2); put(alarm(), T["detector"] + f(18), 0.35)
+put(alarm(), T["every"] + f(28), 0.5); put(whoosh(), T["every"] + f(40), 0.4); put(hit(210, 0.2), T["every"] + f(49), 0.4)
+put(rattle, T["regret"] + f(6), 0.5)
 put(whoosh(0.2), T["regret"] - 0.05, 0.3); put(boom(), T["regret"] + f(42), 0.8)
 for h in ("hour1", "hour17", "day3"):
     for i in range(5): put(click(2400 if i % 2 else 1900), T[h] + 0.2 * i, 0.4)
@@ -103,27 +127,34 @@ put(giggle(6, 240), T["funny"] + 0.1, 0.3); put(giggle(7, 255), T["funny2"] + 0.
 put(whoosh(0.4, 250, 1500), T["truck"], 0.5); put(hit(80, 0.5), T["truck"] + f(11), 0.8)
 put(whoosh(0.2), T["serious"], 0.25); put(hit(180, 0.2), T["serious"] + f(8), 0.4)
 put(pop(), T["soup"] + f(4), 0.5); put(slide(440, 294, 0.8), T["sad"] + 0.05, 0.22)
-put(pop(260), T["trynot"], 0.5); put(hit(140), T["trynot"] + f(25), 0.8)
-for i, n in enumerate((56, 64, 72, 80)): put(pop(330 + 70 * i), T["trynot"] + f(n), 0.55)
+for n in (3, 8, 55, 60): put(hit(170, 0.12), T["trynot"] + f(n), 0.4)
+put(whoosh(0.2), T["trynot"] + f(28), 0.4); put(hit(140), T["trynot"] + f(33), 0.8); put(slide(700, 250, 0.35), T["trynot"] + f(34), 0.25)
+for i, n in enumerate((73, 79, 85, 90)): put(pop(330 + 70 * i), T["trynot"] + f(n), 0.55)
 put(chime([1046, 1318], 0.09), T["bear"], 0.25); put(click(1500), T["bear"] + 1.0, 0.3); put(click(1500), T["bear"] + 1.15, 0.3)
-put(pop(520), T["thinks"] + f(14), 0.5); put(alarm(), T["thinks"] + f(58), 0.45)
-put(whoosh(0.4, 150, 900), T["ship"], 0.6); put(boom(), T["ship"] + f(12), 1.0); put(hit(70, 0.6), T["ship"] + f(12), 0.7)
-put(chime([784, 988, 1175, 1568], 0.08), T["nine"] + f(40), 0.32); put(snore(), T["asleep"] + f(36), 0.3)
+put(pop(520), T["thinks"] + f(12), 0.5); put(alarm(), T["thinks"] + f(46), 0.45)
+put(whoosh(0.4, 150, 900), T["ship"], 0.6); put(boom(), T["ship"] + f(4), 1.0); put(smash, T["ship"] + f(4), 0.9)
+put(rattle, T["serious"] + f(22), 0.5); put(rattle, T["nine"] + f(23), 0.35); put(chain, T["funny2"] + f(25), 0.4); put(rattle, T["funny"] + f(15), 0.4)
+put(chime([784, 988, 1175, 1568], 0.08), T["nine"] + f(40), 0.32); put(snore(), T["asleep"] + f(28), 0.35)
 put(chime([1175, 1480, 1760, 2349], 0.1), T["dream"] + f(2), 0.25); put(giggle(2, 190), T["dream"] + f(24), 0.22); put(alarm(), T["dream"] + f(36), 0.5)
-put(slide(700, 220, 0.75), T["hair"] + f(12), 0.3); put(hit(75, 0.5), T["knees"] + f(18), 0.95)
-put(button(), T["presses"] + f(14), 0.8); put(slurp(True), T["presses"] + f(37), 0.5); put(pop(300), T["presses"] + f(54), 0.5); put(meow(0.4, 760), T["presses"] + f(58), 0.2)
+put(smash, T["h6"] + f(35), 1.0); put(chain, T["h6"] + f(60), 0.8); put(rattle, T["hair"] - f(8), 0.8); put(hit(75, 0.5), T["hair"] + f(5), 1.0); put(drop, T["hair"] + f(6), 0.6)
+put(slide(700, 220, 0.6), T["hair"] + f(16), 0.3)
+for i in range(5): put(rattle[: SR // 7], T["knees"] + f(4 * i), 0.7 - 0.05 * i)
+for i in range(4): put(hit(120, 0.2), T["sorry"] + f(31 + 12 * i), 0.7); put(rattle[: SR // 6], T["sorry"] + f(31 + 12 * i), 0.6)
+put(smash[: SR], T["h5"] + f(4), 0.5); put(hit(75, 0.5), T["h5"] + f(35), 0.9); put(drop, T["h5"] + f(35), 0.7)
+put(hit(70, 0.5), T["h7"] + f(26), 1.0); put(drop, T["h7"] + f(26), 0.8); put(rattle, T["h7"] + f(30), 0.5); put(whoosh(0.25), T["h7"] + f(47), 0.4)
+put(button(), T["presses"] + f(16), 0.8); put(slurp(True), T["presses"] + f(31), 0.5); put(whoosh(0.4), T["presses"] + f(44), 0.3); put(pop(300), T["presses"] + f(72), 0.5); put(meow(0.4, 760), T["presses"] + f(76), 0.2)
 put(whoosh(0.25), T["sits"] + f(5), 0.3); put(hit(150, 0.2), T["sits"] + f(20), 0.4); put(purr(), T["sits"] + f(28), 0.4)
-put(chime([1318, 1568, 2093], 0.07), T["happy"] + f(20), 0.28); put(alarm(), T["happy"] + f(40), 0.5)
+put(chime([1318, 1568, 2093], 0.07), T["happy"] + f(20), 0.28); put(alarm(), T["silence"] + f(14), 0.35)
 put(click(900), T["silence"] + f(36), 0.2)
 d = 0.62; x = tt(d) / d; breath = filt(noise(d), "bandpass", [500, 2600]) * x**1.6 * np.minimum(1, (1 - x) / 0.08)
 put(norm(breath), T["silence"] + f(39), 0.3)  # Noodle breathes in
-put(pop(), T["pick"], 0.4); put(whoosh(0.2), T["a"], 0.35); put(babble(1.5), T["a"] + 0.75, 0.28); put(whoosh(0.2), T["b"], 0.35); put(rainy(2.6), T["b"] + 0.8, 0.13)
-put(slide(420, 260, 0.6), T["b"] + 2.2, 0.16); put(chime([1046, 1568], 0.08), T["comment"], 0.35)
+put(pop(), T["pick"], 0.4); put(whoosh(0.2), T["a"], 0.35); put(babble(1.5), T["a"] + 0.75, 0.28); put(whoosh(0.2), T["b"], 0.35); put(rainy(2.6), T["b"] + f(44), 0.13)
+put(meow(0.3, 560), T["b"] + f(86), 0.2); put(chime([1046, 1568], 0.08), T["comment"], 0.35)
 last = info["items"][-1]; put(meow(0.4, 720), last["at"] / FPS + 0.85, 0.22)
 for i in info["items"]:
     if i["kind"] == "honk":
         at = i["at"] / FPS
-        if i["size"] == "bike": put(bike, at, {"h1": 0.7, "h2": 0.7, "h3": 0.76, "h4": 0.82}[i["id"]], horns); put(hit(160, 0.2), at, 0.35, horns)
+        if i["size"] == "bike": put(bikes[i["id"]], at, {"h1": 0.7, "h2": 0.7, "h3": 0.76, "h4": 0.82}[i["id"]], horns); put(hit(160, 0.2), at, 0.35, horns)
         elif i["size"] == "truck": put(truck, at, 0.88, horns); put(boom(), at, 0.6, horns)
         else: put(ship, at, 1.0, horns); put(boom(), at, 0.8, horns); put(filt(noise(1.8), "bandpass", [200, 1500]) * env(1.8, 0.05, 0.9), at + 0.2, 0.035, horns)
 
@@ -135,7 +166,7 @@ bars = [(57, 60, 64), (57, 60, 64), (53, 57, 60), (52, 56, 59)]  # Am Am F E
 pat = [0, 2, 1, 2, 0, 1, 2, 1]
 def level(t):  # (music box, hum, kick, hats)
     if t < T["cant"]: return 0.8, 0, 0, 0.5
-    if t < T["room"]: return 1, 0, 0, 0.7
+    if t < T["chair"]: return 1, 0, 0, 0.7
     if t < T["h1"]: return 0.9, 0.5, 0.8, 0.6
     if t < T["hour1"]: return 0.5, 0.8, 0.8, 0
     if t < T["hour17"]: return 1, 0.4, 0.9, 0.8
@@ -144,10 +175,10 @@ def level(t):  # (music box, hum, kick, hats)
     if t < T["asleep"]: return 0.7, 1, 1, 1
     if t < T["h6"]: return 0.9, 0.2, 0, 0
     if t < T["presses"]: return 0.45, 0.9, 0, 0
-    if t < T["silence"]: return 1, 0.3, 0.7, 0.6
-    if t < T["pick"]: return 0, 0, 0, 0
+    if t < T["happy"] + f(38): return 1, 0.3, 0.7, 0.6
+    if t < T["h7"] + f(44): return 0, 0, 0, 0
     return 1, 0.5, 0.9, 0.8
-quiet = [(T["regret"] - 0.05, T["regret"] + 1.4), (T["silence"], T["pick"])]
+quiet = [(T["regret"] - 0.05, T["regret"] + 1.4), (T["happy"] + f(38), T["h7"] + f(44))]
 kick = hit(58, 0.3); hat = filt(noise(0.05), "highpass", 6000) * np.exp(-tt(0.05) * 90); hat = norm(hat)
 b = 0
 while b * B < END - 0.3:

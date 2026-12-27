@@ -95,7 +95,7 @@ export const shoe = () => {
   return g;
 };
 
-export type Pose = { arms?: "remote" | "down" | "beg"; legs?: "stand" | "kneel" };
+export type Pose = { arms?: "remote" | "down" | "beg" | "cuffed" | "open" | "point"; legs?: "stand" | "kneel" | "sit" };
 
 // Everything but the head. "up" is the group that carries the upper body; "press" is the hand on the button.
 export const roccoBody = ({ arms: pose = "remote", legs = "stand" }: Pose = {}) => {
@@ -107,7 +107,14 @@ export const roccoBody = ({ arms: pose = "remote", legs = "stand" }: Pose = {}) 
     const boot = at(shoe(), s * 0.29, 0, 0.1, 0, s * 0.25);
     boot.scale.setScalar(1.28);
     if (legs === "kneel") at(boot, s * 0.27, 0.2, -0.52, 1.35);
+    if (legs === "sit") at(boot, s * 0.33, 0.16, 1.0, 0, s * 0.14);
+    boot.name = s < 0 ? "bootL" : "bootR";
     g.add(boot);
+    if (legs === "sit") {
+      g.add(part(sweep([[s * 0.22, 1.15, -0.05], [s * 0.3, 1.17, 0.45], [s * 0.33, 1.13, 0.86]], (t) => 0.235 - 0.03 * t, { rad: 26 }), ROCCO.jeans));
+      g.add(part(sweep([[s * 0.33, 1.13, 0.84], [s * 0.34, 0.75, 0.93], [s * 0.33, 0.42, 0.95]], (t) => 0.205 - 0.02 * t, { rad: 26 }), ROCCO.jeans));
+      continue;
+    }
     if (legs === "kneel") {
       g.add(part(sweep([[s * 0.27, 0.2, 0.3], [s * 0.27, 0.18, -0.42]], (t) => 0.21 - 0.03 * t, { rad: 26 }), ROCCO.jeans));
       g.add(part(sweep([[s * 0.22, 0.62, -0.02], [s * 0.27, 0.23, 0.34]], (t) => 0.23 - 0.02 * t, { rad: 26 }), ROCCO.jeans));
@@ -116,7 +123,7 @@ export const roccoBody = ({ arms: pose = "remote", legs = "stand" }: Pose = {}) 
     g.add(part(sweep([[s * 0.22, 1.48, 0], [s * 0.26, 0.85, 0.03], [s * 0.27, 0.28, -0.01]], (t) => 0.225 - 0.045 * t, { rad: 26 }), ROCCO.jeans));
     g.add(part(sweep([[s * 0.27, 0.36, -0.01], [s * 0.27, 0.24, -0.01]], () => 0.2, { rad: 26 }), ROCCO.jeans));
   }
-  const up = at(new THREE.Group(), 0, legs === "kneel" ? -0.66 : 0.24, 0);
+  const up = at(new THREE.Group(), 0, legs === "kneel" ? -0.66 : legs === "sit" ? -0.13 : 0.24, 0);
   up.name = "up";
   g.add(up);
   const body = new THREE.Group();
@@ -154,6 +161,22 @@ export const roccoBody = ({ arms: pose = "remote", legs = "stand" }: Pose = {}) 
         arms.add(at(part(ball(0.095, 0.1, 0.095), skin, sk), s * 0.56, 0.45, 0.17));
         for (let i = 0; i < 3; i++) finger([[s * 0.575, 0.41, 0.23 - i * 0.055], [s * 0.565, 0.32, 0.24 - i * 0.055], [s * 0.53, 0.29, 0.23 - i * 0.055]]);
         finger([[s * 0.5, 0.45, 0.23], [s * 0.47, 0.37, 0.26]]);
+      } else if (pose !== "beg") {
+        // Forearms strapped to the arms of a chair: gripping, fingers spread, or one finger reaching.
+        const x = s * 0.69;
+        sleeve([[s * 0.36, 1.4, 0], [s * 0.66, 1.24, -0.04], [x, 1.1, 0.2]]);
+        arms.add(part(sweep([[x, 1.1, 0.2], [x, 1.095, 0.42], [x, 1.095, 0.62]], () => 0.074), skin, sk));
+        arms.add(at(part(ball(0.105, 0.085, 0.105), skin, sk), x, 1.095, 0.7));
+        finger([[x - s * 0.08, 1.09, 0.66], [x - s * 0.13, 1.1, 0.74], [x - s * 0.13, 1.09, 0.8]]);
+        for (const [i, d] of [-0.062, 0, 0.062].entries()) {
+          if (pose === "open") finger([[x + d, 1.1, 0.76], [x + d * 1.7, 1.17, 0.88], [x + d * 2.4, 1.24, 0.95]]);
+          else if (pose === "point" && s > 0 && i === 0) {
+            const press = new THREE.Group();
+            press.name = "press";
+            arms.add(press);
+            finger([[x + d, 1.11, 0.76], [x + d, 1.13, 0.9], [x + d, 1.1, 1.02]], press);
+          } else finger([[x + d, 1.12, 0.76], [x + d, 1.11, 0.84], [x + d, 1.03, 0.84]]);
+        }
       } else {
         sleeve([[s * 0.36, 1.4, 0], [s * 0.62, 1.12, 0.14], [s * 0.46, 0.98, 0.46]]);
         arms.add(part(sweep([[s * 0.46, 0.98, 0.46], [s * 0.24, 1.06, 0.66], [s * 0.09, 1.18, 0.74]], () => 0.074), skin, sk));

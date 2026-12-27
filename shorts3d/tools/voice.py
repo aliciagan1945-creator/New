@@ -11,7 +11,7 @@ k = Kokoro(sys.argv[1], sys.argv[2])
 FIX = {"comment": "Comment A, or B."}
 
 def say(name, text):
-    x, sr = k.create(FIX.get(name, text), voice="am_michael", speed=1.12, lang="en-us")
+    x, sr = k.create(FIX.get(name, text), voice="am_michael", speed=1.16, lang="en-us")
     assert sr == SR
     loud = np.where(np.abs(x) > 0.012)[0]
     return x[max(0, loud[0] - 480) : loud[-1] + 1200]

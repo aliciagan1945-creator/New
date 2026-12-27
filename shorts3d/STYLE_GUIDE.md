@@ -149,7 +149,17 @@ The sound names come from a sound map and a recognition tool, not from listening
 - The punishment is clever, not bloody. No blood is shown.
 - Facts must be true, and checked before the script is final.
 
-## 12. Checklist before I show a video
+## 12. The punishment scene (what the first version got wrong)
+
+- **Rocco is locked in.** From the punishment on he sits in the bolted chair, with cuffs, ankle cuffs, chains across his chest and the cat padlock. He never walks around free, not even at the A/B ending.
+- **Show how he is locked in with fast close-ups:** chair, ankle, wrist, chain, padlock. About a third of a second each.
+- **Every honk gets its own camera** (side, over the cat's shoulder, looking out of the horn, from above, from the floor, wide). Never the same picture twice.
+- **Every honk is bigger than the last one,** and it breaks something: the chair tips, panels fall, he flies through the wall. Damage stays for the rest of the video.
+- **The clock with cat ears and the tooth meter** hang at the top in most punishment shots. Time cards are that clock dropping in, not a blank picture.
+- **The room gets darker and less colourful** with every time card. Full colour comes back when the cat is happy.
+- **Real horn recordings, not beeps.** Only sounds that are free to use, written down in `CREDITS.md`.
+
+## 13. Checklist before I show a video
 
 1. Is every character, set, line and joke original?
 2. Can I tell who the villain is with the sound off, in 1 second?
