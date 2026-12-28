@@ -19,7 +19,7 @@ const OLD=['#D2A640','#9A6A1E','#EBD597','#7A5218'],lumang=(c,x,y,r,s=1.35)=>at(
 /* himself, as the others see him: a stickman in striped pajamas */
 const HERO={skin:'#fff',style:'ink',body:'#8fc4e8',stripes:'#f7fbff',outfit:'shirt',shirt:'#f7fbff',hair:'tuft',hairColor:'#2a1712'},HX=1050,HY=1500,HS=2.75/.8/HY,hC=mk(HX,HY),hG=hC.getContext('2d'),hT=new T.CanvasTexture(hC);hT.colorSpace=T.SRGBColorSpace;hT.anisotropy=8;
 const hero=new T.Mesh(new T.PlaneGeometry(HX*HS,HY*HS),new T.MeshBasicMaterial({map:hT,alphaTest:.35,transparent:true,side:2}));hero.visible=false;S.add(hero);
-const heroDraw=(g,pose,um2)=>{drawInk(g,HX,HY,HERO,pose);if(um2){const[x,y,r]=um2;sara(g,525+.8*x*HY,HY*.985-.8*y*HY,r,3.3);g.fillStyle='#2b1a1a';g.beginPath();g.arc(525+.8*x*HY,HY*.985-.8*y*HY,30,0,TAU);g.fill()}};
+const heroDraw=(g,pose,um2)=>{drawInk(g,HX,HY,HERO,pose);if(um2){const[x,y,r]=um2,q=pose.squash||0,X=.8*x*HY*(1-q*.5),Y=-.8*y*HY*(1+q);g.save();g.translate(525,HY*.985);g.rotate(pose.tilt||0);sara(g,X,Y,r,3.3);g.fillStyle='#2b1a1a';g.beginPath();g.arc(X,Y,30,0,TAU);g.fill();g.restore()}};
 // his shadow: a flat copy on the road, stretched towards the light behind; the eraser rubs it out from the far end
 const shC=mk(300,420),shT=new T.CanvasTexture(shC),shP=new T.Plane(new T.Vector3(0,0,-1),999),sh=new T.Mesh(new T.PlaneGeometry(2.6,7),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false,clippingPlanes:[shP],opacity:.75}));sh.rotation.set(-PI/2,0,PI);sh.visible=false;S.add(sh);
 /* the giant eraser and the blank paper it leaves */
@@ -141,7 +141,7 @@ window.renderFrame=f=>{const q=f>=SW[1],g=q?qAt:camAt,ts=abs(g(f+.5)[3]-g(f-.5)[
     if(f>200&&f<240){const a=st(f,203,216)*(1-open);if(a){c.save();c.globalCompositeOperation='screen';c.fillStyle=rad(c,540,860,40,900,[0,`rgba(180,204,255,${.34*a})`],[1,'rgba(120,150,255,0)']);c.fillRect(0,0,W,H);c.restore()}}
     if(f>1700)creep(f,st(f,1704,1842))}
   if(inQ(f)){pose(f,qAt(f));room(f);gl.render(Q.s,cam);c.globalAlpha=q?1:st(f,SW[0],SW[1]);grade();c.globalAlpha=1}
-  body(f);const eO=f>=1070&&f<1262||f>1500&&f<1590||f>1700&&f<1850;if(eO){const r=rng(5);for(let i=0;i<16;i++){const u=(f*(.02+r()*.022)+r())%1,x=r()*W+(r()-.5)*400*u,y=mix(500,1900,u*u),s=.6+u*1.9;if(u<.08)continue;at(c,x,y,f*.2+i,_=>shape(c,PINK[i%3],_=>{c.moveTo(-26,-6);c.quadraticCurveTo(0,-20,26,-4);c.lineTo(24,9);c.quadraticCurveTo(0,-4,-24,9);c.closePath()},5),s)}}
+  body(f);const eO=f>=1070&&f<1262||f>1500&&f<1590||f>1700&&f<1850;if(eO){const r=rng(5);for(let i=0;i<16;i++){const u=(f*(.02+r()*.022)+r())%1,x=r()*W+(r()-.5)*400*u,y=mix(500,1900,u*u),s=.6+u*1.9;if(u<.08||x>250&&x<830&&(f>1164&&f<1312||f>1780))continue;at(c,x,y,f*.2+i,_=>shape(c,PINK[i%3],_=>{c.moveTo(-26,-6);c.quadraticCurveTo(0,-20,26,-4);c.lineTo(24,9);c.quadraticCurveTo(0,-4,-24,9);c.closePath()},5),s)}}
   // the recording frame inside the film camera's view
   const rc=bump(f,1346,1398,6);if(rc){c.globalAlpha=rc;for(const[x,y,a,b]of[[70,250,1,1],[1010,250,-1,1],[70,1650,1,-1],[1010,1650,-1,-1]])line(c,12,'#fff',_=>{c.moveTo(x+a*110,y);c.lineTo(x,y);c.lineTo(x,y+b*110)});if(f%16<10)ell(c,140,330,26,26,'#FF3A30',7);c.globalAlpha=1}
   const vv=.46*(1-st(f,1704,1800))+.22*st(f,2050,2100);c.fillStyle=rad(c,540,900,620,1240,[0,'rgba(8,8,40,0)'],[1,`rgba(8,8,40,${vv})`]);c.fillRect(0,0,W,H);const FL=flash(f);if(FL){c.fillStyle=`rgba(218,228,255,${FL*.3})`;c.fillRect(0,0,W,H)}
