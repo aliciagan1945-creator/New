@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
-import * as W from './world.js';import {mk,rng,INK} from './ink.js';import {drawInk} from './puppet.ts';
+import * as W from './world.js';import {mk,rng,INK} from './ink.js';import * as P from './props.js';import {drawInk} from './puppet.ts';
 const X=1080,Y=1920,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(X,Y);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;
 const mesh=(s,g,m,x,y,z,ry=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.rotation.y=ry;q.castShadow=q.receiveShadow=true;s.add(q);return q};
 function base(fog=[20,85]){const s=new T.Scene();s.fog=new T.Fog('#ffc98c',...fog);s.add(W.sky());s.add(new T.HemisphereLight('#bcd8ff','#a8663c',1.25));return s}
@@ -72,4 +72,58 @@ function talk(){const s=base([16,75]);
   return shoot(s,cam,q=>{flyLeaves(q,17,41,(x,y)=>y>560&&y<1650&&x>70&&x<1010);
     layer(q,c=>belly(c,1765,10));
     layer(q,c=>{stick(c,[70,1990,-30,1720,20,1430,178,1262],44,62);stick(c,[1010,1990,1080,1820,900,1700,735,1560],46,66)})},{exp:1.12,bloom:.22,blur:.05,ce:[.5,.5],vig:.3})}
-window.still=n=>({wake,talk})[n]();window.ready=1;
+
+// drawn on top of a figure (canvas 1050x1500, face centre about 525,527, head radius 222)
+const tears=c=>{for(const d of[-1,1]){c.beginPath();c.moveTo(525+d*71-19,560);c.lineTo(525+d*71+19,560);c.bezierCurveTo(525+d*82+24,640,525+d*92+26,680,525+d*96+22,712);c.lineTo(525+d*96-22,716);c.bezierCurveTo(525+d*84-22,670,525+d*76-20,630,525+d*71-19,560);c.closePath();c.fillStyle='#8fd3f5';c.fill();c.lineWidth=8;c.strokeStyle=INK;c.stroke()}for(const[x,y]of[[300,600],[760,640],[272,720]]){c.beginPath();c.moveTo(x,y-34);c.quadraticCurveTo(x+26,y+8,x,y+18);c.quadraticCurveTo(x-26,y+8,x,y-34);c.fillStyle='#8fd3f5';c.fill();c.lineWidth=8;c.stroke()}};
+const rubbed=(y0,seed)=>c=>{const R=rng(seed);c.save();c.globalCompositeOperation='destination-out';c.lineCap='round';for(let i=0;i<70;i++){c.lineWidth=20+R()*34;const y=y0+R()*(1500-y0)*1.05,x=R()*1050;c.beginPath();c.moveTo(x-130,y+34);c.lineTo(x+130,y-34);c.stroke()}c.restore()};
+const pinkBits=(q,n,seed,avoid=()=>0)=>{const R=rng(seed),C=['#f2788c','#ff9aa8','#d95a74'];for(let i=0;i<n;i++){const x=R()*X,y=R()*Y,s=8+R()*R()*30;if(avoid(x,y))continue;q.save();q.translate(x,y);q.rotate(R()*7);q.beginPath();q.moveTo(-s*1.6,-s*.3);q.quadraticCurveTo(0,-s*.9,s*1.6,-s*.2);q.quadraticCurveTo(s*1.9,s*.4,s,s*.5);q.quadraticCurveTo(0,s*.1,-s*1.2,s*.5);q.closePath();q.lineJoin='round';q.lineWidth=Math.max(4,s*.3);q.strokeStyle=INK;q.stroke();q.fillStyle=C[R()*3|0];q.fill();q.restore()}};
+
+// ---------- 3. the chase: camera ahead of him, the eraser as tall as the houses behind
+function chase(){const s=base([26,95]),cut=-13.5;r.localClippingEnabled=true;
+  const st=W.street({trees:{skip:[]},men:[]});s.add(st);const cp=[new T.Plane(new T.Vector3(0,0,1),-cut)];st.traverse(o=>{if(o.material){o.material.clippingPlanes=cp;o.material.clipShadows=true}});
+  const pf=P.paper(60,60,2,.0);pf.position.set(0,-.13,cut-30);s.add(pf);const pe=P.paper(13,9,5,.75);pe.position.set(0,.02,cut+3.6);s.add(pe);
+  const wall=new T.Mesh(new T.PlaneGeometry(90,16),new T.MeshBasicMaterial({color:'#fbf3e4',fog:false}));wall.position.set(0,2,-44);s.add(wall);
+  const e=P.eraser();e.position.set(.35,.25,cut-.4);e.rotation.set(.13,-.16,.15);s.add(e);
+  s.add(P.crumbs(190,[-5,0,cut-1,10,4.2,8],4,.13),P.crumbs(60,[-3.4,.1,-6.5,7,2.6,5],9,.07));
+  const M=(k,pose,x,z,h,f)=>s.add(W.man(k=='h'?HERO:W.CAST[k][0],pose,x,z,h,-.1,'#fff3e2',f));
+  M('h',{walk:1.25,speed:1.7,mood:'shock',armR:[.34,.66],armL:[-.36,.5],tilt:.07,sweat:1,air:.5},-.1,-1.7,1.72);
+  M(1,{walk:4.2,speed:1.6,mood:'shock',arms:'up',tilt:-.08},-1.65,-4.1,1.72);M(3,{walk:2,speed:1.6,mood:'shock',armR:[.3,.7],armL:[-.3,.4],tilt:.08},1.6,-4.6,1.76);
+  M(4,{walk:.9,speed:1.6,mood:'shock',arms:'head'},-3.1,-7,1.7);M(2,{mood:'shock',arms:'up',tilt:-.1},1.9,-8.3,1.8,rubbed(1010,7));
+  sun(s,[-9,15,9],[0,0,-8],4.3,19,70);const f=new T.DirectionalLight('#ffd9c0',.8);f.position.set(4,3,10);s.add(f);
+  const cam=new T.PerspectiveCamera(66,1,.05,300);cam.position.set(.12,.72,1.35);cam.lookAt(.1,2.15,-8);cam.rotation.z=-.05;
+  return shoot(s,cam,q=>{pinkBits(q,26,21,(x,y)=>x>250&&x<830&&y>700);flyLeaves(q,9,52,(x,y)=>x>250&&x<830)},{exp:1.12,bloom:.22,blur:.09,ce:[.5,.42],vig:.34})}
+
+// ---------- 4. running past the waiting shed: a yellow umbrella tied to a post
+function shed(){const s=base([16,70]);s.add(W.street({trees:{skip:['01',1]},men:[]}));
+  const h=W.shed();h.position.set(4.75,.02,-9.4);h.rotation.y=.28;s.add(h);const sb=P.signboard('WAITING SHED',2.3,.42);sb.position.set(3.62,2.62,-7.95);sb.rotation.y=-.5;s.add(sb);
+  const p=P.umbrellaPost(['Para kay','Rita.']);p.position.set(2.5,0,-6.55);p.rotation.y=-.42;s.add(p);
+  s.add(P.crumbs(70,[-.5,.1,-9,5,2.8,5],3,.05));const pe=P.paper(7,7,8,.7);pe.position.set(-.8,.0,-4.3);pe.rotation.z=.9;s.add(pe);
+  sun(s,[-6,8.5,-.5],[2.6,.6,-7.5],4.8,13,50);const f=new T.DirectionalLight('#cfe0ff',.6);f.position.set(-2,4,8);s.add(f);const l=new T.PointLight('#ffd9a0',7,5,1.6);l.position.set(1.2,2,-5.2);s.add(l);const l2=new T.PointLight('#ffcf8a',9,6,1.6);l2.position.set(4.4,2.4,-8.6);s.add(l2);
+  const cam=new T.PerspectiveCamera(62,1,.05,300);cam.position.set(1.32,1.56,-3.72);cam.lookAt(2.5,1.52,-6.55);cam.rotation.z+=.07;
+  return shoot(s,cam,q=>{pinkBits(q,24,31,(x,y)=>x>200&&x<900&&y>420&&y<1500);flyLeaves(q,10,63,(x,y)=>x>200&&x<900&&y>420&&y<1500);
+    layer(q,c=>belly(c,1800,-20));layer(q,c=>{stick(c,[60,2000,-40,1800,30,1560,205,1500],46,64);stick(c,[1030,2000,1120,1840,1080,1720,960,1660],46,64)})},{exp:1.1,bloom:.24,blur:.17,ce:[.5,.55],vig:.36})}
+
+// ---------- 5. he bursts into a film shoot
+function film(){const s=base([18,75]);s.add(W.street({trees:{skip:[]},men:[]}));
+  const b=P.backdrop(5.2,3.5);b.position.set(.15,-.1,-6.6);s.add(b);const rug=new T.Mesh(new T.BoxGeometry(4.4,.06,2.6),W.planks('#8a4a26',[2,1]));rug.position.set(.15,-.08,-5.1);rug.receiveShadow=true;s.add(rug);
+  const M=(look,pose,x,z,h,f)=>s.add(W.man(look,pose,x,z,h,-.08,'#fff3e2',f));
+  M({body:'#f7dfe9',outfit:'dress',shirt:'#e87aa0',hair:'long',hairColor:'#2c1a16',flower:'#ffd23a'},{mood:'worry',armR:[.27,.44],armL:[-.16,.42],tilt:.05},-.32,-4.75,1.66,tears);
+  M({body:'#f6ead0',outfit:'suit',shirt:'#fff',hair:'short',hairColor:'#22140f'},{mood:'worry',armL:[-.27,.44],armR:[.16,.42],tilt:-.05},.72,-4.8,1.76,tears);
+  // camera and its operator
+  const c=P.filmCam();c.position.set(-.8,-.1,-2.75);c.rotation.y=-.3;s.add(c);
+  M({body:'#4f7a8c',outfit:'hoodie',hair:'none',hatType:'cap',hat:'#f0b52e'},{mood:'shock',armR:[.27,.56],lookX:1,tilt:-.04},-1.3,-2.95,1.74);
+  // director with megaphone, beret and a pencil behind the ear
+  M({body:'#3a3440',outfit:'shirt',shirt:'#3a3440',hair:'none',mustache:true,glasses:true},{mood:'angry',armR:[.3,.7],armL:[-.24,.6],tilt:.05},1.08,-2.45,1.74,c=>{c.lineJoin=c.lineCap='round';c.strokeStyle=INK;
+    c.lineWidth=20;c.fillStyle='#d8433a';c.beginPath();c.moveTo(318,420);c.bezierCurveTo(250,330,420,232,600,262);c.bezierCurveTo(780,280,800,390,722,424);c.bezierCurveTo(600,372,430,372,318,420);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(540,262);c.lineTo(556,222);c.stroke();
+    c.save();c.translate(318,470);c.rotate(-.5);c.lineWidth=13;c.fillStyle='#ffc91f';c.fillRect(-120,-19,200,38);c.strokeRect(-120,-19,200,38);c.fillStyle='#f3a093';c.fillRect(80,-19,34,38);c.strokeRect(80,-19,34,38);c.fillStyle='#f7dcb4';c.beginPath();c.moveTo(-120,-19);c.lineTo(-176,0);c.lineTo(-120,19);c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(-172,0,9,0,7);c.fill();c.restore();
+    c.save();c.translate(238,700);c.rotate(.12);c.lineWidth=18;c.fillStyle='#fff3de';c.beginPath();c.moveTo(120,-34);c.lineTo(-90,-108);c.lineTo(-90,108);c.lineTo(120,34);c.closePath();c.fill();c.stroke();c.fillStyle='#d8433a';c.beginPath();c.ellipse(-90,0,34,110,0,0,7);c.fill();c.stroke();c.fillStyle='#5a1e22';c.beginPath();c.ellipse(-92,0,18,74,0,0,7);c.fill();c.restore()});
+  const k=P.chair('DIREK');k.position.set(1.55,-.02,-3.6);k.rotation.y=-.5;s.add(k);
+  for(const[x,z,y,h]of[[-2.05,-4.4,.75,2.75],[2.3,-4.7,-.75,2.85]]){const q=P.softbox(h);q.position.set(x,-.05,z);q.rotation.y=y+(x<0?.1:-.1);q.getObjectByName('head').rotation.x=.22;s.add(q);const l=new T.SpotLight('#ffe3b0',38,9,.75,.6,1.5);l.position.set(x,h,z+.3);l.target.position.set(.2,.9,-5);s.add(l,l.target)}
+  // boom mic
+  M({body:'#7fae5a',outfit:'polo',hair:'bun',hairColor:'#6b3318',strap:'#33242a'},{mood:'shock',arms:'up'},-1.62,-5.4,1.72);P.cyl(s,W.flat('#33242a'),[-1.95,1.7,-5.35],[.15,2.62,-4.7],.022);P.cyl(s,W.flat('#8d8490'),[.05,2.58,-4.73],[.42,2.42,-4.62],.085,.085);
+  const cl=P.clapper();cl.position.set(.12,.42,-2.95);cl.rotation.set(-.2,.15,-.1);s.add(cl);const cr=new T.Mesh(W.RB(.62,.34,.4,.03),W.wood('#c08d52'));cr.position.set(.12,.07,-3.05);cr.castShadow=cr.receiveShadow=true;s.add(cr);
+  sun(s,[-7,12,3],[0,0,-6],2.9,15,55);const f=new T.DirectionalLight('#cfe0ff',.6);f.position.set(3,5,8);s.add(f);s.add(W.shaft([-1.9,2.75,-4.2],[.0,.1,-4.9],.4,1.1,'#ffe0a0',.1),W.shaft([2.1,2.85,-4.5],[.4,.1,-4.9],.4,1.1,'#ffe0a0',.1));
+  const cam=new T.PerspectiveCamera(66,1,.05,300);cam.position.set(.05,1.55,1.05);cam.lookAt(.1,1.45,-4);cam.rotation.z=-.045;
+  return shoot(s,cam,q=>{pinkBits(q,14,44,(x,y)=>y>480&&y<1500);
+    layer(q,c=>belly(c,1800,0));layer(q,c=>{stick(c,[60,2000,-40,1780,20,1540,215,1455],46,64);stick(c,[1020,2000,1120,1780,1040,1560,850,1490],46,64)})},{exp:1.08,bloom:.26,blur:.07,ce:[.5,.52],vig:.34})}
+window.still=n=>({wake,talk,chase,shed,film})[n]();window.ready=1;
