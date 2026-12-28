@@ -1,0 +1,4 @@
+// node still.js [wake talk]  -> stills/NAME.png
+const{chromium}=require('playwright'),fs=require('fs');require('esbuild').buildSync({entryPoints:['main.js'],bundle:true,outfile:'bundle.js',logLevel:'error'});
+(async()=>{fs.mkdirSync('stills',{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all((process.argv.length>2?process.argv.slice(2):['wake','talk']).map(async n=>{const t=Date.now(),g=await b.newPage();g.setDefaultTimeout(0);g.on('pageerror',e=>console.log(n,'ERR',e.stack.slice(0,500)));g.on('console',m=>/error/i.test(m.type())&&console.log(n,m.text().slice(0,400)));await g.goto('file://'+__dirname+'/index.html');await g.waitForFunction('window.ready');const d=await g.evaluate(n=>still(n),n);fs.writeFileSync(`stills/${n}.png`,Buffer.from(d.split(',')[1],'base64'));console.log(n,(Date.now()-t)/1000)}));await b.close()})();
