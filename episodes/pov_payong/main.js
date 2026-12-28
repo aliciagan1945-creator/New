@@ -148,4 +148,12 @@ window.renderFrame=f=>{const q=f>=SW[1],g=q?qAt:camAt,ts=abs(g(f+.5)[3]-g(f-.5)[
   // eyelids: waking in the story, and waking at home
   const lid=f<40?1-st(f,-4,13)*(1-.75*bump(f,14,22,4)):f>2066&&f<2110?st(f,2070,2080)*(1-st(f,2088,2102)):0;if(lid>0){c.fillStyle='#0A0612';const h=lid*1010;for(const s of[0,1]){c.beginPath();const y=s?H:0,d=s?-1:1;c.moveTo(0,y);c.lineTo(W,y);c.lineTo(W,y+d*h);c.quadraticCurveTo(540,y+d*(h*(lid>.98?1:.62)),0,y+d*h);c.fill()}}
   return out.toDataURL('image/jpeg',.95)};
+// cover picture: he runs at us, the eraser towers behind him. node thumb.js -> thumb.jpg
+window.thumb=()=>{const f=1228;stage(f);const p=road(hs(f)),z=p[1];hero.visible=true;sh.visible=smear.visible=ale.m.visible=bata.m.visible=false;
+  heroDraw(hG,{t:4,mood:'shock',walk:1.2,speed:1.2,armR:[.215,.7],armL:[-.25,.62],lookX:-1.2,tilt:-.07,sweat:1},[.215,.7,3.3]);hT.needsUpdate=true;hero.position.set(-.12,HY*HS/2-.05,z);hero.scale.x=1;
+  E.position.set(.1,.1,z+11.5);E.rotation.set(-.04,PI,.07);k.cut.constant=z+12;back.position.z=z+12.8;gnd.position.set(.1,.075,z+12.6);cr.position.set(0,.2,z+9);k.L[3].intensity=170;k.L[3].position.set(-2,6.5,z-1);
+  cam.fov=74;cam.position.set(.1,1.3,z-2.55);cam.lookAt(.1,2.95,z+1);cam.rotateZ(.05);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);hero.rotation.y=PI;gl.render(S,cam);
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='saturate(1.25) contrast(1.08)';c.drawImage(gl.domElement,0,0);c.filter='none';lens(40,.7);const r=rng(5);for(let i=0;i<22;i++){const x=r()*W,y=560+r()*1200;if(x>210&&x<880&&y>760||x<890&&y>640&&y<770)continue;at(c,x,y,r()*6,_=>shape(c,PINK[i%3],_=>{c.moveTo(-26,-6);c.quadraticCurveTo(0,-20,26,-4);c.lineTo(24,9);c.quadraticCurveTo(0,-4,-24,9);c.closePath()},5),1.2+r()*1.3)}
+  c.fillStyle=vg(c,0,520,[0,'rgba(12,10,50,.8)'],[1,'rgba(12,10,50,0)']);c.fillRect(0,0,W,520);c.textAlign='center';c.lineJoin='round';for(const[t,y,z2,col]of[['NAGISING AKO',215,118,'#fff'],['SA LOOB NG KUWENTO!',322,76,'#FFD21F']]){c.font=z2+'px M';c.lineWidth=30;c.strokeStyle=K;c.strokeText(t,540,y);c.fillStyle=col;c.fillText(t,540,y)}
+  return out.toDataURL('image/jpeg',.95)};
 window.CUTS=[0];window.TOTAL=N;window.POPS=()=>[];renderFrame(0);window.ready=1;

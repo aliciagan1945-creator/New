@@ -62,6 +62,6 @@ add(2484,thunder(2.2),-8);add(2496,whoosh(.6,90,1500),-9);add(2512,boom(),-4);ad
 # keep the voice clear: a deeper dip than sfxkit's own while he speaks
 import json,sfxkit
 W=json.load(open('t.json'))['words'];g=np.ones(sfxkit.N)
-for w in W:g[max(0,int((w['s']-.05)*sr)):int((w['e']+.05)*sr)]=.52
+for w in W:g[max(0,int((w['s']-.05)*sr)):int((w['e']+.05)*sr)]=.4
 k=int(.12*sr);h=np.hanning(k);sfxkit.out[:]*=np.convolve(g,h/h.sum(),'same')[:,None]
 finish(sys.argv[1])
