@@ -1,0 +1,1 @@
+{"name":"rip-current-stills","private":true,"type":"module","scripts":{"stills":"node stills.mjs"},"dependencies":{"three":"0.170.0","esbuild":"0.24.0"}}
