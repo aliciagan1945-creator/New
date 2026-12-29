@@ -39,10 +39,10 @@ o=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','WrapS
 for k,w in enumerate(C):
     s=fr(w[0]['s']);nx=fr(C[k+1][0]['s']) if k+1<len(C) else d['dur'];e=min(nx,fr(w[-1]['e'])+.5);e=nx if nx-e<.25 else e
     wd=F(100).getlength(' '.join(x['w'] for x in w));z=108*min(1,940/(wd*1.08))
-    y=[b for a,b in Y if s*30>=a-1][-1]
     for j,x in enumerate(w):
         a=s if j==0 else fr(x['s']);b=fr(w[j+1]['s']) if j+1<len(w) else e
         if b<=a:continue
+        y=[v for g,v in Y if a*30>=g-1][-1]
         pop=r'\fscx86\fscy86\t(0,70,\fscx105\fscy105)\t(70,130,\fscx100\fscy100)' if j==0 else ''
         t=' '.join((r'{\c&H1FD2FF&}%s{\c&HFFFFFF&}'%q['w']) if q is x else q['w'] for q in w)
         # captions start a hair early so rounding never drops a frame
