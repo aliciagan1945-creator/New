@@ -74,6 +74,7 @@ Sampled colours `[m]`: sky top #466a9e, cloud #faf7e6, haze #ece2cb, far volcano
 - White round heads, small faces, dark ink outline on characters, cat and gloves only
 - **Changed on request:** arrows, rings, road chevrons and burst pieces are red (reference: green #8fe493)
 - **Added on request:** only one arrow and one obstacle are visible at a time (the next pair appears after the dodge); chickens flush across the street 22 times and drop feathers.
+- **Cast added on request:** four supplied cartoon heads as cut-out cards on 3D bodies: obstacle 1 (orange hair, MVP jersey), 9 (videoke singer), 11 (glasses, bicycle), 16 (melon stall).
 - **Removed on request:** all titles and captions. The counter is off by default (switchable).
 
 ## 6. Sound

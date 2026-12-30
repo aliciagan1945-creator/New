@@ -1,7 +1,7 @@
 // Stills: node shot.mjs <outDir> <samples> <scale> <hud 0|1> <t1> <t2> ...
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const root = path.join(path.dirname(new URL(import.meta.url).pathname), 'src'), ty = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf' };
+const root = path.join(path.dirname(new URL(import.meta.url).pathname), 'src'), ty = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.png': 'image/png' };
 const srv = http.createServer((q, r) => fs.readFile(path.join(root, q.url.split('?')[0]), (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': ty[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(b); })).listen(0);
 const [, , dir, N, scale, hud, ...ts] = process.argv; fs.mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage();
