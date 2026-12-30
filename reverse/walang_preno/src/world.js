@@ -1,0 +1,57 @@
+// The street: houses, roofs, awnings, plants, banderitas, road, sky with a volcano. Travel direction is -z; distance s sits at z = -s.
+import { THREE, rng, lerp, canvas, mat, wall, wood, texMat, add, box, cyl, ball, torus, tube, limb, group, mesh, TX } from './kit.js';
+export const WALL_X = 2.45, LEN = 560, BUNT = 5.2;
+const PAL = ['#2fae9c', '#e0803a', '#3fae62', '#c9464f', '#2f74c0', '#d9b13a', '#8d63c9', '#d9628f', '#e9dfc6', '#7db34a', '#2a9bb5', '#cfc3a4'];
+const LOW = ['#7a2f2a', '#25508f', '#2d6a4f', '#8a3b2e', '#5b4a3a', '#b0452f'], TRIM = ['#f2ead8', '#1f4fa3', '#b3262c', '#1d7a6a', '#f2ead8'], AWN = ['#a51f25', '#14665a', '#c0a368', '#174a86', '#14665a'];
+const win = mat('#8fd0e0', { rough: .25, metal: .1 }), leafM = mat('#3f8f2c', { tex: 'leaf', side: THREE.DoubleSide }), leafL = mat('#7fb93a', { tex: 'leaf', side: THREE.DoubleSide }), bush = mat('#2f7a35', { tex: 'leaf' }), clay = mat('#b5562c', { tex: 'stucco' }), bamboo = mat('#a88f4a', { tex: 'wood' }), cream = wall('#efe6d2');
+export const M = { leafM, leafL, bush, clay, bamboo };
+export function leaf(len, w, m) { const g = new THREE.PlaneGeometry(w, len, 4, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = p.getY(i) / len + .5, x = p.getX(i); p.setX(i, x * Math.sin(Math.PI * Math.pow(v, .7) * .96 + .06)); p.setY(i, v * len); p.setZ(i, -v * v * len * .42 + Math.abs(x) * .35); } g.computeVertexNormals(); return mesh(g, m); }
+const lg = [leaf(1.0, .3, leafM).geometry, leaf(.45, .12, leafM).geometry];
+export function banana(p, x, y, z, k = 1, n = 6, seed = 1) { const R = rng(seed), g = group(p, x, y, z); for (let i = 0; i < n; i++) { const l = mesh(lg[0], R() < .6 ? leafM : leafL); l.scale.setScalar(k * (.8 + R() * .5)); l.rotation.set(-.5 - R() * .6, i / n * 6.28 + R(), 0, 'YXZ'); g.add(l); } return g; }
+export function plant(p, x, z, k, seed) { const R = rng(seed), g = group(p, x, 0, z), t = R(); if (t < .55) { add(g, cyl(.13 * k, .24 * k, clay, .19 * k), 0, .12 * k, 0); add(g, torus(.19 * k, .02, clay), 0, .235 * k, 0, Math.PI / 2); for (let i = 0; i < 4; i++) add(g, ball(.17 * k, bush, .95), (R() - .5) * .2 * k, (.38 + R() * .16) * k, (R() - .5) * .2 * k); } else { for (let i = 0; i < 16; i++) { const l = mesh(lg[1], R() < .5 ? leafM : leafL); l.scale.setScalar(k * (.8 + R() * .8)); l.rotation.set(-.3 - R() * .9, R() * 6.28, 0, 'YXZ'); l.position.y = .04; g.add(l); } if (R() < .6) for (let i = 0; i < 5; i++) add(g, ball(.035, mat(['#f2c230', '#e0457b', '#ff7a3a'][i % 3])), (R() - .5) * .4, .3 + R() * .25, (R() - .5) * .4); } return g; }
+export const lpg = (p, x, z) => { const g = group(p, x, 0, z), m = mat('#1f55c4', { rough: .4 }); add(g, cyl(.16, .4, m), 0, .25, 0); add(g, ball(.16, m, .5), 0, .45, 0); add(g, torus(.09, .016, m), 0, .58, 0, Math.PI / 2); add(g, cyl(.13, .05, m), 0, .03, 0); return g; };
+function house(side, seed, prev) {
+  const R = rng(seed), g = group(), W = 4.5 + R() * .8, two = R() < .42, H = two ? 4.9 : 2.75, D = 3.6; let ci; do ci = R() * PAL.length | 0; while (ci === prev); g.userData.c = ci; g.userData.W = W;
+  const rough = R() < .12, body = rough ? wood('#8a6b48') : wall(PAL[ci]), low = wall(LOW[R() * LOW.length | 0]), trim = mat(TRIM[R() * TRIM.length | 0], { tex: 'stucco' }), awn = mat(AWN[R() * AWN.length | 0], { rough: .6, tex: 'stucco' });
+  add(g, box(D, H, W - .1, body), D / 2, H / 2, 0); add(g, box(.08, .72, W - .06, low), .02, .36, 0); add(g, box(.12, .06, W - .04, cream), .01, .74, 0);
+  const window_ = (y, z, w = 1.05, h = 1.0) => { add(g, box(.05, h, w, win), -.005, y, z); for (const s of [-1, 1]) { add(g, box(.11, h + .2, .11, trim), -.03, y, z + s * (w / 2 + .03)); add(g, box(.11, .11, w + .16, trim), -.03, y + s * (h / 2 + .04), z); } add(g, box(.05, h, .045, trim), -.03, y, z); add(g, box(.24, .08, w + .36, cream), -.08, y - h / 2 - .1, z); };
+  const fl = R() < .5 ? 1 : -1; window_(1.48, fl * W * .24); const dz = -fl * W * .27; add(g, box(.06, 2.02, .82, mat(R() < .5 ? '#274a86' : '#6b2320', { tex: 'wood' })), -.01, 1.02, dz); for (const s of [-1, 1]) add(g, box(.12, 2.1, .1, cream), -.03, 1.05, dz + s * .46); add(g, box(.12, .1, 1.02, cream), -.03, 2.1, dz); add(g, box(.02, .7, .55, cream), -.045, 1.4, dz); add(g, box(.4, .1, 1.1, cream), -.16, .05, dz);
+  if (two) { window_(3.65, -W * .24, .95, .95); window_(3.65, W * .24, .95, .95); add(g, box(.14, .1, W, cream), 0, 2.78, 0); }
+  if (R() < .8) { const a = group(g, -.42, 2.46, fl * W * .1); add(a, box(1.0, .06, W * .7, awn), 0, 0, 0, 0, 0, .2); add(a, box(.05, .12, W * .7, awn), -.49, -.12, 0); for (const s of [-1, 1]) add(a, limb([-.4, -.1, s * W * .3], [.4, -.5, s * W * .3], .018, bamboo)); }
+  // tiled roof sloping to the street
+  const rf = texMat(TX.roof, { bumpMap: TX.roof, bumpScale: 4, roughness: .9 }), a = .5; add(g, box(D * .78, .1, W + .35, HR ??= rf), D * .22, H + .42, 0, 0, 0, a); add(g, box(D * .78, .1, W + .35, HR), D * .83, H + .42, 0, 0, 0, -a); add(g, box(.06, .2, W + .37, cream), -.56, H - .42 + .05, 0);
+  const tri = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(D, 0), new THREE.Vector2(D / 2, 1.0)]); const ge = new THREE.ExtrudeGeometry(tri, { depth: W - .12, bevelEnabled: false }); add(g, mesh(ge, body), 0, H, -W / 2 + .06);
+  const pr = seed * 7; if (R() < .9) plant(g, -.28, -W * .02, 1 + R() * .5, pr); if (R() < .8) plant(g, -.3, W * .4 * fl, 1.1 + R() * .5, pr + 1); if (R() < .6) plant(g, -.26, W * .3 * fl, 1.1, pr + 2); if (R() < .22) lpg(g, -.34, -W * .42 * fl); if (R() < .45) banana(g, .1, .1, W * .5, 1.05, 6, pr + 3).position.y = 1.4;
+  g.rotation.y = side < 0 ? Math.PI : 0; return g;
+}
+let HR = null; const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); // casts shade, never drawn
+const FLAG = ['#c8202b', '#f0b424', '#1f63b8', '#1f8a4c', '#e2504f', '#f0b424', '#2a86c9'];
+export function buildWorld(scene) {
+  const root = group(scene), chunks = []; const put = (o, z) => { root.add(o); chunks.push([o, z]); };
+  for (const side of [-1, 1]) { let s = -9, i = 0, prev = -1; while (s < LEN) { const h = house(side, 1000 * (side + 2) + i * 13 + 5, prev); prev = h.userData.c; const W = h.userData.W; h.position.set(side * WALL_X, 0, -(s + W / 2)); put(h, -(s + W / 2)); s += W + (i % 5 === 3 ? 1.3 : .05); i++; } }
+  // banderitas
+  const flags = FLAG.map(c => mat(c, { side: THREE.DoubleSide, rough: .8 })), sh = new THREE.Shape([new THREE.Vector2(-.115, 0), new THREE.Vector2(.115, 0), new THREE.Vector2(0, -.3)]), fg = new THREE.ShapeGeometry(sh), pole = mat('#7d6a3a', { tex: 'wood' }), cord = mat('#e8dcc0');
+  const flagRow = [];
+  for (let k = 0, s = 2; s < LEN; s += BUNT, k++) { const g = group(), X = WALL_X - .3, y0 = 4.35, y1 = 4.35 + (k % 2 ? .55 : -.1), y = x => lerp(y0, y1, (x + X) / (2 * X)) - .62 * (1 - (x / X) ** 2); const zz = u => (k % 3 === 1 ? 2.4 * u : 0); const pts = []; for (let i = 0; i <= 12; i++) { const x = -X + i / 12 * 2 * X; pts.push([x, y(x), -zz(i / 12)]); } add(g, tube(pts, .009, cord, 24)); for (let i = 0; i < 15; i++) { const x = -X + (i + .5) / 15 * 2 * X, f = mesh(fg, flags[(i + k) % 7]); f.position.set(x, y(x), -zz((i + .5) / 15)); f.userData.ph = i * .7 + k; g.add(f); flagRow.push(f); } add(g, cyl(.035, y0 + .15, pole), -X, y0 / 2, 0); add(g, cyl(.035, y1 + .15, pole), X, y1 / 2, -zz(1)); if (k % 2) banana(g, -X, 2.3, 0, .7, 4, k); else banana(g, X, 2.6, -zz(1), .7, 4, k); g.position.z = -s; put(g, -s); }
+  // ground
+  const rt = TX.road.clone(); rt.repeat.set(1.2, LEN / 3.6); rt.needsUpdate = true; const road = add(root, box(3.5, .1, LEN + 30, texMat(rt, { color: '#d2c3ae', bumpMap: TX.bump, bumpScale: .8 })), 0, -.05, -LEN / 2 + 15); road.castShadow = false;
+  const gt = TX.leaf.clone(); gt.repeat.set(8, LEN / 2); gt.needsUpdate = true; const gr = add(root, box(16, .1, LEN + 30, texMat(gt, { color: '#8a9a3e' })), 0, -.075, -LEN / 2 + 15); gr.castShadow = false;
+  const tuft = new THREE.InstancedMesh(lg[1], leafL, 2600), R = rng(77), o = new THREE.Object3D(); for (let i = 0; i < 2600; i++) { const s = R() < .5 ? -1 : 1; o.position.set(s * (1.72 + R() * .55), 0, 12 - R() * LEN); o.rotation.set(-.2 - R() * .8, R() * 6.28, 0, 'YXZ'); o.scale.setScalar(.35 + R() * .5); o.updateMatrix(); tuft.setMatrixAt(i, o.matrix); tuft.setColorAt(i, new THREE.Color().setHSL(.2 + R() * .1, .55, .5 + R() * .35)); } tuft.receiveShadow = true; tuft.frustumCulled = false; root.add(tuft);
+  // overhead leaves off camera that throw dappled shade
+  for (let s = 6, k = 0; s < LEN; s += 17, k++) { const g = group(); banana(g, -1.2 - (k % 3) * .5, 6.6, 0, 3.0, 9, 500 + k); g.position.z = -s; g.traverse(m => { if (m.isMesh) m.material = ghost; }); put(g, -s); }
+  return { root, cull: z => { for (const [o, c] of chunks) o.visible = c < z + 9 && c > z - 78; }, wave: t => { for (const f of flagRow) if (f.parent.visible) f.rotation.x = .28 * Math.sin(t * 7 + f.userData.ph) + .12; } };
+}
+// sky: gradient, painted cumulus bank, far volcano and palms. Follows the camera position, not its rotation.
+export function buildSky(scene) {
+  const g = group(scene);
+  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: `varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `varying vec3 d; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<6;i++){ s+=a*n(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5;} return s; }
+    void main(){ vec3 v=normalize(d); float az=atan(v.x,-v.z), el=asin(v.y); vec3 top=vec3(.072,.150,.345), mid=vec3(.17,.32,.60); vec3 c=mix(mid,top,smoothstep(.12,.62,el));
+      vec2 p=vec2(az*3.2+3.,el*4.2); float b=fb(p*1.35+fb(p*.8)*.3); float edge=.40+.045*sin(az*5.+1.)+.03*sin(az*11.); float bank=smoothstep(edge+.05,edge-.07,el+(b-.5)*.24); float wisps=smoothstep(.52,.8,fb(p*vec2(.8,1.5)+7.))*.16*smoothstep(.7,.4,el);
+      float lit=fb(p*1.4+vec2(-.12,.2)); vec3 cl=mix(vec3(.50,.61,.80),vec3(.98,.96,.92),smoothstep(.34,.66,lit+el*.30)); c=mix(c,cl,clamp(bank*.95+wisps,0.,1.)); c=mix(c,vec3(.93,.84,.66),smoothstep(.13,-.03,el)); gl_FragColor=vec4(c,1.); }` });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 32), m); dome.renderOrder = -10; g.add(dome);
+  const vm = new THREE.ShaderMaterial({ fog: false, vertexShader: `varying float y; void main(){ y=position.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying float y; void main(){ gl_FragColor=vec4(mix(vec3(.62,.66,.62),vec3(.23,.43,.62),smoothstep(-6.,24.,y)),1.); }` });
+  const prof = []; for (let i = 0; i <= 20; i++) { const u = i / 20; prof.push(new THREE.Vector2(1.5 + 70 * Math.pow(u, 1.35), 27 - 35 * Math.pow(u, .9))); } const v = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), vm); v.position.set(-3, 8, -230); g.add(v);
+  const pm = new THREE.MeshBasicMaterial({ color: '#93a68c', side: THREE.DoubleSide, fog: false }); for (const [x, z, h] of [[21, -78, 21], [26, -84, 18], [-24, -80, 17], [31, -90, 23]]) { const p = group(g, x, 0, z); add(p, cyl(.35, h, pm), 0, h / 2, 0); for (let i = 0; i < 11; i++) { const l = new THREE.Mesh(lg[0], pm); l.scale.set(5, 5.5, 5.5); l.position.y = h; l.rotation.set(-1.0 - (i % 3) * .25, i * .571, 0, 'YXZ'); p.add(l); } }
+  return g;
+}
