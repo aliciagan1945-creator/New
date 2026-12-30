@@ -4,7 +4,7 @@ import { buildWorld, buildSky } from './world.js'; import { makeBike, makeChicke
 export const DUR = 30.4;
 // [measured] HUD ticks (150 BPM grid: 1.6 s or 0.8 s apart) and dodge directions
 export const T = [1.7, 3.3, 4.9, 6.5, 8.1, 8.9, 9.7, 11.3, 12.9, 13.7, 15.3, 16.9, 18.5, 20.1, 21.7, 23.3, 24.1, 24.9, 25.7, 27.5];
-export const DIR = 'R L D U L R D U L D R L D R L R D L R U'.split(' ');
+export const DIR = 'R L D U L R D U L D R L D R L R D L R L'.split(' ');
 export const VFOV = 71.2, PITCH = 3.33, EYE = 1.35; // [measured from horizon and keystone]
 const K = { // offsets in seconds from the tick
   roll: [[-.5, 0], [-.4, 9.3], [-.3, 12], [-.2, 10], [-.1, 7], [0, 6.2], [.1, 1], [.2, -2.6], [.3, -3.8], [.4, -1.5], [.5, 0]],     // [measured] degrees
@@ -14,9 +14,12 @@ const K = { // offsets in seconds from the tick
   rigU: [[-1.35, 0], [-1.1, -.18], [-.6, -.19], [-.45, -.15], [-.3, .0], [-.12, .1], [0, .165], [.1, .15], [.2, .09], [.35, 0]],         // [measured px -> m]
   jump: [[-.55, 0], [-.42, .3], [-.25, .72], [-.1, .5], [.02, .05], [.1, -.05], [.25, 0]],
 };
-const vel = t => t < 6.4 ? 13 : t < 21.6 ? 15 : t < 27.4 ? 17 : 14, DT = 1 / 240, S = [0]; for (let i = 1; i < 36 / DT; i++) S.push(S[i - 1] + DT * lerp(vel(i * DT - .3), vel(i * DT + .3), .5));
+const vel = t => 13 + 2 * ss(5.9, 6.9, t) + 2 * ss(21.1, 22.1, t) - 3 * ss(27.1, 28.2, t), DT = 1 / 240, S = [0]; for (let i = 1; i < 36 / DT; i++) S.push(S[i - 1] + DT * vel(i * DT));
 export const dist = t => { const u = Math.max(0, t) / DT, i = Math.min(S.length - 2, u | 0); return t < 0 ? t * 13 : lerp(S[i], S[i + 1], u - i); };
-const SWAP = 1.25, X_OB = .72, X_RING = 1.32, sgn = d => d === 'R' ? 1 : d === 'L' ? -1 : 0;
+// fake-outs: seconds before the tick at which obstacle and arrow change sides [measured 1.15-1.35]; the last one (hard mode jeepney) does it twice
+export const SW = { 10: [1.25], 11: [1.25], 13: [1.25], 14: [1.25], 19: [1.38, .9] };
+const swq = (i, t) => (SW[i] || []).map(b => ss(T[i] - b, T[i] - b + .22, t)), sideOf = (i, t) => { const q = swq(i, t); return q.reduce((m, v) => m * lerp(-1, 1, v), 1); };
+const X_OB = .72, X_RING = 1.32, sgn = d => d === 'R' ? 1 : d === 'L' ? -1 : 0;
 // ---------- scene ----------
 const W = 720, H = 1280, qs = new URLSearchParams(location.search), Q = +(qs.get('scale') || 1), w = Math.round(W * Q), h = Math.round(H * Q);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); R.setSize(w, h, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.info.autoReset = true;
@@ -40,20 +43,24 @@ function signal() {
 const chevG = (() => { const s = new THREE.Shape(); [[-.42, 0], [0, .16], [.42, 0], [.42, .055], [0, .215], [-.42, .055]].forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); return new THREE.ShapeGeometry(s); })();
 const obs = OB.map((f, i) => make(f, i)); obs.push(make(OB[0], 0, DUR)); // obstacle 1 again: the loop point
 function make(f, i, shift = 0) {
-  const o = f(), t = T[i] + shift, d = DIR[i], sd = sgn(d), g = group(scene); g.add(o.ob); const side = -sd * X_OB; // obstacle blocks the side opposite the arrow
+  const o = f(), t = T[i] + shift, d = DIR[i], sd = sgn(d), g = group(scene); g.add(o.ob); const side = -sd * (o.xo ?? X_OB); // obstacle blocks the side opposite the arrow
   if (o.npc) { g.add(o.npc); o.npc.position.set((o.nx || 0), 0, o.nz || 0); }
   // one arrow and one obstacle at a time: the next pair appears only after the one before is dodged
   const prev = i > 0 ? T[i - 1] : shift ? T[19] : -9, showOb = prev - .42, showRing = prev - .12;
-  g.position.z = -dist(t - (sd ? .45 : d === 'D' ? .22 : .3)); const sg = signal(); sg.g.position.z = -dist(t + .0);
+  const pass = o.pass ?? (sd ? .45 : d === 'D' ? .22 : .3), z0 = -dist(t - pass); g.position.z = z0; const sg = signal(); sg.g.position.z = -dist(t + .0);
   const ch = group(scene); for (let k = 0; k < 4; k++) { const c = mesh(chevG, basic(new THREE.Color(2.2, .05, .03), { side: THREE.DoubleSide, opacity: .9 })); c.castShadow = false; c.rotation.x = -Math.PI / 2; c.position.set(0, .025, 1.5 + k * 1.5); ch.add(c); } ch.position.z = -dist(t - .42);
-  return { ...o, g, sg, ch, t, d, sd, side, i, showOb, showRing };
+  return { ...o, z0, pass, g, sg, ch, t, d, sd, side, i, showOb, showRing };
 }
 // burst shards when a ring is passed, drifting leaves
 const shardM = [basic(new THREE.Color(2.6, .12, .09), { side: THREE.DoubleSide }), basic(new THREE.Color(2.2, .7, .55), { side: THREE.DoubleSide })], shards = []; for (let i = 0; i < 46; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.075, .035), shardM[i % 2]); shards.push(m); scene.add(m); }
 const bits = [], bm = ['#c98a2a', '#6f9a2f', '#e0b23a', '#4d7f2b'].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: .8 })), bg = new THREE.CircleGeometry(.05, 7); bg.scale(1, .5, 1); for (let i = 0; i < 90; i++) { const m = new THREE.Mesh(bg, bm[i % 4]); m.castShadow = true; bits.push(m); scene.add(m); }
 // ---------- pose everything for time t ----------
 const near = t => { let i = 0; while (i < 20 && t > T[i] + .42) i++; return i; };
-function state(t) {
+// light smoothing of the measured keys so speed and acceleration have no corners
+const SK = [-3, -2, -1, 0, 1, 2, 3].map(k => [k * .016, Math.exp(-k * k / 4.5)]), SKW = SK.reduce((a, k) => a + k[1], 0);
+function state(t) { const o = { x: 0, roll: 0, bar: 0, y: 0, rig: 0 }; for (const [d, g] of SK) { const s = state0(t + d); for (const k in o) o[k] += s[k] * g / SKW; } return o; }
+export { state };
+function state0(t) {
   let x = 0, roll = 0, bar = 0, y = 0, rig = 0; for (let i = 0; i <= 20; i++) { const ti = i < 20 ? T[i] : T[0] + DUR, d = i < 20 ? DIR[i] : 'R', u = t - ti; if (u < -1.5 || u > .7) continue; const s = sgn(d);
     if (s) { x += s * curve(K.x, u); roll += s * curve(K.roll, u); bar += s * curve(K.bar, u); } else if (d === 'D') y += curve(K.duckY, u); else { y += curve(K.jump, u); rig += curve(K.rigU, u); } }
   return { x, roll, bar, y, rig };
@@ -65,14 +72,14 @@ function pose(t) {
   const sb = s.bar * Math.PI / 180; const duck = T.reduce((a, q, i) => DIR[i] === 'D' ? Math.max(a, clamp(-curve(K.duckY, t - q) / .29)) : a, 0), air = T.reduce((a, q, i) => DIR[i] === 'U' ? Math.max(a, clamp(curve(K.jump, t - q) / .72)) : a, 0);
   bike.root.position.set(.1 * Math.sin(sb) * 1.6, -.36 + s.rig - (DIR.includes('D') ? 0 : 0) + duck * .255 - b * .0085, -.935 + duck * .02); bike.root.rotation.z = -sb * .62 + .018 * b2; bike.steer.rotation.y = -sb * .5; bike.wheel.rotation.x = -dist(t) / .3;
   // cat: looks where the next arrow points
-  const n = near(t), c = bike.cat; const look = q => { const i = near(q), o = i < 20 ? DIR[i] : 'R', tt = i < 20 ? T[i] : T[0] + DUR, sw = i < 20 && [10, 11, 13, 14].includes(i) && q < tt - SWAP + .1; let k = sgn(o); if (sw) k = -k; let v = k ? (k > 0 ? 1.42 : 4.86) : 3.3; if (q > 22.25 && q < 24.6) v = .28 + .25 * Math.sin(q * 5); if (q > 27.75 && q < 29.95) v = .12; return v; };
-  let yaw = 0; for (let k = 0; k < 40; k++) yaw += look(t - k * .006) / 40; c.head.rotation.set(-.06 - air * .2, yaw, .05 * b2 + sb * .25 * Math.cos(yaw), 'YXZ');
+  const n = near(t), c = bike.cat; const look = q => { const i = near(q), o = i < 20 ? DIR[i] : 'R', tt = i < 20 ? T[i] : T[0] + DUR, sw = i < 20 && SW[i] && SW[i].filter(b => q < tt - b + .1).length % 2; let k = sgn(o); if (sw) k = -k; let v = k ? (k > 0 ? 1.42 : 4.86) : 3.3; if (q > 22.25 && q < 24.6) v = .28 + .25 * Math.sin(q * 5); if (q > 27.75 && q < 29.95) v = .12; return v; };
+  let yaw = 0; for (let k = 0; k < 64; k++) yaw += look(t + .05 - k * .0068) * (1 - Math.cos((k + .5) / 64 * 6.28318)) / 64; c.head.rotation.set(-.06 - air * .2, yaw, .05 * b2 + sb * .25 * Math.cos(yaw), 'YXZ');
   c.body.scale.set(1 + duck * .12, 1 - duck * .38, 1); c.head.position.y = .245 - duck * .085 + b * .004; c.root.position.y = -.082 + air * .055; c.root.rotation.y = yaw < 1.2 ? Math.PI * clamp(1 - yaw / 1.2) * .92 : 0; if (yaw < 1.2) c.head.rotation.y = yaw - c.root.rotation.y; c.root.rotation.z = sb * .3;
   const scared = t > 21.7 && t < 27.5; c.face(t > 27.75 && t < 29.95 ? 'happy' : duck > .5 ? 'shut' : scared ? 'wide' : (t % 3.4) < .12 ? 'shut' : 'open');
   world.cull(z); world.wave(t); sky.position.copy(cam.position);
-  for (const o of obs) { const u = o.t - t, vis = u < 4.2 && u > -.7; o.g.visible = vis && t >= o.showOb; o.ch.visible = vis && t >= o.showRing; o.sg.g.visible = vis && u > .02 && t >= o.showRing; const pop = ss(o.showRing, o.showRing + .14, t), rise = ss(o.showOb, o.showOb + .16, t); if (!vis) continue; const q = o.swap ? ss(o.t - SWAP, o.t - SWAP + .2, t) : 1, m = lerp(-1, 1, q);
+  for (const o of obs) { const u = o.t - t, vis = u < 4.2 && u > -.7; o.g.visible = vis && t >= o.showOb; o.ch.visible = vis && t >= o.showRing; o.sg.g.visible = vis && u > .02 && t >= o.showRing; const pop = ss(o.showRing, o.showRing + .14, t), rise = ss(o.showOb, o.showOb + .24, t); if (!vis) continue; const sq = o.t < DUR ? swq(o.i, t) : [], m = o.t < DUR ? sideOf(o.i, t) : 1; if (o.drive) { o.drive(t, u, m, o.side * (sideOf(o.i, t + .04) - sideOf(o.i, t - .04)) / .08); o.g.position.z = o.z0 - o.rush * Math.max(0, u - o.pass); }
     o.g.position.x = o.side * m; if (o.npc && o.nx) { o.npc.position.y = .05 * Math.abs(Math.sin(t * 7 + o.i)); o.npc.rotation.z = .05 * Math.sin(t * 7 + o.i); const c = o.npc.userData.card; if (c) { const dx = cam.position.x - o.g.position.x - o.npc.position.x, dz = Math.max(.6, cam.position.z - o.g.position.z - o.npc.position.z); c.rotation.set(0, clamp(Math.atan2(dx, dz), -.8, .8), .045 * Math.sin(t * 9 + o.i)); } }
-    o.sg.g.position.set(o.sd * X_RING * m, o.d === 'D' ? .92 : o.d === 'U' ? 1.75 : EYE, o.sg.g.position.z); const base = o.d === 'R' ? 0 : o.d === 'L' ? Math.PI : o.d === 'U' ? Math.PI / 2 : -Math.PI / 2; o.sg.ar.rotation.z = base + (o.swap ? (1 - q) * Math.PI : 0); o.sg.dashes.rotation.z = -t * 3; o.sg.g.scale.setScalar(Math.max(.01, pop + .35 * Math.sin(pop * Math.PI)) * (1 + .04 * Math.sin(t * Math.PI * 5))); o.g.scale.setScalar(Math.max(.01, rise)); o.ch.position.x = o.sd * X_RING * .8 * m; o.ch.children.forEach((c, i) => c.material.opacity = .35 + .6 * (.5 + .5 * Math.sin(t * 12 + i * 1.4)));
+    o.sg.g.position.set(o.sd * X_RING * m, o.d === 'D' ? .92 : o.d === 'U' ? 1.75 : EYE, o.sg.g.position.z); const base = o.d === 'R' ? 0 : o.d === 'L' ? Math.PI : o.d === 'U' ? Math.PI / 2 : -Math.PI / 2; o.sg.ar.rotation.z = base + sq.reduce((a, q) => a + (1 - q) * Math.PI, 0); o.sg.dashes.rotation.z = -t * 3; o.sg.g.scale.setScalar(Math.max(.01, pop + .35 * Math.sin(pop * Math.PI)) * (1 + .04 * Math.sin(t * Math.PI * 5))); o.g.scale.setScalar(Math.max(.01, rise)); o.ch.position.x = o.sd * X_RING * .8 * m; o.ch.children.forEach((c, i) => c.material.opacity = .35 + .6 * (.5 + .5 * Math.sin(t * 12 + i * 1.4)));
     o.ob.traverse(e => { if (e.userData.wave) e.rotation.x = .07 * Math.sin(t * 6 + e.position.x); }); }
   chickens(t);
   const lp = T.findLastIndex(q => q <= t), v = lp >= 0 ? t - T[lp] : 9; shards.forEach((m, i) => { m.visible = v < .5; if (!m.visible) return; const r = rng(lp * 100 + i), a = r() * 6.28, q = .35 + r() * .35, sp = 1.2 + r() * 2.6; m.position.set(sgn(DIR[lp]) * X_RING + Math.cos(a) * (q + sp * v), (DIR[lp] === 'D' ? .92 : DIR[lp] === 'U' ? 1.7 : EYE) + Math.sin(a) * (q + sp * v) - 3 * v * v, -dist(T[lp]) - 1.2 - (11 + r() * 5) * v - r()); m.rotation.set(r() * 6 + v * 9, r() * 6 + v * 7, r() * 6); m.scale.setScalar((1 - v / .5) * 1.3); });
@@ -121,5 +128,6 @@ export function compose(t, hud) {
   g2.drawImage(R.domElement, 0, 0); if (!hud) return; let n = 1 + T.filter(q => q <= t).length; if (t > 27.5) { if (t < 29.95) return; n = 1; } n = Math.min(n, 20); const since = t - (T[n - 2] ?? -9), pop = since < .06 ? clamp(since / .06) : clamp(1 - (since - .06) / .25), k = Math.max(0, 1 - Math.abs(t - (T[n - 2] ?? -9) - .06) / .14);
   g2.save(); g2.scale(Q, Q); g2.translate(360, 191); g2.scale(1 + .12 * k, 1 + .12 * k); g2.fillStyle = 'rgba(28,26,40,.92)'; g2.beginPath(); g2.roundRect(-65, -24, 130, 48, 24); g2.fill(); g2.fillStyle = '#fff6e4'; g2.font = '31px Lilita'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(`${n} / 20`, 0, 2); g2.restore(); g2.save(); g2.scale(Q, Q); for (let i = 0; i < 20; i++) { g2.beginPath(); g2.arc(163 + i * 20.7, 238, 6.2 * (i === n - 1 ? 1 + .4 * pop : 1), 0, 7); g2.fillStyle = i < n ? '#ffc52e' : 'rgba(235,235,240,.75)'; g2.fill(); g2.lineWidth = 2.6; g2.strokeStyle = '#2a2836'; g2.stroke(); } g2.restore();
 }
+window.motion = ts => ts.map(t => { pose(t); const s = state(t); return [t, s.roll, cam.position.x, cam.position.y, cam.position.z, bike.root.rotation.z, bike.root.position.y, bike.cat.head.rotation.y + bike.cat.root.rotation.y]; });
 window.shoot = (t, N, hud) => { renderAt(t, N); compose(t, hud); return out.toDataURL('image/png'); };
 await document.fonts.load('30px Lilita'); window.ready = true;
