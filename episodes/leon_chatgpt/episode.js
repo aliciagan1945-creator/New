@@ -3,6 +3,8 @@ import{line,ell,shape,lg,vg,P,K,rr,rad,tao,leon,phoneS}from'./cast.js';import{at
 import{ctx,W,H,TAU,sin,cos,abs,cl,mix,es,tk,pop,blink,wave,leaf2}from'./kit.js';
 const J=await(await fetch('t.json')).json(),nz=w=>w.toLowerCase().replace(/[^a-z0-9-]/g,''),TOT=Math.round(J.dur*30);
 const q=(l,w,n=1)=>{if(!w)return J.lines[l-1]?J.lines[l-1].f:TOT;const h=J.words.filter(x=>x.line==l-1&&nz(x.w)==w)[n-1];if(!h)throw Error('no cue '+l+' '+w);return Math.round(h.s*30)};export const CUE=q;
+// the branch breaks a little after the last word of the punch line
+const BALI=()=>{const w=J.words.filter(x=>x.line==6).at(-1);return Math.min(q(8)-34,Math.round(w.e*30)+11)};
 const st=(f,a,b)=>es((f-a)/(b-a)),BIG=60;
 const sh=(c,x,w)=>{c.fillStyle='rgba(24,40,10,.32)';P(c,_=>c.ellipse(x,214,w,w*.16,0,0,TAU));c.fill()};
 const T1=(x,z,o,y=0,s=1,g=1)=>({d:c=>{g&&sh(c,0,40*s);c.save();c.translate(0,214);c.scale(s,s);c.translate(0,-214);tao(c,typeof o=='function'?o(c):o);c.restore()},x,y,z});
@@ -44,7 +46,7 @@ const RX=30,sp=.115;// running speed, world units a frame
  s(b,{set:'gubat',mv:1,atf:f=>[RX-(b+f)*sp,.2],w:[132,150],cy:2.2,yH:[262,260],bl:3.6,sh:f=>4,act:f=>[L1(1.36,-.5,gallop(f+b,{mouth:'dagundong'}),0,.9),T1(-.16,.2,run(f+b,{eyes:'wide',mouth:'scream',mo:tk(),brow:-.5,px:-4,look:-7,L:[-76,40],top:fone(-80,24,-.2)}))],mid:(c,f)=>speed(c,f,.6)})}
 // 2 the advice, the climb
 {const a=q(2),b=q(2,'hindi')-1,t="Umakyat ka sa puno.";
- s(a,{set:'gubat',mv:1,atf:f=>[RX-(a+f)*sp,.2],w:[150,156],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{tanong:'Hinahabol ako ng leon!',sagot:t,n:f=>typ(f,2,t,.62)})});
+ s(a,{set:'gubat',mv:1,atf:f=>[RX-(a+f)*sp,.2],w:[150,156],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{tanong:'Hinahabol ako ng leon!',sagot:t,n:f=>typ(f,2,t,.9)})});
  s(b,{set:'gubat',mv:1,at:[BIG,-.2],w:[64,68],cyf:f=>2.7+st(f,0,40)*.5,yH:[322,322],bl:1.4,act:f=>{const u=cl(f/Math.max(30,q(3)-b-10)),h=2.65*u+.12*sin(f*.55),k=sin(f*.55);return[L1(.35,.3,{pose:'alog',H:[-10,-40-Math.max(0,sin(f*.3))*26],a:[-70,-10+k*18],b:[-60,40-k*18],eyes:'galit',mouth:'dagundong',tail:sin(f*.4),py:-4,wind:f*.3},0,.94),T1(-1.25,-.2,{eyes:'wide',mouth:'teeth',brow:-.4,px:4,py:5,look:5,ly:4,tilt:.08*k,L:[-60,14-k*26],Le:[-62,62],Lf:1,R:[60,14+k*26],Re:[62,62],Rf:1,fL:[-34,172-k*22],fR:[34,172+k*22],kL:1,kR:-1,sweat:f/14},h,1,0)]},mid:(c,f)=>leaves(c,f,6)})}
 // 3 the taunt
 const upo=(f,o={})=>({look:3,ly:2,fL:[-14+sin(f*.13)*5,194],fR:[20-sin(f*.13)*5,196],kL:-.5,kR:-.5,L:[-34,124],R:[36,124],...o});
@@ -57,7 +59,7 @@ const upo=(f,o={})=>({look:3,ly:2,fL:[-14+sin(f*.13)*5,194],fR:[20-sin(f*.13)*5,
  s(b,{set:'gubat',mv:1,at:[BIG+.35,-.2],w:[66,71],cy:3,yH:[336,334],bl:1.3,act:f=>[T1(-.1,0,upo(f,{eyes:f<16?'smug':'plain',mouth:f<16?'smug':'small',px:4,py:6,L:[-34,124],sq:pop(f,16),by:f<16?0:-4}),2.94,1,0),L1(.95,.5,{pose:'upo',eyes:'galit',px:-4,mouth:'talk',mo:tk(),tail:sin(f/7),...ph(f,-70,56)},0,.94)]})}
 // 5 the same helpful voice
 {const a=q(5),b=q(5,'malakas')-2,t='Madali lang. Alugin mo nang malakas ang puno.';
- s(a,{set:'gubat',at:[BIG+2,.4],w:[120,126],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{leon:1,r:.04,oras:'3:08',tanong:'Paano ko pabababain ang taong ’to?',sagot:t,n:f=>typ(f,2,t,.62)})});
+ s(a,{set:'gubat',at:[BIG+2,.4],w:[120,126],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{leon:1,r:.04,oras:'3:08',tanong:'Paano ko pabababain ang taong ’to?',sagot:t,n:f=>typ(f,2,t,1.1)})});
  s(b,{set:'gubat',mv:1,at:[BIG+1.2,.4],w:[196,236],cy:1.95,yH:[262,258],bl:5,act:f=>[L1(.1,0,{pose:'upo',eyes:'tuso',mouth:'ngisi',px:-1,py:-4,look:-3,tilt:-.07,by:f%14<7?-4:0,sq:pop(f,0)})]})}
 // 6 shaken
 {const a=q(6),b=q(6,'kanino')-1;
@@ -66,11 +68,15 @@ const upo=(f,o={})=>({look:3,ly:2,fL:[-14+sin(f*.13)*5,194],fR:[20-sin(f*.13)*5,
  s(b,{set:'gubat',mv:1,at:[BIG+.95,-.2],w:[176,206],cy:4.25,yH:[262,256],bl:4.5,sh:f=>7,act:f=>{const k=sin(f*1.15);return[T1(0,0,{eyes:'wide',mouth:'talk',mo:.3+tk(),brow:.75,by:3,tilt:k*.07,look:-3,px:-4,py:2,L:[-78,46],Le:[-50,100],Lf:1,R:[70,-40],Re:[62,40],Rf:1,sweat:f/12,top:fone(-82,30,-.2)},2.55,1,0)]},mid:(c,f)=>leaves(c,f+40,16)})}
 // 7 the punch line; the branch gives way and the picture holds for the user's own clip
 {const a=q(7),t='Sa may load po.';
- s(a,{set:'gubat',at:[BIG+1,0],w:[130,136],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{oras:'3:09',sig:1,bat:'#E0452F',tanong:'Kanino ka ba talaga kampi?!',sagot:t,n:f=>typ(f,3,t,.55)})})}
+ s(a,{set:'gubat',at:[BIG+1,0],w:[130,136],yH:[250,250],bl:9,act:f=>[],over:(c,f)=>telepono(c,f,{oras:'3:09',sig:1,bat:'#E0452F',tanong:'Kanino ka ba talaga kampi?!',sagot:t,n:f=>typ(f,3,t,.8)})});
+ const b=BALI(),cr=12;// a look at the camera, the crack, the drop
+ s(b,{set:'gubat',mv:1,at:[BIG+.35,-.2],w:[112,118],cy:3.9,yH:[270,268],bl:2.6,sh:f=>f>=cr&&f<cr+9?16*(1-(f-cr)/9):0,bali:f=>f>=cr,act:f=>{const d=Math.max(0,f-cr-6),y=2.94-d*d*.027;return[T1(-.1,0,upo(f,{eyes:f<cr?blink(f,'plain',4):'wide',px:0,py:f<cr?0:5,mouth:f<cr?'small':f<cr+6?'teeth':'scream',mo:.9,brow:f<cr?.0:-.5,look:0,ly:0,sq:pop(f,cr),sweat:f/20,...(d>0?{L:[-70,-40],Le:[-64,30],R:[70,-40],Re:[64,30],Lf:1,Rf:1,fL:[-40,176],fR:[42,180],kL:1,kR:-1}:{}),behind:f<cr?null:c=>{for(const[x,w,a]of[[-96,104,.16],[14,150,-.1]])at(c,x+w/2,132,a*Math.min(1,(f-cr)/5),_=>{shape(c,vg(c,-20,20,[0,'#A8683A'],[1,'#6B3C1C']),_=>{const L=-w/2,R=w/2;c.moveTo(L,-19);c.lineTo(R-6,-19);c.lineTo(R+8,-8);c.lineTo(R-6,1);c.lineTo(R+7,11);c.lineTo(R-5,19);c.lineTo(L,19);c.lineTo(L-9,9);c.lineTo(L+4,0);c.lineTo(L-8,-10);c.closePath()},5);for(const y of[-9,0,9])line(c,2.4,'#4A2812',_=>{c.moveTo(-w/2+12,y);c.lineTo(w/2-14,y+2)})})}}),y,1,0)]},mid:(c,f)=>{if(f>=cr)leaves(c,f*1.6+20,18)}})}
 // 8 off they go again
 {const a=q(8),b=q(8,'i-comment')-2;
  s(a,{set:'gubat',mv:1,atf:f=>[10-f*sp,.2],w:[63,67],cy:2.2,yH:[288,288],bl:1.5,sh:f=>3,act:f=>[L1(.26,.1,gallop(f,{eyes:'tuso',mouth:'ngisi'}),0,.94),T1(-1.34,.35,run(f,{eyes:'wide',mouth:'scream',mo:.6+.3*sin(f*.7),brow:-.45,L:[-66,-14+sin(f)*8],Le:[-60,62]}))],mid:(c,f)=>speed(c,f,.5),over:(c,f)=>{dust(c,f,330,1330);dust(c,f+9,800,1350)}});
  s(b,{set:'gubat',mv:1,at:[-20,.2],w:[74,80],cy:2.1,yH:[272,270],bl:1.6,act:f=>[L1(.72,0,{pose:'upo',eyes:f%30<15?'happy':'tuso',mouth:'ngisi',px:0,look:-2,tail:sin(f/6),a:[-62,126],Pf:1,pl:80,hold:(c,p)=>phoneS(c,p[0]-4,p[1]-14,-.1,1,1.3),sq:pop(f,0)},0,.95),T1(-1.05,.3,{eyes:blink(f,'plain',20,60),mouth:'laugh',mo:.3+tk()*.6,look:2,L:[-68,-6+wave(f,6)*8],Le:[-60,60],R:[54,86],Rf:1,sq:pop(f,0),top:fone(58,72,.12)})]})}
-S.sort((x,y)=>x[0]-y[0]);export const SH=S.map(([a,o],i)=>({a,b:i+1<S.length?S[i+1][0]:TOT,...o}));
+S.sort((x,y)=>x[0]-y[0]);export const SH=S.map(([a,o],i)=>({a,b:i+1<S.length?S[i+1][0]:TOT,...o,act:f=>{const k=ctx.set('gubat');for(const m of k.sanga)m.visible=!(o.bali&&o.bali(f));return o.act(f)}}));
 SH.push({a:TOT,b:TOT+1,thumb:1,set:'gubat',at:[BIG+1,0],w:[80,80],yH:[300,300],bl:4});
-export const THUMB={cast:[],lines:[['x',1500]]};
+export const THUMB={cast:[
+ {x:330,y:430,s:4.5,r:-.05,d:c=>tao(c,{eyes:'wide',mouth:'scream',mo:.9,brow:-.5,px:5,py:4,look:5,L:[-54,-46],Le:[-66,30],R:[60,-40],Re:[64,40],Lf:1,Rf:1})},
+ {x:640,y:700,s:3.9,d:c=>leon(c,{pose:'upo',H:[14,70],C:[70,168],B:[150,190],eyes:'tuso',mouth:'ngisi',px:-3,py:-3,a:[-84,132],Pf:1,pl:96,hold:(c,p)=>phoneS(c,p[0]-4,p[1]-24,-.16,1,1.9)})}],lines:[['MAY CHATGPT',1560],['ANG LEON?!',1755,'#FFD023']]};
