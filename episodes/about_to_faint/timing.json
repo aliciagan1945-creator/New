@@ -1,0 +1,752 @@
+{
+ "duration": 33.44,
+ "words": [
+  {
+   "i": 1,
+   "word": "About",
+   "start": 0.06,
+   "end": 0.27
+  },
+  {
+   "i": 2,
+   "word": "to",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "i": 3,
+   "word": "faint?",
+   "start": 0.33,
+   "end": 0.75
+  },
+  {
+   "i": 4,
+   "word": "Cross",
+   "start": 0.93,
+   "end": 1.23
+  },
+  {
+   "i": 5,
+   "word": "your",
+   "start": 1.23,
+   "end": 1.32
+  },
+  {
+   "i": 6,
+   "word": "legs",
+   "start": 1.32,
+   "end": 1.65
+  },
+  {
+   "i": 7,
+   "word": "and",
+   "start": 1.65,
+   "end": 1.76
+  },
+  {
+   "i": 8,
+   "word": "squeeze.",
+   "start": 1.76,
+   "end": 2.28
+  },
+  {
+   "i": 9,
+   "word": "But",
+   "start": 2.5,
+   "end": 2.61
+  },
+  {
+   "i": 10,
+   "word": "first,",
+   "start": 2.61,
+   "end": 3.13
+  },
+  {
+   "i": 11,
+   "word": "sit",
+   "start": 3.13,
+   "end": 3.48
+  },
+  {
+   "i": 12,
+   "word": "or",
+   "start": 3.48,
+   "end": 3.56
+  },
+  {
+   "i": 13,
+   "word": "lie",
+   "start": 3.56,
+   "end": 3.79
+  },
+  {
+   "i": 14,
+   "word": "down,",
+   "start": 3.79,
+   "end": 4.18
+  },
+  {
+   "i": 15,
+   "word": "so",
+   "start": 4.18,
+   "end": 4.32
+  },
+  {
+   "i": 16,
+   "word": "you",
+   "start": 4.32,
+   "end": 4.45
+  },
+  {
+   "i": 17,
+   "word": "can't",
+   "start": 4.45,
+   "end": 4.69
+  },
+  {
+   "i": 18,
+   "word": "fall.",
+   "start": 4.69,
+   "end": 5.03
+  },
+  {
+   "i": 19,
+   "word": "When",
+   "start": 5.32,
+   "end": 5.42
+  },
+  {
+   "i": 20,
+   "word": "you",
+   "start": 5.42,
+   "end": 5.53
+  },
+  {
+   "i": 21,
+   "word": "feel",
+   "start": 5.53,
+   "end": 5.76
+  },
+  {
+   "i": 22,
+   "word": "faint,",
+   "start": 5.76,
+   "end": 6.19
+  },
+  {
+   "i": 23,
+   "word": "your",
+   "start": 6.32,
+   "end": 6.5
+  },
+  {
+   "i": 24,
+   "word": "blood",
+   "start": 6.5,
+   "end": 6.8
+  },
+  {
+   "i": 25,
+   "word": "pressure",
+   "start": 6.8,
+   "end": 7.2
+  },
+  {
+   "i": 26,
+   "word": "drops,",
+   "start": 7.2,
+   "end": 7.69
+  },
+  {
+   "i": 27,
+   "word": "and",
+   "start": 7.69,
+   "end": 7.86
+  },
+  {
+   "i": 28,
+   "word": "blood",
+   "start": 7.86,
+   "end": 8.2
+  },
+  {
+   "i": 29,
+   "word": "sinks",
+   "start": 8.2,
+   "end": 8.55
+  },
+  {
+   "i": 30,
+   "word": "into",
+   "start": 8.55,
+   "end": 8.7
+  },
+  {
+   "i": 31,
+   "word": "your",
+   "start": 8.7,
+   "end": 8.8
+  },
+  {
+   "i": 32,
+   "word": "legs.",
+   "start": 8.8,
+   "end": 9.31
+  },
+  {
+   "i": 33,
+   "word": "Your",
+   "start": 9.78,
+   "end": 9.95
+  },
+  {
+   "i": 34,
+   "word": "brain",
+   "start": 9.95,
+   "end": 10.32
+  },
+  {
+   "i": 35,
+   "word": "gets",
+   "start": 10.32,
+   "end": 10.58
+  },
+  {
+   "i": 36,
+   "word": "less",
+   "start": 10.58,
+   "end": 10.81
+  },
+  {
+   "i": 37,
+   "word": "of",
+   "start": 10.81,
+   "end": 10.88
+  },
+  {
+   "i": 38,
+   "word": "it,",
+   "start": 10.88,
+   "end": 11.22
+  },
+  {
+   "i": 39,
+   "word": "and",
+   "start": 11.22,
+   "end": 11.37
+  },
+  {
+   "i": 40,
+   "word": "the",
+   "start": 11.37,
+   "end": 11.44
+  },
+  {
+   "i": 41,
+   "word": "room",
+   "start": 11.44,
+   "end": 11.69
+  },
+  {
+   "i": 42,
+   "word": "starts",
+   "start": 11.69,
+   "end": 12.06
+  },
+  {
+   "i": 43,
+   "word": "to",
+   "start": 12.06,
+   "end": 12.15
+  },
+  {
+   "i": 44,
+   "word": "go",
+   "start": 12.15,
+   "end": 12.3
+  },
+  {
+   "i": 45,
+   "word": "dark.",
+   "start": 12.3,
+   "end": 12.73
+  },
+  {
+   "i": 46,
+   "word": "So",
+   "start": 13.04,
+   "end": 13.18
+  },
+  {
+   "i": 47,
+   "word": "cross",
+   "start": 13.18,
+   "end": 13.49
+  },
+  {
+   "i": 48,
+   "word": "your",
+   "start": 13.49,
+   "end": 13.58
+  },
+  {
+   "i": 49,
+   "word": "legs.",
+   "start": 13.58,
+   "end": 14.05
+  },
+  {
+   "i": 50,
+   "word": "Squeeze",
+   "start": 14.3,
+   "end": 14.67
+  },
+  {
+   "i": 51,
+   "word": "your",
+   "start": 14.67,
+   "end": 14.76
+  },
+  {
+   "i": 52,
+   "word": "thighs,",
+   "start": 14.76,
+   "end": 15.28
+  },
+  {
+   "i": 53,
+   "word": "your",
+   "start": 15.28,
+   "end": 15.39
+  },
+  {
+   "i": 54,
+   "word": "butt,",
+   "start": 15.39,
+   "end": 15.67
+  },
+  {
+   "i": 55,
+   "word": "and",
+   "start": 15.67,
+   "end": 15.78
+  },
+  {
+   "i": 56,
+   "word": "your",
+   "start": 15.78,
+   "end": 15.88
+  },
+  {
+   "i": 57,
+   "word": "belly.",
+   "start": 15.88,
+   "end": 16.28
+  },
+  {
+   "i": 58,
+   "word": "Those",
+   "start": 16.47,
+   "end": 16.7
+  },
+  {
+   "i": 59,
+   "word": "tight",
+   "start": 16.7,
+   "end": 16.96
+  },
+  {
+   "i": 60,
+   "word": "muscles",
+   "start": 16.96,
+   "end": 17.41
+  },
+  {
+   "i": 61,
+   "word": "push",
+   "start": 17.41,
+   "end": 17.65
+  },
+  {
+   "i": 62,
+   "word": "the",
+   "start": 17.65,
+   "end": 17.73
+  },
+  {
+   "i": 63,
+   "word": "blood",
+   "start": 17.73,
+   "end": 17.98
+  },
+  {
+   "i": 64,
+   "word": "back",
+   "start": 17.98,
+   "end": 18.25
+  },
+  {
+   "i": 65,
+   "word": "up.",
+   "start": 18.25,
+   "end": 18.47
+  },
+  {
+   "i": 66,
+   "word": "In",
+   "start": 18.79,
+   "end": 18.9
+  },
+  {
+   "i": 67,
+   "word": "one",
+   "start": 18.9,
+   "end": 19.12
+  },
+  {
+   "i": 68,
+   "word": "small",
+   "start": 19.12,
+   "end": 19.41
+  },
+  {
+   "i": 69,
+   "word": "study,",
+   "start": 19.41,
+   "end": 19.9
+  },
+  {
+   "i": 70,
+   "word": "the",
+   "start": 20.14,
+   "end": 20.23
+  },
+  {
+   "i": 71,
+   "word": "top",
+   "start": 20.23,
+   "end": 20.52
+  },
+  {
+   "i": 72,
+   "word": "pressure",
+   "start": 20.52,
+   "end": 20.85
+  },
+  {
+   "i": 73,
+   "word": "number",
+   "start": 20.85,
+   "end": 21.17
+  },
+  {
+   "i": 74,
+   "word": "went",
+   "start": 21.17,
+   "end": 21.39
+  },
+  {
+   "i": 75,
+   "word": "from",
+   "start": 21.39,
+   "end": 21.55
+  },
+  {
+   "i": 76,
+   "word": "sixty-five",
+   "start": 21.55,
+   "end": 22.37
+  },
+  {
+   "i": 77,
+   "word": "to",
+   "start": 22.37,
+   "end": 22.51
+  },
+  {
+   "i": 78,
+   "word": "one-oh-six.",
+   "start": 22.51,
+   "end": 23.3
+  },
+  {
+   "i": 79,
+   "word": "Keep",
+   "start": 23.57,
+   "end": 23.76
+  },
+  {
+   "i": 80,
+   "word": "squeezing",
+   "start": 23.76,
+   "end": 24.3
+  },
+  {
+   "i": 81,
+   "word": "until",
+   "start": 24.3,
+   "end": 24.51
+  },
+  {
+   "i": 82,
+   "word": "the",
+   "start": 24.51,
+   "end": 24.58
+  },
+  {
+   "i": 83,
+   "word": "feeling",
+   "start": 24.58,
+   "end": 24.93
+  },
+  {
+   "i": 84,
+   "word": "fades.",
+   "start": 24.93,
+   "end": 25.45
+  },
+  {
+   "i": 85,
+   "word": "Chest",
+   "start": 25.65,
+   "end": 25.96
+  },
+  {
+   "i": 86,
+   "word": "pain,",
+   "start": 25.96,
+   "end": 26.41
+  },
+  {
+   "i": 87,
+   "word": "or",
+   "start": 26.52,
+   "end": 26.61
+  },
+  {
+   "i": 88,
+   "word": "no",
+   "start": 26.61,
+   "end": 26.77
+  },
+  {
+   "i": 89,
+   "word": "better",
+   "start": 26.77,
+   "end": 27.01
+  },
+  {
+   "i": 90,
+   "word": "in",
+   "start": 27.01,
+   "end": 27.11
+  },
+  {
+   "i": 91,
+   "word": "two",
+   "start": 27.11,
+   "end": 27.28
+  },
+  {
+   "i": 92,
+   "word": "minutes?",
+   "start": 27.28,
+   "end": 27.72
+  },
+  {
+   "i": 93,
+   "word": "Call",
+   "start": 28.04,
+   "end": 28.28
+  },
+  {
+   "i": 94,
+   "word": "for",
+   "start": 28.28,
+   "end": 28.43
+  },
+  {
+   "i": 95,
+   "word": "help.",
+   "start": 28.43,
+   "end": 28.83
+  },
+  {
+   "i": 96,
+   "word": "Want",
+   "start": 29.17,
+   "end": 29.4
+  },
+  {
+   "i": 97,
+   "word": "more",
+   "start": 29.4,
+   "end": 29.6
+  },
+  {
+   "i": 98,
+   "word": "easy",
+   "start": 29.6,
+   "end": 29.95
+  },
+  {
+   "i": 99,
+   "word": "remedies",
+   "start": 29.95,
+   "end": 30.41
+  },
+  {
+   "i": 100,
+   "word": "like",
+   "start": 30.41,
+   "end": 30.57
+  },
+  {
+   "i": 101,
+   "word": "this?",
+   "start": 30.57,
+   "end": 30.89
+  },
+  {
+   "i": 102,
+   "word": "Follow",
+   "start": 31.08,
+   "end": 31.42
+  },
+  {
+   "i": 103,
+   "word": "Easy",
+   "start": 31.42,
+   "end": 31.75
+  },
+  {
+   "i": 104,
+   "word": "Remedy,",
+   "start": 31.75,
+   "end": 32.41
+  },
+  {
+   "i": 105,
+   "word": "so",
+   "start": 32.41,
+   "end": 32.54
+  },
+  {
+   "i": 106,
+   "word": "you",
+   "start": 32.54,
+   "end": 32.67
+  },
+  {
+   "i": 107,
+   "word": "never",
+   "start": 32.67,
+   "end": 32.94
+  },
+  {
+   "i": 108,
+   "word": "miss",
+   "start": 32.94,
+   "end": 33.16
+  },
+  {
+   "i": 109,
+   "word": "one.",
+   "start": 33.16,
+   "end": 33.43
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 2.39,
+   "seconds": 2.39,
+   "voice": "About to faint? Cross your legs and squeeze."
+  },
+  {
+   "scene": 2,
+   "start": 2.39,
+   "end": 5.18,
+   "seconds": 2.79,
+   "voice": "But first, sit or lie down, so you can't fall."
+  },
+  {
+   "scene": 3,
+   "start": 5.18,
+   "end": 9.54,
+   "seconds": 4.36,
+   "voice": "When you feel faint, your blood pressure drops, and blood sinks into your legs."
+  },
+  {
+   "scene": 4,
+   "start": 9.54,
+   "end": 11.22,
+   "seconds": 1.68,
+   "voice": "Your brain gets less of it,"
+  },
+  {
+   "scene": 5,
+   "start": 11.22,
+   "end": 12.88,
+   "seconds": 1.66,
+   "voice": "and the room starts to go dark."
+  },
+  {
+   "scene": 6,
+   "start": 12.88,
+   "end": 16.38,
+   "seconds": 3.5,
+   "voice": "So cross your legs. Squeeze your thighs, your butt, and your belly."
+  },
+  {
+   "scene": 7,
+   "start": 16.38,
+   "end": 18.63,
+   "seconds": 2.25,
+   "voice": "Those tight muscles push the blood back up."
+  },
+  {
+   "scene": 8,
+   "start": 18.63,
+   "end": 23.44,
+   "seconds": 4.81,
+   "voice": "In one small study, the top pressure number went from sixty-five to one-oh-six."
+  },
+  {
+   "scene": 9,
+   "start": 23.44,
+   "end": 25.55,
+   "seconds": 2.11,
+   "voice": "Keep squeezing until the feeling fades."
+  },
+  {
+   "scene": 10,
+   "start": 25.55,
+   "end": 27.88,
+   "seconds": 2.33,
+   "voice": "Chest pain, or no better in two minutes?"
+  },
+  {
+   "scene": 11,
+   "start": 27.88,
+   "end": 29.0,
+   "seconds": 1.12,
+   "voice": "Call for help."
+  },
+  {
+   "scene": 12,
+   "start": 29.0,
+   "end": 30.98,
+   "seconds": 1.98,
+   "voice": "Want more easy remedies like this?"
+  },
+  {
+   "scene": 13,
+   "start": 30.98,
+   "end": 33.44,
+   "seconds": 2.46,
+   "voice": "Follow Easy Remedy, so you never miss one."
+  }
+ ]
+}
