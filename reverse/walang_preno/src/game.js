@@ -1,6 +1,6 @@
 // WALANG PRENO: one continuous first-person bike run. Everything on screen is a pure function of t.
 import { THREE, rng, clamp, lerp, ss, curve, group, mesh, add, INK, canvas } from './kit.js';
-import { buildWorld, buildSky } from './world.js'; import { makeBike } from './cast.js'; import { OB } from './props.js';
+import { buildWorld, buildSky } from './world.js'; import { makeBike, makeChicken } from './cast.js'; import { OB } from './props.js';
 export const DUR = 30.4;
 // [measured] HUD ticks (150 BPM grid: 1.6 s or 0.8 s apart) and dodge directions
 export const T = [1.7, 3.3, 4.9, 6.5, 8.1, 8.9, 9.7, 11.3, 12.9, 13.7, 15.3, 16.9, 18.5, 20.1, 21.7, 23.3, 24.1, 24.9, 25.7, 27.5];
@@ -42,9 +42,11 @@ const obs = OB.map((f, i) => make(f, i)); obs.push(make(OB[0], 0, DUR)); // obst
 function make(f, i, shift = 0) {
   const o = f(), t = T[i] + shift, d = DIR[i], sd = sgn(d), g = group(scene); g.add(o.ob); const side = -sd * X_OB; // obstacle blocks the side opposite the arrow
   if (o.npc) { g.add(o.npc); o.npc.position.set((o.nx || 0), 0, o.nz || 0); }
+  // one arrow and one obstacle at a time: the next pair appears only after the one before is dodged
+  const prev = i > 0 ? T[i - 1] : shift ? T[19] : -9, showOb = prev - .42, showRing = prev - .12;
   g.position.z = -dist(t - (sd ? .45 : d === 'D' ? .22 : .3)); const sg = signal(); sg.g.position.z = -dist(t + .0);
   const ch = group(scene); for (let k = 0; k < 4; k++) { const c = mesh(chevG, basic(new THREE.Color(2.2, .05, .03), { side: THREE.DoubleSide, opacity: .9 })); c.castShadow = false; c.rotation.x = -Math.PI / 2; c.position.set(0, .025, 1.5 + k * 1.5); ch.add(c); } ch.position.z = -dist(t - .42);
-  return { ...o, g, sg, ch, t, d, sd, side, i };
+  return { ...o, g, sg, ch, t, d, sd, side, i, showOb, showRing };
 }
 // burst shards when a ring is passed, drifting leaves
 const shardM = [basic(new THREE.Color(2.6, .12, .09), { side: THREE.DoubleSide }), basic(new THREE.Color(2.2, .7, .55), { side: THREE.DoubleSide })], shards = []; for (let i = 0; i < 46; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.075, .035), shardM[i % 2]); shards.push(m); scene.add(m); }
@@ -68,12 +70,23 @@ function pose(t) {
   c.body.scale.set(1 + duck * .12, 1 - duck * .38, 1); c.head.position.y = .245 - duck * .085 + b * .004; c.root.position.y = -.082 + air * .055; c.root.rotation.y = yaw < 1.2 ? Math.PI * clamp(1 - yaw / 1.2) * .92 : 0; if (yaw < 1.2) c.head.rotation.y = yaw - c.root.rotation.y; c.root.rotation.z = sb * .3;
   const scared = t > 21.7 && t < 27.5; c.face(t > 27.75 && t < 29.95 ? 'happy' : duck > .5 ? 'shut' : scared ? 'wide' : (t % 3.4) < .12 ? 'shut' : 'open');
   world.cull(z); world.wave(t); sky.position.copy(cam.position);
-  for (const o of obs) { const u = o.t - t, vis = u < 4.2 && u > -.7; o.g.visible = o.ch.visible = vis; o.sg.g.visible = vis && u > .02; if (!vis) continue; const q = o.swap ? ss(o.t - SWAP, o.t - SWAP + .2, t) : 1, m = lerp(-1, 1, q);
+  for (const o of obs) { const u = o.t - t, vis = u < 4.2 && u > -.7; o.g.visible = vis && t >= o.showOb; o.ch.visible = vis && t >= o.showRing; o.sg.g.visible = vis && u > .02 && t >= o.showRing; const pop = ss(o.showRing, o.showRing + .14, t), rise = ss(o.showOb, o.showOb + .16, t); if (!vis) continue; const q = o.swap ? ss(o.t - SWAP, o.t - SWAP + .2, t) : 1, m = lerp(-1, 1, q);
     o.g.position.x = o.side * m; if (o.npc && o.nx) { o.npc.position.y = .05 * Math.abs(Math.sin(t * 7 + o.i)); o.npc.rotation.z = .05 * Math.sin(t * 7 + o.i); }
-    o.sg.g.position.set(o.sd * X_RING * m, o.d === 'D' ? .92 : o.d === 'U' ? 1.75 : EYE, o.sg.g.position.z); const base = o.d === 'R' ? 0 : o.d === 'L' ? Math.PI : o.d === 'U' ? Math.PI / 2 : -Math.PI / 2; o.sg.ar.rotation.z = base + (o.swap ? (1 - q) * Math.PI : 0); o.sg.dashes.rotation.z = -t * 3; o.sg.g.scale.setScalar(1 + .04 * Math.sin(t * Math.PI * 5)); o.ch.position.x = o.sd * X_RING * .8 * m; o.ch.children.forEach((c, i) => c.material.opacity = .35 + .6 * (.5 + .5 * Math.sin(t * 12 + i * 1.4)));
+    o.sg.g.position.set(o.sd * X_RING * m, o.d === 'D' ? .92 : o.d === 'U' ? 1.75 : EYE, o.sg.g.position.z); const base = o.d === 'R' ? 0 : o.d === 'L' ? Math.PI : o.d === 'U' ? Math.PI / 2 : -Math.PI / 2; o.sg.ar.rotation.z = base + (o.swap ? (1 - q) * Math.PI : 0); o.sg.dashes.rotation.z = -t * 3; o.sg.g.scale.setScalar(Math.max(.01, pop + .35 * Math.sin(pop * Math.PI)) * (1 + .04 * Math.sin(t * Math.PI * 5))); o.g.scale.setScalar(Math.max(.01, rise)); o.ch.position.x = o.sd * X_RING * .8 * m; o.ch.children.forEach((c, i) => c.material.opacity = .35 + .6 * (.5 + .5 * Math.sin(t * 12 + i * 1.4)));
     o.ob.traverse(e => { if (e.userData.wave) e.rotation.x = .07 * Math.sin(t * 6 + e.position.x); }); }
+  chickens(t);
   const lp = T.findLastIndex(q => q <= t), v = lp >= 0 ? t - T[lp] : 9; shards.forEach((m, i) => { m.visible = v < .5; if (!m.visible) return; const r = rng(lp * 100 + i), a = r() * 6.28, q = .35 + r() * .35, sp = 1.2 + r() * 2.6; m.position.set(sgn(DIR[lp]) * X_RING + Math.cos(a) * (q + sp * v), (DIR[lp] === 'D' ? .92 : DIR[lp] === 'U' ? 1.7 : EYE) + Math.sin(a) * (q + sp * v) - 3 * v * v, -dist(T[lp]) - 1.2 - (11 + r() * 5) * v - r()); m.rotation.set(r() * 6 + v * 9, r() * 6 + v * 7, r() * 6); m.scale.setScalar((1 - v / .5) * 1.3); });
   bits.forEach((m, i) => { const r = rng(900 + i), span = 26, z0 = r() * span, k = ((z0 - dist(t) * .93) % span + span) % span; m.position.set((r() - .5) * 4.4 + Math.sin(t * 1.4 + i) * .3, .25 + r() * 3 + Math.sin(t * 2 + i) * .15, z - span + (span - k) - .6 > z - 1.3 ? z - 1.4 - r() * 3 : z - 1.6 - k); m.rotation.set(t * 3 + i, t * 2.3 + i, i); });
+}
+// chickens flush across the street: [time in mid street, from side, metres ahead of the camera, peak height, colour]
+const CK = [{ body: '#f6efe2', wing: '#fffaf0', tail: '#efe4cf' }, { body: '#b5501e', wing: '#d9782c', tail: '#17362c' }, { body: '#3a2a26', wing: '#5a3d32', tail: '#1b4a3c' }, { body: '#e0a441', wing: '#f1c56c', tail: '#8a4a1e' }];
+const FLY = [[.95, -1, 6.5, 2.35, 1], [2.05, 1, 7.5, 2.5, 0], [2.3, 1, 5.2, 2.1, 3], [3.75, -1, 6, 2.9, 2], [5.55, 1, 6.2, 2.3, 1], [5.8, 1, 7.6, 2.8, 0], [7.2, -1, 5.4, 2.4, 3], [10.35, 1, 5.6, 2.2, 1], [10.6, -1, 7.4, 2.7, 0], [12.05, 1, 5.2, 2.55, 2], [14.5, -1, 5.6, 2.6, 0], [16.05, 1, 6, 2.7, 1], [17.55, -1, 6.4, 2.6, 3], [19.15, 1, 5.4, 2.5, 0], [20.95, -1, 5, 2.4, 1], [22.4, 1, 5, 2.3, 0], [22.55, -1, 6.4, 2.7, 1], [22.75, 1, 7.6, 2.9, 3], [24.9, -1, 5.4, 2.5, 2], [26.5, 1, 5.6, 2.5, 0], [28.3, -1, 6.5, 2.5, 1], [28.75, 1, 5, 2.2, 0]];
+const birds = FLY.map(f => { const b = makeChicken(CK[f[4]]); scene.add(b.root); return b; }), fm = CK.map(c => new THREE.MeshStandardMaterial({ color: c.wing, side: THREE.DoubleSide, roughness: .8 })), fgz = new THREE.CircleGeometry(.05, 8); fgz.scale(.45, 1.3, 1);
+const feathers = FLY.map((f, n) => Array.from({ length: 9 }, () => { const m = new THREE.Mesh(fgz, fm[f[4]]); m.castShadow = true; scene.add(m); return m; }));
+function chickens(t) {
+  FLY.forEach(([c, side, ahead, top, k], n) => { const u = (t - c) / .75, b = birds[n].root, on = Math.abs(u) < 1.15; b.visible = on; const z0 = -dist(c) - ahead, X = v => side * -2.5 * v, Y = v => .55 + (top - .55) * (1 - .62 * v * v);
+    if (on) { b.position.set(X(u), Y(u) + .05 * Math.sin(t * 53), z0 - (t - c) * vel(c) * .8); b.rotation.set(-.35 + .5 * u, -side * Math.PI / 2 + side * .75, side * .18, 'YXZ'); b.scale.setScalar(1.15); birds[n].flap(t + n * .13); }
+    feathers[n].forEach((m, i) => { const r = rng(n * 50 + i), v0 = -.9 + r() * 1.5, age = (u - v0) * .75; m.visible = age > 0 && age < .9; if (!m.visible) return; const cz = z0 - v0 * .75 * vel(c) * .8 - age * 5; m.position.set(X(v0) + (r() - .5) * .5 + Math.sin(age * 9 + i) * .14, Y(v0) - age * .7 + r() * .3, cz); m.rotation.set(age * 6 + i, age * 4 + i * 2, r() * 6); m.scale.setScalar(1.25); }); });
 }
 // ---------- accumulation renderer: motion blur + soft sun + sky occlusion + anti-aliasing ----------
 const RT = (a, b, o = {}) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, ...o });

@@ -93,3 +93,16 @@ export const HAT = {
   hard: h => { const m = mat('#ffc21a', { rough: .4 }); add(h, ball(.31, m, .78, .97), 0, .09, -.01); add(h, cyl(.34, .025, m), 0, .1, .02); add(h, box(.05, .04, .5, m), 0, .32, 0); },
   grey: h => { const m = mat('#c9c6c1'); add(h, ball(.3, m, .8, .92), 0, .06, -.07); add(h, ball(.11, m), 0, .3, -.12); },
 };
+
+// ---------- flying chickens ----------
+export function makeChicken(c) {
+  const root = group(), m = mat(c.body), w = mat(c.wing, { side: THREE.DoubleSide }), t = mat(c.tail, { side: THREE.DoubleSide }), red = mat('#d3201c', { rough: .5 }), yel = mat('#f0a92a'), blk = mat('#140d0a');
+  add(root, ball(.17, m, .92, 1.3)); add(root, ball(.12, m, 1.15, 1), 0, .13, .15); add(root, ball(.088, m, 1.05), 0, .27, .2);
+  for (let i = 0; i < 4; i++) add(root, ball(.033, red, 1.25, .8), 0, .372 - i * i * .006, .255 - i * .042); add(root, ball(.028, red, 1.6, .8), 0, .19, .285);
+  const bk = add(root, cyl(.028, .09, yel, .002, 10), 0, .265, .31, Math.PI / 2); for (const s of [-1, 1]) { const e = add(root, ball(.024, mat('#fff')), s * .062, .295, .245); e.userData.noInk = true; const p = add(root, ball(.013, blk), s * .078, .297, .258); p.userData.noInk = true; }
+  const fan = (n, len, wd, mt) => { const g = group(); for (let i = 0; i < n; i++) { const s = new THREE.Shape(); s.moveTo(-wd * .3, 0); s.quadraticCurveTo(-wd, len * .7, 0, len); s.quadraticCurveTo(wd, len * .7, wd * .3, 0); g.add(mesh(new THREE.ExtrudeGeometry(s, { depth: .008, bevelEnabled: false }), mt)); } return g; };
+  const tail = fan(6, .32, .05, t); tail.children.forEach((f, i) => { f.rotation.set(-.55 - i * .1, 0, (i - 2.5) * .16); }); tail.position.set(0, .06, -.17); root.add(tail);
+  const wings = [-1, 1].map(s => { const g = group(root, s * .13, .07, .03), f = fan(6, .36, .062, w); f.children.forEach((q, i) => { q.rotation.set(Math.PI / 2, 0, 0); q.scale.y = 1 - i * .1; const h = new THREE.Group(); f.add(h); h.add(q); h.rotation.y = s * (Math.PI / 2 + .28 - i * .24) ; q.rotation.set(Math.PI / 2, 0, 0); }); f.position.y = .01; g.add(f); return g; });
+  const legs = [-1, 1].map(s => { const g = group(root, s * .06, -.13, -.02); add(g, limb([0, 0, 0], [0, -.13, -.05], .012, yel)); for (const a of [-.5, 0, .5]) add(g, limb([0, -.13, -.05], [a * .07, -.165, .0], .009, yel)); return g; });
+  outline(root, 1.8); return { root, flap: (t, k = 1) => { const a = Math.sin(t * 2 * Math.PI * 8.5); wings[0].rotation.z = -(a * .95 + .25) * k; wings[1].rotation.z = (a * .95 + .25) * k; legs.forEach((l, i) => l.rotation.x = .5 + .45 * Math.sin(t * 38 + i * 2)); tail.rotation.x = .12 * a; } };
+}

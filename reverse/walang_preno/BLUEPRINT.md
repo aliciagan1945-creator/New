@@ -73,6 +73,7 @@ Sampled colours `[m]`: sky top #466a9e, cloud #faf7e6, haze #ece2cb, far volcano
 - Painted plaster, tile roofs, awnings, flags every few metres
 - White round heads, small faces, dark ink outline on characters, cat and gloves only
 - **Changed on request:** arrows, rings, road chevrons and burst pieces are red (reference: green #8fe493)
+- **Added on request:** only one arrow and one obstacle are visible at a time (the next pair appears after the dodge); chickens flush across the street 22 times and drop feathers.
 - **Removed on request:** all titles and captions. The counter is off by default (switchable).
 
 ## 6. Sound

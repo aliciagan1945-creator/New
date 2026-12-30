@@ -2,7 +2,7 @@
 
 Paste into ElevenLabs one line at a time (each is a separate short clip):
 
-Hala! Walang preno!
+Hala! Walang preno! Iwasan mo, gamit ang totoong ulo mo!
 
 Sorry po, Ate!
 
