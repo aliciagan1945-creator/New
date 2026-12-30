@@ -45,7 +45,7 @@ Counter ticks `[m]`: 1.7 3.3 4.9 6.5 8.1 8.9 9.7 11.3 12.9 13.7 15.3 16.9 18.5 2
 | # | Move | Reference | This version |
 |---|---|---|---|
 | 1 | right | wardrobe | aparador |
-| 2 | left | vegetable cart | kariton ng gulay |
+| 2 | left | vegetable cart | rebulto ng MVP (painted basketball statue on a plinth; replaced the kariton ng gulay on request) |
 | 3 | duck | hung cloths | sampayan: kumot, banig, tuwalya |
 | 4 | jump | logs | mga troso |
 | 5 | left | food stall | karinderya LUTONG BAHAY |
@@ -75,7 +75,8 @@ Sampled colours `[m]`: sky top #466a9e, cloud #faf7e6, haze #ece2cb, far volcano
 - **Changed on request:** arrows, rings, road chevrons and burst pieces are red (reference: green #8fe493)
 - **Added on request:** only one arrow and one obstacle are visible at a time (the next pair appears after the dodge); chickens flush across the street 22 times and drop feathers.
 - **Cast added on request:** four supplied cartoon heads as cut-out cards on 3D bodies: obstacle 1 (orange hair, MVP jersey), 9 (videoke singer), 11 (glasses, bicycle), 16 (melon stall).
-- **Removed on request:** all titles and captions. The counter is off by default (switchable).
+- **Counter:** "1 / 20" pill and 20 dots at the top, placed and timed as in the reference; the current dot pops on each tick; hidden during the ending. Use hud = 1 for all stills and the video.
+- **Removed on request:** all titles and captions.
 
 ## 6. Sound
 -14.1 LUFS, peak -0.7 dBFS, loudness range 1.8 LU `[m]`; no silences; tempo grid 150 BPM `[m]`. Bell-like cues at about 0, 12.6-13.0, 13.9-14.5 and 29.9 s, bright shaker-like bursts at about 6.9, 11.7, 19.0 and 27.7 s `[m from spectrogram, source estimated]`. Whoosh on each dodge.

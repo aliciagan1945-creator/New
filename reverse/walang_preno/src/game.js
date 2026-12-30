@@ -115,11 +115,11 @@ export function renderAt(t, N = 24) {
   cam.clearViewOffset(); R.autoClear = true; mBlur.uniforms.th.value = 1.05; mBlur.uniforms.d.value.set(1.2 / (w >> 2), 0); quad(mBlur, acc.texture, b1); mBlur.uniforms.th.value = 0; mBlur.uniforms.d.value.set(0, 1.2 / (h >> 2)); quad(mBlur, b1.texture, b2);
   mFin.uniforms.b.value = b2.texture; mFin.uniforms.t.value = t; const s = state(t); mFin.uniforms.sp.value = clamp(Math.abs(s.roll) / 14 + Math.abs(s.y) * .9 + (t > 21.7 && t < 27.5 ? .35 : 0)); quad(mFin, acc.texture, null);
 }
-// ---------- optional score counter (no captions) ----------
+// ---------- score counter, as measured in the reference (no captions) ----------
 const out = document.getElementById('out'); out.width = w; out.height = h; const g2 = out.getContext('2d');
 export function compose(t, hud) {
-  g2.drawImage(R.domElement, 0, 0); if (!hud) return; let n = 1 + T.filter(q => q <= t).length; if (t > 27.5) { if (t < 29.95) return; n = 1; } n = Math.min(n, 20); const k = Math.max(0, 1 - Math.abs(t - (T[n - 2] ?? -9) - .06) / .14);
-  g2.save(); g2.scale(Q, Q); g2.translate(360, 191); g2.scale(1 + .12 * k, 1 + .12 * k); g2.fillStyle = 'rgba(28,26,40,.92)'; g2.beginPath(); g2.roundRect(-65, -24, 130, 48, 24); g2.fill(); g2.fillStyle = '#fff6e4'; g2.font = '31px Lilita'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(`${n} / 20`, 0, 2); g2.restore(); g2.save(); g2.scale(Q, Q); for (let i = 0; i < 20; i++) { g2.beginPath(); g2.arc(163 + i * 20.7, 238, 6.2, 0, 7); g2.fillStyle = i < n ? '#ffc52e' : 'rgba(235,235,240,.75)'; g2.fill(); g2.lineWidth = 2.6; g2.strokeStyle = '#2a2836'; g2.stroke(); } g2.restore();
+  g2.drawImage(R.domElement, 0, 0); if (!hud) return; let n = 1 + T.filter(q => q <= t).length; if (t > 27.5) { if (t < 29.95) return; n = 1; } n = Math.min(n, 20); const since = t - (T[n - 2] ?? -9), pop = since < .06 ? clamp(since / .06) : clamp(1 - (since - .06) / .25), k = Math.max(0, 1 - Math.abs(t - (T[n - 2] ?? -9) - .06) / .14);
+  g2.save(); g2.scale(Q, Q); g2.translate(360, 191); g2.scale(1 + .12 * k, 1 + .12 * k); g2.fillStyle = 'rgba(28,26,40,.92)'; g2.beginPath(); g2.roundRect(-65, -24, 130, 48, 24); g2.fill(); g2.fillStyle = '#fff6e4'; g2.font = '31px Lilita'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(`${n} / 20`, 0, 2); g2.restore(); g2.save(); g2.scale(Q, Q); for (let i = 0; i < 20; i++) { g2.beginPath(); g2.arc(163 + i * 20.7, 238, 6.2 * (i === n - 1 ? 1 + .4 * pop : 1), 0, 7); g2.fillStyle = i < n ? '#ffc52e' : 'rgba(235,235,240,.75)'; g2.fill(); g2.lineWidth = 2.6; g2.strokeStyle = '#2a2836'; g2.stroke(); } g2.restore();
 }
 window.shoot = (t, N, hud) => { renderAt(t, N); compose(t, hud); return out.toDataURL('image/png'); };
 await document.fonts.load('30px Lilita'); window.ready = true;
