@@ -40,7 +40,7 @@ const U = {
   uUp: { value: V3() }, uDown: { value: V3() }, uKeyD: { value: V3(0, 1, 0) }, uKeyC: { value: V3() }, uRimC: { value: V3() }, uRimD: { value: V3() }, uInk: { value: V3() },
   uZen: { value: V3() }, uMid: { value: V3() }, uHor: { value: V3() }, uCl: { value: V3() }, uClS: { value: V3() }, uClP: { value: new THREE.Vector4(.5, .16, 0, 0) }, uGlowC: { value: V3() }, uHalo: { value: new THREE.Vector4(1, .7, .6, 0) }, uHaloW: { value: .6 }, uGrad: { value: new THREE.Vector4(0, .26, .16, .62) }, uClK: { value: .1 }, uGlow: { value: new THREE.Vector4(1, 1, 0, 0) },
   uSpot: { value: new THREE.Vector4(0, 0, 0, 0) }, uSpotC: { value: V3() },
-  tConc: { value: null }, tRock: { value: null }, tFloor: { value: null }, tCloud: { value: null }, tShadow: { value: null }, uShM: { value: new THREE.Vector4(0, 0, 10, 0) }, uSoft: { value: 0 },
+  tConc: { value: null }, tRock: { value: null }, tFloor: { value: null }, tCloud: { value: null }, tShadow: { value: null }, uShM: { value: new THREE.Vector4(0, 0, 10, 0) }, uSoft: { value: 0 }, uCapeL: { value: 0 }, uBump: { value: 1 },
   uPx: { value: .001 }, uInkW: { value: 1 },
 };
 const pick = (...n) => Object.fromEntries(n.map(k => [k, U[k]]));
@@ -161,16 +161,16 @@ export async function init(w, h) {
 
   // ground around the pit: big rock slabs out to the horizon
   ground = new THREE.Mesh(new THREE.RingGeometry(1, 2, 220, 1), new THREE.ShaderMaterial({
-    side: THREE.DoubleSide, uniforms: pick('uR', 'uH', 'uCx', 'uSlabA', 'uSlabB', 'uSunC', 'uShadeC', 'uSun', 'uFogC', 'uFog', 'tRock', 'tShadow', 'uShM', 'uSoft'),
+    side: THREE.DoubleSide, uniforms: pick('uR', 'uH', 'uCx', 'uSlabA', 'uSlabB', 'uSunC', 'uShadeC', 'uSun', 'uFogC', 'uFog', 'tRock', 'tShadow', 'uShM', 'uSoft', 'uBump'),
     vertexShader: `uniform float uR,uH,uCx; varying vec3 vP; void main(){ float r=length(position.xy); vec2 d=position.xy/r; r=r>1.5?500.:uR; vP=vec3(d.x*r+uCx,uH,-d.y*r); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);} `,
-    fragmentShader: `varying vec3 vP; uniform float uR,uCx; uniform vec3 uSlabA,uSlabB,uSunC,uShadeC,uSun; uniform vec4 uShM; uniform sampler2D tRock,tShadow; uniform float uSoft; ${NOISE} ${FOG}
+    fragmentShader: `varying vec3 vP; uniform float uR,uCx; uniform vec3 uSlabA,uSlabB,uSunC,uShadeC,uSun; uniform vec4 uShM; uniform sampler2D tRock,tShadow; uniform float uSoft,uBump; ${NOISE} ${FOG}
      void main(){ vec2 p=vP.xz+vec2(1.02,.55); vec2 G=vec2(2.9,2.3); float r0=floor(p.x/G.x); p.y+=h1(r0+9.)*G.y; vec2 id=vec2(r0,floor(p.y/G.y)), f=fract(p/G); float D=length(cameraPosition-vP); vec3 V=normalize(cameraPosition-vP);
       vec2 pd=fwidth(p); vec2 ds=min(f,1.-f)*G; float w=.030; float J=max((1.-smoothstep(w*.5,w+.03+pd.x,ds.x))*min(1.,(w+.02)/(pd.x+1e-4)),(1.-smoothstep(w*.5,w+.03+pd.y,ds.y))*min(1.,(w+.02)/(pd.y+1e-4)));
       vec2 uv=vP.xz/2.2+vec2(h2(id),h2(id+4.)); vec4 t=texture2D(tRock,uv,uSoft); float e=.010+.006*uSoft; float hx=texture2D(tRock,uv+vec2(e,0.),uSoft).g-t.g, hz=texture2D(tRock,uv+vec2(0.,e),uSoft).g-t.g; float fade=1./(1.+D*.10);
-      vec3 N=normalize(vec3(-hx*1.9*fade,1.,-hz*1.9*fade)); vec3 Su=normalize(uSun); float nl=clamp(dot(N,Su)/max(.05,Su.y)*.62,0.,2.2);
+      vec3 N=normalize(vec3(-hx*1.9*uBump*fade,1.,-hz*1.9*uBump*fade)); vec3 Su=normalize(uSun); float nl=clamp(dot(N,Su)/max(.05,Su.y)*.62,0.,2.2);
       vec2 su=(vP.xz-uShM.xy)/uShM.z*.5+.5; float sh=0.; if(su.x>0.&&su.x<1.&&su.y>0.&&su.y<1.){ sh=(texture2D(tShadow,su,1.).r+texture2D(tShadow,su+vec2(.0025,0.),1.5).r+texture2D(tShadow,su+vec2(0.,.0025),1.5).r+texture2D(tShadow,su-vec2(.0025,.0025),1.5).r)*.25; }
-      sh=max(sh,uShM.w*smoothstep(.35,.62,texture2D(tRock,vP.xz*.02+.2).r)); float lit=1.-sh*.92; float tone=.74+.40*t.r+(t.b-.5)*.30;
-      vec3 c=mix(uSlabA,uSlabB,clamp(t.r*.7+h2(id+2.)*.4,0.,1.))*tone; vec3 shade=uShadeC*tone*(.8+.4*t.g); c=mix(shade,c*(.35+.75*nl)*1.05,lit);
+      sh=max(sh,uShM.w*smoothstep(.35,.62,texture2D(tRock,vP.xz*.02+.2).r)); float lit=1.-sh*.92; float tone=mix(.96,.74+.40*t.r+(t.b-.5)*.30,.3+.7*uBump);
+      vec3 c=mix(uSlabA,uSlabB,clamp(mix(.5,t.r,.3+.7*uBump)*.7+h2(id+2.)*.4,0.,1.))*tone; vec3 shade=uShadeC*tone*(.8+.4*mix(.5,t.g,.3+.7*uBump)); c=mix(shade,c*(.35+.75*nl)*1.05,lit);
       vec3 Hv=normalize(V+Su); float sp=pow(clamp(dot(N,Hv),0.,1.),60.); float gr=pow(1.-clamp(V.y,0.,1.),3.5)*pow(clamp(dot(normalize(-V.xz),normalize(Su.xz)),0.,1.),3.); c+=uSunC*(sp*.55+gr*.42*(.35+1.1*t.g))*lit;
       c=mix(c,vec3(.055,.045,.050),J*.93); float r=length(vec2(vP.x-uCx,vP.z))-uR; float bev=(1.-smoothstep(.022,.04+fwidth(r),r)); c=mix(c,vec3(.95,.88,.84)*mix(.55,1.,lit),bev*.72*smoothstep(.15,.5,h1(floor(atan(vP.z,vP.x-uCx)*uR*.7))+.35));
       gl_FragColor=vec4(fog(c,D),1.);} `
@@ -197,9 +197,9 @@ export async function init(w, h) {
     const g = new THREE.BufferGeometry(), nx = CX * 2 - 1, ny = CY * 2 - 1, ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nx * ny * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nx * ny * 3), 3));
     for (let y = 0; y < ny - 1; y++) for (let x = 0; x < nx - 1; x++) { const a = y * nx + x; ix.push(a, a + 1, a + nx, a + 1, a + nx + 1, a + nx); } g.setIndex(ix);
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-      side: THREE.DoubleSide, uniforms: { ...pick('uUp', 'uDown', 'uKeyD', 'uKeyC', 'uRimC', 'uFogC', 'uFog'), uRed: { value: V3(.93, .035, .07) } },
+      side: THREE.DoubleSide, uniforms: { ...pick('uUp', 'uDown', 'uKeyD', 'uKeyC', 'uRimC', 'uFogC', 'uFog', 'uCapeL'), uRed: { value: V3(.93, .035, .07) } },
       vertexShader: `varying vec3 vN,vV; void main(){ vN=normal; vV=cameraPosition-position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);} `,
-      fragmentShader: `varying vec3 vN,vV; uniform vec3 uUp,uDown,uKeyD,uKeyC,uRimC,uRed; ${FOG} void main(){ vec3 N=normalize(vN),V=normalize(vV); if(dot(N,V)<0.) N=-N; float nv=dot(N,V); float k=smoothstep(.0,.95,N.y*.35+.55+.35*dot(N,uKeyD)); float l=mix(.66,1.08,k)*mix(.74,1.,smoothstep(.05,.7,nv)); vec3 c=uRed*l; c=mix(c*vec3(.72,.45,.75),c,smoothstep(.5,.95,l)); gl_FragColor=vec4(fog(c,length(vV)*.6),1.);} `
+      fragmentShader: `varying vec3 vN,vV; uniform vec3 uUp,uDown,uKeyD,uKeyC,uRimC,uRed; uniform float uCapeL; ${FOG} void main(){ vec3 N=normalize(vN),V=normalize(vV); if(dot(N,V)<0.) N=-N; float nv=dot(N,V); float k=smoothstep(.0,.95,N.y*.35+.55+.35*dot(N,uKeyD)); float l=mix(mix(.66,1.08,k)*mix(.74,1.,smoothstep(.05,.7,nv)),1.04,uCapeL); vec3 c=uRed*l; c=mix(c*vec3(.72,.45,.75),c,smoothstep(.5,.95,l)); gl_FragColor=vec4(fog(c,length(vV)*.6),1.);} `
     })); m.frustumCulled = false; m.visible = false; scene.add(m); capes.push(m);
   }
 
@@ -294,7 +294,7 @@ export function drawBelt(J, rb, facing) { // ring round the hips, a knot, two ta
   const n = 14, pts = []; for (let k = 0; k <= n; k++) { const a = k / n * Math.PI * 2, c = Math.cos(a) * .099, s = Math.sin(a) * .112; pts.push([0, 1, 2].map(i => J.waist[i] + J.fwd[i] * c + J.right[i] * s + J.up[i] * .018 * Math.cos(a))); }
   for (let k = 0; k < n; k++) hi.push(pts[k], .033, pts[k + 1], .033, BLU);
   const K = J.knot; hi.push([0, 1, 2].map(i => K[i] - J.up[i] * .012 - J.right[i] * .012), .042, [0, 1, 2].map(i => K[i] + J.up[i] * .010 + J.right[i] * .012), .042, BLU);
-  for (const p of rb) for (let i = 0; i < 4; i++) hi.push(p[i], .031 + .003 * i, p[i + 1], .034 + .003 * i, BLU);
+  rb.forEach((p, r) => { const o = rb[1 - r] || p, m = i => [0, 1, 2].map(k => p[i][k] * .76 + o[i][k] * .24); for (let i = 0; i < 4; i++) hi.push(m(i), .027 + .002 * i, m(i + 1), .029 + .002 * i, BLU); }); // the two tails hang close together
 }
 
 // ------------------------------------------------------------------ environment + camera + render
@@ -304,7 +304,7 @@ export function setEnv(e) {
   for (const k of ['uWallA', 'uWallB', 'uWarm', 'uFloorC', 'uSlabA', 'uSlabB', 'uSunC', 'uShadeC', 'uUp', 'uDown', 'uKeyC', 'uRimC', 'uInk', 'uZen', 'uMid', 'uHor', 'uCl', 'uClS', 'uGlowC', 'uFogC']) v(k, e[k]);
   U.uSun.value.set(...e.uSun).normalize(); U.uKeyD.value.set(...e.uKeyD).normalize(); U.uRimD.value.set(...e.uRimD).normalize();
   U.uWarmK.value = e.uWarmK; U.uDeep.value = e.uDeep; U.uFog.value.set(...e.uFog); U.uClP.value.set(...e.uClP); U.uGlow.value.set(...e.uGlow); U.uHalo.value.set(...(e.halo ?? [1, .7, .6]), e.haloK ?? 0); U.uHaloW.value = e.haloW ?? .6; U.uGrad.value.set(...(e.grad ?? [0, .26, .16, .62])); U.uClK.value = e.clK ?? .1; U.uR.value = e.R; U.uH.value = e.H; U.uCx.value = .50 - e.R; U.uNB.value = Math.round(2 * Math.PI * e.R / 3.35); U.uRow.value = e.row ?? 1.6;
-  const s = e.spot ?? [0, 0, 0, 0]; U.uSpot.value.set(...s); v('uSpotC', e.spotC ?? [1, .72, .4]); U.uShM.value.set(...(e.shadow ?? [4, 0, 14, 0])); U.uInkW.value = e.ink ?? 1; U.uSoft.value = e.soft ?? .5;
+  const s = e.spot ?? [0, 0, 0, 0]; U.uSpot.value.set(...s); v('uSpotC', e.spotC ?? [1, .72, .4]); U.uShM.value.set(...(e.shadow ?? [4, 0, 14, 0])); U.uInkW.value = e.ink ?? 1; U.uSoft.value = e.soft ?? .5; U.uCapeL.value = e.capeL ?? 0; U.uBump.value = e.bump ?? 1;
   const p = post.fin.uniforms; p.g.value.set(e.exp ?? 1, e.con ?? 1, e.sat ?? 1, 0); p.tint.value.set(...(e.tint ?? [1, 1, 1])); p.sh.value.set(...(e.sh ?? [0, 0, 0])); p.vig.value = e.vig ?? .6; p.bk.value = e.bloom ?? .4; post.bright.uniforms.th.value = e.bth ?? .82; p.flash.value = e.flash ?? 0;
 }
 export function setCam(c) { // p, l (look at), fov, roll in degrees

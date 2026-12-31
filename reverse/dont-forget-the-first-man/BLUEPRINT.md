@@ -195,7 +195,7 @@ All share one body: 4.9 heads tall [M], ball head without a face, tube body and 
 - **Spoken / text:** none
 - **Layout:** Caped man's head (.46,.418) > (.605,.315). Edge at y .715 > .765, tilted 4 degrees. Crowd heads y .40-.48. Sun behind them at about (.40,.45). [M]
 - **Layers, back to front:** sky > sun > crowd > ground with long shadows > caped man > wall face
-- **Camera:** Eye level from over the drop, pushes in towards him. [M]
+- **Camera:** From over the drop, horizon at y .515 (camera about half a man high), sun at (.33,.47), pushes in towards him. [M]
 - **Animation:**
   - crowd | jumps with raised arms on the beat until about 15.2, then stands still [M]
   - caped man | four steps, stops 15.28, bends to look down 15.32-15.85 [M]
@@ -224,7 +224,7 @@ All share one body: 4.9 heads tall [M], ball head without a face, tube body and 
 - **Spoken / text:** none
 - **Layout:** Head (.59,.33) > (.456,.395). Edge at y .735 > .665. [M]
 - **Layers, back to front:** as shot 8
-- **Camera:** Slow pull back as they leave. [M]
+- **Camera:** Same height, horizon at y .515. Slow pull back as they leave. [M]
 - **Animation:**
   - straightens 17.45-17.85, turns 18.18-18.52, walks away until the cut [M]
   - crowd | turns at 18.25-18.95, each with a small delay [M]
@@ -258,7 +258,7 @@ All share one body: 4.9 heads tall [M], ball head without a face, tube body and 
 - **Spoken / text:** none
 - **Layout:** Head (.49,.61) > (.49,.645). Chain runs up to (.44,.17). End: man at the edge at (.375,.478), pullers to the right at y .43-.55. [M]
 - **Layers, back to front:** sky > wall > chain > caped man > white man; then ground > pullers
-- **Camera:** Low and wide, slow push; whip up the wall 25.45-26.65; stops beside the edge. [M]
+- **Camera:** Low and wide, slow push; whip up the wall 25.45-26.65; stops beside the edge with the horizon at y .425; the men in the line are .135 of the picture high. [M]
 - **Animation:**
   - white man | rises .13 m off his heels [E]
   - cape | flutters left [M]
@@ -317,7 +317,7 @@ All share one body: 4.9 heads tall [M], ball head without a face, tube body and 
 - **Spoken / text:** none
 - **Layout:** White man's head (.52,.375) > (.47,.40). Edge at y .815 > .805. Sun at about (.75,.40). [M]
 - **Layers, back to front:** sky > sun > crowd > white man > caped man > cape > wall face
-- **Camera:** Eye level from over the drop, tilt 3.4 degrees > 0, slow drift back. [M]
+- **Camera:** From over the drop, horizon at y .505, sun just above it at (.82,.43), tilt 3.4 degrees > 0, slow drift back. [M]
 - **Animation:**
   - hand to his eyes 33.95-34.10, down 34.72-34.92 [M]
   - cape | comes off 33.95-34.3, swings over 34.46-34.72, sits on his shoulders 35.0 [M]

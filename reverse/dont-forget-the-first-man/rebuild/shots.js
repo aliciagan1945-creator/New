@@ -18,6 +18,7 @@ const TOPSUN = { // looking out at the low sun
   uWallA: [.27, .265, .29], uWallB: [.63, .605, .62], uDeep: .22, uWarmK: .9, uSlabA: hex(0x8d7165), uSlabB: hex(0xcfa593), uSunC: [1.15, .86, .50], uShadeC: hex(0x454452),
   uUp: [1.26, 1.10, 1.10], uDown: [.68, .60, .64], uKeyD: [.6, .7, 0], uKeyC: [.12, .08, .04], uRimC: [.75, .52, .30], uRimD: [.8, .35, -.1], uInk: hex(0x1a1116), vig: .34, bloom: .26, bth: .90,
 };
+const DUSK = { uGlow: [1, .21, .16, .06], uGlowC: [1.16, 1.09, .88], halo: hex(0xffbfb2), haloK: .96, haloW: .37, uZen: hex(0x2446a0), uMid: hex(0x8b83c4), uHor: hex(0xe9b9b0), grad: [0, .16, .09, .46], uCl: hex(0xffdccb), uClP: [.61, .10, .37, .20], uSunC: [1.75, 1.18, .62], uShadeC: hex(0x3d4153), uWallA: [.20, .20, .225], uWallB: [.49, .48, .505], capeL: .75, soft: .9 };
 const ANTI = { // sun behind the camera: deep blue sky, warm light on the figures
   ...PIT, uZen: hex(0x16429c), uMid: hex(0x5a78bb), uHor: hex(0xf3c98a), uCl: hex(0xf6d9c4), uClS: hex(0xa79ab8), uClP: [.62, .10, .21, .66], clK: .30, grad: [0, .17, .10, .42], uGlow: [0, .5, .5, 0], uFogC: hex(0xe8c39a), uFog: [9, .45], uSun: [1, .32, .35],
   uWallA: [.24, .235, .26], uWallB: [.55, .52, .51], uDeep: .30, uWarmK: .75, uSlabA: hex(0xa3847a), uSlabB: hex(0xe0bba8), uSunC: [.5, .38, .24], uShadeC: hex(0x4a4757),
@@ -42,7 +43,7 @@ function firstPose(t) {
     const k = S(2.05, 2.24, t, 'in2'), st = walkPose((2.05 - 1.42) * 8.6 + .2, 1), kn = { ...KNEEL, sp: .10 + .06 * sin(inv(2.24, 2.7, t) * PI), bend: .16, neck: -.02 };
     const p = lerpDeep(st, kn, k); p.kL = [1, -.3, -.05]; p.kR = [1, -.3, .05];
     const w = S(2.06, 2.30, t), pat = key(t, [[2.84, 0], [3.02, 1], [3.05, 1], [3.20, 2], [3.33, 1.25], [3.46, 2], [3.66, 1.75], [3.86, 2]]);
-    p.eR = lerp3([.7, -.8, .4], pat > 1 ? lerp3([1, -.1, .4], [.75, -1, .25], pat - 1) : [1, -.1, .4], clamp(pat)); p.eL = [.4, -.9, -.4]; p.neck += .06 * clamp(pat);
+    p.eR = lerp3([.7, -.8, .4], pat > 1 ? lerp3([1, -.1, .4], [.62, -1, .12], pat - 1) : [1, -.1, .4], clamp(pat)); p.eL = [.4, -.9, -.4]; p.neck += .10 * clamp(pat); p.bend += .22 * S(2.75, 3.2, t); p.sp -= .03 * S(2.75, 3.2, t);
     return { pos: [x, 0, 0], pose: p, hLw: WALLH(1.38, -.31), hRw: null, wL: w, wall: w, pat };
   }
   if (t < 11.98333) { const b = .012 * sin(t * 9) + (t > 4.2 && t < 5.6 ? .02 * sin(t * 23) * S(4.2, 4.5, t) * (1 - S(5.2, 5.6, t)) : 0); return { pos: P0, pose: { ...KNEEL, hip: [-.02, .465 - .02 * S(5.4, 5.6, t) + b * .5, 0], sp: .20, bend: .26, neck: .16 + b, eR: [.7, -.8, .4], eL: [.4, -.9, -.4] }, hLw: WALLH(1.36, -.31), wL: 1, wall: 1, pat: 0 }; }
@@ -71,8 +72,8 @@ function firstMan(t) {
   }
   const st = J0;
   if (f.wall != null) {
-    const A = WALLH(1.29, .13), B = add(st.head, [.16, -.02, .10]), C = add(st.shR, [-.02, .085, .045]); const q = f.pat; const T = q < 1 ? lerp3(A, B, q) : lerp3(B, C, q - 1); o.hRw = T; o.wR = f.wall; o.hLw = f.hLw; o.wL = f.wL; const J = solve(o);
-    return { J, handR: f.wall < .5 ? null : q < .4 ? OPEN([1, 0, 0], [.10, 1, .05]) : { n: [-.5, -.7, -.3], d: nrm([-.72, q < 1.5 ? -.25 : .12, -.25]), c: .28, sp: .08 }, handL: f.wall < .5 ? null : OPEN([1, 0, 0], [.12, 1, -.08]) };
+    const A = WALLH(1.29, .13), B = add(st.head, [.20, .03, .10]), C = add(st.shR, [.150, .165, .095]); const q = f.pat; const T = q < 1 ? lerp3(A, B, q) : lerp3(B, C, q - 1); o.hRw = T; o.wR = f.wall; o.hLw = f.hLw; o.wL = f.wL; const J = solve(o);
+    return { J, handR: f.wall < .5 ? null : q < .4 ? OPEN([1, 0, 0], [.10, 1, .05]) : { n: [-.5, -.7, -.3], d: nrm([-.84, -.46, .02]), c: .16, sp: .07 }, handL: f.wall < .5 ? null : OPEN([1, 0, 0], [.12, 1, -.08]) };
   }
   return { J: st };
 }
@@ -104,6 +105,7 @@ const motes = (t, c, box, n, col, a, seed = 0) => { for (let i = 0; i < n; i++) 
 // ---- people on the ground above
 const topMan = (i, t, x, z, yaw, p, o = {}) => person(i, x, z, yaw, p, { y: H, gy: H, ...o });
 const GRID = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 15; c++) { const i = r * 15 + c; GRID.push([3.35 + r * .95 + .5 * (hash(i, 31) - .5), (c - 7) * (.78 + .03 * r) + .45 * (hash(i, 32) - .5) + (r % 2) * .36, i]); }
+const lane = {}; const inLane = (id, x, z, i, lo, hi, far) => (lane[id + '_' + i] ??= (() => { const s = project(C[id][1][1], [x, H + .8, z]); return (s[0] > lo && s[0] < hi && x < far) || hash(i, 48) < .22; })()); // keeps a path of light open toward the sun
 const cheer = (i, t) => { const a = hash(i, 41), f = 2 * PI / .7104 * (a > .5 ? 1 : 1.12), w = t * f + a * 6, j = Math.max(0, sin(w)), b = hash(i, 42); const up = .30 + .22 * j, one = b > .72; return { y: j * .20 * (.5 + a), p: pose({ hip: [-.03, .74 + .06 * j, 0], sp: .04 - .06 * j, bend: .05, neck: -.18, hL: [.02 + .1 * a, one ? -.45 : up + .12 * a, -.16 - .06 * b], hR: [.05, up + .12 * b, .15 + .08 * a], eL: [.1, one ? -.4 : .2, -1], eR: [.1, .2, 1], fL: [-.08, .056 + .05 * j, -.10], fR: [.06, .056, .10] }) }; };
 
 // ================================================================== cameras: fitted to positions read off the reference (x, y as fractions of the picture)
@@ -142,7 +144,7 @@ function buildCams() {
   cams(7, [[11.98, a7], [12.3, a7], [14.39, b7]]);
   // 8: the crowd above, he walks to the edge
   const h8 = capeMan8(14.42).J, i8 = capeMan8(14.95).J, k8 = capeMan8(15.95).J, c8 = { p: [-3.4, H + 1.0, .2], yaw: -3, pitch: 5, fov: 50, roll: 0 };
-  const T8 = (J, hx, hy, fy, ry, i = c8) => fit(i, [[J.head, hx, hy], [[J.hip[0], H, J.hip[2]], null, fy], [[WX, H, 0], null, ry]], [.05, .30, .05, .05, .06]);
+  const T8 = (J, hx, hy, fy, ry, i = c8, hz = .515) => fit(i, [[J.head, hx, hy], [[J.hip[0], H, J.hip[2]], null, fy], [[WX, H, 0], null, ry, .6], [[400, H, 0], null, hz]], [.02, .02, .05, .01, .01]); // hz: the horizon, read off how the crowd shrinks
   const a8 = T8(h8, .46, .418, .68, .715), b8 = T8(i8, .525, .38, .69, .73), d8 = T8(k8, .605, .315, .735, .765); a8.roll = -4.2; b8.roll = -4.2; d8.roll = -3;
   cams(8, [[14.38, a8], [14.95, b8], [16.04, d8]]);
   // 9: what he sees down there
@@ -157,10 +159,10 @@ function buildCams() {
   // 12: up the chain to the top
   const j12 = man12(24.6), k12 = man12(25.35), c12 = { p: [-1.5, .30, 1.9], yaw: -48, pitch: 34, fov: 94, roll: 0 };
   const a12 = fit(c12, [[j12.J.head, .49, .61], [j12.J.knR, .56, .855], [j12.J.anR, .47, .895], [[.1, 15.5, 0], .44, .17, .4]], [.05, 2, .05, .02, .02]), b12 = fit(c12, [[k12.J.head, .49, .645], [k12.J.knR, .56, .95], [k12.J.anR, .42, .985], [[.1, 15.5, 0], .42, .20, .4]], [.05, 2, .05, .02, .02]);
-  const z12 = fit({ p: [-2.6, H + .9, 2.9], yaw: -42, pitch: -4.6, fov: 54, roll: 0 }, [[[.52, H + .66, 0], .375, .478], [[.30, H - .42, 0], .417, .61], [[.30, H - 3.0, 0], .42, .93]], [.3, 1, .3, .02, 3]);
+  const z12 = fit({ p: [-5.7, H + 1.35, 6.0], yaw: -45, pitch: -4.6, fov: 54, roll: 0 }, [[[.52, H + .66, 0], .355, .49], [[400, H, -400], null, .425]], [9, 9, 9, .01, .01]);
   C[12] = { a: a12, b: b12, z: z12 };
   // 13: along the edge
-  C[13] = { p: [-2.75, H + 1.12, -5.6], yaw: 53, pitch: 0, fov: 54, roll: 0 };
+  C[13] = { p: [-3.4, H + 1.34, -6.72], yaw: 53, pitch: 0, fov: 54, roll: 0 };
   // 14: lifted
   const j14 = man14(28.95).J, k14 = man14(29.6).J, l14 = man14(30.1).J, m14 = man14(30.72).J, n14 = man14(31.07).J, o14 = man14(31.7).J, c14 = { p: [-2.0, .9, 3.0], yaw: -46, pitch: 6, fov: 52, roll: 0 };
   const F14 = (J, a, b, i, e = []) => fit(i, [[J.head, ...a], [lerp3(J.anL, J.anR, .5), ...b], ...e], [.06, .06, .06, .04, .04]);
@@ -169,7 +171,7 @@ function buildCams() {
   // 15: at the edge, two of them pull him out
   { const mk = (d, y) => fit({ p: [.8 + d, H + .40, .0], yaw: 180, pitch: 9, fov: 42, roll: 0 }, [[[.85, H, 0], .5, y]], [9, .4, 9, 9, .001]), A = mk(4.7, .725), B = mk(3.85, .75); cams(15, [[31.93, A], [32.42, A], [32.62, B, 'out2'], [33.12, B], [33.5, A], [33.79, { ...A, p: add(A.p, [.08, 0, 0]) }]]); }
   // 16
-  const a16 = T8(man16(33.9).J, .52, .375, .785, .815, { ...c8, p: [-2.6, H + 1.0, .1] }), b16 = T8(man16(35.3).J, .49, .385, .77, .825, { ...c8, p: [-2.8, H + 1.0, .1] }), d16 = T8(man16(37).J, .47, .40, .765, .805, { ...c8, p: [-3.0, H + 1.0, .1] }); a16.roll = 3.4; b16.roll = 2.2; d16.roll = .3;
+  const a16 = T8(man16(33.9).J, .52, .375, .785, .815, { ...c8, p: [-3.4, H + 1.15, .1] }, .505), b16 = T8(man16(35.3).J, .49, .385, .77, .825, { ...c8, p: [-3.6, H + 1.15, .1] }, .505), d16 = T8(man16(37).J, .47, .40, .765, .805, { ...c8, p: [-3.7, H + 1.15, .1] }, .505); a16.roll = 3.4; b16.roll = 2.2; d16.roll = .3;
   cams(16, [[33.78, a16], [35.3, b16], [36.3, d16], [END, { ...d16, p: add(d16.p, [-.06, 0, 0]) }]]);
 }
 
@@ -290,7 +292,7 @@ export const shots = [
     draw(t) { ladder(t, 15, Math.max(0, t > 8.9 ? 8 : 0), BASE, 1, 15); const m = capeMan5(t); if (t > 8.95) { draw(m.J, { shadow: false, hands: OPEN([1, 0, 0], [.2, 1, .1], .2) }); collar(m.J); const s = sim('c5', () => ({ t0: 9.0, pre: .1, belt: false, carry: q => q < 9.7 ? .75 : 0, len: .92, wBot: .62, dir: [-.9, -.3, .1], anchor: q => { const j = capeMan5(q).J; return { top: capeTop(j), side: j.sr, c: j.chest, body: capeBody(j) }; }, wind: q => q < 9.42 ? [-4.5, -1.2, 1.0] : [-1.2, -.3, 1.4] })); drawCape(s.at(t).cloth); if (t < 9.3) glow([.1, H - 1, 0], .01, [1, 1, 1], 0); } }
   },
   { // 6
-    env: () => ({ ...TOPSUN, uSun: [1, .30, .62], uGlow: [1.0, .42, .50, .10], halo: hex(0xffd09a), haloK: .85, haloW: .62, uHor: hex(0xffdf9e), uMid: hex(0xe9b9a0), uZen: hex(0x9a87a8), uClP: [.52, .13, .22, .4], uWallA: [.21, .24, .335], uWallB: [.52, .575, .73], uFloorC: [.30, .34, .44], uFogC: hex(0x4d608c), uFog: [7, .55], uDeep: .42, uWarmK: .55, uUp: [1.0, .98, 1.08], uDown: [.44, .46, .60], uRimC: [.30, .22, .16], bloom: .30, soft: 1.3, shadow: [3, 1, 12, 0] }), cam: t => camAt(6, t), K: t => (t > 10.7 && t < 11.6 ? 3 : 2),
+    env: () => ({ ...TOPSUN, uSun: [1, .30, .62], uGlow: [1.0, .42, .50, .10], halo: hex(0xffd09a), haloK: .85, haloW: .62, uHor: hex(0xffdf9e), uMid: hex(0xe9b9a0), uZen: hex(0x9a87a8), uClP: [.52, .13, .22, .4], uWallA: [.21, .24, .335], uWallB: [.52, .575, .73], uFloorC: [.30, .34, .44], uFogC: hex(0x4d608c), uFog: [7, .55], uDeep: .42, uWarmK: .55, uUp: [1.0, .98, 1.08], uDown: [.44, .46, .60], uRimC: [.30, .22, .16], bloom: .30, soft: 1.0, bump: .5, shadow: [3, 1, 12, 0] }), cam: t => camAt(6, t), K: t => (t > 10.7 && t < 11.6 ? 3 : 2),
     draw(t) {
       ladder(t, 15, 0, BASE, .5, 0); const m = capeMan6(t), g1 = S(10.96, 11.0, t), g2 = S(11.48, 11.52, t); const top = H + .06;
       draw(m.J, { shadow: false, handL: g2 > .5 ? { n: [-.2, -1, 0], d: [1, .12, -.05], c: .30, sp: .2 } : { n: [1, 0, 0], d: [.1, 1, -.35], c: .10, sp: .26, flip: 1 }, handR: g1 > .5 ? { n: [-.2, -1, 0], d: [1, .12, .05], c: .30, sp: .2 } : { n: [1, 0, 0], d: [.25, 1, .05], c: .08, sp: .26 } }); collar(m.J);
@@ -309,9 +311,9 @@ export const shots = [
     }
   },
   { // 8
-    env: () => ({ ...TOPSUN, uSun: [1, .30, -.22], shadow: [3.4, 0, 11, 0] }), cam: t => camAt(8, t), K: () => 2,
+    env: () => ({ ...TOPSUN, uSun: [1, .30, -.22], ...DUSK, shadow: [3.4, 0, 11, 0] }), cam: t => camAt(8, t), K: () => 2,
     draw(t) {
-      const calm = S(15.15, 15.55, t); for (const [x, z, i] of GRID) { if (Math.abs(z) < .55 && x < 3.2) continue; const c = cheer(i, t), k = clamp(calm * 1.6 - hash(i, 44) * .6); topMan(i, t, x, z, PI + .3 * (hash(i, 3) - .5), lerpDeep(c.p, crowdMan(i, t, { neck: .18 }), k), { y: H + c.y * (1 - k), lod: x < 4.1 ? 'hi' : 'lo' }); }
+      const calm = S(15.15, 15.55, t); for (const [x, z, i] of GRID) { if (Math.abs(z) < .55 && x < 3.2 || inLane(8, x, z, i, .27, .40, 8)) continue; const c = cheer(i, t), k = clamp(calm * 1.6 - hash(i, 44) * .6); topMan(i, t, x, z, PI + .3 * (hash(i, 3) - .5), lerpDeep(c.p, crowdMan(i, t, { neck: .18 }), k), { y: H + c.y * (1 - k), lod: x < 4.1 ? 'hi' : 'lo' }); }
       const m = capeMan8(t); draw(m.J, { gy: H }); collar(m.J); const s = sim('c8', () => ({ t0: 14.38, belt: false, len: .92, dir: [.4, -.9, -.2], anchor: q => { const j = capeMan8(q).J; return { top: capeTop(j), side: j.sr, c: j.chest, body: capeBody(j) }; }, wind: q => { const k = S(15.1, 15.5, q); return [mix(1.5, .8, k), -.3, mix(-1.8, 4.2, k)]; }, grav: .85 })); drawCape(s.at(t).cloth);
     }
   },
@@ -321,9 +323,9 @@ export const shots = [
     draw(t) { const F = firstMan(t); F.J && white(F); const b = beltSim('b9', 16.0, q => firstMan(q).J, () => [.3, 0, .8]); drawBelt(F.J, b.at(t).rb); }
   },
   { // 10
-    env: () => ({ ...TOPSUN, uSun: [1, .30, -.22], shadow: [3.4, 0, 11, 0] }), cam: t => camAt(10, t), K: () => 2,
+    env: () => ({ ...TOPSUN, uSun: [1, .30, -.22], ...DUSK, shadow: [3.4, 0, 11, 0] }), cam: t => camAt(10, t), K: () => 2,
     draw(t) {
-      for (const [x, z, i] of GRID) { if (Math.abs(z) < .55 && x < 3.2) continue; const a = hash(i, 45) * .35, tr = S(18.25 + a, 18.6 + a, t), go = Math.max(0, t - 18.45 - a) * .85; const p = lerpDeep(crowdMan(i, t, { neck: .22 }), walkPose((t - 18.3) * 8 + i, .85), tr); topMan(i, t, x + go, z, PI + .3 * (hash(i, 3) - .5) + tr * PI * (hash(i, 46) > .5 ? 1 : -1), p, { lod: x < 4.1 ? 'hi' : 'lo' }); }
+      for (const [x, z, i] of GRID) { if (Math.abs(z) < .55 && x < 3.2 || inLane(8, x, z, i, .27, .40, 8)) continue; const a = hash(i, 45) * .35, tr = S(18.25 + a, 18.6 + a, t), go = Math.max(0, t - 18.45 - a) * .85; const p = lerpDeep(crowdMan(i, t, { neck: .22 }), walkPose((t - 18.3) * 8 + i, .85), tr); topMan(i, t, x + go, z, PI + .3 * (hash(i, 3) - .5) + tr * PI * (hash(i, 46) > .5 ? 1 : -1), p, { lod: x < 4.1 ? 'hi' : 'lo' }); }
       const m = capeMan10(t); draw(m.J, { gy: H }); collar(m.J); const s = sim('c10', () => ({ t0: 17.38, belt: false, len: .94, dir: [.3, -.6, .6], anchor: q => { const j = capeMan10(q).J; return { top: capeTop(j), side: j.sr, c: j.chest, body: capeBody(j) }; }, wind: q => [mix(.8, -1.4, S(18.2, 18.7, q)), -.3, 4.4], grav: .85 })); drawCape(s.at(t).cloth);
     }
   },
@@ -339,7 +341,7 @@ export const shots = [
     }
   },
   { // 12
-    env: t => mixEnv({ ...PIT, uFog: [4, .34], uDeep: .10, uWallA: [.25, .27, .34], uWallB: [.58, .615, .72], uClP: [.43, .12, .23, .57], clK: .62 }, { ...TOPSUN, uSun: [1, .30, -.56], uZen: hex(0x2c4a96), uMid: hex(0x8b84b4), uClP: [.50, .10, .3, .62], uGlow: [1, .17, .42, .05], halo: hex(0xffdf9c), haloK: .92, haloW: .36, uWallA: [.24, .235, .255], uWallB: [.60, .575, .575], uUp: [1.12, 1.0, 1.0], uDown: [.50, .45, .50], uFog: [9, .35], shadow: [4, 0, 11, 0] }, S(26.15, 26.5, t)), K: t => (t > 25.42 && t < 26.64 ? 16 : t < 25.42 ? 2 : 3), shutter: t => (t > 25.42 && t < 26.64 ? 1.7 : 1),
+    env: t => mixEnv({ ...PIT, uFog: [4, .34], uDeep: .10, uWallA: [.25, .27, .34], uWallB: [.58, .615, .72], uClP: [.43, .12, .23, .57], clK: .62 }, { ...TOPSUN, uSun: [1, .30, -.56], soft: 1.0, bump: .5, uZen: hex(0x2145a0), uMid: hex(0x6f7dc0), uHor: hex(0xf6cf9c), grad: [0, .15, .07, .40], uClP: [.53, .10, .3, .62], uGlow: [1, .17, .42, .05], halo: hex(0xffd39c), haloK: .94, haloW: .33, uWallA: [.24, .235, .255], uWallB: [.60, .575, .575], uUp: [1.12, 1.0, 1.0], uDown: [.50, .45, .50], uFog: [9, .35], shadow: [4, 0, 11, 0] }, S(26.15, 26.5, t)), K: t => (t > 25.42 && t < 26.64 ? 16 : t < 25.42 ? 2 : 3), shutter: t => (t > 25.42 && t < 26.64 ? 1.7 : 1),
     cam(t) { const { a, b, z } = C[12]; if (t < 25.4) return toCam(lerpDeep(a, b, S(24.43, 25.4, t, 'in2'))); const k = S(25.36, 26.68, t, 'io'), q = S(25.4, 26.2, t), set = S(26.30, 26.72, t, 'out'); return toCam({ p: [mix(b.p[0], z.p[0], q), mix(b.p[1], z.p[1], k), mix(b.p[2], z.p[2], q)], yaw: mix(b.yaw, z.yaw, q), pitch: mix(mix(b.pitch, 28, S(25.4, 25.9, t)), z.pitch, set), fov: mix(b.fov, z.fov, set), roll: 3 * sin(inv(26.3, 26.7, t) * PI) }); },
     draw(t) {
       const m = man12(t), n = 15; const cl = m.clasp; // the chain hangs from the edge to his hand
@@ -349,7 +351,7 @@ export const shots = [
     }
   },
   { // 13
-    env: () => ({ ...ANTI, uSun: [.75, .30, .60], uGlow: [.0, .5, .5, 0], uClP: [.60, .12, .35, .30], shadow: [4, 1, 12, 0], uFogC: hex(0x8a95b8), uFog: [8, .35], uWallA: [.29, .285, .31], uWallB: [.66, .63, .63], uFloorC: [.40, .42, .50] }), cam: t => { const c = C[13], k = inv(27.33, 28.93, t); return toCam({ ...c, p: add(c.p, [-.03 * k, .02 * k, -.05 * k]) }); }, K: () => 2,
+    env: () => ({ ...ANTI, soft: 1.0, bump: .45, uSun: [.75, .30, .60], uGlow: [.0, .5, .5, 0], uClP: [.60, .12, .35, .30], shadow: [4, 1, 12, 0], uFogC: hex(0x8a95b8), uFog: [8, .35], uWallA: [.29, .285, .31], uWallB: [.66, .63, .63], uFloorC: [.40, .42, .50] }), cam: t => { const c = C[13], k = inv(27.33, 28.93, t); return toCam({ ...c, p: add(c.p, [-.03 * k, .02 * k, -.05 * k]) }); }, K: () => 2,
     draw(t) { const l = tugF(t), rise = .16 * inv(27.33, 28.93, t) + .07 * l; pullTeam(t, tugF, { view: [-.5, .1, -.85], a1: -.62, a2: .22, n1: 10, n2: 9 }); chain(t, [EX, H + .13 + .05 * l, 0], 11, { from: 0, hi: i => i < 7, sway: .4, view: [-.5, 0, -.85] }); dust(t, 27.5, [1.3, H, .1], 6, .2, [.8, .68, .6], .3, 15, 1, .7); dust(t, 28.2, [1.6, H, .2], 6, .2, [.8, .68, .6], .3, 16, 1, .8); }
   },
   { // 14
@@ -362,7 +364,7 @@ export const shots = [
     }
   },
   { // 15
-    env: () => ({ ...ANTI, soft: 2.4, shadow: [1.5, 0, 6, 0], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 5 : 2),
+    env: () => ({ ...ANTI, soft: 1.4, bump: .42, shadow: [1.5, 0, 6, 0], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 5 : 2),
     draw(t) {
       const m = man15(t), pos = [m.x, H + m.y, 0], g = 1 - S(33.26, 33.44, t); const w0 = solve({ pos, yaw: m.yaw, pose: m.p }); // the clasped hands
       const dy = key(t, [[31.93, .16], [32.2, .52], [32.4, .36], [32.68, .95], [32.82, .85], [33.06, 1.00], [33.3, 1.02]]), hz = key(t, [[31.93, .13], [32.4, .15], [32.68, .24]]), cL = [m.x + .12, H + dy, hz], cR = [m.x + .12, H + dy + .03, -hz - .01]; const W = solve({ pos, yaw: m.yaw, pose: m.p, hRw: cL, hLw: cR, wL: g, wR: g }); draw(W, { col: WHITE, hands: g > .5 ? 'none' : { c: .3 }, gy: H, shadow: t > 33 ? 1 : 0 });
@@ -374,13 +376,13 @@ export const shots = [
     }
   },
   { // 16
-    env: t => ({ ...TOPSUN, uSun: [1, .27, .19], uGlow: [1, .20, .80, .04], halo: hex(0xffc6b0), haloK: .92, haloW: .33, uZen: hex(0x475da4), uMid: hex(0x9488b7), uHor: hex(0xf4cdb4), grad: [0, .18, .16, .62], uClP: [.58, .10, .12, .55], uGlowC: [1.14, 1.09, .95], uUp: [1.18, 1.07, 1.07], uDown: [.62, .56, .60], uWallA: [.30, .305, .345], uWallB: [.70, .70, .76], uSlabA: hex(0xa08076), uSlabB: hex(0xe2bba8), uShadeC: hex(0x4b4a59), shadow: [3.4, 0, 11, 0], bloom: .28, vig: .32 }), cam: t => camAt(16, t), K: t => (t > 34.1 && t < 35.1 ? 4 : 2),
+    env: t => ({ ...TOPSUN, uSun: [1, .27, .19], uGlow: [1, .26, .42, .06], halo: hex(0xffc2ae), haloK: .96, haloW: .42, uSunC: [1.75, 1.18, .62], capeL: .75, soft: .9, uZen: hex(0x3450a0), uMid: hex(0x9286bf), uHor: hex(0xf0c4b0), grad: [0, .16, .10, .48], uCl: hex(0xffe4d2), uClP: [.50, .09, .12, .55], uGlowC: [1.16, 1.09, .86], uUp: [1.18, 1.07, 1.07], uDown: [.62, .56, .60], uWallA: [.20, .20, .225], uWallB: [.49, .48, .505], uSlabA: hex(0xa08076), uSlabB: hex(0xe2bba8), uShadeC: hex(0x3d4153), shadow: [3.4, 0, 11, 0], bloom: .28, vig: .32 }), cam: t => camAt(16, t), K: t => (t > 34.1 && t < 35.1 ? 4 : 2),
     draw(t) {
-      for (const [x, z, i] of GRID) { if (Math.abs(z - .06) < .62 && x < 3.4) continue; const a = hash(i, 47) * .32, k = S(35.12 + a, 35.54 + a, t); topMan(i, t, x, z, PI + .22 * (hash(i, 3) - .5) - z * .05, lerpDeep(crowdMan(i, t, { neck: .15 }), KN(i, t), k), { lod: x < 4.1 ? 'hi' : 'lo' }); }
+      for (const [x, z, i] of GRID) { if (Math.abs(z - .06) < .62 && x < 3.4 || inLane(16, x, z, i, .55, .71, 12)) continue; const a = hash(i, 47) * .32, k = S(35.12 + a, 35.54 + a, t); topMan(i, t, x, z, PI + .22 * (hash(i, 3) - .5) - z * .05, lerpDeep(crowdMan(i, t, { neck: .15 }), KN(i, t), k), { lod: x < 4.1 ? 'hi' : 'lo' }); }
       for (const [x, z, i] of [[1.85, .98, 301], [1.75, -1.25, 302], [2.2, 1.55, 303], [2.1, -1.9, 304]]) { const k = S(35.30 + .05 * (i - 300), 35.72 + .05 * (i - 300), t); topMan(i, t, x, z, PI - (z > 0 ? .35 : -.35), lerpDeep(crowdMan(i, t, { neck: .1 }), KN(i, t), k), { lod: 'hi' }); }
       const m = man16(t); draw(m.J, { col: WHITE, gy: H, handR: m.sal > .6 ? { n: [0, -1, 0], d: [-.35, .05, -.9], c: .1, sp: .05 } : null }); const bs = sim('b16', () => ({ t0: 33.78, cape: false, anchor: q => { const j = man16(q).J; return { knot: add(j.waist, add([j.right[0] * .09, 0, j.right[2] * .09], j.fwd, -.03)), side: j.fwd, legs: beltLegs(j) }; }, wind: () => [-.6, 0, 3.6] })); const wJ = { ...m.J, knot: add(m.J.waist, add([m.J.right[0] * .09, 0, m.J.right[2] * .09], m.J.fwd, -.03)) }; drawBelt(wJ, bs.at(t).rb);
       const gv = giver(t); draw(gv.J, { gy: H, handL: t > 34.0 && t < 35.2 ? { c: .6 } : null });
-      const s = sim('c16', () => ({ t0: 33.78, pre: .9, belt: false, len: 1.06, wBot: .84, wTop: .28, dir: [0, -1, 0], anchor: capeHand, wind: q => { const w = S(35.56, 35.80, q); return [mix(-.8, -.6, w), mix(-.1, 3.6 + 1.3 * sin(q * 5.1), w), mix(-.3 - 2.6 * S(34.6, 34.8, q) * (1 - S(35.05, 35.35, q)) - 5.5 * S(34.60, 34.72, q) * (1 - S(34.86, 35.0, q)) + 2.2 * S(34.95, 35.1, q) * (1 - S(35.3, 35.45, q)), 12.5, w)]; }, grav: .95 })); drawCape(s.at(t).cloth); if (t > 34.98) collar(m.J); else if (t < 33.95) collar(gv.J);
+      const s = sim('c16', () => ({ t0: 33.78, pre: .9, belt: false, len: 1.20, wBot: .96, wTop: .28, dir: [0, -1, 0], anchor: capeHand, wind: q => { const w = S(35.56, 35.80, q); return [mix(-.8 - 2.2 * S(35.0, 35.2, q), -.6, w), mix(-.1, 3.6 + 1.3 * sin(q * 5.1), w), mix(-.3 - 2.6 * S(34.6, 34.8, q) * (1 - S(35.05, 35.35, q)) - 5.5 * S(34.60, 34.72, q) * (1 - S(34.86, 35.0, q)) + 2.2 * S(34.95, 35.1, q) * (1 - S(35.3, 35.45, q)), 12.5, w)]; }, grav: .95 })); drawCape(s.at(t).cloth); if (t > 34.98) collar(m.J); else if (t < 33.95) collar(gv.J);
       motes(t, [1.5, H + 1.2, 0], [4, 2.4, 5], 34, [1, .82, .5], .5, 5);
     }
   },

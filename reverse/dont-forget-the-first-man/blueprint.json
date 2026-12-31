@@ -275,7 +275,7 @@
    "story": "On top everybody celebrates in the sunset. The caped man walks to the edge and looks down.",
    "layout": "Caped man's head (.46,.418) > (.605,.315). Edge at y .715 > .765, tilted 4 degrees. Crowd heads y .40-.48. Sun behind them at about (.40,.45). [M]",
    "layers": "sky > sun > crowd > ground with long shadows > caped man > wall face",
-   "camera": "Eye level from over the drop, pushes in towards him. [M]",
+   "camera": "From over the drop, horizon at y .515 (camera about half a man high), sun at (.33,.47), pushes in towards him. [M]",
    "anim": [
     "crowd | jumps with raised arms on the beat until about 15.2, then stands still [M]",
     "caped man | four steps, stops 15.28, bends to look down 15.32-15.85 [M]"
@@ -314,7 +314,7 @@
    "story": "He straightens up, turns his back, and everybody walks off into the sun.",
    "layout": "Head (.59,.33) > (.456,.395). Edge at y .735 > .665. [M]",
    "layers": "as shot 8",
-   "camera": "Slow pull back as they leave. [M]",
+   "camera": "Same height, horizon at y .515. Slow pull back as they leave. [M]",
    "anim": [
     "straightens 17.45-17.85, turns 18.18-18.52, walks away until the cut [M]",
     "crowd | turns at 18.25-18.95, each with a small delay [M]"
@@ -358,7 +358,7 @@
    "story": "The hand belongs to the caped man, who hangs from a chain of people all the way to the top.",
    "layout": "Head (.49,.61) > (.49,.645). Chain runs up to (.44,.17). End: man at the edge at (.375,.478), pullers to the right at y .43-.55. [M]",
    "layers": "sky > wall > chain > caped man > white man; then ground > pullers",
-   "camera": "Low and wide, slow push; whip up the wall 25.45-26.65; stops beside the edge. [M]",
+   "camera": "Low and wide, slow push; whip up the wall 25.45-26.65; stops beside the edge with the horizon at y .425; the men in the line are .135 of the picture high. [M]",
    "anim": [
     "white man | rises .13 m off his heels [E]",
     "cape | flutters left [M]"
@@ -437,7 +437,7 @@
    "story": "He shades his eyes at the sun. The caped man takes off the cape and puts it on him. Everybody kneels.",
    "layout": "White man's head (.52,.375) > (.47,.40). Edge at y .815 > .805. Sun at about (.75,.40). [M]",
    "layers": "sky > sun > crowd > white man > caped man > cape > wall face",
-   "camera": "Eye level from over the drop, tilt 3.4 degrees > 0, slow drift back. [M]",
+   "camera": "From over the drop, horizon at y .505, sun just above it at (.82,.43), tilt 3.4 degrees > 0, slow drift back. [M]",
    "anim": [
     "hand to his eyes 33.95-34.10, down 34.72-34.92 [M]",
     "cape | comes off 33.95-34.3, swings over 34.46-34.72, sits on his shoulders 35.0 [M]",
