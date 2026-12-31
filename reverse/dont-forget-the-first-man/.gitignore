@@ -1,0 +1,10 @@
+# the reference video, pictures taken from it, songs, renders and generated textures (tex.py) stay out of the repository
+ref.mp4
+frames/
+sheets/
+motion/
+audio/
+compare.mp4
+rebuild/out/
+rebuild/node_modules/
+rebuild/tex/
