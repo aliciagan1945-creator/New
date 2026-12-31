@@ -32,6 +32,7 @@ bus+=(w3*(.8+.2*np.sin(pi2*t*62/DUR)))[:,None]*10**(-19/20)
 ph=np.cumsum(speed/SR)/.62;ck=np.flatnonzero(np.diff(np.floor(ph)))
 d=tt(.018);clk=bp(nz(.018)*np.exp(-d/.0025),2500,7500)
 for i in ck:put(clk*(.7+.6*g.random()),i/SR,-38+3*g.random(),.12*(g.random()-.5))
+bed=bus.copy()
 # ---- building blocks
 def whoosh(d=.62,f0=350,f1=2300,pk=.55):
     n=int(SR*d);x=nz(d);o=np.zeros(n);u=np.arange(n)/n;c=np.where(u<pk,f0+(f1-f0)*(u/pk)**1.6,f1-(f1-f0*1.3)*np.clip((u-pk)/(1-pk),0,1)**.7)
@@ -104,8 +105,15 @@ a=sh[int(.36*SR):int(3.02*SR)].copy();a=hp(a,110);a=np.tanh(1.5*a/np.percentile(
 voice=np.zeros((N,2));i=int(SHOUT*SR);voice[i:i+len(a)]=np.stack([a,a],1)*10**(-11.5/20);w=np.stack([fftconvolve(voice[:,c],ir[:,c])[:N] for c in(0,1)],1);voice+=.10*w
 duck=np.ones(N);z=(t>SHOUT)&(t<SHOUT+len(a)/SR);duck[z]=.5;duck=np.convolve(duck,np.ones(4800)/4800,'same');duck[:2400]=duck[2401];duck[-2400:]=1
 sfx*=duck[:,None]
+# ---- how-to-play opening, 2.4 s before t = 0 (the beds loop, so they run straight into it)
+INTRO=2.4;bus=np.zeros((N,2));z0=DUR-INTRO
+put(thump(80),z0+.02,-13);put(ding(1568),z0+.03,-17);put(blip(1),z0+.75,-17)
+for u,p in((.42,.6),(1.0,-.6),(1.57,.6),(2.12,-.6)):put(whoosh(.42,420,2100),z0+u-.2,-15,p);put(blip(p>0),z0+u,-21,p)
+put(riser(.4),DUR-.42,-20)
+intro=(bed+bus)[-int(INTRO*SR):]
 def lim(x,c=.89):
     import scipy.ndimage as nd;p=np.abs(x).max(1);k=nd.minimum_filter1d(np.minimum(1,c/(p+1e-9)),480);return x*nd.uniform_filter1d(k,480)[:,None]
 def save(n,x):
     with wave.open(os.path.join(sys.argv[2],n),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
-os.makedirs(sys.argv[2],exist_ok=True);G=1.55;save('mix_no_music.wav',lim((sfx+voice)*G));save('sfx_only.wav',lim(sfx*G));save('shout_only.wav',lim(voice*G))
+os.makedirs(sys.argv[2],exist_ok=True);G=1.55;J=lambda x,o=intro:np.concatenate([o,x])*G
+save('mix_no_music.wav',lim(J(sfx+voice)));save('sfx_only.wav',lim(J(sfx)));save('shout_only.wav',lim(J(voice,intro*0)))
