@@ -99,6 +99,7 @@ for k,f in enumerate((1568,1976,2349,3136)):put(ding(f),27.68+k*.075,-20,-.3+k*.
 put(meow(),28.05,-12);put(bell(2100),29.2,-23);
 # ---- how-to-play opening, 2.4 s before t = 0 (the beds loop, so they run straight into it)
 z0=-2.4;x=tt(1.5);put(norm(lp(nz(1.5),500)*np.sin(np.pi*x/1.5)**2+.5*osc(150-70*x/1.5)*np.sin(np.pi*x/1.5)**2),.33,-13)   # slow-motion swell
+x=tt(1.5);put(norm(lp(nz(1.5),500)*np.sin(np.pi*x/1.5)**2+.5*osc(150-70*x/1.5)*np.sin(np.pi*x/1.5)**2),14.12,-15)   # slow-motion swell
 put(thump(80),z0+.02,-13);put(ding(1568),z0+.03,-17);put(blip(1),z0+.75,-17)
 for u,p in((.42,.6),(1.0,-.6),(1.57,.6),(2.12,-.6)):put(whoosh(.42,420,2100),z0+u-.2,-15,p);put(blip(p>0),z0+u,-21,p)
 put(riser(.4),-.42,-20)
