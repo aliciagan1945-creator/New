@@ -210,8 +210,8 @@ const man14 = t => { const y = 1.565 + lift14(t); return hang(t, y, S(29.22, 29.
 const T15 = [31.93, 32.2, 32.4, 32.68, 32.82, 33.05, 33.3, 33.5, 33.78];
 function man15(t) {
   const y = key(t, [[31.93, -1.72], [32.2, -1.30], [32.4, -1.46], [32.68, -.70], [32.82, -.84], [33.06, -.22], [33.2, -.20], [33.36, 0], [33.5, 0]]), x = key(t, [[31.93, .24], [32.68, .36], [33.06, .62], [33.4, .90], [33.78, .95]]);
-  const up = S(33.18, 33.46, t), knee = S(32.5, 32.66, t) * (1 - .7 * S(32.72, 32.8, t)) + S(32.86, 33.02, t); const kk = clamp(knee), gy = -y;
-  const p = pose({ hip: [0, .80, 0], sp: mix(.16, .04, up), bend: mix(.10, .06, up), neck: mix(.05, .12, up), fL: lerp3([-.05, .02, -.08], [.24, gy + .06, -.16], kk * (1 - up)), fR: lerp3([.02, -.04, .08], [.04, gy * .4 + .02, .10], kk * (1 - up)), kL: [1, .4, -.5], kR: [1, 0, .4], eL: [0, -.3, -1], eR: [0, -.3, 1], tL: mix(-.9, 0, Math.max(kk, up)), tR: mix(-.9, 0, up) }); if (up > 0) { p.fL = lerp3(p.fL, [-.05, .056 + gy, -.10], up); p.fR = lerp3(p.fR, [.05, .056 + gy, .10], up); p.hip = [0, mix(.80, .815, up), 0]; }
+  const up = S(33.18, 33.46, t), knee = S(32.5, 32.66, t) * (1 - .7 * S(32.72, 32.8, t)) + S(32.86, 33.02, t); const kk = clamp(knee), gy = -y, el = S(32.80, 32.98, t); // el: once his shoulders are above the hands the elbows hang down
+  const p = pose({ hip: [0, .80, 0], sp: mix(.16, .04, up), bend: mix(.10, .06, up), neck: mix(.05, .12, up), fL: lerp3([-.05, .02, -.08], [.24, gy + .06, -.16], kk * (1 - up)), fR: lerp3([.02, -.04, .08], [.04, gy * .4 + .02, .10], kk * (1 - up)), kL: [1, .4, -.5], kR: [1, 0, .4], eL: lerp3([0, -.3, -1], [-.55, -1, -.55], el), eR: lerp3([0, -.3, 1], [-.55, -1, .55], el), tL: mix(-.9, 0, Math.max(kk, up)), tR: mix(-.9, 0, up) }); if (up > 0) { p.fL = lerp3(p.fL, [-.05, .056 + gy, -.10], up); p.fR = lerp3(p.fR, [.05, .056 + gy, .10], up); p.hip = [0, mix(.80, .815, up), 0]; }
   return { x, y, p, up, yaw: mix(0, -.45, S(33.3, 33.7, t)) };
 }
 // the hero on top
@@ -318,8 +318,8 @@ export const shots = [
     }
   },
   { // 9
-    env: t => lit({ ...PIT, H: 30, R: 9, uFogC: hex(0x5d74a4), uFog: [6, mix(.62, .0, S(16.35, 16.8, t))], uFloorC: [.47, .445, .46], uWallA: [.25, .265, .32], uWallB: [.57, .595, .68], uDeep: mix(.55, .1, S(16.4, 16.8, t)), uWarmK: .8, vig: .36 }, 1.14), K: t => (t > 16.36 && t < 16.85 ? 14 : 1), shutter: t => (t > 16.36 && t < 16.85 ? 1.5 : 1),
-    cam(t) { const k = S(16.33, 16.80, t, 'io'), k2 = S(16.8, 17.38, t); const g = [.02, .75, 0]; const p0 = [.30, 31.0, .05], l0 = [-6.4, 0, -4.2]; const p1 = [-2.6, 8.0, -1.9]; const p = lerp3(p0, lerp3(p1, add(p1, [0, -.08, 0]), k2), k), l = add(p, nrm(lerp3(nrm(sub(l0, p0)), nrm(sub(g, p)), S(16.30, 16.58, t)))); return { p, l, fov: mix(74, 50, S(16.4, 16.8, t)), roll: mix(-14, -8, k) }; },
+    env: t => lit({ ...PIT, H: 30, R: 9, uFogC: hex(0x5d74a4), uFog: [6, mix(.62, .0, S(16.35, 16.8, t))], uFloorC: [.47, .445, .46], uWallA: [.25, .265, .32], uWallB: [.57, .595, .68], uDeep: mix(.55, .1, S(16.4, 16.8, t)), uWarmK: .8, vig: .36, soft: 1.2, bump: .42 }, 1.14), K: t => (t > 16.29 && t < 16.85 ? 14 : 1), shutter: t => (t > 16.29 && t < 16.85 ? mix(.6, 1.5, S(16.31, 16.50, t)) : 1),
+    cam(t) { const k = S(16.33, 16.80, t, 'io'), k2 = S(16.8, 17.38, t); const g = [.02, .75, 0]; const p0 = [.30, 31.0, .05], l0 = [-6.4, 0, -4.2]; const p1 = [-2.6, 8.0, -1.9]; const p = lerp3(p0, lerp3(p1, add(p1, [0, -.08, 0]), k2), k), l = add(p, nrm(lerp3(nrm(sub(l0, p0)), nrm(sub(g, p)), S(16.28, 16.62, t, 'io')))); return { p, l, fov: mix(74, 50, S(16.4, 16.8, t)), roll: mix(-14, -8, k) }; },
     draw(t) { const F = firstMan(t); F.J && white(F); const b = beltSim('b9', 16.0, q => firstMan(q).J, () => [.3, 0, .8]); drawBelt(F.J, b.at(t).rb); }
   },
   { // 10
@@ -364,7 +364,7 @@ export const shots = [
     }
   },
   { // 15
-    env: () => ({ ...ANTI, soft: 1.4, bump: .42, shadow: [1.5, 0, 6, 0], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 5 : 2),
+    env: () => ({ ...ANTI, soft: 1.4, bump: .42, shadow: [1.5, 0, 6, 0], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 5 : t > 32.80 && t < 33.10 ? 8 : 2),
     draw(t) {
       const m = man15(t), pos = [m.x, H + m.y, 0], g = 1 - S(33.26, 33.44, t); const w0 = solve({ pos, yaw: m.yaw, pose: m.p }); // the clasped hands
       const dy = key(t, [[31.93, .16], [32.2, .52], [32.4, .36], [32.68, .95], [32.82, .85], [33.06, 1.00], [33.3, 1.02]]), hz = key(t, [[31.93, .13], [32.4, .15], [32.68, .24]]), cL = [m.x + .12, H + dy, hz], cR = [m.x + .12, H + dy + .03, -hz - .01]; const W = solve({ pos, yaw: m.yaw, pose: m.p, hRw: cL, hLw: cR, wL: g, wR: g }); draw(W, { col: WHITE, hands: g > .5 ? 'none' : { c: .3 }, gy: H, shadow: t > 33 ? 1 : 0 });
