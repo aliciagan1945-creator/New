@@ -129,7 +129,7 @@ function buildCams() {
   cams(3, [[3.96, a3], [4.7, a3], [5.5, b3], [6.57, { ...b3, p: add(b3.p, [-.03, 0, .06]) }]]);
   // 4: low, looking up the ladder of people
   const c4 = { p: [-1.55, .30, 1.85], yaw: -48, pitch: 34, fov: 94, roll: 0 }, w4 = f(7);
-  const a4 = fit(c4, [[w4.anR, .47, .815], [w4.knR, .56, .812], [[.05, 2.1, 0], .47, .52], [[.12, 15.5, 0], .47, .165, .4]], [.05, 2, .05, .02, .02]), b4 = fit(c4, [[w4.anR, .41, .935], [w4.knR, .57, .932], [w4.waist, .54, .81], [[.12, 15.5, 0], .47, .30, .4]], [.05, 2, .05, .02, .02]);
+  const a4 = fit(c4, [[w4.anR, .47, .815], [w4.knR, .56, .812], [[.05, 2.1, 0], .47, .52], [[.12, 15.5, 0], .47, .165, .4]], [.05, 2, .05, .02, .02]), b4 = fit({ ...c4, p: [-1.15, .24, 1.40] }, [[w4.anR, .385, .945], [w4.knR, .57, .94], [w4.waist, .53, .785], [w4.head, .55, .635], [[.12, 15.5, 0], .47, .275, .4]], [.02, 40, .02, .01, .01]);
   cams(4, [[6.56, a4], [7.2, lerpDeep(a4, b4, .22)], [8.32, b4, 'in2']]);
   // 5: up the wall to the top
   const J5 = capeMan5(9.9).J, a5 = fit({ p: [-1.7, H - .10, 1.9], yaw: -44, pitch: -26, fov: 94, roll: 0 }, [[J5.head, .52, .385], [[WX, H, 0], null, .27], [add(J5.pos0, [0, -4 * SP, 0]), .53, .90]], [.05, .3, .05, .04, .02]);
@@ -162,7 +162,7 @@ function buildCams() {
   const z12 = fit({ p: [-5.7, H + 1.35, 6.0], yaw: -45, pitch: -4.6, fov: 54, roll: 0 }, [[[.52, H + .66, 0], .355, .49], [[400, H, -400], null, .425]], [9, 9, 9, .01, .01]);
   C[12] = { a: a12, b: b12, z: z12 };
   // 13: along the edge
-  C[13] = { p: [-3.4, H + 1.34, -6.72], yaw: 53, pitch: 0, fov: 54, roll: 0 };
+  C[13] = { p: [-3.75, H + .66, -7.25], yaw: 53.5, pitch: -1, fov: 54, roll: 0 };
   // 14: lifted
   const j14 = man14(28.95).J, k14 = man14(29.6).J, l14 = man14(30.1).J, m14 = man14(30.72).J, n14 = man14(31.07).J, o14 = man14(31.7).J, c14 = { p: [-2.0, .9, 3.0], yaw: -46, pitch: 6, fov: 52, roll: 0 };
   const F14 = (J, a, b, i, e = []) => fit(i, [[J.head, ...a], [lerp3(J.anL, J.anR, .5), ...b], ...e], [.06, .06, .06, .04, .04]);
@@ -211,8 +211,8 @@ const T15 = [31.93, 32.2, 32.4, 32.68, 32.82, 33.05, 33.3, 33.5, 33.78];
 function man15(t) {
   const y = key(t, [[31.93, -1.72], [32.2, -1.30], [32.4, -1.46], [32.68, -.70], [32.82, -.84], [33.06, -.22], [33.2, -.20], [33.36, 0], [33.5, 0]]), x = key(t, [[31.93, .24], [32.68, .36], [33.06, .62], [33.4, .90], [33.78, .95]]);
   const up = S(33.18, 33.46, t), knee = S(32.5, 32.66, t) * (1 - .7 * S(32.72, 32.8, t)) + S(32.86, 33.02, t); const kk = clamp(knee), gy = -y, el = S(32.80, 32.98, t); // el: once his shoulders are above the hands the elbows hang down
-  const p = pose({ hip: [0, .80, 0], sp: mix(.16, .04, up), bend: mix(.10, .06, up), neck: mix(.05, .12, up), fL: lerp3([-.05, .02, -.08], [.24, gy + .06, -.16], kk * (1 - up)), fR: lerp3([.02, -.04, .08], [.04, gy * .4 + .02, .10], kk * (1 - up)), kL: [1, .4, -.5], kR: [1, 0, .4], eL: lerp3([0, -.3, -1], [-.55, -1, -.55], el), eR: lerp3([0, -.3, 1], [-.55, -1, .55], el), tL: mix(-.9, 0, Math.max(kk, up)), tR: mix(-.9, 0, up) }); if (up > 0) { p.fL = lerp3(p.fL, [-.05, .056 + gy, -.10], up); p.fR = lerp3(p.fR, [.05, .056 + gy, .10], up); p.hip = [0, mix(.80, .815, up), 0]; }
-  return { x, y, p, up, yaw: mix(0, -.45, S(33.3, 33.7, t)) };
+  const p = pose({ hip: [0, .80, 0], sp: mix(.16, .04, up), bend: mix(.10, .06, up), neck: mix(.05, .12, up), fL: lerp3([-.05, .02, -.08], [.04, gy * .4 + .02, -.10], kk * (1 - up)), fR: lerp3([.02, -.04, .08], [.24, gy + .06, .16], kk * (1 - up)), kL: [1, 0, -.4], kR: [1, .4, .5], eL: lerp3([0, -.3, -1], [-.55, -1, -.55], el), eR: lerp3([0, -.3, 1], [-.55, -1, .55], el), tL: mix(-.9, 0, up), tR: mix(-.9, 0, Math.max(kk, up)) }); if (up > 0) { p.fL = lerp3(p.fL, [-.04, .056 + gy, -.20], up); p.fR = lerp3(p.fR, [.04, .056 + gy, .19], up); p.hip = [0, mix(.80, .80, up), 0]; p.hL = lerp3(p.hL, [.16, -.36, -.30], up); p.hR = lerp3(p.hR, [.20, -.34, .30], up); p.eL = lerp3(p.eL, [-.5, -.2, -1], up); p.eR = lerp3(p.eR, [-.5, -.2, 1], up); }
+  return { x, y, p, up, yaw: mix(0, -.70, S(33.12, 33.42, t)) };
 }
 // the hero on top
 const man16 = t => { const sal = S(33.95, 34.1, t) * (1 - S(34.72, 34.92, t)), w = sin(t * 2.2) * .01; const st = S(35.0, 35.5, t); const p = pose({ hip: [0, .818 + w * .5, 0], sp: mix(.06, -.02, st), bend: .03, neck: mix(-.02, -.12, st), hL: [.02, -.53, mix(-.06, -.16, st)], hR: [.02, -.53, mix(.06, .16, st)], eL: [-1, 0, -.4], eR: [-.4, -.3, 1], fL: [.06 * (1 - st), .056, -.075], fR: [-.05 * (1 - st), .056, .075], tw: .05 }); const J = solve({ pos: [1.14, H, .06], yaw: mix(-.10, 0, st), pose: p }); if (sal > 0) { return { J: solve({ pos: [1.14, H, .06], yaw: mix(-.10, 0, st), pose: p, hRw: add(J.head, [.16, .02, .09]), wR: sal }), sal }; } return { J, sal }; };
@@ -259,7 +259,7 @@ export const shots = [
     draw(t) {
       const F = firstMan(t), b = beltSim('b2', 1.6, q => firstMan(q).J, () => [-.2, 0, .3]); white(F); drawBelt(F.J, b.at(t).rb); dust(t, 2.21, [0, 0, .12], 8, .20, [.60, .55, .52], .34, 7, .8, .5);
       const f = FALLER(t); draw(solve({ pos: SIT2(), yaw: -.05, pose: { ...f.pose, neck: -.05 + .1 * sin(t * 2) } }), { gy: 0 });
-      const c0 = C[2][0][1], at = (x, y) => groundAt(c0, x, y); [[.235, .665], [.055, .925], [.02, .70]].forEach(([x, y], i) => { const p = at(x, y); person(21 + i, p[0], p[2], .05, crowdMan(21 + i, t, { neck: .18 }), { lod: 'hi' }); });
+      const c0 = C[2][0][1], at = (x, y) => groundAt(c0, x, y); [[.235, .665], [-.02, .865], [.02, .70]].forEach(([x, y], i) => { const p = at(x, y); person(21 + i, p[0], p[2], .05, crowdMan(21 + i, t, { neck: .18 }), { lod: 'hi' }); });
     }
   },
   { // 3
@@ -351,7 +351,7 @@ export const shots = [
     }
   },
   { // 13
-    env: () => ({ ...ANTI, soft: 1.0, bump: .45, uSun: [.75, .30, .60], uGlow: [.0, .5, .5, 0], uClP: [.60, .12, .35, .30], shadow: [4, 1, 12, 0], uFogC: hex(0x8a95b8), uFog: [8, .35], uWallA: [.29, .285, .31], uWallB: [.66, .63, .63], uFloorC: [.40, .42, .50] }), cam: t => { const c = C[13], k = inv(27.33, 28.93, t); return toCam({ ...c, p: add(c.p, [-.03 * k, .02 * k, -.05 * k]) }); }, K: () => 2,
+    env: () => ({ ...ANTI, soft: 1.0, bump: .45, uSun: [.75, .30, .60], uGlow: [.0, .5, .5, 0], uZen: hex(0x304e9c), uMid: hex(0x968aae), uHor: hex(0xf2cc8c), grad: [0, .15, .07, .46], uClP: [.66, .11, .35, .30], shadow: [4, 1, 12, 0], uFogC: hex(0x8a95b8), uFog: [8, .35], uWallA: [.29, .285, .31], uWallB: [.66, .63, .63], uFloorC: [.40, .42, .50] }), cam: t => { const c = C[13], k = inv(27.33, 28.93, t); return toCam({ ...c, p: add(c.p, [-.03 * k, .02 * k, -.05 * k]) }); }, K: () => 2,
     draw(t) { const l = tugF(t), rise = .16 * inv(27.33, 28.93, t) + .07 * l; pullTeam(t, tugF, { view: [-.5, .1, -.85], a1: -.62, a2: .22, n1: 10, n2: 9 }); chain(t, [EX, H + .13 + .05 * l, 0], 11, { from: 0, hi: i => i < 7, sway: .4, view: [-.5, 0, -.85] }); dust(t, 27.5, [1.3, H, .1], 6, .2, [.8, .68, .6], .3, 15, 1, .7); dust(t, 28.2, [1.6, H, .2], 6, .2, [.8, .68, .6], .3, 16, 1, .8); }
   },
   { // 14
@@ -364,7 +364,7 @@ export const shots = [
     }
   },
   { // 15
-    env: () => ({ ...ANTI, soft: 1.4, bump: .42, shadow: [1.5, 0, 6, 0], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 5 : t > 32.80 && t < 33.10 ? 8 : 2),
+    env: () => ({ ...ANTI, soft: 1.4, bump: .42, shadow: [1.5, 0, 6, 0], uZen: hex(0x2a4a9e), uMid: hex(0x8d86ac), uHor: hex(0xf0c48a), grad: [0, .16, .07, .36], uClP: [.66, .10, .21, .66], uKeyD: [.35, .45, .82], uKeyC: [.34, .28, .22], uUp: [1.10, 1.0, .96], uDown: [.50, .455, .46], uFogC: hex(0xe8b77e), uFog: [7, .5], uWarmK: .9 }), cam: t => camAt(15, t), K: t => (t > 32.42 && t < 32.75 || t > 33.15 && t < 33.5 ? 14 : t > 32.80 && t < 33.10 ? 8 : 2),
     draw(t) {
       const m = man15(t), pos = [m.x, H + m.y, 0], g = 1 - S(33.26, 33.44, t); const w0 = solve({ pos, yaw: m.yaw, pose: m.p }); // the clasped hands
       const dy = key(t, [[31.93, .16], [32.2, .52], [32.4, .36], [32.68, .95], [32.82, .85], [33.06, 1.00], [33.3, 1.02]]), hz = key(t, [[31.93, .13], [32.4, .15], [32.68, .24]]), cL = [m.x + .12, H + dy, hz], cR = [m.x + .12, H + dy + .03, -hz - .01]; const W = solve({ pos, yaw: m.yaw, pose: m.p, hRw: cL, hLw: cR, wL: g, wR: g }); draw(W, { col: WHITE, hands: g > .5 ? 'none' : { c: .3 }, gy: H, shadow: t > 33 ? 1 : 0 });
