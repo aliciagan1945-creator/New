@@ -1,8 +1,3 @@
-# Title and description (draft)
-
-Title: WALANG PRENO! Ilan ang tatama sa'yo? 😱🚲
-
-Description:
-Iwasan mo gamit ang totoong ulo mo! Sundan ang pulang arrow: kaliwa, kanan, yuko, lundag. 20 harang, isang pusa, walang preno. I-comment kung ilan ang tumama sa'yo, at i-follow para sa susunod na barangay!
-
-#WalangPreno #IwasChallenge #PinoyShorts #POVChallenge #Barangay
+Title: WALANG PRENO! Kaya mo ba umiwas? 😱🚲
+Description: Igalaw ang TOTOONG ulo mo at sundan ang pulang arrow! 20 harang, apat na level, at may HARD MODE sa dulo. Ilan ang tumama sa'yo? I-comment ang score mo at i-tag ang tropang mabagal umiwas! Katuwaan at parody lang ang mga tauhan dito.
+#iwaschallenge #pinoyanimation #reflextest #walangpreno #shorts
