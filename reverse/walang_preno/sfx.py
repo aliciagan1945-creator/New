@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All sound effects, synthesised here (no samples, no music). usage: sfx.py <shout.wav> <rice.wav> <out_dir>   (both 48k mono)"""
+"""All sound effects, synthesised here (no samples, no music). usage: sfx.py <shout.wav> <rice.wav> <cyclist.wav> <out_dir>   (both 48k mono)"""
 import sys,os,wave,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from timing import video,game,rate,FRAMES,RICE
@@ -109,12 +109,13 @@ ir=np.stack([nz(.35),nz(.35)],1)*np.exp(-tt(.35)/.07)[:,None];ir/=np.sqrt((ir**2
 sh=np.frombuffer(wave.open(sys.argv[1]).readframes(10**8),np.int16)/32768.;SHOUT=float(video(1.68))
 a=sh[int(.36*SR):int(3.02*SR)].copy();a=hp(a,110);a=np.tanh(1.5*a/np.percentile(np.abs(a),99.5));m=int(.28*SR);a[-m:]*=np.linspace(1,0,m)**1.5;a[:480]*=np.linspace(0,1,480)
 rc=np.frombuffer(wave.open(sys.argv[2]).readframes(10**8),np.int16)/32768.;c=hp(rc[int(.3*SR):int(2.52*SR)].copy(),140);c=np.tanh(1.4*c/np.percentile(np.abs(c),99.3));m=int(.12*SR);c[-m:]*=np.linspace(1,0,m);c[:2400]*=np.linspace(0,1,2400);R0=RICE+.3
-voice=np.zeros((N,2));i=int(SHOUT*SR);voice[i:i+len(a)]=np.stack([a,a],1)*10**(-11.5/20);i=int(R0*SR);voice[i:i+len(c)]+=np.stack([c,c],1)*10**(-11/20);w=np.stack([fftconvolve(voice[:,c],ir[:,c])[:N] for c in(0,1)],1);voice+=.10*w
-duck=np.ones(N);z=((v>SHOUT)&(v<SHOUT+len(a)/SR))|((v>R0)&(v<R0+len(c)/SR));duck[z]=.5;duck=np.convolve(duck,np.ones(4800)/4800,'same');duck[:2400]=duck[2401];duck[-2400:]=1
+bk=np.frombuffer(wave.open(sys.argv[3]).readframes(10**8),np.int16)/32768.;e=hp(bk[int(2.9*SR):int(4.74*SR)].copy(),130);e=np.tanh(1.4*e/np.percentile(np.abs(e),99.3));m=int(.06*SR);e[-m:]*=np.linspace(1,0,m);e[:1200]*=np.linspace(0,1,1200);B0=float(video(13.56))+.12   # cyclist
+voice=np.zeros((N,2));i=int(SHOUT*SR);voice[i:i+len(a)]=np.stack([a,a],1)*10**(-11.5/20);i=int(R0*SR);voice[i:i+len(c)]+=np.stack([c,c],1)*10**(-11/20);i=int(B0*SR);voice[i:i+len(e)]+=np.stack([e,e],1)*10**(-11/20);w=np.stack([fftconvolve(voice[:,c],ir[:,c])[:N] for c in(0,1)],1);voice+=.10*w
+duck=np.ones(N);z=((v>SHOUT)&(v<SHOUT+len(a)/SR))|((v>R0)&(v<R0+len(c)/SR))|((v>B0)&(v<B0+len(e)/SR));duck[z]=.5;duck=np.convolve(duck,np.ones(4800)/4800,'same');duck[:2400]=duck[2401];duck[-2400:]=1
 sfx*=duck[:,None]
 def lim(x,c=.89):
     import scipy.ndimage as nd;p=np.abs(x).max(1);k=nd.minimum_filter1d(np.minimum(1,c/(p+1e-9)),480);return x*nd.uniform_filter1d(k,480)[:,None]
 def save(n,x):
-    with wave.open(os.path.join(sys.argv[3],n),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
-os.makedirs(sys.argv[3],exist_ok=True);G=1.55;out=np.clip((DUR-v)/.15,0,1)[:,None];J=lambda x:x*out*G
+    with wave.open(os.path.join(sys.argv[4],n),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
+os.makedirs(sys.argv[4],exist_ok=True);G=1.55;out=np.clip((DUR-v)/.15,0,1)[:,None];J=lambda x:x*out*G
 save('mix_no_music.wav',lim(J(sfx+voice)));save('sfx_only.wav',lim(J(sfx)));save('voices_only.wav',lim(J(voice)))

@@ -11,6 +11,7 @@ C=[(0,1.87,[("IWASAN GAMIT ANG",56,302,W),("TOTOONG ULO MO!",70,372,Y),("sundan 
 (2.0,3.75,[("MAMAAAAA!",92,345,Y)]),
 (7.07,7.83,[("LEVEL 2",46,300,W),("MAS MABILIS!",72,366,Y)]),
 (14.03,14.93,[("LEVEL 3",46,300,W),("NAGPAPALIT NA!",72,366,Y)]),
+(13.64,14.98,[("Walang pwedeng mag-agaw!",40,440,W)]),
 (22.03,22.93,[("LEVEL 4",46,300,W),("SIRA ANG PRENO!",70,366,Y)]),
 (25.95,27.0,[("HARD MODE!",84,318,R)]),
 (27.68,29.95,[("ILAN ANG TUMAMA?",68,232,W),("i-comment ang score mo!",38,300,Y)]),
@@ -69,7 +70,7 @@ def overlay(t):
         if s>0:g=1+.22*(1-cl(u/.09)) if u<.09 else 1-.035*max(0,1-abs(u-.14)/.06)
         im=words(i);dx=dy=0
         if i==1:import math;g*=1+.05*math.sin(t*38)*cl(1.6-u);dx=4*math.sin(t*61);dy=3*math.sin(t*47)   # the shout shakes
-        if i==5:import math;g*=1+.06*abs(math.sin((t-s)*2*math.pi*2.5))
+        if ls[0][0]=="HARD MODE!":import math;g*=1+.06*abs(math.sin((t-s)*2*math.pi*2.5))
         cy=C[i][2][0][2];w,h=round(720*g),round(640*g);im=im.resize((w,h),Image.LANCZOS)
         if al<1:im.putalpha(im.getchannel("A").point(lambda v:int(v*al)))
         P=Image.new("RGBA",(720,1280));P.paste(im,(round(360-w/2+dx),round(cy-cy*g+dy)));O.alpha_composite(P)
