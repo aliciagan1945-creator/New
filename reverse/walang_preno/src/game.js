@@ -9,7 +9,7 @@ export const VFOV = 71.2, PITCH = 3.33, EYE = 1.35; // [measured from horizon an
 const K = { // offsets in seconds from the tick
   roll: [[-.5, 0], [-.4, 9.3], [-.3, 12], [-.2, 10], [-.1, 7], [0, 6.2], [.1, 1], [.2, -2.6], [.3, -3.8], [.4, -1.5], [.5, 0]],     // [measured] degrees
   bar: [[-.55, 0], [-.4, 14], [-.28, 32], [-.15, 20], [0, 5], [.1, -7], [.22, -14], [.32, -12], [.45, 0]],                               // [measured] degrees
-  x: [[-.55, 0], [-.4, .45], [-.28, 1.0], [-.1, 1.25], [.02, 1.12], [.18, .4], [.32, -.06], [.5, 0]],
+  x: [[-.64, 0], [-.48, .52], [-.34, 1.08], [-.15, 1.32], [.02, 1.15], [.18, .4], [.32, -.06], [.5, 0]],
   duckY: [[-.5, 0], [-.4, -.07], [-.3, -.19], [-.2, -.28], [0, -.29], [.1, -.24], [.2, -.14], [.3, -.05], [.42, .012], [.55, 0]],        // [measured px -> m]
   rigU: [[-1.35, 0], [-1.1, -.18], [-.6, -.19], [-.45, -.15], [-.3, .0], [-.12, .1], [0, .165], [.1, .15], [.2, .09], [.35, 0]],         // [measured px -> m]
   jump: [[-.55, 0], [-.42, .3], [-.25, .72], [-.1, .5], [.02, .05], [.1, -.05], [.25, 0]],
@@ -46,8 +46,8 @@ function make(f, i, shift = 0) {
   const o = f(), t = T[i] + shift, d = DIR[i], sd = sgn(d), g = group(scene); g.add(o.ob); const side = -sd * (o.xo ?? X_OB); // obstacle blocks the side opposite the arrow
   if (o.npc) { g.add(o.npc); o.npc.position.set((o.nx || 0), 0, o.nz || 0); }
   // one arrow and one obstacle at a time: the next pair appears only after the one before is dodged
-  const prev = i > 0 ? T[i - 1] : shift ? T[19] : -9, showOb = prev - .42, showRing = prev - .12;
-  const pass = o.pass ?? (sd ? .45 : d === 'D' ? .22 : .3), z0 = -dist(t - pass); g.position.z = z0; const sg = signal(); sg.g.position.z = -dist(t + .0);
+  const prev = i > 0 ? T[i - 1] : shift ? T[19] : -9, showOb = prev - .14, showRing = prev - .06;
+  const pass = o.pass ?? (sd ? .16 : d === 'D' ? .1 : .2), z0 = -dist(t - pass); g.position.z = z0; const sg = signal(); sg.g.position.z = -dist(t + .0);
   const ch = group(scene); for (let k = 0; k < 4; k++) { const c = mesh(chevG, basic(new THREE.Color(2.2, .05, .03), { side: THREE.DoubleSide, opacity: .9 })); c.castShadow = false; c.rotation.x = -Math.PI / 2; c.position.set(0, .025, 1.5 + k * 1.5); ch.add(c); } ch.position.z = -dist(t - .42);
   return { ...o, z0, pass, g, sg, ch, t, d, sd, side, i, showOb, showRing };
 }
@@ -111,10 +111,10 @@ const mFin = sm(`uniform sampler2D b; uniform float t,sp; uniform vec2 px; float
 const quad = (m, src, dst) => { fsq.material = m; m.uniforms.a.value = src; R.setRenderTarget(dst); R.render(fsS, ocam); };
 const hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 export const SHUTTER = .62 / 30; // [estimated] shutter from smear length
-export function renderAt(t, N = 24) {
+export function renderAt(t, N = 24, rate = 1) {
   R.autoClear = true; R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear();
   for (let j = 0; j < N; j++) {
-    const k = j + 1, tj = t + SHUTTER * ((j + .5) / N - .5); pose(tj);
+    const k = j + 1, tj = t + SHUTTER * rate * ((j + .5) / N - .5); pose(tj);
     cam.setViewOffset(w, h, hal(k, 2) - .5, hal(k, 3) - .5, w, h);
     const C = new THREE.Vector3(0, 0, cam.position.z - 15), jx = (hal(k, 5) - .5) * .07, jz = (hal(k, 7) - .5) * .07; sun.target.position.copy(C); sun.position.copy(C).add(new THREE.Vector3(-.74 + jx, 1.05, .30 + jz).normalize().multiplyScalar(45));
     const a = 6.2832 * hal(k, 2), r = Math.sqrt(hal(k, 3)) * .93; dome.target.position.copy(C); dome.position.copy(C).add(new THREE.Vector3(Math.cos(a) * r, Math.sqrt(1 - r * r) + .05, Math.sin(a) * r).multiplyScalar(45)); sun.target.updateMatrixWorld(); dome.target.updateMatrixWorld();
@@ -129,6 +129,7 @@ export function compose(t, hud) {
   g2.drawImage(R.domElement, 0, 0); if (!hud) return; let n = 1 + T.filter(q => q <= t).length; if (t > 27.5) { if (t < 29.95) return; n = 1; } n = Math.min(n, 20); const since = t - (T[n - 2] ?? -9), pop = since < .06 ? clamp(since / .06) : clamp(1 - (since - .06) / .25), k = Math.max(0, 1 - Math.abs(t - (T[n - 2] ?? -9) - .06) / .14);
   g2.save(); g2.scale(Q, Q); g2.translate(360, 191); g2.scale(1 + .12 * k, 1 + .12 * k); g2.fillStyle = 'rgba(28,26,40,.92)'; g2.beginPath(); g2.roundRect(-65, -24, 130, 48, 24); g2.fill(); g2.fillStyle = '#fff6e4'; g2.font = '31px Lilita'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(`${n} / 20`, 0, 2); g2.restore(); g2.save(); g2.scale(Q, Q); for (let i = 0; i < 20; i++) { g2.beginPath(); g2.arc(163 + i * 20.7, 238, 6.2 * (i === n - 1 ? 1 + .4 * pop : 1), 0, 7); g2.fillStyle = i < n ? '#ffc52e' : 'rgba(235,235,240,.75)'; g2.fill(); g2.lineWidth = 2.6; g2.strokeStyle = '#2a2836'; g2.stroke(); } g2.restore();
 }
+window.clearance = () => obs.map(o => { const a = state(o.t - o.pass), b = state(o.t - o.pass - .07); return [o.i + 1, o.d, a.x, b.x, a.y, b.y, o.g.position.z - o.z0]; });
 window.motion = ts => ts.map(t => { pose(t); const s = state(t); return [t, s.roll, cam.position.x, cam.position.y, cam.position.z, bike.root.rotation.z, bike.root.position.y, bike.cat.head.rotation.y + bike.cat.root.rotation.y]; });
-window.shoot = (t, N, hud) => { renderAt(t, N); compose(t, hud); return out.toDataURL('image/png'); };
+window.shoot = (t, N, hud, rate = 1) => { renderAt(t, N, rate); compose(t, hud); return out.toDataURL('image/png'); };
 await document.fonts.load('30px Lilita'); window.ready = true;

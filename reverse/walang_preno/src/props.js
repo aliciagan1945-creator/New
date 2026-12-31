@@ -80,5 +80,5 @@ export const OB = [
     // windscreen, driver, signs
     add(v, box(1.3, .06, .06, sil), 0, 1.3, -.66); add(v, box(.05, .72, .05, sil), 0, 1.66, -.68); const d = person({ top: '#ffffff', arms: [[-.16, .98, .25], [.16, .98, .25]], face: { eyes: 'shock', mouth: 'o', stache: '#222' }, hat: HAT.towel('#e5484d') }); d.position.set(.33, .32, -1.05); v.add(d); add(v, torus(.15, .018, blk), .33, 1.32, -.78, -.35);
     add(v, box(1.44, .3, .05, text(1.44, .3, '#ffd23a', [['HARI NG KALSADA', .54, .74, '#b3161b']])), 0, 2.2, -.13); add(v, box(.52, .2, .03, text(.52, .2, '#1c57c4', [['PUROK 5', .54, .72, '#ffffff']])), -.34, 1.42, -.62); for (let k = 0; k < 9; k++) add(v, ball(.035, [yl, wh, org][k % 3]), -.64 + k * .16, 2.4, -.13);
-    return { ob: g, rush: 7, pass: .36, xo: .98, drive: (t, u, m, dv) => { v.position.y = .018 * Math.sin(t * 46) + .02 * Math.sin(t * 19); v.rotation.set(0, clamp(dv * .028, -.3, .3), clamp(-dv * .012, -.12, .12)); lm.emissiveIntensity = .9 + 1.3 * (Math.sin(t * 34) > 0 ? 1 : 0); } }; },
+    return { ob: g, rush: 7, pass: .2, xo: .98, drive: (t, u, m, dv) => { v.position.y = .018 * Math.sin(t * 46) + .02 * Math.sin(t * 19); v.rotation.set(0, clamp(dv * .028, -.3, .3), clamp(-dv * .012, -.12, .12)); lm.emissiveIntensity = .9 + 1.3 * (Math.sin(t * 34) > 0 ? 1 : 0); } }; },
 ];

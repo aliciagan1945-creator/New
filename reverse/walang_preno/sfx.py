@@ -2,7 +2,8 @@
 """All sound effects, synthesised here (no samples, no music). usage: sfx.py <shout.wav 48k mono> <out_dir>"""
 import sys,os,wave,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;DUR=30.4;N=int(SR*DUR);g=np.random.default_rng(7);pi2=2*np.pi
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from timing import video,game,rate,FRAMES
+SR=48000;DUR=FRAMES/30;N=int(SR*DUR);g=np.random.default_rng(7);pi2=2*np.pi
 T=[1.7,3.3,4.9,6.5,8.1,8.9,9.7,11.3,12.9,13.7,15.3,16.9,18.5,20.1,21.7,23.3,24.1,24.9,25.7,27.5];DIR='RLDULRDULDRLDRLRDLRL'
 SW={10:[1.25],11:[1.25],13:[1.25],14:[1.25],19:[1.38,.9]}
 FLY=[(.95,-1),(2.05,1),(3.75,-1),(5.55,1),(7.2,-1),(10.35,1),(12.05,1),(14.5,-1),(16.05,1),(17.55,-1),(19.15,1),(20.95,-1),(22.45,1),(24.9,-1),(26.5,1),(28.3,-1),(28.75,1)]
@@ -17,22 +18,21 @@ def fade(x,a=.004,b=.02):
     x=x.copy();n,m=int(a*SR),min(int(b*SR),len(x)//2);x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m);return x
 bus=np.zeros((N,2))
 def put(x,t,db,pan=0):   # pan -1..1, or an array; wraps round the loop point
-    x=fade(x);p=(np.clip(np.asarray(pan)*np.ones(len(x)),-1,1)+1)*np.pi/4;s=np.stack([np.cos(p)*x,np.sin(p)*x],1)*10**(db/20)*1.2;i=(int(round(t*SR))+np.arange(len(x)))%N;np.add.at(bus,i,s)
+    x=fade(x);p=(np.clip(np.asarray(pan)*np.ones(len(x)),-1,1)+1)*np.pi/4;s=np.stack([np.cos(p)*x,np.sin(p)*x],1)*10**(db/20)*1.2;i=int(round(float(video(t))*SR));a=max(0,-i);b=min(len(x),N-i);bus[i+a:i+b]+=s[a:b]   # t is game time
 # ---- beds: wind, tyres, freewheel
-t=tt(DUR);speed=13+2*np.clip((t-5.9),0,1)+2*np.clip((t-21.1),0,1)-3*np.clip((t-27.1)/1.1,0,1)
+v=tt(DUR)[:N];t=game(v);speed=13+2*np.clip((t-5.9),0,1)+2*np.clip((t-21.1),0,1)-3*np.clip((t-27.1)/1.1,0,1)
 def loopnoise(f):   # noise that joins at the loop point
     X=np.fft.rfft(g.standard_normal(N));fr=np.fft.rfftfreq(N,1/SR);return norm(np.fft.irfft(X*f(fr),N))
 w1=loopnoise(lambda f:(f>120)*np.exp(-f/700)*(f/(f+150)));w2=loopnoise(lambda f:np.exp(-((f-1500)/900)**2));w3=loopnoise(lambda f:(f>30)*np.exp(-f/110))
 lean=np.zeros(N)
-for q in T+[T[0]+DUR]:lean+=np.exp(-((t-q+.32)/.17)**2)
-gust=.75+.25*np.sin(pi2*t*4/DUR*3)*np.sin(pi2*t*7/DUR);k=(speed/15)**2
+for q in T:lean+=np.exp(-((t-q+.32)/.17)**2)
+gust=.75+.25*np.sin(pi2*v*.39)*np.sin(pi2*v*.23);k=(speed*(.45+.55*rate(t))/15)**2
 for x,l,pn in((w1,-19,0),(w2,-31,.35)):
     y=x*k*gust*(1+1.1*lean);bus+=np.stack([y,np.roll(y,911)],1)*10**((l-3)/20)
-bus+=(w3*(.8+.2*np.sin(pi2*t*62/DUR)))[:,None]*10**(-19/20)
-ph=np.cumsum(speed/SR)/.62;ck=np.flatnonzero(np.diff(np.floor(ph)))
+bus+=(w3*(.8+.2*np.sin(pi2*v*2.05)))[:,None]*10**(-19/20)
+ph=np.cumsum(speed*rate(t)/SR)/.62;ck=np.flatnonzero(np.diff(np.floor(ph)))
 d=tt(.018);clk=bp(nz(.018)*np.exp(-d/.0025),2500,7500)
-for i in ck:put(clk*(.7+.6*g.random()),i/SR,-38+3*g.random(),.12*(g.random()-.5))
-bed=bus.copy()
+for i in ck:put(clk*(.7+.6*g.random()),t[i],-38+3*g.random(),.12*(g.random()-.5))
 # ---- building blocks
 def whoosh(d=.62,f0=350,f1=2300,pk=.55):
     n=int(SR*d);x=nz(d);o=np.zeros(n);u=np.arange(n)/n;c=np.where(u<pk,f0+(f1-f0)*(u/pk)**1.6,f1-(f1-f0*1.3)*np.clip((u-pk)/(1-pk),0,1)**.7)
@@ -71,11 +71,11 @@ def rattle(d=.5):
 def creak(d=.6):x=tt(d);f=95+70*np.sin(np.pi*x/d)+18*np.sin(pi2*7*x);return norm(bp(2*((np.cumsum(f)/SR)%1)-1,350,1500)*np.sin(np.pi*x/d))
 # ---- the twenty dodges
 for i,(q,dr) in enumerate(zip(T,DIR)):
-    prev=T[i-1] if i else -.02;put(blip(i%2),max(.02,prev-.12+.03) if i else .06,-25,{'R':.4,'L':-.4}.get(dr,0))
+    prev=T[i-1] if i else -.02;put(blip(i%2),max(.02,prev-.05) if i else .06,-25,{'R':.4,'L':-.4}.get(dr,0))
     sd={'R':-1,'L':1}.get(dr,0)
-    if sd:n=int(SR*.62);put(whoosh(),q-.45-.34,-8.5,sd*np.linspace(.15,1,n));put(whoosh(.4,500,3200),q-.58,-19,-sd*.4)
-    elif dr=='D':put(whoosh(.6,220,1500),q-.22-.36,-9)
-    else:put(whoosh(.5,300,1700),q-.62,-12);put(thump(64,.3),q+.05,-9);put(rattle(.3),q+.06,-23)
+    if sd:n=int(SR*.62);put(whoosh(),q-.17-.34,-8.5,sd*np.linspace(.15,1,n));put(whoosh(.4,500,3200),q-.4,-19,-sd*.4)
+    elif dr=='D':put(whoosh(.6,220,1500),q-.12-.36,-9)
+    else:put(whoosh(.5,300,1700),q-.52,-12);put(thump(64,.3),q+.05,-9);put(rattle(.3),q+.06,-23)
     put(burst(),q,-16,-sd*.35);put(ding(1240+18*i),q,-20,-sd*.2)
     for b in SW.get(i,[]):put(flip(),q-b-.03,-15,0)
 # ---- things in the street
@@ -90,30 +90,29 @@ for s in(7.07,14.03,22.03):put(riser(.55),s-.55,-20);put(boom(),s,-9)
 # ---- hard mode jeepney
 put(riser(.7),25.25,-17);put(boom(),25.95,-6)
 for k in range(3):x=tt(.15);put(np.sign(osc(np.where(x<.075,740,590)))*.6,25.95+k*.19,-25)
-x=tt(1.95);u=(x+25.4);dst=np.maximum(1.2,np.abs((27.14-u)*24));dop=np.where(u<27.14,1.07,.93);dop=lp(dop-1.07,14)+1.07;fr=92*dop*(1+.03*np.sin(pi2*3*x));ph=np.cumsum(fr)/SR
-eng=norm(np.tanh(3*(2*(ph%1)-1+.7*(2*((ph*.5)%1)-1)))*(.8+.2*np.sin(pi2*23*x)));eng=lp(eng,1300)*np.clip(5/dst,0,1)**.8*np.clip((1.95-x)/.2,0,1);put(eng,25.4,-7,np.clip((u-26.6)*1.3,0,.85))
-for s,dd,l in((26.0,.14,-15),(26.2,.14,-14),(26.4,.3,-13),(26.78,.42,-9)):put(horn(dd),s,l,.25)
-put(screech(.32),26.12,-15,-.2);put(screech(.36),26.6,-12,.3);put(whoosh(.7,250,2600,.5),26.8,-5,np.linspace(.1,1,int(SR*.7)));put(rattle(.4),27.15,-18,.8)
+x=tt(1.95);u=(x+25.4);dst=np.maximum(1.2,np.abs((27.31-u)*24));dop=np.where(u<27.31,1.07,.93);dop=lp(dop-1.07,14)+1.07;fr=92*dop*(1+.03*np.sin(pi2*3*x));ph=np.cumsum(fr)/SR
+eng=norm(np.tanh(3*(2*(ph%1)-1+.7*(2*((ph*.5)%1)-1)))*(.8+.2*np.sin(pi2*23*x)));eng=lp(eng,1300)*np.clip(5/dst,0,1)**.8*np.clip((1.95-x)/.2,0,1);put(eng,25.4,-7,np.clip((u-26.75)*1.3,0,.85))
+for s,dd,l in((26.0,.14,-15),(26.2,.14,-14),(26.4,.3,-13),(26.9,.42,-9)):put(horn(dd),s,l,.25)
+put(screech(.32),26.12,-15,-.2);put(screech(.36),26.6,-12,.3);put(whoosh(.7,250,2600,.5),26.96,-5,np.linspace(.1,1,int(SR*.7)));put(rattle(.4),27.32,-18,.8)
 # ---- relief ending
 for k,f in enumerate((1568,1976,2349,3136)):put(ding(f),27.68+k*.075,-20,-.3+k*.2)
-put(meow(),28.05,-12);put(bell(2100),29.2,-23);put(riser(.45),29.85,-24);put(thump(80),30.26,-18)
-# ---- light street echo
-ir=np.stack([nz(.35),nz(.35)],1)*np.exp(-tt(.35)/.07)[:,None];ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(hp(bus[:,c],250),ir[:,c]) for c in(0,1)],1);wet[:len(wet)-N]+=wet[N:];sfx=bus+.10*wet[:N]
-# ---- the shout: starts as the statue comes into view, still loud as it goes by (2.85 s)
-sh=np.frombuffer(wave.open(sys.argv[1]).readframes(10**8),np.int16)/32768.;SHOUT=1.42
-a=sh[int(.36*SR):int(3.02*SR)].copy();a=hp(a,110);a=np.tanh(1.5*a/np.percentile(np.abs(a),99.5));m=int(.28*SR);a[-m:]*=np.linspace(1,0,m)**1.5;a[:480]*=np.linspace(0,1,480)
-voice=np.zeros((N,2));i=int(SHOUT*SR);voice[i:i+len(a)]=np.stack([a,a],1)*10**(-11.5/20);w=np.stack([fftconvolve(voice[:,c],ir[:,c])[:N] for c in(0,1)],1);voice+=.10*w
-duck=np.ones(N);z=(t>SHOUT)&(t<SHOUT+len(a)/SR);duck[z]=.5;duck=np.convolve(duck,np.ones(4800)/4800,'same');duck[:2400]=duck[2401];duck[-2400:]=1
-sfx*=duck[:,None]
+put(meow(),28.05,-12);put(bell(2100),29.2,-23);
 # ---- how-to-play opening, 2.4 s before t = 0 (the beds loop, so they run straight into it)
-INTRO=2.4;bus=np.zeros((N,2));z0=DUR-INTRO
+z0=-2.4;x=tt(1.5);put(norm(lp(nz(1.5),500)*np.sin(np.pi*x/1.5)**2+.5*osc(150-70*x/1.5)*np.sin(np.pi*x/1.5)**2),.33,-13)   # slow-motion swell
 put(thump(80),z0+.02,-13);put(ding(1568),z0+.03,-17);put(blip(1),z0+.75,-17)
 for u,p in((.42,.6),(1.0,-.6),(1.57,.6),(2.12,-.6)):put(whoosh(.42,420,2100),z0+u-.2,-15,p);put(blip(p>0),z0+u,-21,p)
-put(riser(.4),DUR-.42,-20)
-intro=(bed+bus)[-int(INTRO*SR):]
+put(riser(.4),-.42,-20)
+# ---- light street echo
+ir=np.stack([nz(.35),nz(.35)],1)*np.exp(-tt(.35)/.07)[:,None];ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(hp(bus[:,c],250),ir[:,c]) for c in(0,1)],1);sfx=bus+.10*wet[:N]
+# ---- the shout: starts as the statue comes into view, still loud as it goes by (2.85 s)
+sh=np.frombuffer(wave.open(sys.argv[1]).readframes(10**8),np.int16)/32768.;SHOUT=float(video(1.68))
+a=sh[int(.36*SR):int(3.02*SR)].copy();a=hp(a,110);a=np.tanh(1.5*a/np.percentile(np.abs(a),99.5));m=int(.28*SR);a[-m:]*=np.linspace(1,0,m)**1.5;a[:480]*=np.linspace(0,1,480)
+voice=np.zeros((N,2));i=int(SHOUT*SR);voice[i:i+len(a)]=np.stack([a,a],1)*10**(-11.5/20);w=np.stack([fftconvolve(voice[:,c],ir[:,c])[:N] for c in(0,1)],1);voice+=.10*w
+duck=np.ones(N);z=(v>SHOUT)&(v<SHOUT+len(a)/SR);duck[z]=.5;duck=np.convolve(duck,np.ones(4800)/4800,'same');duck[:2400]=duck[2401];duck[-2400:]=1
+sfx*=duck[:,None]
 def lim(x,c=.89):
     import scipy.ndimage as nd;p=np.abs(x).max(1);k=nd.minimum_filter1d(np.minimum(1,c/(p+1e-9)),480);return x*nd.uniform_filter1d(k,480)[:,None]
 def save(n,x):
     with wave.open(os.path.join(sys.argv[2],n),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
-os.makedirs(sys.argv[2],exist_ok=True);G=1.55;J=lambda x,o=intro:np.concatenate([o,x])*G
-save('mix_no_music.wav',lim(J(sfx+voice)));save('sfx_only.wav',lim(J(sfx)));save('shout_only.wav',lim(J(voice,intro*0)))
+os.makedirs(sys.argv[2],exist_ok=True);G=1.55;out=np.clip((DUR-v)/.15,0,1)[:,None];J=lambda x:x*out*G
+save('mix_no_music.wav',lim(J(sfx+voice)));save('sfx_only.wav',lim(J(sfx)));save('shout_only.wav',lim(J(voice)))

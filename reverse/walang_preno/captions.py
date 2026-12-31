@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Counter + captions, laid out and timed like the reference. usage: captions.py <cleanFrameDir> <outDir> <part> <parts> [shift: frame that is t = 0]"""
+"""Counter + captions, laid out and timed like the reference. usage: captions.py <cleanFrameDir> <outDir> <part> <parts>"""
 import sys,os,glob,functools
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 H=os.path.dirname(os.path.abspath(__file__));F=os.path.join(H,"src/LilitaOne.ttf")
@@ -7,7 +7,7 @@ T=[1.7,3.3,4.9,6.5,8.1,8.9,9.7,11.3,12.9,13.7,15.3,16.9,18.5,20.1,21.7,23.3,24.1
 W,Y,R=(255,246,228),(255,197,46),(255,86,70)
 # start, end, lines (text, size, centre y, colour); times measured in the reference
 C=[(0,1.87,[("IWASAN GAMIT ANG",56,302,W),("TOTOONG ULO MO!",70,372,Y),("sundan ang pulang arrow",35,440,R)]),
-(1.98,3.5,[("MAMAAAAA!",92,345,Y)]),
+(2.0,3.75,[("MAMAAAAA!",92,345,Y)]),
 (7.07,7.83,[("LEVEL 2",46,300,W),("MAS MABILIS!",72,366,Y)]),
 (14.03,14.93,[("LEVEL 3",46,300,W),("NAGPAPALIT NA!",72,366,Y)]),
 (22.03,22.93,[("LEVEL 4",46,300,W),("SIRA ANG PRENO!",70,366,Y)]),
@@ -73,6 +73,6 @@ def overlay(t):
         P=Image.new("RGBA",(720,1280));P.paste(im,(round(360-w/2+dx),round(cy-cy*g+dy)));O.alpha_composite(P)
     return O
 if __name__=="__main__":
-    a,b,k,n=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);sh=int(sys.argv[5]) if len(sys.argv)>5 else 0;os.makedirs(b,exist_ok=True)
+    a,b,k,n=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);from timing import game;os.makedirs(b,exist_ok=True)
     for f in sorted(glob.glob(a+"/f*.png"))[k::n]:
-        i=int(os.path.basename(f)[1:5]);im=Image.open(f).convert("RGBA");im.alpha_composite(overlay((i-sh)/30));im.convert("RGB").save(f"{b}/f{i:04d}.png",compress_level=1)
+        i=int(os.path.basename(f)[1:5]);im=Image.open(f).convert("RGBA");im.alpha_composite(overlay(float(game(i/30))));im.convert("RGB").save(f"{b}/f{i:04d}.png",compress_level=1)
