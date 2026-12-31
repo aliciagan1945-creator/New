@@ -70,7 +70,7 @@ def overlay(t):
         if s>0:g=1+.22*(1-cl(u/.09)) if u<.09 else 1-.035*max(0,1-abs(u-.14)/.06)
         im=words(i);dx=dy=0
         if i==1:import math;g*=1+.05*math.sin(t*38)*cl(1.6-u);dx=4*math.sin(t*61);dy=3*math.sin(t*47)   # the shout shakes
-        if ls[0][0]=="HARD MODE!":import math;g*=1+.06*abs(math.sin((t-s)*2*math.pi*2.5))
+        if C[i][2][0][0]=="HARD MODE!":import math;g*=1+.06*abs(math.sin((t-s)*2*math.pi*2.5))
         cy=C[i][2][0][2];w,h=round(720*g),round(640*g);im=im.resize((w,h),Image.LANCZOS)
         if al<1:im.putalpha(im.getchannel("A").point(lambda v:int(v*al)))
         P=Image.new("RGBA",(720,1280));P.paste(im,(round(360-w/2+dx),round(cy-cy*g+dy)));O.alpha_composite(P)
