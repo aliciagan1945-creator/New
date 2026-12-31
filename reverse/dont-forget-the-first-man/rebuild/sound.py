@@ -14,7 +14,7 @@ def put(t, x, v=1, pan=0, wet=0):
     x = x[:max(0, N-i)]; g = np.array([np.sqrt((1-pan)/2), np.sqrt((1+pan)/2)])*1.414; y = x[:, None]*g; fx[i:i+len(x)] += y; echo[i:i+len(x)] += y*wet
 PIT = .55   # how much a sound rings in the hole
 # 1 the jump that is too short
-put(.10, swish(.7), .8, .3, PIT); put(.17, step(1), .6, .3, PIT); put(.86, thud(.8), .8, .3, PIT); put(1.08, thud(.7), .6, .25, PIT)
+put(.10, swish(.7), .8, .3, PIT); put(.17, step(1), .6, .3, PIT); put(.94, thud(.8), .8, .3, PIT); put(1.16, thud(.7), .6, .25, PIT)
 # 2 he walks to the wall, kneels, hands on the wall, pats his shoulder
 for t in (1.50, 1.86): put(t, step(1), .55, .1, PIT)
 put(2.23, thud(.9), .9, .1, PIT); put(2.31, click(1), .5, .2, PIT); put(3.20, pop(.5, 210), .35, .1, .3); put(3.46, pop(.5, 210), .40, .1, .3); put(3.86, pop(.5, 210), .3, .1, .3)
