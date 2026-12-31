@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Counter + captions, laid out and timed like the reference. usage: captions.py <cleanFrameDir> <outDir> <part> <parts>"""
-import sys,os,glob,functools
+import sys,os,glob,functools;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 H=os.path.dirname(os.path.abspath(__file__));F=os.path.join(H,"src/LilitaOne.ttf")
 T=[1.7,3.3,4.9,6.5,8.1,8.9,9.7,11.3,12.9,13.7,15.3,16.9,18.5,20.1,21.7,23.3,24.1,24.9,25.7,27.5]
 W,Y,R=(255,246,228),(255,197,46),(255,86,70)
 # start, end, lines (text, size, centre y, colour); times measured in the reference
+from timing import game as _g,RICE
 C=[(0,1.87,[("IWASAN GAMIT ANG",56,302,W),("TOTOONG ULO MO!",70,372,Y),("sundan ang pulang arrow",35,440,R)]),
 (2.0,3.75,[("MAMAAAAA!",92,345,Y)]),
 (7.07,7.83,[("LEVEL 2",46,300,W),("MAS MABILIS!",72,366,Y)]),
@@ -13,6 +14,7 @@ C=[(0,1.87,[("IWASAN GAMIT ANG",56,302,W),("TOTOONG ULO MO!",70,372,Y),("sundan 
 (22.03,22.93,[("LEVEL 4",46,300,W),("SIRA ANG PRENO!",70,366,Y)]),
 (25.95,27.0,[("HARD MODE!",84,318,R)]),
 (27.68,29.95,[("ILAN ANG TUMAMA?",68,232,W),("i-comment ang score mo!",38,300,Y)]),
+(float(_g(RICE+.86)),float(_g(RICE+2.45)),[("WALA KANIN,",78,310,W),("BOSSING!",92,398,Y)]),
 (30.25,99,[("IWASAN GAMIT ANG",56,302,W),("TOTOONG ULO MO!",70,372,Y),("sundan ang pulang arrow",35,440,R)])]
 S=2;cl=lambda x:max(0.,min(1.,x))
 @functools.lru_cache(None)
