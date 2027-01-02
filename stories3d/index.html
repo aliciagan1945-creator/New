@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>stories3d</title><style>body{margin:0;background:#000}</style><script type="module">
+import { setup, frame } from './lib/film.js';
+const id = new URLSearchParams(location.search).get('f'); const F = (await import('./films/' + id + '.js')).default; window.F = F;
+window.boot = (w, h, k) => setup(w, h, k); window.shot = (n, o) => frame(F, n, o); window.meta = () => ({ total: F.total, frames: F.frames, track: F.track, shots: F.shots.map(s => [s.b0, s.t0, s.len]), caps: F.shots.flatMap((s, i) => (s.cap || []).map(c => [s.t0 + c[0], i + 1, c[2]])), fx: F.shots.flatMap(s => (s.fx || []).map(([t, n, o]) => [s.t0 + t, n, o || {}])).concat((F.fx || [])) }); window.ready = true;
+</script>
